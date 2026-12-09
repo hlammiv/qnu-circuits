@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qnu"
+version = "0.0.1"
+description = "Qutrit circuits and classical reference code for neutrino-neutrino dynamics (CSY 2404.16690)"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "scipy>=1.11"]
+
+[tool.setuptools]
+packages = ["qnu"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-m 'not slow'"
+markers = [
+    "slow: >~20 s or uses the 35-mode two-neutrino space (run with: pytest -m slow)",
+]

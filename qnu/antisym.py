@@ -564,3 +564,165 @@ def sign_step_costs(ns: Sequence[int], *, design: str = "lex", key: str = "s") -
 
 
 __all__ += ["sign_step_costs"]
+
+
+# ----------------------------------------------------------------------------
+# C9d for N = 3: three compare-and-swap cells run backwards
+# ----------------------------------------------------------------------------
+#: |0> -> (|0> - |1> + |2>)/sqrt3 as HADAMARD then diag(1, -1, 1) (time order);
+#: the second factor is :data:`PHASE_MINUS1` (zeta9 class: exact Clifford+T
+#: with a borrowed ancilla, see C9b), the first is Clifford.
+INSERT3_SIGNS = np.array([1.0, -1.0, 1.0]) / math.sqrt(3.0)
+
+
+@dataclass
+class Antisym3:
+    """Circuit and wires of :func:`antisymmetrizer3`."""
+    circuit: Circuit
+    spec: RegSpec
+    key: str
+    regs: list
+    sign_anc: int
+    ins_anc: int
+    scratch: int
+
+    @property
+    def k(self) -> int:
+        return self.circuit.k
+
+
+def _cswap_on_value(C: Circuit, w1, w2, ctrl: int, value: int, k, mode: str) -> None:
+    """Swap registers w1 <-> w2 iff ctrl = value (value in {1, 2}): X^{-(value-1)}
+    shifts value to 1 for :func:`controlled_swap` (Clifford level shifts)."""
+    if value == 2:
+        C.gate(X_MINUS, [ctrl], label="X^-1")
+    C.extend(controlled_swap(w1, w2, ctrl, k, mode=mode))
+    if value == 2:
+        C.gate(X_PLUS, [ctrl], label="X")
+
+
+def antisymmetrizer3(spec: RegSpec, *, key: str = "s", mode: str = "native",
+                     regs=None, ancillas=None, k: int | None = None,
+                     prep: bool = True) -> Antisym3:
+    """N = 3 antisymmetrizer (C9d for N = 3).
+
+    |a>|b>|c> with a < b < c in key order  ->
+        (1/sqrt6) sum_pi sgn(pi) |pi(a, b, c)>,
+    the column of :func:`qnu.evolution.antisym_isometry_N` (``key='s'``) with
+    no sign map; the three ancillas return to |0>.
+
+    Construction: the bubble sorting network CAS(1,2), CAS(2,3), CAS(1,2) run
+    backwards on the sorted input (Berry et al., arXiv:1711.10460), with its
+    comparator record prepared directly.  The records of the six orderings are
+    (r1, r2, r3) in {(r1,0,0), (r1,1,0), (r1,1,1)}, and sgn = (-1)^{r1+r2+r3}, so
+    the record state is a PRODUCT of
+      * the sign qutrit c = (|0> - |1>)/sqrt2 (r1; :data:`MINUS_PREP`, the one
+        synthesized rotation), and
+      * the insertion qutrit e = (|0> - |1> + |2>)/sqrt3 (e = r2 + r3; prepared
+        as HADAMARD then diag(1,-1,1), both exact Clifford+T).
+    Time order (each controlled swap is immediately followed by the comparator
+    that erases its record bit, since the two positions were sorted before it):
+      1. swap(1,2) iff e = 2;  e -= [reg1 > reg2]   (e: 2 -> 1)
+      2. swap(2,3) iff e = 1;  e -= [reg2 > reg3]   (e: 1 -> 0)
+      3. swap(1,2) iff c = 1;  c -= [reg1 > reg2]   (the N = 2 sign step)
+    Cost: 3 controlled swaps + 3 comparators = 81L + 3 SUM (native) for
+    L = spec.nq qutrits per register; FT 225L P9 + 39-T-class diag(1,-1,1) +
+    one rotation.
+
+    Default wires: regs 0..3q-1, c = 3q, e = 3q+1, scratch = 3q+2 (k = 3q+3).
+    ``regs`` (3 wire lists) / ``ancillas`` ((c, e, scratch)) / ``k`` place it
+    in a larger register (all ancillas must be |0>).  ``prep=False`` omits the
+    two ancilla preparations (input c, e already prepared)."""
+    q = spec.nq
+    if regs is None:
+        regs = [list(range(r * q, (r + 1) * q)) for r in range(3)]
+    regs = [list(w) for w in regs]
+    if ancillas is None:
+        ancillas = (3 * q, 3 * q + 1, 3 * q + 2)
+    c, e, s = (int(x) for x in ancillas)
+    if k is None:
+        k = max(max(w) for w in regs + [[c, e, s]]) + 1
+    kw = key_wires(spec, key)
+    fm = [w == 0 for w in kw]
+    r1, r2, r3 = ([reg[w] for w in kw] for reg in regs)
+    C = Circuit(k)
+    if prep:
+        C.gate(MINUS_PREP, [c], label="|->")
+        C.gate(qs.HADAMARD, [e], label="F")
+        C.gate(PHASE_MINUS1, [e], label="diag(1,-1,1)")
+    # 1. undo the last CAS(1,2): record e = 2
+    _cswap_on_value(C, regs[0], regs[1], e, 2, k, mode)
+    C.extend(register_comparator(r1, r2, fm, s, e, k, mode=mode, sign=-1))
+    # 2. undo CAS(2,3): record e = 1
+    _cswap_on_value(C, regs[1], regs[2], e, 1, k, mode)
+    C.extend(register_comparator(r2, r3, fm, s, e, k, mode=mode, sign=-1))
+    # 3. undo the first CAS(1,2): record c (the N = 2 sign step)
+    _cswap_on_value(C, regs[0], regs[1], c, 1, k, mode)
+    C.extend(register_comparator(r1, r2, fm, s, c, k, mode=mode, sign=-1))
+    return Antisym3(C, spec, key, regs, c, e, s)
+
+
+def antisym3_reference(orbitals: Sequence[int], n_sp: int) -> dict:
+    """Sparse target {product index: amplitude} for sorted orbitals a < b < c:
+    (1/sqrt6) sum_pi sgn(pi) |pi(a,b,c)> (index o1*n_sp^2 + o2*n_sp + o3)."""
+    a = list(orbitals)
+    if not (a[0] < a[1] < a[2]):
+        raise ValueError("orbitals must be strictly increasing")
+    out = {}
+    for pm in itertools.permutations(range(3)):
+        inv = sum(1 for x in range(3) for y in range(x + 1, 3) if pm[x] > pm[y])
+        idx = (a[pm[0]] * n_sp + a[pm[1]]) * n_sp + a[pm[2]]
+        out[idx] = (-1.0 if inv % 2 else 1.0) / math.sqrt(6.0)
+    return out
+
+
+def verify_antisym3(mode_list: Sequence[tuple], *, mode: str = "composite", key: str = "s",
+                    triples=None, chunk: int = 512) -> dict:
+    """Run sorted orbital triples (default: all C(3M, 3)) through
+    :func:`antisymmetrizer3` with the sparse simulator and compare each output
+    with :func:`antisym3_reference` exactly (no phase fit).  Returns max error,
+    max norm^2 on dirty ancillas or unphysical codes, and the number checked."""
+    from .stateprep import sim_sparse
+    from . import hamiltonians as HM
+    if key != "s":
+        raise NotImplementedError("verification is for the codebase order key='s'")
+    n = grid.n_trits_needed(mode_list)
+    spec = RegSpec(n, 2)
+    M = len(mode_list)
+    n_sp = 3 * M
+    q = spec.nq
+    A3 = antisymmetrizer3(spec, key=key, mode=mode)
+    lv = np.array([spec.levels(s // M, mode_list[s % M]) for s in range(n_sp)], dtype=np.int8)
+    phys = {int(r): s for s, r in enumerate(grid.physical_indices(mode_list, n))}
+    pw = 3 ** np.arange(q - 1, -1, -1)
+    if triples is None:
+        triples = list(itertools.combinations(range(n_sp), 3))
+    triples = np.asarray(triples, dtype=np.int64).reshape(-1, 3)
+    err = leak = 0.0
+    for i0 in range(0, len(triples), chunk):
+        tr = triples[i0:i0 + chunk]
+        rows0 = np.zeros((len(tr), A3.k), dtype=np.int8)
+        for r in range(3):
+            rows0[:, A3.regs[r]] = lv[tr[:, r]]
+        rows, amps, tags = sim_sparse(A3.circuit, rows0, np.ones(len(tr)), np.arange(len(tr)))
+        dirty = np.any(rows[:, 3 * q:] != 0, axis=1)
+        s_idx = [np.array([phys.get(int(x), -1) for x in rows[:, A3.regs[r]] @ pw]) for r in range(3)]
+        bad = dirty | (s_idx[0] < 0) | (s_idx[1] < 0) | (s_idx[2] < 0)
+        lk = np.zeros(len(tr))
+        np.add.at(lk, tags[bad], np.abs(amps[bad]) ** 2)
+        leak = max(leak, float(lk.max()))
+        flat = (s_idx[0] * n_sp + s_idx[1]) * n_sp + s_idx[2]
+        got = [dict() for _ in range(len(tr))]
+        for f, a, t, b in zip(flat, amps, tags, bad):
+            if not b:
+                got[t][int(f)] = got[t].get(int(f), 0) + a
+        for j, o in enumerate(tr):
+            want = antisym3_reference(o, n_sp)
+            keys = set(want) | set(got[j])
+            err = max(err, max(abs(got[j].get(x, 0) - want.get(x, 0)) for x in keys))
+    return {"max_err": err, "max_leak": leak, "n_triples": len(triples), "mode": mode,
+            "qutrits": A3.k, "n_ops": len(A3.circuit.ops)}
+
+
+__all__ += ["INSERT3_SIGNS", "Antisym3", "antisymmetrizer3", "antisym3_reference",
+            "verify_antisym3"]

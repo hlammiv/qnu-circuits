@@ -623,30 +623,36 @@ Figure~\ref{fig:tree} breaks one Trotter step into pieces small enough to build 
     child anchor=west,parent anchor=east,l sep=5mm,s sep=0.5mm,inner sep=1.6pt,fill=gray!10,
     edge={gray!70!black},forked edge,fork sep=2.5mm},
   easy/.style={fill=green!18},mid/.style={fill=yellow!35},hard/.style={fill=red!15},
+  built/.style={draw=blue!70!black,line width=1.1pt},
   [{one Trotter step\\ $e^{-iH\delta t}$, $H=H_{\rm kin}+\sum H_{\nu\nu}^{\rm pair}$},fill=gray!25
     [{$\mathfrak U_{\rm kin}$: kinetic step\\ (each neutrino)}
-      [{PMNS mixing from three Givens rotations (C2.0)},easy]
-      [{vacuum step $U\,\mathrm{diag}(e^{-itm_i^2/2|p|})\,U^\dagger$ (C2.1)},easy]
-      [{$|\mathbf z|$ phase, 1 trit/component: controlled phases (C2a.1)},mid]
-      [{$|\mathbf z|$ lookup / diagonal on $2n$ trits (C2a.2)},hard]]
+      [{PMNS mixing from three Givens rotations (C2.0)},easy,built]
+      [{vacuum step $U\,\mathrm{diag}(e^{-itm_i^2/2|p|})\,U^\dagger$ (C2.1)},easy,built]
+      [{$|\mathbf z|$ phase, 1 trit/component: controlled phases (C2a.1)},mid,built]
+      [{$|\mathbf z|$ lookup / diagonal on $2n$ trits (C2a.2)},hard,built]]
     [{pair term $e^{-iH^{\rm pair}t}$,\\ Eq.~\eqref{eq:pair}}
       [{$\mathfrak U_{\rm arith}$, $\mathfrak U_{-1}$:\\ arithmetic (C1)}
-        [{negation $X_{12}^{\otimes n}$ (C1b) \etag{E1}},easy]
-        [{one-trit add $=\SUM$ (C1a.0)},easy]
-        [{2-trit adder, no ancilla (C1a.2)},mid]
-        [{full-adder cells, ripple adder (C1a.3--4)},hard]]
+        [{negation $X_{12}^{\otimes n}$ (C1b) \etag{E1}},easy,built]
+        [{one-trit add $=\SUM$ (C1a.0)},easy,built]
+        [{2-trit adder, no ancilla (C1a.2)},mid,built]
+        [{full-adder cells, ripple adder (C1a.3--4)},hard,built]]
       [{$W$: state\\ preparation (C5)}
-        [{one-qutrit prep $\ket0\to\ket{\fhat}$ (C5.0) \etag{E3}},easy]
-        [{multiplexed rotations $\sum_c\ket c\bra c\otimes R(\theta_c)$ (C5.2--3)},mid]
-        [{$\mathbf Z$-multiplexed $W$ on $2n$ trits (C5.4--C5a)},hard]]
+        [{one-qutrit prep $\ket0\to\ket{\fhat}$ (C5.0) \etag{E3}},easy,built]
+        [{multiplexed rotations $\sum_c\ket c\bra c\otimes R(\theta_c)$ (C5.2--3)},mid,built]
+        [{$\mathbf Z$-multiplexed $W$ on $2n$ trits (C5.4--C5a)},hard,built]]
       [{$\mathfrak U_F$: flavor\\ gate (C3)}
-        [{relative map $\Ucal$ and $\SWAP$ (C3.0) \etag{E1}},easy]
-        [{$e^{-i\theta\Pisym}$ (C3a) \etag{E2}},easy]
-        [{controlled $\mathfrak U_F$, one control (C3b.1) \etag{E3}},mid]
-        [{rates $\lambda_{\mathbf Z}$ multiplexed on $\mathbf Z$ (C3b.2)},hard]]]
+        [{relative map $\Ucal$ and $\SWAP$ (C3.0) \etag{E1}},easy,built]
+        [{$e^{-i\theta\Pisym}$ (C3a) \etag{E2}},easy,built]
+        [{controlled $\mathfrak U_F$, one control (C3b.1) \etag{E3}},mid,built]
+        [{rates $\lambda_{\mathbf Z}$ multiplexed on $\mathbf Z$ (C3b.2)},hard,built]]]
+    [{antisymmetric\\ initial state (C9)}
+      [{$N=2$ sort-and-sign step (C9)},hard,built]
+      [{$N=4$ sorting network (C9d)},hard]]
+    [{energy classes\\ for (B) (C7b)}
+      [{class lookup, 1 trit/component (C7b.2)},mid]]
     [{shared blocks (C0)}
-      [{$U$ with 2+ value controls (C0a)},mid]
-      [{diagonal phases on $k$ qutrits (C0b)},mid]]
+      [{$U$ with 2 value controls (C0a.1)},mid]
+      [{diagonal phases on $k$ qutrits (C0b)},mid,built]]
   ]
 \end{forest}
 
@@ -654,10 +660,13 @@ Figure~\ref{fig:tree} breaks one Trotter step into pieces small enough to build 
 {\footnotesize
 \tikz\node[fill=green!18,draw,rounded corners=1pt,inner sep=2pt]{starter};\;
 \tikz\node[fill=yellow!35,draw,rounded corners=1pt,inner sep=2pt]{intermediate};\;
-\tikz\node[fill=red!15,draw,rounded corners=1pt,inner sep=2pt]{open / hard};\;
+\tikz\node[fill=red!15,draw,rounded corners=1pt,inner sep=2pt]{hard};\;
+\tikz\node[fill=gray!10,draw=blue!70!black,line width=1.1pt,rounded corners=1pt,inner sep=2pt]{built (code in \qnu)};\;
 \etag{E1} = exercise in Sec.~\ref{sec:exercises}; (C\ldots) = project task label.}
 \caption{Decomposition tree of one Trotter step down to buildable leaves. Leaves are color-coded by difficulty;
-exercises E1--E3 cover the starter leaves of the pair term.}
+a heavy blue border marks a leaf already built and tested in \qnu\ (a reference to compare your own
+construction against). Exercises E1--E3 rebuild starter leaves of the pair term; the open leaves are the
+next tasks (Sec.~\ref{sec:next}).}
 \label{fig:tree}
 \end{figure}
 
@@ -755,7 +764,7 @@ A test like the one below passes for each piece. Optional: add $CZ$ to \code{qnu
 Prints \code{True} for five angles including $0$ and $\pi$.
 \pyfile{e2_check}
 \end{checkpoint}
-  \item Compare with Fig.~2 of Ref.~\cite{Turro:2024shh}: their gate $e^{-iJt\,\lambda\cdot\lambda}$, with $\lambda\cdot\lambda=2\,\SWAP-\tfrac23$,
+  \item Compare with Fig.~1 of Ref.~\cite{Turro:2024shh}: their gate $e^{-iJt\,\lambda\cdot\lambda}$, with $\lambda\cdot\lambda=2\,\SWAP-\tfrac23$,
     is $e^{-i\theta\Pisym}$ up to a global phase at $\theta=4Jt$. Conventions differ; in earlier work agreement needed their figure read as an operator
     product (rightmost gate first) and $X^{12}_{-2tJ}$ with entries $\cos(2Jt)$, $-i\sin(2Jt)$. State both in your test.
 \end{enumerate}
@@ -793,41 +802,49 @@ Diagram order: the target $W\,C_0\,W^\dagger$ means $W^\dagger$ is the \emph{fir
 
 \begin{figure}[h]
 \centering
-\begin{tabular}{@{}c@{\hspace{0.6cm}}c@{\hspace{0.6cm}}c@{\hspace{0.6cm}}c@{}}
+\begin{tabular}{@{}c@{\hspace{0.8cm}}c@{\hspace{0.8cm}}c@{}}
 \begin{quantikz}[row sep=0.2cm,column sep=0.25cm]
   & \vctrl{c_1}{1} & \\
   & \vctrl{c_2}{1} & \\
   & \gate{U} &
 \end{quantikz}
 &
-\begin{quantikz}[row sep=0.25cm,column sep=0.25cm]
-  \lstick{$a$} & \ctrl{1} & & \ctrl{1} & \\
-  \lstick{$b$} & \targ{} & \gate{\Ph(\beta)} & \subt &
+\begin{quantikz}[row sep=0.2cm,column sep=0.25cm]
+  \lstick{$\mathbf z_1$} & \gate[3]{\text{lookup}} & \rstick{$\mathbf z_1$}\\
+  \lstick{$\mathbf Z$} & & \rstick{$\mathbf Z$}\\
+  \lstick{$\ket0$} & & \rstick{$\ket{c(\mathbf z_1,\mathbf Z)}$}
 \end{quantikz}
 &
-\begin{quantikz}[row sep=0.15cm,column sep=0.25cm]
-  \lstick{$a$} & \gate[3]{\text{adder}\atop\text{cell}} & \rstick{$a$}\\
-  \lstick{$b$} & & \rstick{$s$}\\
-  \lstick{$c_{\rm in}$} & & \rstick{$c_{\rm out}$}
-\end{quantikz}
-&
-\begin{quantikz}[row sep=0.25cm,column sep=0.25cm]
-  \lstick{$c$} & \mctrlu{0}\wire[d][1]{q} & \\
-  & \gate{R^{(jk)}(\theta_c)} &
+\begin{quantikz}[row sep=0.2cm,column sep=0.25cm]
+  \lstick{$\ket a$} & \gate[3]{a>b?} & & \gate[2]{\SWAP} & \\
+  \lstick{$\ket b$} & & & & \\
+  \lstick{$\ket0$} & & \rstick{} & \ctrl{-1} &
 \end{quantikz}
 \\
-{\footnotesize (a) C0a} & {\footnotesize (b) C0b} & {\footnotesize (c) C1a} & {\footnotesize (d) C5.2}
+{\footnotesize (a) C0a.1} & {\footnotesize (b) C7b.2} & {\footnotesize (c) C9d cell}
 \end{tabular}
-\caption{The next leaves. (b) $\SUM_{a\to b}$, then $\Ph(\beta)$ on $b$, then $\SUM^\dagger_{a\to b}$ ($\ominus$) is $\mathrm{diag}(e^{i\beta_{a+b}})$ on two qutrits.}
+\caption{The next open leaves. (a) A single-qutrit $U$ controlled on two values. (b) The energy-class lookup for
+treatment (B): a permutation that writes the class of $(\mathbf z_1,\mathbf Z)$ into an ancilla. (c) A compare-and-swap
+cell, the unit of a sorting network for the $N=4$ antisymmetrizer.}
 \label{fig:next}
 \end{figure}
 
 \begin{itemize}
-  \item \textbf{C0a, value controls} (Fig.~\ref{fig:next}a): a single-qutrit $U$ controlled on two values $(c_1,c_2)$ from $\SUM$-type gates; then 3--4 controls, using the third level as scratch~\cite{Gokhale:2019ujm}.
-  \item \textbf{C0b, diagonal phases} (Fig.~\ref{fig:next}b): single-qutrit phases of $a$, $b$, $a+b$, and $b-a$ (by conjugating $\Ph$ with $\SUM$ or $\SUM^\dagger$) span all nine $\phi_{ab}$. Then $k=3$.
-  \item \textbf{C1, adder cells} (Fig.~\ref{fig:next}c): the balanced-ternary full adder $(a,b,c_{\rm in})\to(a,s,c_{\rm out})$, then the ripple adder for $\mathfrak U_{\rm arith}$~\cite{Bocharov:2016wjv}.
-  \item \textbf{C5, state preparation $W$} (Fig.~\ref{fig:next}d): uniformly controlled rotations, then a two-qutrit state-prep tree, then multiplexing on $\mathbf Z$~\cite{Mottonen:2004dis,Ciavarella:2021nmj}.
+  \item \textbf{C0a.1, value controls} (Fig.~\ref{fig:next}a): a single-qutrit $U$ controlled on two values $(c_1,c_2)$ from $\SUM$-type gates;
+    check the $27\times27$ target and count $\SUM$s. For many controls, read the flag tree in \code{qnu.flavor.zero\_flag\_tree}.
+  \item \textbf{C7b.2, class lookup} (Fig.~\ref{fig:next}b): on 1 trit per component, the map
+    $\ket{\mathbf z_1,\mathbf Z}\ket0\to\ket{\mathbf z_1,\mathbf Z}\ket{c}$ is a truth-table permutation on four trits plus the ancilla.
+    The classes come from \code{qnu.weights.energy\_classes}; build the permutation and check it, then count gates.
+  \item \textbf{C9d, sorting network} (Fig.~\ref{fig:next}c): the $N=2$ antisymmetrizer in \code{qnu.antisym} is one
+    comparator and one controlled swap. Chain compare-and-swap cells into a sorting network for $N=4$ and check the
+    output against the antisymmetric sector states of \code{qnu.nbody}.
 \end{itemize}
+Already built, and worth reading as worked references once you have done E1--E3:
+diagonal phases on $k$ qutrits (\code{qnu.flavor.diagonal\_nq}; two qutrits: phases of $a$, $b$, $a+b$, $b-a$ span all nine $\phi_{ab}$),
+the balanced-ternary adders (\code{qnu.arith}), the kinetic step (\code{qnu.kinetic}),
+the flavor gate and its controlled and multiplexed versions (\code{qnu.flavor}),
+the state preparation $W$ and full pair term (\code{qnu.stateprep}, \code{qnu.pairterm}), and the $N=2$ antisymmetrizer (\code{qnu.antisym}).
+Each has a \code{RESULTS.md} with costs under \code{analysis/}.
 On error-corrected hardware only a finite gate set (Cliffords plus the qutrit $T$ gate) exists; permutations are exact there,
 while angles such as $\lambda_{\mathbf Z}t$ must be approximated~\cite{Howard:2012wif,Bocharov:2016wjv,Glaudell:2019wyv}.
 For background, see Refs.~\cite{Nielsen:2012yss} (qubits) and~\cite{Gottesman:1998se,Wang:2020ife} (qudits).

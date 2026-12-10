@@ -28,6 +28,8 @@ All conventions (units, the CSY mapping, phase conventions, register encoding, b
 | arithmetic circuits | `qnu.arith` | balanced-ternary adders (task C1a) and native doubly-controlled shifts (C1c); see `analysis/c1a/RESULTS.md` |
 | adder comparison | `qnu.arith_bcrs`, `qnu.resources` | the 1-ancilla unsigned adder of Bocharov et al. (arXiv:1512.03824) on balanced registers via the free per-trit relabel; an exact Clifford+T version of our adder; cost counters for near-term (SUM count, depth) and fault-tolerant (T-count, T-depth) hardware. Results: `analysis/c1a/RESOURCES.md`; literature and referee reports in `analysis/c1a/` |
 | flavor pair gate | `qnu.flavor` | C3: `pair_flavor_gate` (4 SUM), controlled (square-sum flag tree) and multiplexed versions, n-qutrit diagonal synthesis, Turro et al. comparison; costs in `analysis/c3/RESULTS.md` |
+| N=2 antisymmetrizer | `qnu.antisym` | C9: one-comparator preparation of (|ab>-|ba>)/sqrt2 on two registers (lexicographic ternary comparator + sign); costs in `analysis/c9/RESULTS.md` |
+| kinetic step | `qnu.kinetic` | C2: U_kin = U_PMNS D(t) U_PMNS^dag; PMNS as three Givens rotations; designs for the diagonal D: `identity`, `walk` (one closed SUM walk, no ancillas: 13/38/50 SUM on 11/28/35 modes), `flags` (exact Clifford+T plus one angle per distinct phase); costs in `analysis/c2/RESULTS.md` |
 | memory guard | `qnu._guard` | `MAX_DENSE_DIM = 4096`, `check_dense`, `DenseTooLargeError` |
 
 `legacy/` holds verbatim copies of the exploratory scripts that `grid`/`weights` port (see `legacy/README.md`). The tests import only the function definitions from `legacy/t6_dictionary.py`; do not run the script itself.
@@ -57,6 +59,8 @@ bash -c 'ulimit -v 3500000; OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 timeout 120
 | `tests/test_arith.py` | adders and controlled shifts are exact permutations; carry truth tables; n=1-5 adders vs balanced-ternary arithmetic; subtraction via negation |
 | `tests/test_arith_bcrs.py`, `tests/test_resources.py` | BCRS adder and its gate constructions as exact matrices; balanced wrapper output; exact Clifford+T adder; T-count classifier; cost counters |
 | `tests/test_flavor.py` | flavor gate exact incl. global phase; controlled versions (k=1-4 dense/all columns, k=6 sampled); multiplexer vs `pair_term_target`; FT exactness criteria |
+| `tests/test_antisym.py` | comparator and antisymmetrizer exact on all sorted physical pairs (11 modes); key orders (`s`, `csy`); CSY reference states; cost counts |
+| `tests/test_kinetic.py` | PMNS factors; all designs vs `U_kin_1` incl. global phase on 11/28/35 modes (flags: sparse, all inputs, 35 modes in the slow set); zero leakage; walk lower bound; angles linear in t; mass-basis commutation |
 | `tests/test_c4_table.py` | C4 block table rebuilds `H_nunu/(2 mu)`; partition; rank one; zero leakage of the reference code |
 | `tests/test_csy_regression.py` | CSY `|c20|^2` and KL numbers on the 11-mode grid (see CONVENTIONS.md section 1) |
 | `tests/test_qutrit_sim.py`, `tests/test_embedding.py` | gates, circuits vs dense unitary, controlled ops, isometries, negation circuit, two-neutrino register comparisons, zero leakage |

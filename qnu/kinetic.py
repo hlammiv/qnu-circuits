@@ -1,0 +1,546 @@
+"""One-neutrino kinetic step U_kin(t) = exp(-i t h_kin) (notes task C2).
+
+h_kin = |z| 1 + U Mt2 U^dag / (2|z|) on one neutrino register
+[flavor, z_x trits (LSB first), z_y trits (LSB first)] (CONVENTIONS.md sec. 4),
+Mt2 = diag(0, dm21, dm31) - m2_shift.  |z| and the mass term commute, so
+
+    U_kin(t) = U_PMNS . D(t) . U_PMNS^dag,
+    D(t) = sum_{i, z} exp(-i t (|z| + m_i^2/(2|z|))) |i, z><i, z|,
+
+with the PMNS rotation UNCONTROLLED on the flavor qutrit and all z dependence
+in one diagonal D on (mass index i = flavor qutrit, 2n momentum trits).
+
+C2.0  PMNS from single-qutrit Givens rotations (:func:`pmns_circuit`):
+      U = R^{(12)}(2 th23) R^{(02)}(2 th13, delta) R^{(01)}(2 th12) with
+      :func:`qnu.qutrit_sim.givens` phases phi = -pi/2, delta - pi/2, -pi/2.
+      Reproduces :func:`qnu.hamiltonians.pmns` exactly (tested).
+
+Mass basis.  H_nunu = 2 mu G (x) Pi_sym is invariant under U (x) U (Pi_sym is
+flavor-SU(3) invariant), and so is the one-body piece; only h_kin is not
+diagonal in the mass basis.  An N-neutrino simulation can therefore run
+entirely in the mass basis: U_PMNS^{(x)N} is applied once to the initial state
+and once before measurement, and each Trotter step needs only D on each
+neutrino (tested on the 11-mode two-neutrino space).
+
+The diagonal D (C2a, C2b).  D is diagonal, so it maps every z-code to itself:
+nothing can leak from physical to unphysical codes (z = 0, |z| > zmax, z_x <= 0
+on flux grids).  Unphysical codes are therefore *don't-cares* for D.
+
+``design='identity'``  (C2b, literal) :func:`qnu.flavor.diagonal_nq` on all
+    2n+1 qutrits with phase 0 on unphysical codes: <= (3^{2n+1}-3)/2 SUM.
+``design='walk'``      (C2b with don't-cares, chosen for near term)
+    D = prod_l Ph_l(l . x) over lines l of Z_3^{2n+1}, as in diagonal_nq, but
+    the line set is chosen so the line functions span ALL functions on the 3M
+    physical codes (so one circuit structure serves every t and every Params;
+    only the angles change, and they are linear in t).  All lines but the
+    single-wire ones share one pivot qutrit, visited by one closed SUM walk
+    (:func:`find_walk`); the angles are a least-squares solve on the physical
+    rows, so unphysical codes get whatever phases the solve gives.
+    Lower bound within {SUM, single-qutrit diagonal} circuits without
+    ancillas: a SUM creates at most one new linear form and a closed walk of
+    L steps visits at most L-1, so #SUM >= ceil((3M - 1 - 2W)/2) + 1,
+    W = 2n+1 (12, 38, 46 for 11, 28, 35 modes).
+``design='flags'``     (ancilla; chosen for FT) energy-class flags.  For each
+    distinct |z| (class j) an ancilla u_j = 1 - sum_{z in S_j} [z-reg = z] is
+    built from square-sum zero-flag trees (:func:`qnu.flavor.zero_flag_tree`,
+    exact Clifford+T, C'(X) = 3 SUM + 3 T each); then single-angle rotations
+    diag(e^{i a}, 1, 1) on u_j (mass-independent part) and on
+    h = u_j^2 + (i - c)^2 (0 iff u_j = 0 and i = c) for c = 1, 2; uncompute.
+    Exactly one arbitrary angle per distinct physical phase (3K, fewer if
+    masses are degenerate), everything else exact Clifford+T.
+
+All three are exact including the global phase on the physical subspace.
+Costs: ``analysis/c2/RESULTS.md``.
+"""
+from __future__ import annotations
+
+import functools
+import itertools
+import math
+from dataclasses import dataclass
+from typing import Sequence
+
+import numpy as np
+
+from . import grid
+from . import qutrit_sim as qs
+from .qutrit_sim import Circuit, SUM, SUM_DAG, X_PLUS, X_MINUS
+from . import flavor as FL
+from . import arith_bcrs as bc
+from .hamiltonians import Params
+
+# ----------------------------------------------------------------------------
+# C2.0 PMNS
+# ----------------------------------------------------------------------------
+_PMNS_PHI = {"01": -math.pi / 2, "12": -math.pi / 2}
+
+
+def pmns_factors(params: Params) -> list:
+    """[(levels (j, k), theta, phi)] for U = R^{(12)} R^{(02)} R^{(01)} in
+    OPERATOR order (leftmost first); R^{(jk)} = qutrit_sim.givens(j, k, theta, phi).
+
+    givens(j,k,2th,-pi/2) = [[c, s], [-s, c]] on {j, k}; the delta_CP factor
+    needs phi = delta - pi/2 so that R[0,2] = s13 e^{-i delta}."""
+    th12, th13, th23 = params.angles
+    return [((1, 2), 2 * th23, -math.pi / 2),
+            ((0, 2), 2 * th13, params.deltaCP - math.pi / 2),
+            ((0, 1), 2 * th12, -math.pi / 2)]
+
+
+def pmns_circuit(params: Params, wire: int = 0, k: int | None = None, *,
+                 dagger: bool = False) -> Circuit:
+    """U_PMNS (or U_PMNS^dag) on the flavor qutrit ``wire``: three Givens
+    rotations, time order R^{(01)}, R^{(02)}, R^{(12)} for U (reversed and
+    inverted for U^dag).  Rotations with angle 0 are skipped."""
+    C = Circuit(k)
+    fac = pmns_factors(params)
+    if dagger:
+        for (j, kk), th, ph in fac:          # U^dag = R01^dag R02^dag R12^dag: R12^dag first
+            if th:
+                C.gate(qs.givens(j, kk, th, ph).conj().T, [wire], label=f"R{j}{kk}^dag")
+    else:
+        for (j, kk), th, ph in reversed(fac):
+            if th:
+                C.gate(qs.givens(j, kk, th, ph), [wire], label=f"R{j}{kk}")
+    return C
+
+
+# ----------------------------------------------------------------------------
+# the diagonal: targets
+# ----------------------------------------------------------------------------
+def mass_spectrum(params: Params) -> np.ndarray:
+    """Eigenvalues of the flavor mass term Mt2: (0, dm21, dm31) - m2_shift."""
+    return np.array([0.0, params.dm21, params.dm31]) - params.m2_shift
+
+
+def kinetic_phases(modes: Sequence, params: Params, t: float) -> np.ndarray:
+    """phi[i, m] = -t (|z_m| + m_i^2 / (2|z_m|)), shape (3, M)."""
+    grid.check_modes(modes)
+    e = grid.kinetic_energies(modes)
+    m2 = mass_spectrum(params)
+    return -t * (e[None, :] + m2[:, None] / (2.0 * e[None, :]))
+
+
+def physical_levels(modes: Sequence, n: int) -> np.ndarray:
+    """(3M, 2n+1) register levels of |i, z>, rows in physical order s = i*M + m."""
+    return np.array([grid.register_levels(i, z, n) for i in range(3) for z in modes],
+                    dtype=np.int64)
+
+
+def energy_classes(modes: Sequence, tol: float = 1e-9) -> list:
+    """[(|z|, [mode indices])] for each distinct |z|, ascending."""
+    e = grid.kinetic_energies(modes)
+    out: list = []
+    for m in np.argsort(e, kind="stable"):
+        if out and abs(e[m] - out[-1][0]) <= tol:
+            out[-1][1].append(int(m))
+        else:
+            out.append((float(e[m]), [int(m)]))
+    return out
+
+
+def distinct_phase_count(modes: Sequence, params: Params, tol: float = 1e-12) -> int:
+    """Number of distinct physical phases of D (one per (class, distinct m_i^2))."""
+    K = len(energy_classes(modes))
+    m2 = mass_spectrum(params)
+    nm = len({round(float(x) / tol) for x in m2}) if tol else 3
+    return K * nm
+
+
+# ----------------------------------------------------------------------------
+# design 'identity': diagonal_nq, phase 0 off the grid
+# ----------------------------------------------------------------------------
+def diag_identity(modes: Sequence, params: Params, t: float, n: int, *,
+                  wires: Sequence[int] | None = None, k: int | None = None) -> Circuit:
+    """D by :func:`qnu.flavor.diagonal_nq` on all 2n+1 qutrits; unphysical
+    codes get phase 0 (D = 1 there)."""
+    W = 1 + 2 * n
+    wires = list(range(W)) if wires is None else list(wires)
+    phi = np.zeros((3,) * W)
+    ph = kinetic_phases(modes, params, t)
+    for s, lv in enumerate(physical_levels(modes, n)):
+        phi[tuple(lv)] = ph[s // len(modes), s % len(modes)]
+    return FL.diagonal_nq(phi, wires, k)
+
+
+# ----------------------------------------------------------------------------
+# design 'walk': one closed SUM walk on a pivot, lines spanning the physical rows
+# ----------------------------------------------------------------------------
+@dataclass(frozen=True)
+class KineticWalk:
+    """Structure of the 'walk' diagonal (independent of t and Params).
+
+    walks : tuple of (pivot, path, lines), executed in order.  pivot is a
+            register position (0 .. 2n); path is a closed walk of prefix
+            vectors (length-W tuples, pivot entry 0) from 0 back to 0, one
+            SUM/SUM^dag (other wire -> pivot) per step; lines are the walk
+            points that carry a phase gate on the pivot (the line is the
+            prefix vector with coefficient 1 on the pivot).
+    """
+    n: int
+    walks: tuple
+
+    @property
+    def n_sum(self) -> int:
+        return sum(len(path) - 1 for _, path, _ in self.walks)
+
+    @property
+    def n_lines(self) -> int:
+        return sum(len(lines) for _, _, lines in self.walks)
+
+    @property
+    def W(self) -> int:
+        return 1 + 2 * self.n
+
+
+def _indicator(vals: np.ndarray) -> np.ndarray:
+    return (vals[:, None] == np.arange(3)[None, :]).astype(float)
+
+
+def _single_features(X: np.ndarray) -> list:
+    return [_indicator(X[:, w]) for w in range(X.shape[1])]
+
+
+def _line_vals(X: np.ndarray, q: tuple, pivot: int) -> np.ndarray:
+    l = np.array(q)
+    l[pivot] = 1
+    return (X @ l) % 3
+
+
+def _orth_add(Q: np.ndarray, F: np.ndarray, tol: float = 1e-9):
+    """Columns of F orthogonal to span(Q), orthonormalised (may be empty)."""
+    Rm = F - Q @ (Q.T @ F) if Q.size else F.copy()
+    U, s, _ = np.linalg.svd(Rm, full_matrices=False)
+    return U[:, s > tol]
+
+
+def _step(p: tuple, j: int, d: int) -> tuple:
+    q = list(p)
+    q[j] = (q[j] + d) % 3
+    return tuple(q)
+
+
+def _greedy_pivot_walk(X: np.ndarray, Q: np.ndarray, pivot: int,
+                       rng: np.random.Generator) -> tuple:
+    """Greedy closed walk for one pivot: add lines while some reachable point
+    raises the rank of the feature span; returns (path, lines, Q)."""
+    R, W = X.shape
+    dirs = [j for j in range(W) if j != pivot]
+    origin = (0,) * W
+    path, lines = [origin], []
+    cur = origin
+
+    def gain(q):
+        return _orth_add(Q, _indicator(_line_vals(X, q, pivot)))
+
+    while Q.shape[1] < R:
+        nb = [_step(cur, j, d) for j in dirs for d in (1, -1)]
+        rng.shuffle(nb)
+        best, bq, bG = 0, None, None
+        for q in nb:
+            if q == origin or q in lines:
+                continue
+            G = gain(q)
+            if G.shape[1] > best:
+                best, bq, bG = G.shape[1], q, G
+        if bq is not None:
+            cur = bq
+            path.append(cur)
+            lines.append(cur)
+            Q = np.concatenate([Q, bG], 1)
+            continue
+        prev = {cur: None}          # BFS to the nearest point with positive gain
+        frontier, target = [cur], None
+        while frontier and target is None:
+            nxt = []
+            for p in frontier:
+                cand = [_step(p, j, d) for j in dirs for d in (1, -1)]
+                rng.shuffle(cand)
+                for q in cand:
+                    if q in prev:
+                        continue
+                    prev[q] = p
+                    if q != origin and q not in lines and gain(q).shape[1] > 0:
+                        target = q
+                        break
+                    nxt.append(q)
+                if target is not None:
+                    break
+            frontier = nxt
+        if target is None:
+            break                   # this pivot is exhausted
+        seg, p = [], target
+        while p != cur:
+            seg.append(p)
+            p = prev[p]
+        for q in reversed(seg):
+            cur = q
+            path.append(cur)
+            if q != origin and q not in lines:
+                G = gain(q)
+                if G.shape[1]:
+                    lines.append(q)
+                    Q = np.concatenate([Q, G], 1)
+    order = list(dirs)              # back to 0, shorter direction per coordinate
+    rng.shuffle(order)
+    for j in order:
+        while cur[j]:
+            cur = _step(cur, j, 1 if cur[j] == 2 else -1)
+            path.append(cur)
+    return tuple(path), tuple(lines), Q
+
+
+def _greedy_walks(X: np.ndarray, first: int, rng: np.random.Generator) -> tuple:
+    """Walks on successive pivots (``first``, then the pivot with the largest
+    one-step gain) until the features span all functions on the rows of X."""
+    R, W = X.shape
+    Q = np.zeros((R, 0))
+    for F in _single_features(X):
+        Q = np.concatenate([Q, _orth_add(Q, F)], 1)
+    walks, used, pivot = [], set(), first
+    while Q.shape[1] < R:
+        path, lines, Q = _greedy_pivot_walk(X, Q, pivot, rng)
+        if lines:
+            walks.append((pivot, path, lines))
+        used.add(pivot)
+        if Q.shape[1] >= R:
+            break
+        rest = [p for p in range(W) if p not in used]
+        if not rest:
+            raise RuntimeError("line features cannot span the physical rows")
+        pivot = rest[int(rng.integers(len(rest)))]
+    return tuple(walks)
+
+
+@functools.lru_cache(maxsize=32)
+def _walk_rows_cached(rows_key: tuple, n: int, restarts: int, seed: int) -> KineticWalk:
+    X = np.array(rows_key, dtype=np.int64)
+    W = X.shape[1]
+    rng = np.random.default_rng(seed)
+    best = None
+    for rep in range(restarts):
+        for first in range(W):
+            cand = KineticWalk(n, _greedy_walks(X, first, rng))
+            if best is None or cand.n_sum < best.n_sum:
+                best = cand
+    return best
+
+
+def walk_for_rows(X: np.ndarray, *, restarts: int = 4, seed: int = 0) -> KineticWalk:
+    """:func:`find_walk` for arbitrary rows X (codes on which ALL functions must
+    be reachable), e.g. the z-only rows of the |z| phase (C2a).  The returned
+    KineticWalk has n = (W - 1) // 2 as a label only."""
+    X = np.asarray(X, dtype=np.int64)
+    return _walk_rows_cached(tuple(map(tuple, X.tolist())), (X.shape[1] - 1) // 2,
+                             int(restarts), int(seed))
+
+
+def find_walk(modes: Sequence, n: int | None = None, *, restarts: int = 4,
+              seed: int = 0) -> KineticWalk:
+    """Shortest greedy set of closed SUM walks (over all first pivots and
+    ``restarts`` random tie-breaks; deterministic for fixed ``seed``) whose
+    lines, with the 2n+1 single-wire lines, span all functions on the 3M
+    physical codes."""
+    grid.check_modes(modes)
+    n = grid.n_trits_needed(modes) if n is None else n
+    return walk_for_rows(physical_levels(modes, int(n)), restarts=restarts, seed=seed)
+
+
+def walk_lower_bound(M: int, n: int) -> int:
+    """ceil((3M - 1 - 2W)/2) + 1 SUM, W = 2n+1 (see module docstring)."""
+    return rows_lower_bound(3 * M, 1 + 2 * n)
+
+
+def rows_lower_bound(n_rows: int, W: int) -> int:
+    """Fewest SUMs of a {SUM, single-qutrit diagonal} circuit on W qutrits whose
+    phase can be ANY function on n_rows codes: ceil((n_rows - 1 - 2W)/2) + 1
+    (0 if the single-wire lines already suffice)."""
+    need = math.ceil((n_rows - 1 - 2 * W) / 2)
+    return need + 1 if need > 0 else 0
+
+
+def walk_angles(modes: Sequence, params: Params, t: float, walk: KineticWalk) -> tuple:
+    """Least-squares phases: (single-wire phases (W, 3), line phases (L, 3)).
+    Exact on the physical rows (asserted); arbitrary on unphysical codes."""
+    n, W = walk.n, walk.W
+    X = physical_levels(modes, n)
+    feats = _single_features(X) + [_indicator(_line_vals(X, q, piv))
+                                  for piv, _, lines in walk.walks for q in lines]
+    A = np.concatenate(feats, 1)
+    b = kinetic_phases(modes, params, t).reshape(-1)
+    x, *_ = np.linalg.lstsq(A, b, rcond=None)
+    res = np.max(np.abs(A @ x - b)) if b.size else 0.0
+    if res > 1e-9 * max(1.0, np.max(np.abs(b))):
+        raise RuntimeError(f"walk lines do not reproduce the phases (residual {res:g})")
+    x = x.reshape(-1, 3)
+    return x[:W], x[W:]
+
+
+def diag_walk(modes: Sequence, params: Params, t: float, n: int, *,
+              walk: KineticWalk | None = None, wires: Sequence[int] | None = None,
+              k: int | None = None) -> Circuit:
+    """D from one closed SUM walk (``walk`` defaults to :func:`find_walk`)."""
+    walk = find_walk(modes, n) if walk is None else walk
+    W = walk.W
+    wires = list(range(W)) if wires is None else list(wires)
+    single, lph = walk_angles(modes, params, t, walk)
+    C = Circuit(k)
+    for w in range(W):
+        C.gate(qs.phase(single[w]), [wires[w]], label="Ph")
+    j0 = 0
+    for piv, path, lines in walk.walks:
+        th = {q: lph[j0 + j] for j, q in enumerate(lines)}
+        j0 += len(lines)
+        P = wires[piv]
+        for a, b in zip(path[:-1], path[1:]):
+            j = next(jj for jj in range(W) if a[jj] != b[jj])
+            g = SUM if (b[j] - a[j]) % 3 == 1 else SUM_DAG
+            C.gate(g, [wires[j], P], label="SUM" if g is SUM else "SUM^dag")
+            if b in th:
+                C.gate(qs.phase(th.pop(b)), [P], label="Ph_line")
+    return C
+
+
+# ----------------------------------------------------------------------------
+# design 'flags': energy-class flags (exact Clifford+T + one angle per phase)
+# ----------------------------------------------------------------------------
+def flags_ancillas(n: int) -> int:
+    """Ancillas of :func:`diag_flags`: 2n-1 (flag tree) + u + h."""
+    return 2 * n + 1
+
+
+def _sq(C: Circuit, src: int, v: int, anc: int, k, sign: int = 1) -> None:
+    """anc += sign (x_src - v)^2 (one C'(X): 3 SUM, 3 T; exact)."""
+    if v % 3:
+        C.gate(np.linalg.matrix_power(X_PLUS, (-v) % 3), [src], label=f"X^{-v}")
+    C.extend(bc.cprime_x_p9(src, anc, k, inverse=(sign < 0)))
+    if v % 3:
+        C.gate(np.linalg.matrix_power(X_PLUS, v % 3), [src], label=f"X^{v}")
+
+
+def diag_flags(modes: Sequence, params: Params, t: float, n: int, *,
+               wires: Sequence[int] | None = None, ancillas: Sequence[int] | None = None,
+               k: int | None = None, tol: float = 1e-12) -> Circuit:
+    """D with energy-class flags (module docstring).  ``ancillas``: 2n+1 clean
+    qutrits (default: the 2n+1 wires right after the register)."""
+    W = 1 + 2 * n
+    wires = list(range(W)) if wires is None else list(wires)
+    anc = list(range(W, W + flags_ancillas(n))) if ancillas is None else list(ancillas)
+    if len(anc) < flags_ancillas(n):
+        raise ValueError(f"need {flags_ancillas(n)} ancillas")
+    tree_anc, u, h = anc[:2 * n - 1], anc[2 * n - 1], anc[2 * n]
+    fw, zw = wires[0], wires[1:]
+    m2 = mass_spectrum(params)
+    C = Circuit(k)
+    for e, idx in energy_classes(modes):
+        uc = Circuit(k)
+        uc.gate(X_PLUS, [u], label="X")                     # u = 1
+        for m in idx:                                        # u -= [z == z_m]
+            vals = grid.register_levels(0, modes[m], n)[1:]
+            tc, ((yw, yv),) = FL.zero_flag_tree(zw, vals, tree_anc, k)
+            uc.extend(tc)
+            _sq(uc, yw, yv, u, k)                            # u += y^2 ...
+            uc.gate(X_MINUS, [u], label="X^-1")              # ... - 1
+            uc.extend(tc.inverse())
+        C.extend(uc)
+        a = -t * (e + m2[0] / (2 * e))                       # common (i = 0) phase
+        if abs(np.angle(np.exp(1j * a))) > tol:
+            C.gate(qs.phase([a, 0.0, 0.0]), [u], label="Rz(class)")
+        for c in (1, 2):
+            b = -t * (m2[c] - m2[0]) / (2 * e)
+            if abs(np.angle(np.exp(1j * b))) <= tol:
+                continue
+            hc = Circuit(k)
+            _sq(hc, u, 0, h, k)                              # h = u^2 + (i - c)^2
+            _sq(hc, fw, c, h, k)
+            C.extend(hc)
+            C.gate(qs.phase([b, 0.0, 0.0]), [h], label="Rz(mass)")
+            C.extend(hc.inverse())
+        C.extend(uc.inverse())
+    return C
+
+
+# ----------------------------------------------------------------------------
+# the full step
+# ----------------------------------------------------------------------------
+DESIGNS = ("identity", "walk", "flags")
+
+
+def kinetic_diag(modes: Sequence, params: Params, t: float, n: int | None = None, *,
+                 design: str = "walk", wires: Sequence[int] | None = None,
+                 ancillas: Sequence[int] | None = None, k: int | None = None,
+                 walk: KineticWalk | None = None) -> Circuit:
+    """The mass-basis diagonal D(t) on (mass index, z) by ``design``."""
+    n = grid.n_trits_needed(modes) if n is None else n
+    if design == "identity":
+        return diag_identity(modes, params, t, n, wires=wires, k=k)
+    if design == "walk":
+        return diag_walk(modes, params, t, n, walk=walk, wires=wires, k=k)
+    if design == "flags":
+        return diag_flags(modes, params, t, n, wires=wires, ancillas=ancillas, k=k)
+    raise ValueError(f"design must be one of {DESIGNS}")
+
+
+def kinetic_step(modes: Sequence, params: Params, t: float, n: int | None = None, *,
+                 design: str = "walk", wires: Sequence[int] | None = None,
+                 ancillas: Sequence[int] | None = None, k: int | None = None,
+                 walk: KineticWalk | None = None, mass_basis: bool = False) -> Circuit:
+    """U_kin(t) = U_PMNS D(t) U_PMNS^dag on one neutrino register
+    (``wires`` = [flavor, zx..., zy...], default 0..2n).  ``mass_basis=True``
+    returns D alone (the per-Trotter-step cost when the whole simulation runs
+    in the mass basis, see module docstring)."""
+    n = grid.n_trits_needed(modes) if n is None else n
+    wires = list(range(1 + 2 * n)) if wires is None else list(wires)
+    D = kinetic_diag(modes, params, t, n, design=design, wires=wires,
+                     ancillas=ancillas, k=k, walk=walk)
+    if mass_basis:
+        return D
+    C = pmns_circuit(params, wires[0], k, dagger=True)
+    C.extend(D)
+    return C.extend(pmns_circuit(params, wires[0], k))
+
+
+
+
+# ----------------------------------------------------------------------------
+# verification helper (sparse, any number of ancillas)
+# ----------------------------------------------------------------------------
+def verify_sparse(C: Circuit, modes: Sequence, U_target: np.ndarray, n: int, k: int, *,
+                  inputs: Sequence[int] | None = None, wires: Sequence[int] | None = None) -> dict:
+    """Column-by-column check of a one-neutrino circuit C on k qutrits (register
+    on ``wires``, default 0..2n; every other wire a |0> ancilla) against the
+    physical-space target U_target (3M x 3M, e.g. evolution.U_kin_1).
+
+    For each physical input s (default: all), the output of C on |s>|0..0> is
+    simulated exactly (:func:`qnu.flavor.apply_sparse`).  Returns
+    {'max_err': max |out - V U_target e_s| over all register amplitudes
+    (global phase NOT fitted), 'leak': max norm^2 outside (ancillas = 0,
+    physical z) i.e. on dirty ancillas or unphysical codes, 'n_inputs'}."""
+    W = 1 + 2 * n
+    wires = list(range(W)) if wires is None else list(wires)
+    phys = grid.physical_indices(modes, n)
+    pos = {int(r): s for s, r in enumerate(phys)}
+    X = physical_levels(modes, n)
+    inputs = range(len(phys)) if inputs is None else inputs
+    cols, leak = FL.restricted_columns(C, k, wires, [X[s] for s in inputs])
+    err, lk = 0.0, leak
+    for s, col in zip(inputs, cols):
+        tgt = U_target[:, s]
+        out = np.zeros(len(phys), dtype=complex)
+        off = 0.0
+        for idx, a in col.items():
+            if idx in pos:
+                out[pos[idx]] += a
+            else:
+                off += abs(a) ** 2
+        lk = max(lk, off)
+        err = max(err, float(np.max(np.abs(out - tgt))), math.sqrt(off))
+    return {"max_err": err, "leak": lk, "n_inputs": len(list(inputs))}
+
+
+__all__ = [
+    "pmns_factors", "pmns_circuit", "mass_spectrum", "kinetic_phases", "physical_levels",
+    "energy_classes", "distinct_phase_count", "diag_identity", "KineticWalk", "find_walk", "walk_for_rows",
+    "walk_lower_bound", "rows_lower_bound", "walk_angles", "diag_walk", "flags_ancillas", "diag_flags",
+    "DESIGNS", "kinetic_diag", "kinetic_step", "verify_sparse",
+]

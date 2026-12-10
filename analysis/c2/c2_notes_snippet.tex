@@ -1,0 +1,70 @@
+% ---------------------------------------------------------------------------
+% C2 snippet for Q_Nu_simulations/main.tex.
+% (1) Put the figure + table just BEFORE the \ttodo{C2: one-neutrino kinetic step} box
+%     (floats cannot go inside a todonotes box).
+% (2) Replace the whole C2 box by the box below.
+% (3) Replace the plan item "\item[\textbf{C2}] One-neutrino kinetic step ..." by the
+%     line at the end of this file.
+% New bib entry (INSPIRE) at the end.
+% Code: qnu/kinetic.py, tests/test_kinetic.py; numbers: analysis/c2/RESULTS.md,
+% analysis/c2/c2_counts.out.
+% ---------------------------------------------------------------------------
+
+\begin{figure}[t]
+\centering
+\begin{quantikz}[row sep=0.25cm,column sep=0.3cm]
+  \lstick{$\ket{\alpha}$}        & \gate{U^\dagger_{\rm PMNS}} & \gate[3]{D(t)} & \gate{U_{\rm PMNS}} & \rstick{}\\
+  \lstick{$\ket{z_x}$} \qwbundle{n} &                         &                &                     & \rstick{}\\
+  \lstick{$\ket{z_y}$} \qwbundle{n} &                         &                &                     & \rstick{}
+\end{quantikz}
+\\[2pt]
+{\footnotesize $U_{\rm PMNS}=R^{(12)}R^{(02)}(\delta_{\rm CP})R^{(01)}$;\
+$D(t)=\sum_{i,\mathbf z}e^{-it(|\mathbf z|+m_i^2/2|\mathbf z|)}\ket{i,\mathbf z}\bra{i,\mathbf z}$}
+\\[6pt]
+{\footnotesize
+\begin{tabular}{@{}lccc|ccc@{}}
+\hline
+ & \multicolumn{3}{c|}{near term: SUM (anc.)} & \multicolumn{3}{c}{FT: $T$ / arb.\ rotations} \\
+$D(t)$ design & 11 & 28 & 35 & 11 & 28 & 35 \\
+\hline
+identity off grid & 120 & 120 & 1092 & 0 / 121 & 0 / 121 & 0 / 1093 \\
+SUM walk (don't-cares) & \textbf{13} & \textbf{38} & \textbf{50} & 0 / 17 & 0 / 42 & 0 / 54 \\
+\quad lower bound & 12 & 38 & 46 & & & \\
+class flags (5/5/7 anc.) & 1002 & 2328 & 4722 & 1002 / \textbf{18} & 2328 / \textbf{18} & 4722 / \textbf{39} \\
+\hline
+\end{tabular}}
+\caption{One-neutrino kinetic step (C2). $U_{\rm PMNS}$ is uncontrolled; all $\mathbf z$ dependence
+sits in the diagonal $D(t)$ on (mass index, $2n$ momentum trits). Costs are for $D$ with
+Params() (3 flavors, $\delta_{\rm CP}$); rotations are single-qutrit diagonals with
+$t$-dependent angles (walk: general, flags: one angle each). All circuits are checked exactly
+against $e^{-ith_{\rm kin}}$ in \qnucode.}
+\label{fig:c2-kin}
+\end{figure}
+
+\ttodo{C2: one-neutrino kinetic step}{
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}
+  \item \textbf{C2.0, C2.1} (done, Fig.~\ref{fig:c2-kin}; \texttt{qnu/kinetic.py}) $U=R^{(12)}R^{(02)}R^{(01)}$ from three Givens rotations reproduces Eq.~\eqref{eq:PMNS} exactly, and $U\,\mathrm{diag}(e^{-itm_i^2/2|\vp|})U^\dagger$ matches expm.
+  \begin{itemize}\setlength{\itemsep}{0pt}
+    \item $H_{\nu\nu}$ is invariant under $U\otimes U$ ($\Pi_{\rm sym}$ is flavor-SU(3) invariant). The whole simulation can run in the mass basis: $U_{\rm PMNS}$ only at state preparation and readout, and each Trotter step needs only $D(t)$ per neutrino, i.e.\ $N\times D$.
+  \end{itemize}
+  \item \textbf{C2a, C2b} (done) $D$ is diagonal, so it cannot leak; unphysical codes ($\mathbf z=0$, off grid) are don't-cares.
+  \begin{itemize}\setlength{\itemsep}{0pt}
+    \item Near term: one closed SUM walk whose lines span \emph{all} functions on the $3M$ physical codes. The structure is fixed; only the angles ($\propto t$) change with $t$ and the masses. 13/38/50 SUM for 11/28/35 modes, against 120/120/1092 for the literal $(2n{+}1)$-qutrit diagonal with phase 0 off grid.
+    \item Lower bound for SUM plus single-qutrit diagonals without ancillas: $\lceil(3M-1-2W)/2\rceil+1$, $W=2n+1$ (12/38/46). The cost tracks $3M$, not the register size or the number $K$ of distinct $|\mathbf z|$ (6/6/13).
+    \item FT: class flags (square-sum flag trees as in C3, exact Clifford+$T$) give exactly one single-angle rotation per distinct phase, $K\times$(distinct $m_i^2$) = 18/18/39 (12/12/26 for two flavors), at $T=2M(24n-9)+12K(n_m-1)$ and $2n{+}1$ ancillas. The walk needs 0 $T$ but 17/42/54 general diagonals.
+    \item FT choice, with $c_R$ the $T$-cost of one synthesized diagonal: on 11 modes the walk wins outright (17 vs.\ 18 rotations, no $T$). On 28/35 modes flags win once $c_R\gtrsim T_{\rm flags}/\Delta_{\rm rot}\approx100/320$; the conditional metaplectic bound of C3 is far above that.
+    \item C2a.2 $|\mathbf z|^2$ by arithmetic (not built): the final add alone ($\ge2\times$ a 4- or 6-trit adder, 118/230 SUM) already exceeds the walk.
+  \end{itemize}
+  \item \textbf{Open} Close the 13$\to$12 and 50$\to$46 SUM gaps; share flag trees across patterns (unary iteration); phase-gradient rotations~\cite{Gidney:2018haa} (all angles $\propto t$); a two-neutrino-register merge of the $N$ diagonals with the pair term.
+\end{itemize}}
+
+% ---- replacement plan item (sec:plan, Immediate chunks) ----
+% \item[\textbf{C2}] One-neutrino kinetic step: done (Fig.~\ref{fig:c2-kin}); runs in the mass basis, $N\times D(t)$ per Trotter step. Open: walk minimality, cheaper FT flags.
+
+% ---- new bib entry ----
+% @article{Gidney:2018haa,
+%     author = "Gidney, Craig",
+%     title = "{Halving the cost of quantum addition}",
+%     eprint = "1709.06648", archivePrefix = "arXiv", primaryClass = "quant-ph",
+%     doi = "10.22331/q-2018-06-18-74", journal = "Quantum", volume = "2",
+%     pages = "74", year = "2018"}

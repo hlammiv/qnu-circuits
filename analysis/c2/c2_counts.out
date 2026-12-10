@@ -1,0 +1,32 @@
+# C2 one-neutrino kinetic step: counts (D = mass-basis diagonal; PMNS separate)
+# verification time t = 1.7; errors are max |C - V U_kin_1| on physical inputs
+
+PMNS U and U^dag (pdg): 6 Givens rotations, ft n_other = 6 (fixed, t-independent), 0 SUM
+PMNS U and U^dag (csy): 2 Givens rotations, ft n_other = 2 (fixed, t-independent), 0 SUM
+mass basis: max |[U(x)U, H_nunu]| on 11-mode N=2 = 8.7e-19
+
+grid  M  n  W  K  phases(pdg/csy) | design   | SUM  depth2  n1  anc | T     Td   rot(pdg) rot(csy) | verify err (pdg/csy), leak, inputs
+---------------------------------------------------------------------------------------------------------------------------------------
+  11 11  2  5  6     18/12        | identity |  120    118  122   0 |     0    0      121      121 | 5.2e-15/2.2e-15, 0e+00, 33
+  11 11  2  5  6     18/12        | walk     |   13     13   17   0 |     0    0       17       17 | 1.3e-14/6.9e-15, 0e+00, 33
+  11 11  2  5  6     18/12        | flags    | 1002    594 3998   5 |  1002  584       18       12 | 1.3e-13/1.2e-13, 0e+00, 33
+                                        | (csy: T = 930, SUM = 930)
+                                        | walk: 13 SUM, 12 lines on pivots [2]; lower bound 12; identity bound (3^W-3)/2 = 120
+                                        | C2a |z| phase alone: walk 4 SUM (bound 2), identity <= 39
+  28 28  2  5  6     18/12        | identity |  120    118  122   0 |     0    0      121      121 | 6.5e-15/1.7e-15, 0e+00, 84
+  28 28  2  5  6     18/12        | walk     |   38     38   42   0 |     0    0       42       42 | 1.4e-14/2.4e-14, 0e+00, 84
+  28 28  2  5  6     18/12        | flags    | 2328   1512 9182   5 |  2328 1468       18       12 | 3.0e-13/3.0e-13, 0e+00, 84
+                                        | (csy: T = 2256, SUM = 2256)
+                                        | walk: 38 SUM, 37 lines on pivots [2]; lower bound 38; identity bound (3^W-3)/2 = 120
+                                        | C2a |z| phase alone: walk 11 SUM (bound 11), identity <= 39
+  35 35  3  7 13     39/26        | identity | 1092   1088 1094   0 |     0    0     1093     1093 | 7.7e-15/1.5e-14, 0e+00, 105
+  35 35  3  7 13     39/26        | walk     |   50     50   54   0 |     0    0       54       54 | 1.5e-14/2.0e-14, 0e+00, 105
+  35 35  3  7 13     39/26        | flags    | 4722   2310 18329   7 |  4722 2240       39       26 | 6.0e-13/5.8e-13, 0e+00, 21
+                                        | (csy: T = 4566, SUM = 4566)
+                                        | walk: 50 SUM, 47 lines on pivots [2]; lower bound 46; identity bound (3^W-3)/2 = 1092
+                                        | C2a |z| phase alone: walk 16 SUM (bound 12), identity <= 363
+
+C2a.1 toy grid (n = 1, 8 modes, |z| in {1, sqrt2}): walk 11 SUM (bound 10), identity 12; verify err 2.6e-15
+C2a.1 |z| phase alone (2 qutrits): walk 3 SUM (bound 3)
+
+# done in 641 s

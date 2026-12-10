@@ -1,0 +1,17 @@
+11 M/fit {'T': 336, 'zeta9': 22, 'single': 77, 'general': 565, 'nondiag': 34, 'units_i': 698, 'units_ii': 1275}
+11 G/C3 {'T': 6888, 'zeta9': 120, 'single': 39, 'general': 0, 'nondiag': 294, 'units_i': 453, 'units_ii': 627}
+11 G/interleaved {'T': 5454, 'zeta9': 120, 'single': 53, 'general': 0, 'nondiag': 294, 'units_i': 467, 'units_ii': 641}
+28 M/fit {'T': 352, 'zeta9': 104, 'single': 1279, 'general': 3016, 'nondiag': 34, 'units_i': 4433, 'units_ii': 7379}
+28 G/C3 {'T': 49728, 'zeta9': 1138, 'single': 140, 'general': 0, 'nondiag': 2526, 'units_i': 3804, 'units_ii': 5192}
+28 G/interleaved {'T': 40014, 'zeta9': 1138, 'single': 217, 'general': 0, 'nondiag': 2526, 'units_i': 3881, 'units_ii': 5269}
+35 M/fit {'T': 360, 'zeta9': 0, 'single': 409, 'general': 5604, 'nondiag': 46, 'units_i': 6059, 'units_ii': 11709}
+35 G/C3 {'T': 79944, 'zeta9': 1888, 'single': 241, 'general': 0, 'nondiag': 4150, 'units_i': 6279, 'units_ii': 8541}
+35 G/interleaved {'T': 72222, 'zeta9': 1888, 'single': 299, 'general': 0, 'nondiag': 4150, 'units_i': 6337, 'units_ii': 8599}
+
+break-even c* (T per unit) above which the Givens design is cheaper than M/fit
+11 G/C3 {'units_i': 26.742857142857144, 'units_ii': 10.11111111111111}
+11 G/interleaved {'units_i': 22.155844155844157, 'units_ii': 8.072555205047319}
+28 G/C3 {'units_i': 78.49920508744039, 'units_ii': 22.577046181984453}
+28 G/interleaved {'units_i': 71.85144927536231, 'units_ii': 18.797156398104267}
+35 G/C3 {'units_i': None, 'units_ii': 25.12121212121212}
+35 G/interleaved {'units_i': None, 'units_ii': 23.106752411575563}

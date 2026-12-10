@@ -31,8 +31,11 @@ ONE-body operator and is added once per particle, not once per pair.
 Sizes and memory
 ----------------
 :func:`sector_sizes` counts every sector exactly without enumerating states.
-:func:`estimate_sector_bytes` gives a CSR-size estimate; :func:`sector_H` refuses
-to build above ``max_bytes`` (default 2 GiB) unless raised explicitly.
+:func:`estimate_sector_bytes` gives a CSR-size estimate (not a bound: measured
+nnz/row is 0.6-1.15x the estimate on the 11/28/35-mode grids); the guard in
+:func:`sector_H` multiplies it by ``GUARD_SAFETY`` and refuses to build above
+``max_bytes`` (default 768 MiB, so that the ~4x peak of the chunked build stays
+near 3 GiB) unless raised explicitly.
 """
 from __future__ import annotations
 
@@ -48,7 +51,8 @@ from . import hamiltonians as HM
 from .grid import check_modes
 
 NF = HM.NF
-DEFAULT_MAX_BYTES = 2 * 2**30
+DEFAULT_MAX_BYTES = 768 * 2**20
+GUARD_SAFETY = 1.3              # estimate undershoots by up to ~15% (28/35 modes)
 _CSR_BYTES_PER_NNZ = 16 + 4   # complex128 value + int32 column index
 
 
@@ -251,7 +255,9 @@ def _group(src_key: np.ndarray, n_keys: int):
 # ----------------------------------------------------------------------------
 def estimate_sector_bytes(modes: Sequence, params: HM.Params, N: int, Z=None, *,
                           dE_tol=None) -> dict:
-    """Rough CSR memory estimate for a sector (upper bound: ignores Pauli blocking).
+    """Rough CSR memory estimate for a sector (mean-field count of pair terms; NOT
+    an upper bound: it undershoots by up to ~15% on the 28/35-mode grids and
+    overshoots on the 11-mode flux grid).
     Z=None -> the largest sector."""
     sizes = sector_sizes(modes, N)
     if Z is None:
@@ -290,8 +296,9 @@ def sector_H(modes: Sequence, params: HM.Params, N: int, Z, *, include_kin: bool
     if N < 1:
         raise ValueError("N must be >= 1")
     est = estimate_sector_bytes(modes, params, N, Z, dE_tol=dE_tol) if include_nunu else None
-    if est is not None and est["bytes"] > max_bytes:
+    if est is not None and GUARD_SAFETY * est["bytes"] > max_bytes:
         raise MemoryError(f"sector N={N} Z={tuple(Z)}: estimated CSR {est['bytes']/2**30:.2f} GiB "
+                          f"(x{GUARD_SAFETY} safety) "
                           f"> max_bytes={max_bytes/2**30:.2f} GiB (dim {est['dim']:,}); "
                           f"raise max_bytes explicitly if the machine has the memory")
     S = sector if sector is not None else sector_basis(modes, N, Z)

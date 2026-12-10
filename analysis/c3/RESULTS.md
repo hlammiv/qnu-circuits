@@ -1,5 +1,7 @@
 # C3: flavor pair gate U_F = e^{−iθΠ_sym}, controlled and multiplexed
 
+> **Referee pass (2026-12-10).** Corrections: the Turro phase to restore is e^{+2iJt/3}. The FT controlled/multiplexed gates need, besides the one rotation, two fixed B12 reflections that are not exact either (≈2× the synthesis bound). The square-sum node uses the C'(X) squaring gate of BCRS Sec. 5.1 (also van de Wetering–Yeh 2204.13681); only the tree is ours. Yeh–van de Wetering's O(k^3.585) is a T-count for any multiple-controlled Clifford+T unitary, ancilla-free. The multiplexed FT gate uses L+2n+1 ancillas with the 2n reference trits. 624 log3(1/ε) is our product of Bocharov et al. Lemma 20 (conditional) and the 39-T R of Glaudell et al. (borrowed ancilla).
+
 Code: `qnu/flavor.py`. Tests: `tests/test_flavor.py`, 69 tests; one of them, the largest anc_ft multiplexer (23 s), is marked `slow`. Cost tables: `analysis/c3/c3_counts.py`, with output in `c3_counts.out`. Minimality search: `analysis/c3/min_sum_search.py`, with output in `min_sum_search.out`. Notes snippet: `c3_notes_snippet.tex`.
 
 Every circuit below is checked exactly against its target, global phase included:
@@ -109,7 +111,7 @@ Multiplexed, with one reference control and a label register of L qutrits carryi
   - the drawn row is read as an operator product, rightmost gate first;
   - the X^{12} gate has entries cos(2Jt) and −i sin(2Jt). That is their App. B X^{12}_α at α = 4Jt, not the printed label X^{12}_{−2tJ}.
 - Two printed versions fail (`test_turro_gate`): the label −2tJ under their App. definition (cos Jt, +i sin Jt), and the matrix in their main text (cos Jt, −i sin Jt). Both reading orders were tested.
-- **Construction.** Theirs equals ours up to local Cliffords: in time order CX†₁₂ then CX†₂₁ is a negated V. Counts are identical (4 CX/SUM, plus Ph and X^{12}, which merge into our single G). Their circuit omits the global phase e^{−2iJt/3}, which does not matter there but does for a controlled use.
+- **Construction.** Theirs equals ours up to local Cliffords: in time order CX†₁₂ then CX†₂₁ is a negated V. Counts are identical (4 CX/SUM, plus Ph and X^{12}, which merge into our single G). Their circuit equals e^{−2iJt/3} times the target, so the factor e^{+2iJt/3} must be restored, which does not matter there but does for a controlled use.
 
 **C3b.1, controlled.** Only G is controlled. Moving its global phase e^{−iθ/2} onto the control was built (`phase_on_control`, k = 1). It costs the same 7 SUM as putting the phase inside D, because the diagonal synthesis absorbs the t-independent Fourier lines; for k > 1 that phase is itself a k-qutrit pattern phase, so it belongs in D. Three constructions:
 - **direct** (no ancilla): `diagonal_nq`, the general n-qutrit phase-polynomial synthesis. It has Fourier lines over Z₃ⁿ and one SUM walk per pivot wire, for (3ⁿ − 3)/2 SUM. It is exponential in k: fine for k = 1 (7 SUM), useless for k = 6 (1096).

@@ -1,5 +1,7 @@
 # C2: one-neutrino kinetic step U_kin(t) = exp(−i t h_kin)
 
+> **Referee pass (2026-12-10).** Corrections: the bound ⌈(3M−1−2W)/2⌉+1 holds only for walks whose lines span all functions on the physical codes; D(t) lies in a 4-dim span (|z|, δ_i/|z|), so shorter circuits are not excluded (a 10^5-walk random search found none). FT verdict depends on the cost model: per unit rotation, walk wins on 11 modes and flags above 97/315 T on 28/35; counting a general diagonal as two single-angle phases (walk: 17/28/52 general + 0/14/2 single), flags win above ≈63/45/70 T per phase on 11/28/35 modes, i.e. flags are the FT choice.
+
 Code: `qnu/kinetic.py`. Tests: `tests/test_kinetic.py` (31 default tests, ~30 s on the loaded machine; 3 `slow` tests, ~10 min, for the ancilla design on all inputs and on 35 modes). Cost tables: `analysis/c2/c2_counts.py`, output in `c2_counts.out`. Notes snippet: `c2_notes_snippet.tex`.
 
 h_kin = |z| 1 + U M̃² U†/(2|z|), M̃² = diag(0, dm21, dm31) − m2_shift (notes eq:Hkin, CONVENTIONS.md §2). |z| and the mass term commute, so
@@ -66,7 +68,7 @@ Distinct physical phases: K distinct |z| × distinct m̃_i². K = 6, 6, 13 for 1
   - So it is ≥ 9×/6×/4.6× the walk on near-term hardware.
   - FT: the K-class lookup on s needs flag trees over n_s trits instead of over 2n trits per mode. The indicator part drops from 2M(24n−9) to ≈ 2K(24n_s/2 …), e.g. ≈ 1.6k vs 4.4k T on 35 modes. The squarers and adder (≥ 2 × 288 T for 6 trits, plus the squarings) eat most of that saving.
   - **Not pursued.**
-- **(iii) symmetry folding.** The walk already reaches its lower bound on 28 modes (38 = 38), so an ancilla-free z → −z fold cannot help there. Any fold that does help needs an ancilla sign/abs computation, which costs at least an adder-sized circuit.
+- **(iii) symmetry folding.** The walk already reaches the all-function bound on 28 modes (38 = 38), so an ancilla-free z → −z fold cannot help a walk of that kind. Any fold that does help needs an ancilla sign/abs computation, which costs at least an adder-sized circuit.
 - **Phase gradient** (Gidney, Quantum 2, 74 (2018), arXiv:1709.06648, rotation synthesis by addition). Every angle is linear in t: walk angles = t × fixed reals, flag angles = t × (e_j + m̃²/2e_j).
   - With a b-trit phase-gradient register, prepared once per run, each rotation becomes a (controlled) b-trit constant addition, so there are **no per-step arbitrary rotations**.
   - Estimate with the C1 exact adder (72b − 144 T): b = 7 (ε ≈ 3⁻⁷) gives ≈ 360 T per rotation. The totals would be ≈ 18 × 360 + 1002 ≈ 7.5k T (flags, 11 modes) and ≈ 39 × 360 + 4722 ≈ 19k T (flags, 35 modes).
@@ -101,7 +103,7 @@ Extra rows:
 - Each SUM creates at most one new linear form on a wire, and a closed walk of L steps visits at most L − 1 new forms.
 - Each line adds 2 real functions, and the W single-wire lines give 1 + 2W.
 - Spanning all functions on 3M codes therefore needs #SUM ≥ ⌈(3M − 1 − 2W)/2⌉ + 1: 12, 38 and 46.
-- The walk is optimal on 28 modes and 1 and 4 above the bound on 11 and 35 modes.
+- The walk meets the all-function bound on 28 modes and is 1 and 4 above it on 11 and 35 modes; D(t) itself needs only a 4-dimensional span, so this is not a minimality result.
   - A 192k-sample random search over 12-step single-pivot walks on 11 modes found none.
   - 64 restarts did not improve 50 on 35 modes.
 - The bound requires spanning *all* functions, i.e. one structure for every t and every Params. A greedy search for only the 4-dimensional span {|z|⊗1, |z|⁻¹⊗δ_i} found nothing smaller.

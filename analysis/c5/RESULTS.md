@@ -1,5 +1,7 @@
 # C5: state preparation W and the first full pair term
 
+> **Referee pass (2026-12-10).** The mux walk's phase gates are mostly general diagonals, not single-level phases (census by type: `recount_by_type.py`, `.out`, `.json`). With exact ζ9-class gates excluded and a general or two-level gate counted as two phases, the Givens W is the FT choice above ≈8–25 T per phase. Mux stays the NT choice. Statements below are corrected in place.
+
 ![cost of one pair term by piece](c5_costs.png)
 
 *One pair term in treatment (A), broken down by piece: the adder (A and A†), W and W†, and the flavor stage.*
@@ -93,10 +95,10 @@ Measured costs of W alone (`w_costs.csv`). Every row passes `check_W` on every n
 
 **The choice per metric, for W alone.**
 - **NT: mux.** It uses 4–8× fewer SUM gates than givens-nt, and no ancillas.
-- **FT: mux as well, except possibly on the smallest grid.**
+- **FT: depends on the cost model (see the census below); with per-phase costing, the Givens W.**
   - Givens-ft uses fewer data-dependent angles: n_rot is 2–4× lower. But it pays 2–33k T for that, and it adds fixed-angle non-Clifford+T gates (`n_fixed`, three per antisymmetric split).
   - Count every non-Clifford+T single-qutrit gate (n_rot + n_fixed) at c T each. Givens-ft then beats mux only if c > 2073/(323−219) ≈ 20 (11 modes) or c > 18643/(2137−1893) ≈ 76 (28 modes). It never wins on 35 modes, where it has more of these gates (3111 vs 2939) and 33k more T.
-  - The rotations of mux are all single-level diagonal phases diag(1,1,e^{iφ}) (the R01/R12 frames are fixed), which are the cheapest kind to synthesize, e.g. by phase gradients. The data splits of givens are general two-level unitaries.
+  - Correction: the rotations of mux are mostly *general* diagonals diag(1,e^{iα},e^{iβ}) produced by the SUM walk (565 general vs 77 single-level of 698 gates on 11 modes), not single-level phases. The data splits of givens are two-level unitaries, but 120 / 1138 / 1888 of its gates are ζ9-class, exact with ≤2 ancillas.
   - The same holds for the whole pair term (next section).
 
 **Treatment (B).**
@@ -165,21 +167,34 @@ Treatment (B), ΔE_tol = 0, 11 modes (measured):
 **Dominant piece.**
 - NT: W + W† is 75% / 93% / 94% of the SUM count on 11 / 28 / 35 modes.
 - FT, best variant (mux + fit):
-  - W + W† carries 93–97% of the non-Clifford+T gates, all of them single-level diagonal phases;
+  - W + W† carries 93–97% of the non-Clifford+T gates, mostly general diagonals;
   - the T count, 336–360, is mostly the Clifford+T adder (288).
 - FT with the C3 multiplexer: the flavor stage dominates the T count (2.5k–13k T).
 - FT with the Givens W: W dominates the T count (60–83%).
 
 **Chosen design per metric.**
 - **NT: mux W + fit flavor**, with the `ours` adder.
-- **FT: mux W + fit flavor**, with the `ours_ft` adder.
-  - It has 16–220× fewer T than the Givens variants.
-  - Its cost is about 700 / 4400 / 6100 arbitrary diagonal phases.
-  - The Givens W saves some arbitrary gates only on 11 and 28 modes (245 and 629). That pays off only if one synthesized phase costs more than (6888−336)/245 ≈ 27 T (11 modes) or (49728−352)/629 ≈ 78 T (28 modes). On 35 modes the Givens variants are worse in both counts.
+- **FT: Givens W (interleaved) + C3 flavor, under per-phase costing.**
+  - Census by gate type (`recount_by_type.out`), with model (i) every non-Clifford+T gate = 1 unit, and model (ii) single-level = 1, general diagonal = 2, two-level (nondiag) = 2, ζ9-class excluded (exact with ancillas):
+
+| grid | variant | T | ζ9 | single | general | nondiag | units (i) | units (ii) |
+|---|---|---|---|---|---|---|---|---|
+| 11 | mux/fit | 336 | 22 | 77 | 565 | 34 | 698 | 1275 |
+| 11 | G/C3 | 6888 | 120 | 39 | 0 | 294 | 453 | 627 |
+| 11 | G/interleaved | 5454 | 120 | 53 | 0 | 294 | 467 | 641 |
+| 28 | mux/fit | 352 | 104 | 1279 | 3016 | 34 | 4433 | 7379 |
+| 28 | G/C3 | 49728 | 1138 | 140 | 0 | 2526 | 3804 | 5192 |
+| 28 | G/interleaved | 40014 | 1138 | 217 | 0 | 2526 | 3881 | 5269 |
+| 35 | mux/fit | 360 | 0 | 409 | 5604 | 46 | 6059 | 11709 |
+| 35 | G/C3 | 79944 | 1888 | 241 | 0 | 4150 | 6279 | 8541 |
+| 35 | G/interleaved | 72222 | 1888 | 299 | 0 | 4150 | 6337 | 8599 |
+
+  - Break-even T per unit above which Givens beats mux/fit: model (i) 27 / 78 / never (G/C3) and 22 / 72 / never (interleaved) on 11 / 28 / 35 modes; model (ii) 10 / 23 / 25 (G/C3) and 8 / 19 / 23 (interleaved).
+  - Any realistic single-phase synthesis costs more than ≈25 T, so under model (ii) the Givens W is the FT choice. Model (i) is kept for comparison; it treats a general diagonal as one gate.
 
 **Estimates** (not built; fits to the three measured grids, with Σs = Σ_Z s_Z the total support of the f̂_Z):
 - NT pair term ≈ 120 + (5.3–7)·Σs SUM; W + W† costs 6.9 / 6.3 / 5.3 SUM per amplitude on the measured grids, falling slowly with size;
-- FT pair term ≈ 290–360 T + (5.3–7)·Σs single-level phases.
+- FT pair term (mux) ≈ 290–360 T + (5.3–7)·Σs non-Clifford+T gates, mostly general diagonals.
 - Σs = 100 / 724 / 1150 on 11 / 28 / 35 modes (C4). Larger grids need Σs from `qnu.grid`.
 
 ## Design notes and findings
@@ -193,7 +208,8 @@ Treatment (B), ΔE_tol = 0, 11 modes (measured):
 - **Adders.** BCRS works through the same pipeline (unsigned Z code). It costs more in both metrics: 176 vs 120 SUM, and 480 vs 288 T, as `analysis/c1a` predicts.
 
 ## Open issues
-- **Synthesis constant.** The FT choice (mux) rests on the cost of one diagonal single-level phase being under about 27–78 T. This ties to C3d.
+- **Synthesis constant.** The FT choice flips at ≈8–25 T per phase (model ii); it ties to C3d and to costing the ζ9-class gates with ancillas.
+- **Single-level tree W.** A mux walk whose phases are single-level by construction (or phase-gradient rotations) could reverse the FT choice; not built.
 - **Serial depth.** The mux tree is serial: SUM depth ≈ SUM count. Parallelizing the Fourier walk across levels is not done.
 - **Treatment (B) for mux.** Mux needs one layer per class index (4 / 7 / 15 layers), or a class register (C7b).
 - **Givens W.** A fixed antisymmetric split costs 3 fixed non-Clifford+T gates. An exact (u − Eu)/√2 gate would remove 150–1700 of them, but this does not change the ranking above.

@@ -104,7 +104,7 @@ psi = S.basis_state(S.occ[0])                  # b+_{o1}...b+_{oN}|0>
 ```
 
 - The pair operator is taken from `hamiltonians.H_nunu`, so `dE_tol` (first-order H_eff, classes on pair energy) and `blocks` work exactly as for N=2. The one-body piece removed by normal ordering is added once per particle.
-- `sector_H` refuses to build above `max_bytes` (default 2 GiB) unless you raise it.
+- `sector_H` refuses to build when 1.3 x the estimated CSR size exceeds `max_bytes` (default 768 MiB, so the ~4x peak of the build stays near 3 GiB) unless you raise it. `estimate_sector_bytes` is an estimate, not a bound: measured nnz/row is 0.6-1.15x of it on the 11/28/35-mode grids.
 - Largest sector, measured on this repo's dev machine (single process, 4 BLAS threads, loaded machine):
 
 | grid | N | dim | nnz/row | CSR | build | one H·ψ | expm(t=1) | peak RSS |

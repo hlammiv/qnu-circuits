@@ -1,5 +1,7 @@
 # C1a / C1c: balanced-ternary adder
 
+> **Referee pass (2026-12-10).** Corrections: (1) since level = digit mod 3, any unsigned mod-3^n adder already adds balanced registers mod 3^n (two's-complement analogue), so 'signed vs unsigned' is not a novelty; what is new is the balanced-carry ripple adder and its native/Clifford+T counts. The X^{+1} offset is needed only for BCRS's overflow-trit variant. (2) C1a.5 (offset + BCRS) is done: qnu/arith_bcrs.py, RESOURCES.md; no constant subtraction is needed since Z only controls lookups. (3) C1d is covered by the C5 pair-term checks (zero leakage on all 1089 columns). (4) Yeh:2022eow is in wise.bib. (5) The non-Clifford+T line phases are exact with ≤2 ancillas (Kalra et al.; Glaudell et al. 2405.08136); not yet costed. (6) BCRS's FT Carry is 10 C(X) (30 T), not 5.
+
 Code: `qnu/arith.py`. Tests: `tests/test_arith.py` (60 tests, about 17 s). Reproduce:
 
 ```

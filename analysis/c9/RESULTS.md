@@ -1,5 +1,7 @@
 # C9: two-neutrino antisymmetric state preparation
 
+> **Referee pass (2026-12-10).** Corrections: |−> is exactly preparable with Clifford+T plus one measurement (≈42 T, success 2/3), so the seed route is not the only exact alternative. The exactness argument is: no x in Q(ζ9) has |x|² = 1/2 (2 is inert); '1/√2 ∉ Z[1/3,ζ9]' alone ignores global phases. It shows at least one non-exact gate, not one per pair. The cheaper 'diff' variant flips 71–84% of columns (grid/key dependent). Table rows mix two builds: SUM from the native build, T from the Clifford+P9 build. General-N formula gives 1.1k SUM / 3.2k T at N=4, L=5; 1.2k/3.3k includes the N−1 equality flags. Related prior work: Taheri Monfared, Ciriani, Haghparast, J. Phys. A 58, 245305 (2025), a balanced-ternary qutrit comparator.
+
 Code: `qnu/antisym.py`. Tests: `tests/test_antisym.py`. Costs: `analysis/c9/c9_costs.py` (output in `c9_costs.out`). Notes snippet: `c9_notes_snippet.tex`.
 
 ## Result in one paragraph
@@ -244,6 +246,6 @@ Qutrit version and our estimate:
   - A carry-look-ahead comparator would cut the depth.
 - **C₁(X12) in FT.** 15 T each, using BCRS's generic two-way-swap construction. The sign qutrit only takes values {0,1}, so a cheaper gate that is free on c = 2 may exist. Not searched.
 - **Control fan-out** for the swap (depth): not built.
-- **|−> rotation synthesis cost** (T per ε): not assigned. The exact alternative is the N = 2 seed route above.
+- **|−> rotation synthesis cost** (T per ε): not assigned. Exact alternative with one measurement: F|0>, flag and measure level 2 (keep 'no', p = 2/3), then diag(1,−1,1) (Clifford-conjugate to R, 39 T with a borrowed ancilla): ≈42 T, so the sign step is exact Clifford+T plus measurement at ≈75L+42 T, cheaper than the seed route.
 - **Uniform one-register prep in C9b** is a composite placeholder. Its gate cost comes from C5 (`qnu/stateprep.py`) once that is settled.
 - **diff orientation** could be made to match a different but fixed convention by redefining the physical order. That would change the codebase convention, so it was not done.

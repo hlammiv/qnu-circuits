@@ -1,0 +1,42 @@
+% C4 result: replaces the C4 \ttodo box and the C4 item of "Immediate chunks".
+% Figure file: analysis/c4/c4_blocks.pdf (qnu-circuits).
+\paragraph{Block table (C4).}
+Each block $B=\mathbf Z$ (A) or $(\mathbf Z,c)$ (B) carries one term
+$2\mu\lambda_B\ket{\hat f_B}\bra{\hat f_B}\otimes\Pi_{\rm sym}$; the full table
+($k$, $\lambda_B$, $\hat f_B$ on the $\mathbf z_1$ register codes) is in
+\texttt{analysis/c4} of \qnucode{} (Table~\ref{tab:c4}, Fig.~\ref{fig:c4}).
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}
+  \item Every block is rank one, and $\sum_B\lambda_B\ket{\hat f_B}\bra{\hat f_B}\otimes\Pi_{\rm sym}=H_{\nu\nu}/2\mu$ (11 modes, all treatments).
+  \item Reference value: $\mathbf z_1=0$ (all-$\ket0$ on the $2n$ trits, never a mode) for every $\mathbf Z$ and every class. C3b then has one fixed control and a phase multiplexed on $\mathbf Z$ (or $(\mathbf Z,c)$). $W$ acts on $k{+}1$ states, there is no net leakage, and weight left on $\mathbf z_1=0$ flags an error in $W$.
+  \item Blocks with one unordered pair have the fixed $\hat f=(\ket{\mathbf z_1\mathbf z_2}-\ket{\mathbf z_2\mathbf z_1})/\sqrt2$ (no data-dependent angle). These are 46 of 48 blocks at $\Delta E_{\rm tol}=0$ on 11 modes, and 509 of 542 on 35. Larger blocks have complex $\hat f$.
+  \item $\lambda$ is highly degenerate: (A) has 13 distinct $\lambda$ for 27 blocks on 11 modes, and 55 for 113 on 35 modes. The number of distinct phases in C3b.2 is 12--15 (11 modes) and 55--125 (35 modes).
+  \item $W$ estimate: $\sum_B s_B$ two-level rotations ($s$ = support of $\hat f$; 100 / 1150 on 11 / 35 modes in every treatment). Of these, $\sum(s_B-1)$ angles are data dependent, or $\sum(s_B/2-1)$ using $\hat f(\mathbf z_2,\mathbf z_1)=-\hat f(\mathbf z_1,\mathbf z_2)$: 73 $\to$ 23 on 11 modes, 1037 $\to$ 462 on 35 (A).
+\end{itemize}
+\begin{table}[h]\centering\small
+\begin{tabular}{cc|ccccc}
+grid & treatment & blocks & non-null & max $k$ & distinct $\lambda$ & $W$ angles (antisym.)\\\hline
+11 & (A)              & 33  & 27  & 10 & 13  & 23\\
+11 & (B) $0$          & 63  & 48  & 4  & 12  & 2\\
+11 & (B) $0.3$        & 53  & 40  & 4  & 15  & 10\\
+11 & (B) $1$          & 38  & 32  & 8  & 15  & 18\\\hline
+28 & (A)              & 105 & 93  & 28 & 16  & 269\\
+28 & (B) $0$          & 342 & 302 & 8  & 23  & 60\\
+28 & (B) $0.3$        & 270 & 234 & 8  & 28  & 128\\
+28 & (B) $1$          & 135 & 123 & 20 & 21  & 239\\\hline
+35 & (A)              & 121 & 113 & 32 & 55  & 462\\
+35 & (B) $0$          & 589 & 542 & 5  & 99  & 33\\
+35 & (B) $0.3$        & 314 & 299 & 16 & 125 & 276\\
+35 & (B) $1$          & 164 & 156 & 30 & 83  & 419
+\end{tabular}
+\caption{Rank-one blocks; (B) at $\Delta E_{\rm tol}=0,0.3,1$. $k$ = number of
+$\mathbf z_1$ values (ordered pairs) in the block; distinct $\lambda$ fused at $10^{-9}$
+(unchanged at $10^{-6}$ relative); $W$ angles = data-dependent rotation angles
+$\sum_B(s_B/2-1)$ (estimate).}\label{tab:c4}
+\end{table}
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{c4_blocks.pdf}
+\caption{Top: cumulative number of non-null blocks with size $\le k$. Bottom: distinct
+$\lambda$, marker area $\propto$ multiplicity.}\label{fig:c4}
+\end{figure}
+% Plan list item, replacing "\item[\textbf{C4}] Table of block sizes ...":
+% \item[\textbf{C4}] \emph{Done} (Table~\ref{tab:c4}); reference value $\mathbf z_1=0$.

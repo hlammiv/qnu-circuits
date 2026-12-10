@@ -1,0 +1,5 @@
+rng = np.random.default_rng(7)
+f = rng.normal(size=3) + 1j * rng.normal(size=3)
+lam = np.vdot(f, f).real;   fh = f / np.sqrt(lam)
+psi = W.apply(basis_state([0]))
+print(np.isclose(abs(np.vdot(fh, psi)), 1.0))       # -> True  (phase is free)

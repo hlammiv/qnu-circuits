@@ -1,0 +1,855 @@
+% ---------------------------------------------------------------------------
+% primer.tex -- Building qutrit circuits: a hands-on primer (qnu-circuits)
+% Build: pdflatex primer && bibtex primer && pdflatex primer && pdflatex primer
+% Every identity is checked by checks/check_identities.py and every code
+% listing (checks/listings/*.py, \lstinputlisting below) by checks/run_listings.py.
+% ---------------------------------------------------------------------------
+\documentclass[11pt]{article}
+\usepackage[margin=1.8cm,bottom=1.9cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{braket}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{quantikz2,positioning,arrows.meta,calc,fit,backgrounds,decorations.pathreplacing,shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage[edges]{forest}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{pifont}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\setlist{itemsep=1pt,parsep=0pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+
+% ---------------------------------------------------------------- macros
+\newcommand{\qnu}{\texttt{qnu}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\SUM}{\mathrm{SUM}}
+\newcommand{\SWAP}{\mathrm{SWAP}}
+\newcommand{\Ph}{\mathrm{Ph}}
+\newcommand{\Pisym}{\Pi_{\rm sym}}
+\newcommand{\Ucal}{\mathcal V}
+\newcommand{\one}{\mathbb 1}
+\newcommand{\fhat}{\hat f}
+
+% value control (circled value), multiplexor control (square), subtract target
+\tikzset{vc/.style={circle,draw,fill=white,inner sep=0.7pt,minimum size=1.05em,font=\scriptsize},
+         mc/.style={rectangle,draw,fill=white,inner sep=0pt,minimum size=0.55em}}
+\newcommand{\vctrl}[2]{|[vc]| #1 \wire[d][#2]{q}}
+\newcommand{\vctrlu}[2]{|[vc]| #1 \wire[u][#2]{q}}
+\newcommand{\mctrlu}[1]{|[mc]| {} \wire[u][#1]{q}}
+\newcommand{\subt}{|[circle,draw,fill=white,inner sep=0pt,minimum size=0.78em]| \scriptscriptstyle - }
+
+\newcommand{\vc}[1]{\ensuremath{\vcenter{\hbox{#1}}}}
+% 3x3 matrix picture: list of row/col/entry/fill (blank cells are 0)
+\newcommand{\matpic}[2][0.55]{%
+\begin{tikzpicture}[x=#1cm,y=#1cm]
+  \foreach \r/\c/\txt/\fil in {#2}{%
+    \fill[\fil] (\c,-\r) rectangle ++(1,-1);
+    \node[font=\scriptsize,inner sep=0pt] at (\c+.5,-\r-.5) {$\txt$};}
+  \foreach \i in {0,1,2,3}{\draw[gray!60] (\i,0) -- (\i,-3) (0,-\i) -- (3,-\i);}
+  \foreach \i in {0,1,2}{%
+    \node[font=\tiny,gray] at (\i+.5,0.28) {\i};
+    \node[font=\tiny,gray] at (-0.28,-\i-.5) {\i};}
+\end{tikzpicture}}
+
+% callout boxes
+\tcbset{callout/.style={enhanced,boxrule=0.6pt,arc=2pt,left=4pt,right=4pt,top=2pt,bottom=2pt,
+  fonttitle=\bfseries\small,fontupper=\small,coltitle=black,attach title to upper={\ },before skip=4pt,after skip=6pt}}
+\newtcolorbox{checkpoint}[1][]{callout,colback=green!4,colframe=green!45!black,title={Checkpoint.},#1}
+\newtcolorbox{tryit}[1][]{callout,colback=blue!4,colframe=blue!50!black,title={Try it.},#1}
+\newtcolorbox{pitfall}[1][]{callout,colback=red!4,colframe=red!60!black,title={Pitfall.},#1}
+\newtcolorbox{donewhen}[1][]{callout,colback=gray!6,colframe=gray!60!black,title={Done when.},#1}
+\newtcolorbox{keyidea}[1][]{callout,colback=yellow!8,colframe=orange!70!black,title={Key idea.},#1}
+
+% listings
+\definecolor{cmt}{rgb}{0.15,0.45,0.15}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,columns=fixed,basewidth={0.5em,0.45em},keepspaces=true,
+  commentstyle=\color{cmt},keywordstyle=\color{blue!60!black},stringstyle=\color{red!50!black},
+  showstringspaces=false,backgroundcolor=\color{gray!7},frame=none,xleftmargin=2pt,
+  aboveskip=3pt,belowskip=2pt,upquote=true}
+\newcommand{\pyfile}[1]{\lstinputlisting{checks/listings/#1.py}}
+
+% exercise header
+\newcommand{\exhead}[2]{\subsection*{#1\quad\normalfont\small\itshape #2}}
+\newcommand{\etag}[1]{\tikz[baseline=(t.base)]\node[fill=black,text=white,rounded corners=1.5pt,inner sep=1.5pt,font=\tiny\bfseries](t){#1};}
+
+\title{\vspace{-1.2cm}Building qutrit circuits: a hands-on primer}
+\author{\normalsize companion to \href{https://github.com/hlammiv/qnu-circuits}{\texttt{github.com/hlammiv/qnu-circuits}}}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.0cm}
+
+\begin{tcolorbox}[enhanced,colback=gray!4,colframe=gray!50,boxrule=0.5pt,arc=2pt,fontupper=\small,left=6pt,right=6pt]
+\textbf{Who this is for.} Physicists who know quantum mechanics and \code{numpy} but have
+never built a quantum circuit, and who want to contribute circuits to a qutrit simulation of
+neutrino--neutrino scattering.\\[2pt]
+\textbf{After this primer you can:}
+\begin{itemize}[leftmargin=1.2em]
+  \item read a circuit diagram and turn it into a matrix (and back), with no ordering mistakes;
+  \item use the standard one- and two-qutrit gates and a four-step recipe to decompose a target unitary;
+  \item build and verify circuits in \qnu\ with \code{circuit\_unitary}, and write a test for them;
+  \item build the first three pieces of the neutrino pair circuit (exercises E1--E3, Sec.~\ref{sec:exercises}).
+\end{itemize}
+\textbf{Setup.} Clone the repository and run everything from its root, so that
+\code{import qnu} works. Every equation below is checked by \code{docs/primer/checks/check\_identities.py},
+and every listing is a file in \code{docs/primer/checks/listings/} that \code{run\_listings.py} executes.
+\end{tcolorbox}
+
+% =====================================================================
+\section{The problem in one picture}
+\label{sec:context}
+
+We simulate $N$ neutrinos in a box. Each neutrino has a flavor $\alpha\in\{e,\mu,\tau\}$ (one
+qutrit) and a momentum $\mathbf z\in\mathbb Z^2$ on a grid (two registers of qutrits). The
+Hamiltonian is a kinetic term plus a sum of pair interactions~\cite{Cirigliano:2024pnm}, and
+time evolution is built one term at a time by a product formula~\cite{Lloyd:1996aai,Childs:2019hts}.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth,baseline=(c.base),font=\small]
+  \coordinate (c) at (0,0.9);
+  \draw[gray,densely dotted] (2.2,0.5) -- (2.6,2.1) -- (0.4,1.6);
+  \draw[->,thick,blue!70!black] (0,0) -- (2.2,0.5) node[right] {$\mathbf z_1$};
+  \draw[->,thick,blue!70!black] (0,0) -- (0.4,1.6) node[left] {$\mathbf z_2$};
+  \draw[->,thick,red!70!black,dashed] (0,0) -- (2.1,1.2) node[right] {$\mathbf z_3$};
+  \draw[->,thick,red!70!black,dashed] (0,0) -- (0.5,0.9) node[above right=-1pt] {$\mathbf z_4$};
+  \draw[->,very thick] (0,0) -- (2.6,2.1) node[above] {$\mathbf Z$};
+  \node[font=\footnotesize,align=center] at (1.2,-0.55) {$(\mathbf z_1,\mathbf z_2)\to(\mathbf z_3,\mathbf z_4)$\\ at fixed $\mathbf Z=\mathbf z_1+\mathbf z_2$};
+\end{tikzpicture}
+\hspace{0.6cm}
+\begin{quantikz}[row sep=0.22cm,column sep=0.28cm,baseline=(current bounding box.center)]
+  \lstick{$\ket{\alpha_1}$} & & & & \gate[2]{\mathfrak U_F(\lambda_{\mathbf Z}t)} & & & \rstick[2]{flavors}\\
+  \lstick{$\ket{\alpha_2}$} & & & & & & & \\
+  \lstick{$\ket{\mathbf z_1}$} & \qwbundle{2n} & \gate[2]{\mathfrak U_{\rm arith}} & \gate{W^\dagger} & \vctrlu{0}{1} & \gate{W} & \gate[2]{\mathfrak U_{\rm arith}^\dagger} & \rstick{$\ket{\mathbf z_1}$}\\
+  \lstick{$\ket{\mathbf z_2}$} & \qwbundle{2n} & & \mctrlu{1} & \mctrlu{1} & \mctrlu{1} & & \rstick{$\ket{\mathbf z_2}$}
+\end{quantikz}
+\caption{\textbf{Left:} the interaction moves a pair between momenta with the same total
+$\mathbf Z$. \textbf{Right:} one pair term as a circuit (time runs left to right). The adder
+exposes $\mathbf Z$ on the second register; $W^\dagger$ rotates a fixed momentum superposition
+$\ket{\fhat_{\mathbf Z}}$ onto $\ket{0}$; the flavor gate fires only on that reference value; then everything
+is undone. Squares are controls on the \emph{value} of $\mathbf Z$ (multiplexors, Sec.~\ref{sec:two}).}
+\label{fig:context}
+\end{figure}
+
+The circuit of Fig.~\ref{fig:context} implements, for each total momentum $\mathbf Z$,
+\begin{equation}
+\label{eq:pair}
+H^{\rm pair}_{\mathbf Z}=2\mu\lambda_{\mathbf Z}\,\ket{\mathbf Z,\fhat_{\mathbf Z}}\bra{\mathbf Z,\fhat_{\mathbf Z}}\otimes\Pisym,
+\qquad
+e^{-iH^{\rm pair}_{\mathbf Z}t}=W\,\big[\text{$\ket 0$-controlled }e^{-2i\mu\lambda_{\mathbf Z}t\,\Pisym}\big]\,W^\dagger ,
+\end{equation}
+where $\Pisym=\tfrac12(\one+\SWAP)$ acts on the two flavor qutrits. \code{qnu.evolution.pair\_term\_target}
+returns this target. The pieces $\mathfrak U_{\rm arith}$, $W$, $\mathfrak U_F$ (and the kinetic
+step $\mathfrak U_{\rm kin}$) are what newcomers build; Fig.~\ref{fig:tree} is the map.
+
+% =====================================================================
+\section{Reading a circuit diagram}
+\label{sec:reading}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,
+    gbox/.style={draw,fill=white,minimum width=0.62cm,minimum height=0.55cm,inner sep=1pt},
+    anno/.style={font=\footnotesize,align=center,text=blue!50!black,inner sep=1pt},
+    aarr/.style={->,blue!50!black,thin,shorten >=2pt}]
+  % wires
+  \foreach \y in {0,-1}{\draw (0,\y) -- (11.2,\y);}
+  \draw[very thick] (0,-2) -- (11.2,-2);
+  \draw (0.55,-2.18) -- (0.75,-1.82); \node[font=\scriptsize] at (0.9,-1.72) {$n$};
+  \node[left] at (0,0) {$q_0$}; \node[left] at (0,-1) {$q_1$}; \node[left] at (0,-2) {$\mathbf r$};
+  % single gate
+  \node[gbox] (U) at (1.8,0) {$U$};
+  % SUM
+  \draw (3.8,0) -- (3.8,-1); \fill (3.8,0) circle (2.2pt);
+  \node[circle,draw,fill=white,inner sep=0pt,minimum size=0.36cm] (T) at (3.8,-1) {};
+  \draw (T.north) -- (T.south) (T.west) -- (T.east);
+  % value control on q0, gate on q1
+  \draw (5.8,0) -- (5.8,-1);
+  \node[vc] (C2) at (5.8,0) {2};
+  \node[gbox] (V) at (5.8,-1) {$V$};
+  % two-qutrit gate
+  \node[draw,fill=white,minimum width=0.62cm,minimum height=1.55cm] (A) at (7.8,-0.5) {$A$};
+  % register-valued control
+  \draw (9.8,-1) -- (9.8,-2);
+  \node[gbox] (B) at (9.8,-1) {$B$};
+  \node[vc] (C0) at (9.8,-2) {0};
+  % time arrow
+  \draw[->,thick,gray] (0.2,-2.55) -- (11.0,-2.55) node[right,font=\footnotesize,text=gray] {time};
+  % annotations
+  \node[anno] (a1) at (-1.5,0.95) {one wire = one qutrit\\ top wire = qutrit 0};
+  \draw[aarr] (a1.south) to[bend right=15] (-0.4,0.12);
+  \node[anno] (a2) at (-1.5,-3.05) {slash = register\\ of $n$ qutrits};
+  \draw[aarr] (a2.north) to[bend left=15] (0.62,-2.2);
+  \node[anno] (a3) at (1.8,0.95) {gate on the wire(s)\\ it covers};
+  \draw[aarr] (a3.south) -- (U.north);
+  \node[anno] (a4) at (3.8,1.65) {$\SUM$: $\bullet$ control,\\ $\oplus$ target ($b\to a{+}b$)};
+  \draw[aarr] (a4.south) -- (3.8,0.1);
+  \node[anno] (a5) at (5.8,0.95) {fires only if $q_0=\ket2$};
+  \draw[aarr] (a5.south) -- (C2.north);
+  \node[anno] (a6) at (7.8,1.65) {two-qutrit gate};
+  \draw[aarr] (a6.south) -- (A.north);
+  \node[anno] (a7) at (9.8,-3.05) {fires only if all $n$ qutrits of $\mathbf r$ are $\ket0$};
+  \draw[aarr] (a7.north) -- (C0.south);
+\end{tikzpicture}
+
+\vspace{6pt}
+\begin{tikzpicture}[>=Stealth,font=\small,gbox/.style={draw,fill=white,minimum width=0.62cm,minimum height=0.55cm}]
+  \draw (0,0) -- (4.2,0);
+  \node[left] at (0,0) {$\ket\psi$};
+  \node[gbox] (a) at (1,0) {$A$}; \node[gbox] (b) at (2.1,0) {$B$}; \node[gbox] (c) at (3.2,0) {$C$};
+  \node[right] at (4.2,0) {$C\,B\,A\ket\psi$};
+  \draw[->,gray,thick] (0.4,-0.55) -- (3.8,-0.55) node[right,font=\footnotesize] {diagram: read left to right};
+  \node (eq) at (2.1,-1.3) {$U_{\rm circuit}= C\;B\;A$};
+  \draw[->,red!60!black] (a.south) to[out=-90,in=90] ($(eq.north)+(0.62,-0.05)$);
+  \draw[->,red!60!black] (c.south) to[out=-90,in=90] ($(eq.north)+(-0.78,-0.05)$);
+  \node[font=\footnotesize,text=red!60!black,right] at (3.8,-1.3) {matrix product: first gate is rightmost};
+\end{tikzpicture}
+\caption{\textbf{Top:} anatomy of a qutrit circuit diagram. Controls are drawn as dots
+($\SUM$), circled values (fire on one level), or squares (a different gate for each value, Sec.~\ref{sec:two}).
+\textbf{Bottom:} diagram order versus matrix order. A circuit that applies $A$, then $B$, then $C$ is the operator $CBA$.}
+\label{fig:anatomy}
+\end{figure}
+
+\begin{itemize}
+  \item A register of $k$ qutrits lives in $(\mathbb C^3)^{\otimes k}$. Qutrit 0 (top wire) is the
+    \emph{leftmost} Kronecker factor: $U_0$ on wire 0 and $U_1$ on wire 1 is $U_0\otimes U_1$ = \code{np.kron(U0, U1)}.
+  \item In \qnu, \code{Circuit(k).gate(U, [i, j])} puts $U$ on wires $(i,j)$, with the \emph{first}
+    listed wire as the most significant index of $U$. Chained calls are applied in order.
+\end{itemize}
+
+\begin{checkpoint}
+Run this; it prints \code{True False} and \code{True}. If you ever get the order wrong, this is the test that tells you.
+\pyfile{order}
+\end{checkpoint}
+
+% =====================================================================
+\section{One qutrit}
+\label{sec:one}
+
+The basis is $\ket0,\ket1,\ket2$, with $\omega=e^{2\pi i/3}$ and all level arithmetic mod 3.
+Figure~\ref{fig:gallery} is the full single-qutrit toolbox used in this project.
+
+\begin{figure}[h]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}c@{\hspace{0.7cm}}c@{\hspace{0.7cm}}c@{}}
+\vc{\begin{quantikz}[column sep=0.2cm]& \gate{X} &\end{quantikz}} $=$ \vc{\matpic{1/0/1/blue!25,2/1/1/blue!25,0/2/1/blue!25}}
+&
+\vc{\begin{quantikz}[column sep=0.2cm]& \gate{Z} &\end{quantikz}} $=$ \vc{\matpic{0/0/1/orange!20,1/1/\omega/orange!20,2/2/\omega^2/orange!20}}
+&
+\vc{\begin{quantikz}[column sep=0.2cm]& \gate{F} &\end{quantikz}} $=\frac{1}{\sqrt3}$\vc{\matpic{0/0/1/violet!12,0/1/1/violet!12,0/2/1/violet!12,1/0/1/violet!12,1/1/\omega/violet!12,1/2/\omega^2/violet!12,2/0/1/violet!12,2/1/\omega^2/violet!12,2/2/\omega/violet!12}}
+\\[1pt]
+{\footnotesize shift $\ket j\to\ket{j+1}$}\ \ \code{\scriptsize X\_PLUS} &
+{\footnotesize clock $\ket j\to\omega^j\ket j$}\ \ \code{\scriptsize Z\_CLOCK} &
+{\footnotesize Fourier $\omega^{jk}/\sqrt3$}\ \ \code{\scriptsize HADAMARD}
+\\[8pt]
+\vc{\begin{quantikz}[column sep=0.2cm]& \gate{X_{12}} &\end{quantikz}} $=$ \vc{\matpic{0/0/1/blue!25,1/2/1/blue!25,2/1/1/blue!25}}
+&
+\vc{\begin{quantikz}[column sep=0.2cm]& \gate{R^{(12)}} &\end{quantikz}} $=$ \vc{\matpic[0.62]{0/0/1/green!15,1/1/c/green!15,2/2/c/green!15,1/2/-is/green!15,2/1/-is/green!15}}
+&
+\vc{\begin{quantikz}[column sep=0.2cm]& \gate{\Ph} &\end{quantikz}} $=$ \vc{\matpic[0.78]{0/0/e^{ia_0}/orange!20,1/1/e^{ia_1}/orange!20,2/2/e^{ia_2}/orange!20}}
+\\[1pt]
+{\footnotesize swap $\ket1\leftrightarrow\ket2$}\ \ \code{\scriptsize X12} &
+{\footnotesize Givens, $\phi=0$}\ \ \code{\scriptsize givens(1,2,th)} &
+{\footnotesize phase}\ \ \code{\scriptsize phase([a0,a1,a2])}
+\end{tabular}
+\caption{The single-qutrit gate gallery, with the \qnu\ name of each gate. Columns are inputs and rows are outputs (gray indices); blank cells are 0.
+Blue cells are permutations, orange cells are pure phases. In $R^{(12)}(\theta,\phi)$, $c=\cos\frac\theta2$, $s=\sin\frac\theta2$, and
+a nonzero $\phi$ multiplies the upper (lower) off-diagonal entry by $e^{-i\phi}$ ($e^{+i\phi}$), Eq.~\eqref{eq:givens}.}
+\label{fig:gallery}
+\end{figure}
+
+\begin{itemize}
+  \item Pauli relations: $ZX=\omega XZ$, $FXF^\dagger=Z$, $FZF^\dagger=X^\dagger$ (not $X$), and $F^2=X_{12}$.
+  \item The Givens rotation on levels $\{j,k\}$ leaves the third level alone:
+\begin{equation}
+\label{eq:givens}
+R^{(jk)}(\theta,\phi)=\exp\!\Big[-\tfrac{i\theta}{2}\big(e^{-i\phi}\ket j\bra k+e^{i\phi}\ket k\bra j\big)\Big],
+\qquad R^{(jk)}(\theta,\phi)^\dagger=R^{(jk)}(-\theta,\phi).
+\end{equation}
+  \item $\Ph(a_0,a_1,a_2)=\mathrm{diag}(e^{ia_0},e^{ia_1},e^{ia_2})$ is free on hardware: it is applied in software as a shift of later pulse phases~\cite{Liu:2023otw}.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,baseline=(m.base)]
+  \coordinate (m) at (0,0.8);
+  \foreach \l/\y in {0/0,1/0.9,2/1.8}{\draw[very thick] (0,\y) -- (3.2,\y); \node[left] at (0,\y) {$\ket{\l}$};}
+  \draw[<->,thick,green!50!black] (0.5,0.06) -- node[right,font=\footnotesize]{$R^{(01)}$} (0.5,0.84);
+  \draw[<->,thick,blue!70!black] (1.5,0.96) -- node[right,font=\footnotesize]{$R^{(12)}$} (1.5,1.74);
+  \draw[<->,thick,red!70!black,dashed] (2.5,0.06) -- node[pos=0.25,right,font=\footnotesize]{$R^{(02)}$} (2.5,1.74);
+  \node[font=\footnotesize,align=center,text=gray!30!black] at (1.6,-0.6) {transmons: $(01)$, $(12)$ native;\\ $R^{(02)}=X_{01}R^{(12)}X_{01}$};
+\end{tikzpicture}
+\hspace{1.2cm}
+\begin{tikzpicture}[baseline=(q.base)]
+\node (q) {\begin{quantikz}[column sep=0.22cm]
+  \lstick{$\ket\psi$} & \gate{\Ph(a)} & \gate{R^{(12)}_{3}} & \gate{R^{(01)}_{2}} & \gate{R^{(12)}_{1}} & \rstick{$U\ket\psi$}
+\end{quantikz}};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt},thick,gray] ([xshift=1.05cm,yshift=-0.35cm]q.south west) -- ([xshift=-1.25cm,yshift=-0.35cm]q.south east)
+  node[midway,below=5pt,font=\footnotesize,text=black] {$3 + 2 + 2 + 2 = 9 = \dim U(3)$ real parameters};
+\end{tikzpicture}
+\caption{\textbf{Left:} a qutrit has three two-level transitions. \textbf{Right:} any
+$U\in U(3)$ is three Givens rotations and a phase,
+$U=R^{(12)}_1R^{(01)}_2R^{(12)}_3\,\Ph(a)$ (subscripts label different angles; note the reversed order in the diagram).
+The angles come from Givens elimination: each rotation zeroes one entry below the diagonal~\cite{Muthukrishnan:2000eye,Vartiainen:2004ikn,Di:2011cvl}.}
+\label{fig:levels}
+\end{figure}
+
+\begin{checkpoint}
+Gallery identities in \qnu\ conventions. The last line is a classic trap.
+\pyfile{gates}
+\end{checkpoint}
+
+\begin{pitfall}
+A ``$\pi$ pulse'' $R^{(12)}(\pi,0)$ is \emph{not} the level swap $X_{12}$: it carries phases $-i$ on levels 1, 2.
+This matters as soon as the gate is controlled. Use \code{X12} when you mean a permutation.
+\end{pitfall}
+
+% =====================================================================
+\section{Two qutrits}
+\label{sec:two}
+
+\begin{figure}[h]
+\centering
+\begin{tabular}{@{}c@{\hspace{0.9cm}}c@{\hspace{0.9cm}}c@{}}
+\vc{\begin{quantikz}[row sep=0.25cm,column sep=0.25cm]
+  \lstick{$\ket a$} & \ctrl{1} & \rstick{$\ket a$}\\
+  \lstick{$\ket b$} & \targ{}  & \rstick{$\ket{a+b}$}
+\end{quantikz}}
+\quad
+\vc{\begin{tikzpicture}
+\node at (0,0) {\matpic[0.45]{0/0/0/white,0/1/1/blue!20,0/2/2/orange!25,1/0/1/blue!20,1/1/2/orange!25,1/2/0/white,2/0/2/orange!25,2/1/0/white,2/2/1/blue!20}};
+\node[font=\scriptsize] at (0.12,1.0) {$b$};
+\node[font=\scriptsize] at (-1.0,-0.12) {$a$};
+\end{tikzpicture}}
+&
+\vc{\begin{quantikz}[row sep=0.25cm,column sep=0.25cm]
+  \lstick{$\ket{r}$}    & \vctrl{c}{1} & \\
+  \lstick{$\ket{\psi}$} & \gate{U}     &
+\end{quantikz}}
+&
+\vc{\begin{quantikz}[row sep=0.25cm,column sep=0.2cm]
+  & \mctrlu{0}\wire[d][1]{q} & \\
+  & \gate{U_c} &
+\end{quantikz}}
+$=$
+\vc{\begin{quantikz}[row sep=0.25cm,column sep=0.2cm]
+  & \vctrl{0}{1} & \vctrl{1}{1} & \vctrl{2}{1} & \\
+  & \gate{U_0} & \gate{U_1} & \gate{U_2} &
+\end{quantikz}}
+\\[3pt]
+{\footnotesize (a) $\SUM$; table: target output $a+b$} & {\footnotesize (b) value control $C_c(U)$} & {\footnotesize (c) multiplexor $\sum_c\ket c\bra c\otimes U_c$}
+\\[10pt]
+\multicolumn{3}{c}{%
+\vc{\begin{quantikz}[row sep=0.25cm,column sep=0.25cm]
+  & \swap{1} & \\
+  & \targX{} &
+\end{quantikz}}
+$=$
+\vc{\begin{quantikz}[row sep=0.25cm,column sep=0.3cm]
+  & \ctrl{1} & \subt & \ctrl{1} & \gate{X_{12}} & \\
+  & \targ{}  & \ctrl{-1} & \targ{} &  &
+\end{quantikz}}
+\hspace{1.6cm}
+\vc{\begin{quantikz}[row sep=0.25cm,column sep=0.25cm]
+  & \ctrl{1} & \\
+  & \targ{}  &
+\end{quantikz}}
+$=$
+\vc{\begin{quantikz}[row sep=0.25cm,column sep=0.25cm]
+  & & \ctrl{1} & & \\
+  & \gate{F} & \control{} & \gate{F^\dagger} &
+\end{quantikz}}}
+\\[3pt]
+\multicolumn{3}{c}{\footnotesize (d) $\SWAP$ from three $\SUM$-type gates \hspace{2.6cm} (e) $\SUM$ from the native $CZ\ket{a,b}=\omega^{ab}\ket{a,b}$}
+\end{tabular}
+\caption{Two-qutrit gates. In (d), $\ominus$ is $\SUM^\dagger$ (subtract). (e) is the circuit form of
+$\SUM=(\one\otimes F^\dagger)\,CZ\,(\one\otimes F)$; $CZ$ is symmetric, so it is drawn with two dots.}
+\label{fig:two}
+\end{figure}
+
+\begin{itemize}
+  \item $\SUM_{i\to j}\ket a_i\ket b_j=\ket a_i\ket{a+b}_j$, $\SUM^3=\one$, $\SUM^\dagger=\SUM^2$ subtracts~\cite{Gottesman:1998se,Wang:2020ife}.
+    In \qnu: \code{gate(SUM, [i, j])} with control $i$ listed first.
+  \item Value control $C_c(U)=\ket c\bra c\otimes U+(\one-\ket c\bra c)\otimes\one$; multiplexor $\sum_c\ket c\bra c\otimes U_c=C_0(U_0)\,C_1(U_1)\,C_2(U_2)$.\newline
+    In \qnu: \code{controlled(U, controls, control\_values, targets)}.
+  \item Single-qutrit gates plus any entangler (e.g.\ $\SUM$) are universal~\cite{Brylinski:2001zua,Muthukrishnan:2000eye}, as for qubits with CNOT~\cite{Barenco:1995na}.
+    Cost is counted in two-qutrit gates: their errors are several times larger~\cite{Goss:2022bqd,Liu:2023otw}.
+\end{itemize}
+
+\begin{checkpoint}
+$\SUM$ from $CZ$ and Fourier (Fig.~\ref{fig:two}e), and $\SUM^3=\one$. Both lines print \code{True}.
+\pyfile{sum}
+\end{checkpoint}
+
+\begin{pitfall}
+A global phase may be dropped only from a gate that is \emph{never controlled}. Controlled, it becomes a relative phase:
+$C_0(e^{i\alpha}U)=[\Ph(\alpha,0,0)\otimes\one]\,C_0(U)\neq C_0(U)$.
+Conversely, in $C(SDS^\dagger)=S\,C(D)\,S^\dagger$ only the middle factor needs the control.
+\end{pitfall}
+
+% =====================================================================
+\section{Registers: balanced ternary}
+\label{sec:ternary}
+
+A momentum component $z$ is stored in $n$ trits $t_k\in\{-1,0,+1\}$ with $z=\sum_k t_k3^k$, so
+$|z|\le(3^n-1)/2$. Trit $t$ is stored as level $t$ mod 3, least significant trit on the lowest wire index.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  % worked number
+  \node[font=\small] at (1.3,1.05) {$z=7=(+1)\cdot1+(-1)\cdot3+(+1)\cdot9$};
+  \foreach \k/\t/\l/\nl in {0/+1/1/2,1/-1/2/1,2/+1/1/2}{
+    \draw (0.9,-\k*0.62) -- (3.6,-\k*0.62);
+    \node[left,font=\footnotesize] at (0.9,-\k*0.62) {$3^{\k}$: $t_{\k}{=}\t\;\to\;\ket{\l}$};
+    \node[draw,fill=white,minimum width=0.62cm,minimum height=0.45cm,inner sep=1pt,font=\footnotesize] at (2.25,-\k*0.62) {$X_{12}$};
+    \node[right,font=\footnotesize] at (3.6,-\k*0.62) {$\ket{\nl}$};
+  }
+  \draw[decorate,decoration={brace,amplitude=4pt},thick,gray] (4.25,0.15) -- (4.25,-1.39) node[midway,right=5pt,font=\footnotesize,text=black] {$=-7$};
+  \node[font=\footnotesize,gray] at (-0.6,-1.85) {(LSB on top)};
+  % trit <-> level map
+  \begin{scope}[xshift=6.3cm,yshift=0.35cm]
+    \node[font=\footnotesize] at (0.8,0.7) {trit $\to$ level};
+    \foreach \t/\l/\y/\i in {-1/2/0/a,0/0/-0.6/b,+1/1/-1.2/c}{
+      \node[font=\small] (t\i) at (0,\y) {$\t$};
+      \node[font=\small] (l\i) at (1.6,\y) {$\ket{\l}$};
+      \draw[->,gray] (t\i) -- (l\i);}
+    \draw[<->,red!60!black] (2.05,0) to[bend left=45] (2.05,-1.2);
+    \node[font=\scriptsize,text=red!60!black,align=center] at (2.4,-1.75) {$X_{12}$: $t\to-t$};
+  \end{scope}
+  % register layout
+  \begin{scope}[xshift=10.2cm,yshift=0.35cm]
+    \node[font=\footnotesize] at (1.8,0.75) {one neutrino, $n=3$};
+    \foreach \i/\lab/\col in {0/\alpha/orange!25,1/x_0/blue!15,2/x_1/blue!15,3/x_2/blue!15,4/y_0/green!15,5/y_1/green!15,6/y_2/green!15}{
+      \node[draw,fill=\col,minimum width=0.6cm,minimum height=0.55cm,inner sep=0pt,font=\footnotesize] at (\i*0.6,0) {$\lab$};
+      \node[font=\scriptsize,gray] at (\i*0.6,-0.45) {\i};}
+    \draw[decorate,decoration={brace,mirror,amplitude=3pt},gray] (0.35,-0.65) -- (1.75,-0.65) node[midway,below=3pt,font=\footnotesize,text=black] {$z_x$};
+    \draw[decorate,decoration={brace,mirror,amplitude=3pt},gray] (2.05,-0.65) -- (3.45,-0.65) node[midway,below=3pt,font=\footnotesize,text=black] {$z_y$};
+    \node[font=\footnotesize,align=center] at (1.8,-1.65) {gray: qutrit index (wire)};
+  \end{scope}
+\end{tikzpicture}
+\caption{\textbf{Left:} the worked number $z=7$ on $n=3$ trits, stored as levels $(1,2,1)$; one $X_{12}$ per trit negates it.
+\textbf{Middle:} the trit-to-level map; negation is the level swap $1\leftrightarrow2$.
+\textbf{Right:} one-neutrino register layout $[\alpha, z_x\text{ trits}, z_y\text{ trits}]$ (\code{qnu.grid.register\_levels}).}
+\label{fig:ternary}
+\end{figure}
+
+\begin{keyidea}
+Because level $=$ digit mod 3, one-trit arithmetic is ordinary mod-3 arithmetic: adding two trits (ignoring the carry) is
+$\SUM$, and negating a trit is $X_{12}$. Carries between trits are where the real work is (adder cells, Sec.~\ref{sec:next}).
+\end{keyidea}
+
+% =====================================================================
+\section{The recipe: from a target unitary to a circuit}
+\label{sec:recipe}
+
+\begin{figure}[h]
+\centering
+\newcommand{\icon}[1]{\begin{tikzpicture}[x=0.16cm,y=0.16cm]\foreach \r/\c in {#1}{\fill[black!70] (\c,-\r) rectangle ++(1,-1);}\draw[gray!60] (0,0) rectangle (4,-4);\end{tikzpicture}}
+\begin{tikzpicture}[>=Stealth,font=\footnotesize,
+   stp/.style={draw,rounded corners=3pt,fill=gray!8,align=center,minimum height=0.75cm,inner sep=4pt},
+   kind/.style={draw,rounded corners=2pt,fill=white,align=center,text width=3.4cm,inner sep=3pt,minimum height=2.2cm}]
+  \node[stp,text width=12cm] (t) at (0,0) {\textbf{1. Target.} Write the unitary as a matrix on the \emph{smallest} register that holds it (e.g.\ $e^{-i\theta\Pisym}$ is $9\times9$); build it in \code{numpy}.};
+  \node[stp,text width=6.5cm] (s) at (0,-1.25) {\textbf{2. Spot the structure.} Which of the four is it?};
+  \node[kind] (k1) at (-6.0,-3.4) {\icon{0/1,1/3,2/0,3/2}\\[1pt] \textbf{permutation}\\ $X$, $X_{12}$, $\SUM$, controlled shifts\\[1pt] \textit{e.g.\ negation, $\Ucal$, adders}};
+  \node[kind] (k2) at (-2.0,-3.4) {\icon{0/0,1/1,2/2,3/3}\\[1pt] \textbf{diagonal}\\ $\Ph$; $\SUM$-conjugated $\Ph$\\[1pt] \textit{e.g.\ $CZ$, kinetic $e^{-i|\mathbf z|t}$}};
+  \node[kind] (k3) at (2.0,-3.4) {\icon{0/0,0/1,1/0,1/1,2/2,2/3,3/2,3/3}\\[1pt] \textbf{block-diagonal}\\ $C_c(U)$, multiplexors\\[1pt] \textit{e.g.\ $C_0(G)$, $W$}};
+  \node[kind] (k4) at (6.0,-3.4) {\icon{1/1,1/2,2/1,2/2}\\[1pt] \textbf{rank one / $SDS^\dagger$}\\ prepare, control, unprepare\\[1pt] \textit{e.g.\ pair term, Eq.~\eqref{eq:pair}}};
+  \node[stp,text width=12cm] (d) at (0,-5.55) {\textbf{3. Decompose} each piece into one- and two-qutrit gates; count the two-qutrit gates.};
+  \node[stp,text width=12cm,fill=green!8] (v) at (0,-6.65) {\textbf{4. Verify.} \code{np.allclose(circuit\_unitary(c, k), target, atol=1e-12)}, global phase included.};
+  \draw[->] (t) -- (s);
+  \foreach \k in {k1,k2,k3,k4}{\draw[->] (s.south) -- (\k.north); \draw[->] (\k.south) -- (d.north);}
+  \draw[->] (d) -- (v);
+  \draw[->,red!60!black,rounded corners] (v.east) -- (8.6,-6.65) |- (t.east);
+  \node[font=\scriptsize,text=red!60!black,align=center,anchor=north] at (7.45,-6.72) {fails? check order,\\ wire indices, phases};
+\end{tikzpicture}
+\caption{The construction recipe. The icons show the sparsity pattern of each kind of target
+(conjugated-diagonal $SDS^\dagger$ is the pattern of Ref.~\cite{Lamm:2019bik}; multiplexors follow
+Refs.~\cite{Mottonen:2004dis,Shende:2006onn}; reversible arithmetic follows Ref.~\cite{Bocharov:2016wjv}).}
+\label{fig:recipe}
+\end{figure}
+
+\begin{itemize}
+  \item A generic $k$-qutrit unitary costs $\Theta(9^k)$ two-qutrit gates~\cite{Bullock:2004oum}, so generic synthesis is only for blocks of 2--3 qutrits. Always look for structure first.
+  \item The third level can hold temporary information, which makes multi-controlled gates cheaper~\cite{Gokhale:2019ujm}.
+\end{itemize}
+
+% =====================================================================
+\section{Three worked examples}
+\label{sec:examples}
+
+\subsection*{(i) Negation of a trit and of a register}
+Negating $z$ flips the sign of every trit, i.e.\ $\mathfrak U_{-1}=X_{12}^{\otimes n}$: no two-qutrit gates at all (Fig.~\ref{fig:ternary}, left).
+
+\begin{checkpoint}
+Encode $7$, negate, decode. Prints \code{[1, -1, 1] [1, 2, 1]} and \code{[2, 1, 2] -7}.
+\pyfile{ternary}
+\end{checkpoint}
+
+\subsection*{(ii) The relative map $\Ucal\ket x\ket y=\ket{x+y}\ket{x-y}$ and the flavor SWAP}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[baseline=(q.center)]
+\node (q) {\begin{quantikz}[row sep=0.3cm,column sep=0.35cm]
+  \lstick{$\ket x$} & \targ{}   \slice[style=gray]{\ding{172}} & \ctrl{1} \slice[style=gray]{\ding{173}} & \rstick{$\ket{x+y}$}\\
+  \lstick{$\ket y$} & \ctrl{-1} & \targ{}  & \rstick{$\ket{x-y}$}
+\end{quantikz}};
+\node[below=0pt of q,font=\scriptsize,align=center] {$\SUM_{1\to0}$, then $\SUM_{0\to1}$\\ $\Ucal=\SUM_{0\to1}\SUM_{1\to0}$};
+\end{tikzpicture}
+\hspace{0.5cm}
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ccc|ccc@{}}
+\toprule
+$\ket{x,y}$ & \ding{172} $\ket{x{+}y,y}$ & \ding{173} $\ket{x{+}y,x{-}y}$ & $\ket{x,y}$ & \ding{172} & \ding{173}\\
+\midrule
+$\ket{0,0}$ & $\ket{0,0}$ & $\ket{0,0}$ & $\ket{1,2}$ & $\ket{0,2}$ & $\ket{0,2}$\\
+$\ket{0,1}$ & $\ket{1,1}$ & $\ket{1,2}$ & $\ket{2,0}$ & $\ket{2,0}$ & $\ket{2,2}$\\
+$\ket{0,2}$ & $\ket{2,2}$ & $\ket{2,1}$ & $\ket{2,1}$ & $\ket{0,1}$ & $\ket{0,1}$\\
+$\ket{1,0}$ & $\ket{1,0}$ & $\ket{1,1}$ & $\ket{2,2}$ & $\ket{1,2}$ & $\ket{1,0}$\\
+$\ket{1,1}$ & $\ket{2,1}$ & $\ket{2,0}$ & & & \\
+\bottomrule
+\end{tabular}}
+
+\vspace{6pt}
+\vc{\begin{quantikz}[row sep=0.3cm,column sep=0.4cm]
+  & \gate[2]{\Ucal^\dagger} & \swap{1} & \gate[2]{\Ucal} & \\
+  & & \targX{} & &
+\end{quantikz}}
+$=$
+\vc{\begin{quantikz}[row sep=0.3cm,column sep=0.3cm]
+  & & \\
+  & \gate{X_{12}} &
+\end{quantikz}}
+\caption{\textbf{Top:} two $\SUM$s make $\Ucal$; the table tracks every basis state through the slices
+\ding{172} and \ding{173} (at \ding{173}, $x+2y\equiv x-y$ mod 3).
+\textbf{Bottom:} $\Ucal\,\SWAP\,\Ucal^\dagger=\one\otimes X_{12}$. In the $\ket{s,d}=\ket{x+y,x-y}$ basis, exchange is just $d\to-d$.}
+\label{fig:V}
+\end{figure}
+
+\begin{checkpoint}
+Track $\ket{2,1}$ (expect $\ket{0,1}$), then check the $\SWAP$ identity of Fig.~\ref{fig:V}.
+\pyfile{relmap}
+\end{checkpoint}
+
+\begin{pitfall}
+$x+2y\equiv x-y$ holds mod 3 only. On $n\ge2$-trit registers the same circuit computes $x+2y\neq x-y$ (mod $3^n$),
+so $\Ucal$ is a \emph{flavor-only} trick; momentum arithmetic needs a real adder.
+\end{pitfall}
+
+\subsection*{(iii) The flavor pair gate $e^{-i\theta\Pisym}$}
+
+Since $\Ucal\,\Pisym\,\Ucal^\dagger=\one\otimes\tfrac12(\one+X_{12})$, the $9\times9$ gate reduces to one single-qutrit gate between $\Ucal$ and $\Ucal^\dagger$:
+\begin{equation}
+\label{eq:UF}
+e^{-i\theta\Pisym}=\Ucal^\dagger\,[\one\otimes G(\theta)]\,\Ucal,
+\qquad
+G(\theta)=e^{-i\theta(\one+X_{12})/2}=\Ph(-\theta,-\tfrac\theta2,-\tfrac\theta2)\,R^{(12)}(\theta,0).
+\end{equation}
+
+\begin{figure}[h]
+\centering
+\begin{quantikz}[row sep=0.3cm,column sep=0.3cm,baseline=(current bounding box.center)]
+  \lstick{$\ket{\alpha_1}$} & \gate[2]{\Ucal} & & & \gate[2]{\Ucal^\dagger} & \\
+  \lstick{$\ket{\alpha_2}$} & & \gate{R^{(12)}(\theta,0)}\gategroup[1,steps=2,style={dashed,rounded corners,inner sep=2pt,gray},label style={label position=below,anchor=north,yshift=-0.1cm}]{$G(\theta)$} & \gate{\Ph(-\theta,-\theta/2,-\theta/2)} & &
+\end{quantikz}
+
+\vspace{4pt}
+\begin{tikzpicture}[>=Stealth,font=\footnotesize,baseline=(o.base)]
+  \coordinate (o) at (0,0);
+  \draw[gray!60] (0,0) circle (0.9);
+  \draw[gray!60,->] (-1.1,0) -- (1.2,0);
+  \draw[gray!60,->] (0,-1.1) -- (0,1.1);
+  \fill[blue!70!black] (0.9,0) circle (2.2pt) node[above right=-1pt,align=left] {$1$: 3 antisym.};
+  \fill[red!70!black] ({0.9*cos(-50)},{0.9*sin(-50)}) circle (2.2pt) node[below right=-1pt,align=left] {$e^{-i\theta}$: 6 sym.};
+  \draw[->,red!70!black] (0.45,0) arc (0:-50:0.45) node[midway,right=-1pt,font=\scriptsize] {$\theta$};
+\end{tikzpicture}
+\hspace{1.2cm}
+{\footnotesize
+\begin{tabular}{@{}l@{}}
+after $\Ucal$, on the $d=x-y$ qutrit:\\[2pt]
+$\ket0,\ \tfrac{1}{\sqrt2}(\ket1+\ket2)\ \to\ e^{-i\theta}$\\
+$\tfrac{1}{\sqrt2}(\ket1-\ket2)\ \to\ 1$\\[2pt]
+$\times\,3$ values of $s$: $6$ and $3$ states
+\end{tabular}}
+\caption{\textbf{Left:} $\mathfrak U_F(\theta)=e^{-i\theta\Pisym}$ with four $\SUM$-type gates (inside $\Ucal$, $\Ucal^\dagger$) and one
+single-qutrit gate $G$. \textbf{Right:} the eigenvalue picture. $\Pisym$ has eigenvalue 1 on the 6 symmetric states and 0 on
+the 3 antisymmetric ones, so the gate is the phase $e^{-i\theta}$ on the symmetric subspace; $\Ucal$ maps it to $\one\otimes G$.}
+\label{fig:UF}
+\end{figure}
+
+\begin{checkpoint}
+Continue the previous listing (it reuses \code{V}). Prints \code{True}.
+\pyfile{flavorgate}
+\end{checkpoint}
+
+\begin{pitfall}
+$\Ph(-\theta,-\frac\theta2,-\frac\theta2)=e^{-i\theta/2}\Ph(-\frac\theta2,0,0)$. The factor $e^{-i\theta/2}$ looks like a harmless global phase,
+but in the pair circuit $G$ is controlled, so it must be kept. Always compare with \code{exp\_pi\_sym} \emph{including} the phase.
+\end{pitfall}
+
+% =====================================================================
+\section{The map: what there is to build}
+\label{sec:map}
+
+Figure~\ref{fig:tree} breaks one Trotter step into pieces small enough to build and test on their own.
+\begin{itemize}
+  \item Read it left to right: each box is a circuit built from the boxes to its right.
+  \item Start with the green leaves; the black tags mark the exercises of Sec.~\ref{sec:exercises}.
+  \item Every leaf has a matrix target in \qnu, so each can be checked with the recipe of Fig.~\ref{fig:recipe}.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\begin{forest}
+  for tree={grow'=east,draw,rounded corners=2pt,font=\scriptsize,align=left,anchor=west,
+    child anchor=west,parent anchor=east,l sep=5mm,s sep=0.5mm,inner sep=1.6pt,fill=gray!10,
+    edge={gray!70!black},forked edge,fork sep=2.5mm},
+  easy/.style={fill=green!18},mid/.style={fill=yellow!35},hard/.style={fill=red!15},
+  [{one Trotter step\\ $e^{-iH\delta t}$, $H=H_{\rm kin}+\sum H_{\nu\nu}^{\rm pair}$},fill=gray!25
+    [{$\mathfrak U_{\rm kin}$: kinetic step\\ (each neutrino)}
+      [{PMNS mixing from three Givens rotations (C2.0)},easy]
+      [{vacuum step $U\,\mathrm{diag}(e^{-itm_i^2/2|p|})\,U^\dagger$ (C2.1)},easy]
+      [{$|\mathbf z|$ phase, 1 trit/component: controlled phases (C2a.1)},mid]
+      [{$|\mathbf z|$ lookup / diagonal on $2n$ trits (C2a.2)},hard]]
+    [{pair term $e^{-iH^{\rm pair}t}$,\\ Eq.~\eqref{eq:pair}}
+      [{$\mathfrak U_{\rm arith}$, $\mathfrak U_{-1}$:\\ arithmetic (C1)}
+        [{negation $X_{12}^{\otimes n}$ (C1b) \etag{E1}},easy]
+        [{one-trit add $=\SUM$ (C1a.0)},easy]
+        [{2-trit adder, no ancilla (C1a.2)},mid]
+        [{full-adder cells, ripple adder (C1a.3--4)},hard]]
+      [{$W$: state\\ preparation (C5)}
+        [{one-qutrit prep $\ket0\to\ket{\fhat}$ (C5.0) \etag{E3}},easy]
+        [{multiplexed rotations $\sum_c\ket c\bra c\otimes R(\theta_c)$ (C5.2--3)},mid]
+        [{$\mathbf Z$-multiplexed $W$ on $2n$ trits (C5.4--C5a)},hard]]
+      [{$\mathfrak U_F$: flavor\\ gate (C3)}
+        [{relative map $\Ucal$ and $\SWAP$ (C3.0) \etag{E1}},easy]
+        [{$e^{-i\theta\Pisym}$ (C3a) \etag{E2}},easy]
+        [{controlled $\mathfrak U_F$, one control (C3b.1) \etag{E3}},mid]
+        [{rates $\lambda_{\mathbf Z}$ multiplexed on $\mathbf Z$ (C3b.2)},hard]]]
+    [{shared blocks (C0)}
+      [{$U$ with 2+ value controls (C0a)},mid]
+      [{diagonal phases on $k$ qutrits (C0b)},mid]]
+  ]
+\end{forest}
+
+\vspace{2pt}
+{\footnotesize
+\tikz\node[fill=green!18,draw,rounded corners=1pt,inner sep=2pt]{starter};\;
+\tikz\node[fill=yellow!35,draw,rounded corners=1pt,inner sep=2pt]{intermediate};\;
+\tikz\node[fill=red!15,draw,rounded corners=1pt,inner sep=2pt]{open / hard};\;
+\etag{E1} = exercise in Sec.~\ref{sec:exercises}; (C\ldots) = project task label.}
+\caption{Decomposition tree of one Trotter step down to buildable leaves. Leaves are color-coded by difficulty;
+exercises E1--E3 cover the starter leaves of the pair term.}
+\label{fig:tree}
+\end{figure}
+
+% =====================================================================
+\section{Your first circuits}
+\label{sec:exercises}
+
+\textbf{Rules for all three.} A piece is done when it is a \code{Circuit} built only from single-qutrit gates,
+$\SUM$, $\SUM^\dagger$ (and, in E3, one value-controlled single-qutrit gate via \code{Circuit.controlled}),
+with a test in \code{tests/} that compares \code{circuit\_unitary} with the target to $10^{-12}$.
+Report the two-qutrit gate count and a diagram. Hints only; sketches are in App.~\ref{app:sol}, runnable spoilers in \code{checks/solutions/}.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[baseline=(c.base)]
+\coordinate (c) at (0,-1.0);
+\begin{scope}[x=0.22cm,y=0.22cm]
+  \foreach \i in {0,...,9}{\draw[gray!35] (\i,0) -- (\i,-9) (0,-\i) -- (9,-\i);}
+  \draw[gray!80] (0,0) rectangle (9,-9) (3,0) -- (3,-9) (6,0) -- (6,-9) (0,-3) -- (9,-3) (0,-6) -- (9,-6);
+  \foreach \x in {0,1,2}{\foreach \y in {0,1,2}{
+    \pgfmathtruncatemacro{\col}{3*\x+\y}
+    \pgfmathtruncatemacro{\row}{3*mod(\x+\y,3)+mod(\x-\y+3,3)}
+    \fill[blue!60] (\col,-\row) rectangle ++(1,-1);}}
+  \node[font=\tiny,gray,above] at (4.5,0) {input $\ket{x,y}$, index $3x+y$};
+  \node[font=\tiny,gray,rotate=90,above] at (0,-4.5) {output};
+\end{scope}
+\node[font=\footnotesize] at (1.0,-2.45) {(E1) $\Ucal$, $9\times9$ permutation};
+\end{tikzpicture}
+\hspace{0.15cm}
+\begin{tikzpicture}[baseline=(q.base)]
+\node (q) at (0,0) {\vc{\begin{quantikz}[row sep=0.25cm,column sep=0.2cm]
+  & \gate[2]{e^{-i\theta\Pisym}} & \\
+  & & 
+\end{quantikz}}
+$=$
+\vc{\begin{quantikz}[row sep=0.25cm,column sep=0.2cm]
+  & \gate[2]{\Ucal} & & \gate[2]{\Ucal^\dagger} & \\
+  & & \gate[style={fill=yellow!30}]{\,?\,} & &
+\end{quantikz}}};
+\node[font=\footnotesize] at (0,-1.25) {(E2) one unknown single-qutrit gate};
+\end{tikzpicture}
+\hspace{0.2cm}
+\begin{tikzpicture}[baseline=(q.base)]
+\node (q) at (0,0) {\begin{quantikz}[row sep=0.12cm,column sep=0.16cm]
+  \lstick{$r$} & \gate[style={fill=yellow!30}]{W^\dagger} & & \vctrl{0}{1} & & \gate[style={fill=yellow!30}]{W} & \\
+  \lstick{$\alpha_1$} & & \gate[2]{\Ucal} & & \gate[2]{\Ucal^\dagger} & & \\
+  \lstick{$\alpha_2$} & & & \gate{G} & & &
+\end{quantikz}};
+\node[font=\footnotesize] at (0,-1.45) {(E3) $W\ket0=\ket{\fhat}$; only $G$ controlled};
+\end{tikzpicture}
+\caption{Targets of the three exercises. Yellow boxes are what you have to find.}
+\label{fig:targets}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\exhead{E1 \; Relative map, SWAP, and register negation}{tasks C3.0, C1b; no angles}
+
+\textbf{Goal:} build $\Ucal$, $\SWAP$ from three $\SUM$-type gates, and $\mathfrak U_{-1}$ on a one-neutrino register.
+\begin{enumerate}[leftmargin=1.4em]
+  \item Build \code{V} as a \code{Circuit(2)} (Fig.~\ref{fig:V}) and compare it with the permutation of Fig.~\ref{fig:targets}.
+\begin{checkpoint}
+\pyfile{e1_relmap}
+\end{checkpoint}
+  \item Build \code{S} $=\SWAP$ with three $\SUM$-type gates plus single-qutrit gates. \emph{Hint:} the qubit SWAP is three CNOTs
+    with alternating direction; here the middle one must \emph{subtract}, and a final single-qutrit gate fixes a sign.
+\begin{checkpoint}
+Prints \code{True 3} (the second number counts two-qutrit gates).
+\pyfile{e1_swap}
+\end{checkpoint}
+  \item Build \code{neg} $=\mathfrak U_{-1}$ for one neutrino with $n=1$: wires $[\alpha, z_x, z_y]$, flavor untouched (Fig.~\ref{fig:ternary}).
+\begin{checkpoint}
+\pyfile{e1_neg}
+\end{checkpoint}
+\end{enumerate}
+
+\begin{donewhen}
+A test like the one below passes for each piece. Optional: add $CZ$ to \code{qnu.qutrit\_sim} with its own test.
+\pyfile{test_template}
+\end{donewhen}
+
+\begin{pitfall}
+\code{gate(SUM, [1, 0])} is $\SUM_{1\to0}$: the \emph{first} listed wire is the control. Swapping the list silently gives a different permutation.
+\end{pitfall}
+\textbf{Unlocks:} the $\Ucal$ basis used by E2 and the negation leaf of the arithmetic branch (Fig.~\ref{fig:tree}).
+
+% ---------------------------------------------------------------------
+\exhead{E2 \; The flavor pair gate}{task C3a}
+
+\textbf{Goal:} a function \code{build\_UF(th)} returning a \code{Circuit(2)} equal to \code{exp\_pi\_sym(th)}, global phase included.
+\begin{enumerate}[leftmargin=1.4em]
+  \item Compute $\Ucal\,\Pisym\,\Ucal^\dagger$ numerically and convince yourself it is $\one\otimes\frac12(\one+X_{12})$.
+  \item Find $G(\theta)$: it must put $e^{-i\theta}$ on $\ket0$ and on $(\ket1+\ket2)/\sqrt2$, and $1$ on $(\ket1-\ket2)/\sqrt2$ (Fig.~\ref{fig:UF}).
+    \emph{Hint:} $R^{(12)}(\theta,0)$ has eigenvectors $(\ket1\pm\ket2)/\sqrt2$; fix the rest with $\Ph$.
+\begin{checkpoint}
+Prints \code{True} for five angles including $0$ and $\pi$.
+\pyfile{e2_check}
+\end{checkpoint}
+  \item Compare with Fig.~2 of Ref.~\cite{Turro:2024shh}: their gate $e^{-iJt\,\lambda\cdot\lambda}$, with $\lambda\cdot\lambda=2\,\SWAP-\tfrac23$,
+    is $e^{-i\theta\Pisym}$ up to a global phase at $\theta=4Jt$. Conventions differ; in earlier work agreement needed their figure read as an operator
+    product (rightmost gate first) and $X^{12}_{-2tJ}$ with entries $\cos(2Jt)$, $-i\sin(2Jt)$. State both in your test.
+\end{enumerate}
+\begin{pitfall}
+Comparing ``up to a global phase'' makes a wrong $G$ (missing $e^{-i\theta/2}$) pass. Use \code{np.allclose} on the matrices directly.
+\end{pitfall}
+\textbf{Unlocks:} the controlled version (E3) and, later, multiplexing the rate $\lambda_{\mathbf Z}$ (C3b.2).
+
+% ---------------------------------------------------------------------
+\exhead{E3 \; A toy pair step: state prep + controlled flavor gate}{tasks C5.0, C5.1, C3b.1}
+
+\textbf{Goal:} on wires $[r,\alpha_1,\alpha_2]$, build \code{c} with $\code{c}=W\,C_0(\mathfrak U_F(\lambda t))\,W^\dagger=e^{-i\lambda t\,\ket{\fhat}\bra{\fhat}\otimes\Pisym}$ ($27\times27$).
+This is Eq.~\eqref{eq:pair} with a one-qutrit relative register $r$.
+\begin{enumerate}[leftmargin=1.4em]
+  \item Build a one-qutrit \code{W} with $W\ket0\propto\ket{\fhat}$ from $R^{(01)}$, $R^{(12)}$, and $\Ph$.
+    \emph{Hint:} $R^{(01)}$ fixes $|\fhat_0|$, $R^{(12)}$ splits the rest between levels 1 and 2, $\Ph$ fixes the three phases.
+\begin{checkpoint}
+\pyfile{e3_prep}
+\end{checkpoint}
+  \item Assemble Fig.~\ref{fig:targets} (E3) with \code{c.controlled(G, [0], [0], [2])}; $\Ucal$ and $\Ucal^\dagger$ stay uncontrolled
+    because they cancel when the control is off.
+\begin{checkpoint}
+Continues the previous listing (uses \code{lam}, \code{fh}). Prints \code{True}.
+\pyfile{e3_check}
+\end{checkpoint}
+\end{enumerate}
+\begin{pitfall}
+Diagram order: the target $W\,C_0\,W^\dagger$ means $W^\dagger$ is the \emph{first} gate on the wire. And here the $e^{-i\theta/2}$ inside $G$ really is a relative phase.
+\end{pitfall}
+\textbf{Unlocks:} the real control $\mathbf z_1=0$ on $2n$ trits (C0a) and the multiplexed $W$ (C5.2 onward).
+
+% =====================================================================
+\section{Where to go next}
+\label{sec:next}
+
+\begin{figure}[h]
+\centering
+\begin{tabular}{@{}c@{\hspace{0.6cm}}c@{\hspace{0.6cm}}c@{\hspace{0.6cm}}c@{}}
+\begin{quantikz}[row sep=0.2cm,column sep=0.25cm]
+  & \vctrl{c_1}{1} & \\
+  & \vctrl{c_2}{1} & \\
+  & \gate{U} &
+\end{quantikz}
+&
+\begin{quantikz}[row sep=0.25cm,column sep=0.25cm]
+  \lstick{$a$} & \ctrl{1} & & \ctrl{1} & \\
+  \lstick{$b$} & \targ{} & \gate{\Ph(\beta)} & \subt &
+\end{quantikz}
+&
+\begin{quantikz}[row sep=0.15cm,column sep=0.25cm]
+  \lstick{$a$} & \gate[3]{\text{adder}\atop\text{cell}} & \rstick{$a$}\\
+  \lstick{$b$} & & \rstick{$s$}\\
+  \lstick{$c_{\rm in}$} & & \rstick{$c_{\rm out}$}
+\end{quantikz}
+&
+\begin{quantikz}[row sep=0.25cm,column sep=0.25cm]
+  \lstick{$c$} & \mctrlu{0}\wire[d][1]{q} & \\
+  & \gate{R^{(jk)}(\theta_c)} &
+\end{quantikz}
+\\
+{\footnotesize (a) C0a} & {\footnotesize (b) C0b} & {\footnotesize (c) C1a} & {\footnotesize (d) C5.2}
+\end{tabular}
+\caption{The next leaves. (b) $\SUM_{a\to b}$, then $\Ph(\beta)$ on $b$, then $\SUM^\dagger_{a\to b}$ ($\ominus$) is $\mathrm{diag}(e^{i\beta_{a+b}})$ on two qutrits.}
+\label{fig:next}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{C0a, value controls} (Fig.~\ref{fig:next}a): a single-qutrit $U$ controlled on two values $(c_1,c_2)$ from $\SUM$-type gates; then 3--4 controls, using the third level as scratch~\cite{Gokhale:2019ujm}.
+  \item \textbf{C0b, diagonal phases} (Fig.~\ref{fig:next}b): single-qutrit phases of $a$, $b$, $a+b$, and $b-a$ (by conjugating $\Ph$ with $\SUM$ or $\SUM^\dagger$) span all nine $\phi_{ab}$. Then $k=3$.
+  \item \textbf{C1, adder cells} (Fig.~\ref{fig:next}c): the balanced-ternary full adder $(a,b,c_{\rm in})\to(a,s,c_{\rm out})$, then the ripple adder for $\mathfrak U_{\rm arith}$~\cite{Bocharov:2016wjv}.
+  \item \textbf{C5, state preparation $W$} (Fig.~\ref{fig:next}d): uniformly controlled rotations, then a two-qutrit state-prep tree, then multiplexing on $\mathbf Z$~\cite{Mottonen:2004dis,Ciavarella:2021nmj}.
+\end{itemize}
+On error-corrected hardware only a finite gate set (Cliffords plus the qutrit $T$ gate) exists; permutations are exact there,
+while angles such as $\lambda_{\mathbf Z}t$ must be approximated~\cite{Howard:2012wif,Bocharov:2016wjv,Glaudell:2019wyv}.
+For background, see Refs.~\cite{Nielsen:2012yss} (qubits) and~\cite{Gottesman:1998se,Wang:2020ife} (qudits).
+
+% =====================================================================
+\appendix
+\section{Solution sketches}
+\label{app:sol}
+{\small
+\begin{itemize}
+  \item \textbf{E1.} $\SWAP=(X_{12}\otimes\one)\,\SUM_{0\to1}\,\SUM^\dagger_{1\to0}\,\SUM_{0\to1}$ (matrix order), i.e.\ in circuit order
+    $\SUM_{0\to1}$, $\SUM^\dagger_{1\to0}$, $\SUM_{0\to1}$, then $X_{12}$ on wire 0 (Fig.~\ref{fig:two}d). Negation: $X_{12}$ on wires 1 and 2 only.
+  \item \textbf{E2.} Eq.~\eqref{eq:UF}: \code{V}; then on wire 1 the gate \code{phase([-th,-th/2,-th/2]) @ givens(1,2,th)}; then \code{V.inverse()}.
+  \item \textbf{E3.} For $\fhat=(a,b,c)$ take $\theta_1=2\arccos|a|$ and $\theta_2=2\arctan(|c|/|b|)$.\newline Circuit order:
+    $R^{(01)}(\theta_1,0)$, $R^{(12)}(\theta_2,0)$, $\Ph(\arg a,\ \arg b+\frac\pi2,\ \arg c+\pi)$.
+    Then $W^\dagger$ on $r$; $\Ucal$ on wires $(1,2)$; $C_0(G(\lambda t))$ from $r$ onto wire 2; $\Ucal^\dagger$; $W$.
+\end{itemize}}
+
+\bibliographystyle{unsrt}
+{\footnotesize\setlength{\itemsep}{0pt}
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}}
+\bibliography{primer}}
+
+\end{document}

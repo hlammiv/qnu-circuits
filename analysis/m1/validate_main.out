@@ -1,0 +1,31 @@
+[main] NT SUM per step: collective {1: 15075, 2: 29592}, pairwise {1: 2799, 2: 4639}, ratio {1: 5.385852090032154, 2: 6.378960982970468}
+[main] circuit order 1 dt 0.2 (30 steps): err_A(T) [0.580616 0.484297 0.591284], F(T) [0.848979 0.831    0.842768], max leak_A 7.5e-15, max register leak 0.0e+00, pruned 1.5e-27, |circuit - classical collective| 1.7e-12, 68 s
+[main] pairwise equal dt order 1 dt 0.2 (30 steps): err(T) [0.117125 0.11602  0.111904], err_A(T) [0.068933 0.079219 0.067639], leak_A(T) [0.094692 0.084764 0.089149], 2 s
+[main] pairwise equal cost order 1 dt 0.03704 (162 steps): err(T) [0.017632 0.018667 0.016423], err_A(T) [0.004149 0.009906 0.00319 ], leak_A(T) [0.017137 0.015822 0.01611 ], 4 s
+[main] circuit order 1 dt 0.1 (60 steps): err_A(T) [0.316159 0.259302 0.319196], F(T) [0.959087 0.952789 0.958199], max leak_A 1.9e-14, max register leak 0.0e+00, pruned 3.0e-27, |circuit - classical collective| 3.7e-12, 136 s
+[main] pairwise equal dt order 1 dt 0.1 (60 steps): err(T) [0.050212 0.052601 0.047164], err_A(T) [0.018828 0.030784 0.017535], leak_A(T) [0.046548 0.042651 0.043783], 3 s
+[main] pairwise equal cost order 1 dt 0.01858 (323 steps): err(T) [0.008788 0.00928  0.008174], err_A(T) [0.00186  0.004809 0.001276], leak_A(T) [0.008588 0.007937 0.008073], 7 s
+[main] circuit order 1 dt 0.05 (120 steps): err_A(T) [0.162718 0.132417 0.163564], F(T) [0.989621 0.987827 0.989494], max leak_A 1.3e-14, max register leak 0.0e+00, pruned 6.0e-27, |circuit - classical collective| 8.0e-12, 274 s
+[main] pairwise equal dt order 1 dt 0.05 (120 steps): err(T) [0.023973 0.025384 0.022359], err_A(T) [0.006214 0.013723 0.005107], leak_A(T) [0.023154 0.021356 0.021768], 5 s
+[main] pairwise equal cost order 1 dt 0.009288 (646 steps): err(T) [0.004388 0.004623 0.004079], err_A(T) [0.000904 0.00237  0.000592], leak_A(T) [0.004293 0.003969 0.004036], 14 s
+[main] circuit order 1 dt 0.025 (240 steps): err_A(T) [0.082261 0.066683 0.082512], F(T) [0.997403 0.996929 0.997383], max leak_A 5.0e-14, max register leak 0.0e+00, pruned 1.2e-26, |circuit - classical collective| 1.5e-11, 524 s
+[main] pairwise equal dt order 1 dt 0.025 (240 steps): err(T) [0.011846 0.012525 0.011023], err_A(T) [0.002585 0.006542 0.001845], leak_A(T) [0.011561 0.010681 0.010868], 9 s
+[main] pairwise equal cost order 1 dt 0.00464 (1293 steps): err(T) [0.002192 0.002306 0.002037], err_A(T) [0.00045  0.001177 0.00029 ], leak_A(T) [0.002145 0.001983 0.002016], 23 s
+[main] circuit order 2 dt 0.4 (15 steps): err_A(T) [0.168718 0.122706 0.160117], F(T) [0.984879 0.98808  0.984994], max leak_A 9.4e-15, max register leak 0.0e+00, pruned 2.2e-27, |circuit - classical collective| 1.8e-12, 65 s
+[main] pairwise equal dt order 2 dt 0.4 (15 steps): err(T) [0.200929 0.149328 0.196178], err_A(T) [0.19907  0.147983 0.194302], leak_A(T) [0.027268 0.019998 0.027069], 1 s
+[main] pairwise equal cost order 2 dt 0.0625 (96 steps): err(T) [0.004701 0.003501 0.004597], err_A(T) [0.004663 0.003472 0.004557], leak_A(T) [0.000602 0.000455 0.000603], 4 s
+[main] circuit order 2 dt 0.2 (30 steps): err_A(T) [0.040882 0.029656 0.038822], F(T) [0.999168 0.999318 0.999165], max leak_A 1.6e-14, max register leak 0.0e+00, pruned 4.5e-27, |circuit - classical collective| 3.6e-12, 139 s
+[main] pairwise equal dt order 2 dt 0.2 (30 steps): err(T) [0.048628 0.036199 0.04753 ], err_A(T) [0.048218 0.035888 0.04711 ], leak_A(T) [0.006301 0.004732 0.0063  ], 2 s
+[main] pairwise equal cost order 2 dt 0.03141 (191 steps): err(T) [0.001187 0.000884 0.00116 ], err_A(T) [0.001177 0.000876 0.00115 ], leak_A(T) [0.000152 0.000115 0.000152], 6 s
+[main] circuit order 2 dt 0.1 (60 steps): err_A(T) [0.010141 0.007351 0.009631], F(T) [0.99995  0.999958 0.999949], max leak_A 1.9e-14, max register leak 0.0e+00, pruned 9.1e-27, |circuit - classical collective| 7.5e-12, 300 s
+[main] pairwise equal dt order 2 dt 0.1 (60 steps): err(T) [0.012056 0.008978 0.011787], err_A(T) [0.011957 0.008902 0.011685], leak_A(T) [0.001546 0.001168 0.001548], 3 s
+[main] pairwise equal cost order 2 dt 0.01567 (383 steps): err(T) [0.000295 0.00022  0.000289], err_A(T) [0.000293 0.000218 0.000286], leak_A(T) [3.8e-05 2.9e-05 3.8e-05], 14 s
+[main] circuit order 2 dt 0.05 (120 steps): err_A(T) [0.00253  0.001834 0.002403], F(T) [0.999997 0.999997 0.999997], max leak_A 3.3e-14, max register leak 0.0e+00, pruned 1.8e-26, |circuit - classical collective| 1.5e-11, 494 s
+[main] pairwise equal dt order 2 dt 0.05 (120 steps): err(T) [0.003008 0.00224  0.002941], err_A(T) [0.002983 0.002221 0.002915], leak_A(T) [0.000385 0.000291 0.000385], 7 s
+[main] pairwise equal cost order 2 dt 0.007843 (765 steps): err(T) [7.4e-05 5.5e-05 7.2e-05], err_A(T) [7.3e-05 5.5e-05 7.2e-05], leak_A(T) [9.e-06 7.e-06 9.e-06], 22 s
+[main] slope order 1 eee: fit 0.942, local [0.877 0.958 0.984]
+[main] slope order 1 eemu: fit 0.955, local [0.901 0.97  0.99 ]
+[main] slope order 1 coh: fit 0.949, local [0.889 0.965 0.987]
+[main] slope order 2 eee: fit 2.019, local [2.045 2.011 2.003]
+[main] slope order 2 eemu: fit 2.020, local [2.049 2.012 2.003]
+[main] slope order 2 coh: fit 2.019, local [2.044 2.011 2.003]

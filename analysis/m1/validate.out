@@ -1,0 +1,15 @@
+[map] 4-mode grid N=3: 16 sectors, 220 states, max |Q U_S - U_fq Q| and |Q^dag Q - 1| = 4.59e-15
+[map] 11 modes N=3 sector Z=(3, 0) dim 73: initial-state norms in sector [1. 1. 1.], max |mapped sector evolution - product-space expm_multiply| (t=0.7, 3) = 2.73e-15
+[plain] order 1: 40523 ops, plain sparse vs fast simulator max diff 4.49e-13, plain leak 0.0e+00, 899 s
+[plain] order 2: 78302 ops, plain sparse vs fast simulator max diff 1.48e-13, plain leak 0.0e+00, 621 s
+[ft] order 1: FT vs NT circuit (2 steps, dt 0.2, 3 states) max diff 2.22e-12, FT register leak 0.0e+00, 4 s
+[ft] order 2: FT vs NT circuit (2 steps, dt 0.2, 3 states) max diff 4.24e-12, FT register leak 0.0e+00, 7 s
+[main] NT SUM per step: collective {1: 15075, 2: 29592}, pairwise {1: 2799, 2: 4639}, ratio {1: 5.385852090032154, 2: 6.378960982970468}
+[main] circuit order 1 dt 0.2 (30 steps): err_A(T) [0.580616 0.484297 0.591284], F(T) [0.848979 0.831    0.842768], max leak_A 7.5e-15, max register leak 0.0e+00, pruned 1.5e-27, |circuit - classical collective| 1.7e-12, 25 s
+[main] pairwise equal dt order 1 dt 0.2 (30 steps): err(T) [0.117125 0.11602  0.111904], err_A(T) [0.068933 0.079219 0.067639], leak_A(T) [0.094692 0.084764 0.089149], 1 s
+[main] pairwise equal cost order 1 dt 0.03704 (162 steps): err(T) [0.017632 0.018667 0.016423], err_A(T) [0.004149 0.009906 0.00319 ], leak_A(T) [0.017137 0.015822 0.01611 ], 1 s
+[main] circuit order 1 dt 0.1 (60 steps): err_A(T) [0.316159 0.259302 0.319196], F(T) [0.959087 0.952789 0.958199], max leak_A 1.9e-14, max register leak 0.0e+00, pruned 3.0e-27, |circuit - classical collective| 3.7e-12, 49 s
+[main] pairwise equal dt order 1 dt 0.1 (60 steps): err(T) [0.050212 0.052601 0.047164], err_A(T) [0.018828 0.030784 0.017535], leak_A(T) [0.046548 0.042651 0.043783], 1 s
+[main] pairwise equal cost order 1 dt 0.01858 (323 steps): err(T) [0.008788 0.00928  0.008174], err_A(T) [0.00186  0.004809 0.001276], leak_A(T) [0.008588 0.007937 0.008073], 3 s
+[main] circuit order 1 dt 0.05 (120 steps): err_A(T) [0.162718 0.132417 0.163564], F(T) [0.989621 0.987827 0.989494], max leak_A 1.3e-14, max register leak 0.0e+00, pruned 6.0e-27, |circuit - classical collective| 8.0e-12, 258 s
+[main] pairwise equal dt order 1 dt 0.05 (120 steps): err(T) [0.023973 0.025384 0.022359], err_A(T) [0.006214 0.013723 0.005107], leak_A(T) [0.023154 0.021356 0.021768], 8 s

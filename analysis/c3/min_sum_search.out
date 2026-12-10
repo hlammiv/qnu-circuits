@@ -1,0 +1,6 @@
+theta=0.83 nSUM=2: best infidelity 0.0566
+theta=0.83 nSUM=3: best infidelity 0.0377
+theta=0.83 nSUM=4: best infidelity 7.11e-15
+theta=2.1 nSUM=2: best infidelity 0.299
+theta=2.1 nSUM=3: best infidelity 0.0585
+theta=2.1 nSUM=4: best infidelity 6.54e-12

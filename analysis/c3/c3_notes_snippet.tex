@@ -1,0 +1,81 @@
+% ---------------------------------------------------------------------------
+% C3 snippet for Q_Nu_simulations/main.tex.
+% (1) Put the figure + table just BEFORE the \ttodo{C3: flavor pair gate} box
+%     (floats cannot go inside a todonotes box).
+% (2) Replace the whole C3 box by the box below.
+% (3) Replace the plan item "\item[\textbf{C3}] Flavor pair gate ..." by the line
+%     at the end of this file.
+% New bib entries (INSPIRE) at the end; Turro:2024shh, Gokhale:2019ujm,
+% Yeh:2022eow, Bocharov:2017lmy are already in wise.bib.
+% Code: qnu/flavor.py, tests/test_flavor.py; numbers: analysis/c3/RESULTS.md.
+% ---------------------------------------------------------------------------
+
+\begin{figure}[t]
+\centering
+\begin{quantikz}[row sep=0.25cm,column sep=0.3cm]
+  \lstick{$\ket{\alpha_1}$} & \targ{}   & \ctrl{1} &                                   & \ctrl{1}            & \gate{-}   & \rstick{}\\
+  \lstick{$\ket{\alpha_2}$} & \ctrl{-1} & \targ{}  & \gate{G(\theta)}                  & \gate{-}            & \ctrl{-1}  & \rstick{}
+\end{quantikz}
+\\[2pt]
+{\footnotesize $G(\theta)=\mathrm{Ph}(-\theta,-\tfrac\theta2,-\tfrac\theta2)R^{(12)}(\theta)=B_{12}\,\mathrm{diag}(e^{-i\theta},e^{-i\theta},1)\,B_{12}$;\ $\oplus=\mathrm{SUM}$, $\boxed{-}=\mathrm{SUM}^\dagger$}
+\\[6pt]
+{\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\hline
+ & SUM & anc. & $T$ & arb.\ angles \\
+\hline
+$\mathfrak U_F$ & 4 & 0 & 0 & 1 (non-diag.) \\
+$k$ value controls, no anc. & $\tfrac{3^{k+1}-3}{2}+4$ & 0 & -- & $\tfrac{3^{k+1}-1}{2}$ \\
+$k$ controls, flag tree (near-term) & $12k-8$ & $k-2$ & -- & 13 \\
+$k$ controls, flag tree (FT) & $12k+4$ & $k$ & $12k$ & 1 \\
+\quad $k=4$ ($n=2$) / $k=6$ ($n=3$) & 40 / 64 & & 48 / 72 & 1 \\
+multiplexed, $m$ distinct $\lambda$ (FT) & & $L{+}2$ & $\propto L\sum_j c_j$ & $m$ \\
+\hline
+\end{tabular}}
+\caption{Flavor pair gate $e^{-i\theta\Pi_{\rm sym}}=\mathcal V^\dagger[\mathbb 1\otimes G(\theta)]\mathcal V$
+(time runs left to right; $\mathcal V$ = first two gates). Controlled and multiplexed versions are
+$\mathcal V^\dagger B_{12}\,D\,B_{12}\mathcal V$ with $D$ diagonal; FT entries exclude the two fixed
+$B_{12}$ reflections. All circuits are checked exactly in \qnucode.}
+\label{fig:c3-flavor}
+\end{figure}
+
+\ttodo{C3: flavor pair gate}{
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}
+  \item \textbf{C3.0, C3a} (done, Fig.~\ref{fig:c3-flavor}; \texttt{qnu/flavor.py}) $\mathfrak U_F$ is 4 SUM and one single-qutrit $G(\theta)$, exact including the global phase. A BFGS search finds no circuit with 3 SUMs (infidelity $\ge0.04$).
+  \begin{itemize}\setlength{\itemsep}{0pt}
+    \item FT: $\mathfrak U_F$ is exactly Clifford+$T$ only at $\theta\in\{0,\pi\}$ ($\mathbb 1$, $-\mathrm{SWAP}$). The $\{1,2\}$ Hadamard $B_{12}$ is never exact, because 2 is inert in $\mathbb Z[\zeta_9]$. So $G$ is not a Clifford-conjugated diagonal.
+    \item Synthesis cost per arbitrary angle: $R$-count $\le16\log_3(1/\varepsilon)$~\cite{Bocharov:2016ebg} (conditional), times $T$-count 39 per $R$~\cite{Glaudell:2022vvu}. This is a loose bound; no proven Clifford+$T$ constant is known.
+    \item Ref.~\cite{Turro:2024shh}, Fig.~2, is the same circuit up to local Cliffords (4 CX). It holds only if the figure is read as an operator product, with $X^{12}$ entries $\cos2Jt$, $-i\sin2Jt$ ($\alpha=4Jt$, not the printed $-2tJ$), and up to the phase $e^{-2iJt/3}$.
+  \end{itemize}
+  \item \textbf{C3b.1} (done) Only $D$ is controlled; the controlled global phase sits inside $D$. Moving it onto the control costs the same.
+  \begin{itemize}\setlength{\itemsep}{0pt}
+    \item Momentum trits use all three levels, so the trick of Ref.~\cite{Gokhale:2019ujm} (borrowing $\ket2$ of qubit controls) is unavailable.
+    \item New square-sum flag tree: $y=(x_1-v_1)^2+(x_2-v_2)^2$ is $0$ iff both controls match. It is built from two $C'(X)$ gates, exact Clifford+$T$ (6 $T$, 6 SUM).
+    \item Near term: $12k-8$ SUM, $k-2$ ancillas.
+    \item FT: $12k$ $T$ plus one rotation, $k$ ancillas. Ref.~\cite{Yeh:2022eow} gives $O(k^{3.585})$ without ancillas.
+    \item $\mathbf z_1=0$ with $n=2$ ($k=4$): 40 SUM, or 48 $T$ + 1 angle. With $n=3$: 64, or 72 $T$ + 1.
+  \end{itemize}
+  \item \textbf{C3b.2} (done) Multiplexed on a label of $L$ qutrits. Checked against \texttt{pair\_term\_target} on nine 11-mode $\mathbf Z$ blocks.
+  \begin{itemize}\setlength{\itemsep}{0pt}
+    \item Near term: $\le(3^{L+2}-3)/2+4$ SUM. This bound is set by the Fourier support of $\theta(\mathbf Z)$, not by $m$; $m=1$ collapses to C3b.1.
+    \item FT: exactly $m$ arbitrary angles (one per fused $\lambda$), with $T=\sum_j[2c_j(12L-9)+24]$, $c_j=\min(|S_j|,3^L-|S_j|)$.
+    \item Open: unary iteration and phase-gradient rotations (all angles $\propto t$); don't-care labels; the $\mathbf Z\to$ class lookup.
+  \end{itemize}
+\end{itemize}}
+
+% ---- replacement plan item (sec:plan, Immediate chunks) ----
+% \item[\textbf{C3}] Flavor pair gate: done (Fig.~\ref{fig:c3-flavor}). Open: minimality proof (4 SUM), a Clifford+$T$ synthesis constant, a cheaper FT multiplexer.
+
+% ---- new bib entries ----
+% @article{Bocharov:2016ebg,
+%     author = "Bocharov, Alex and Cui, Shawn X. and Kliuchnikov, Vadym and Wang, Zhenghan",
+%     title = "{Efficient Topological Compilation for Weakly-Integral Anyon Model}",
+%     eprint = "1504.03383", archivePrefix = "arXiv", primaryClass = "quant-ph",
+%     doi = "10.1103/PhysRevA.93.012313", journal = "Phys. Rev. A", volume = "93",
+%     pages = "012313", year = "2016"}
+% @article{Glaudell:2022vvu,
+%     author = "Glaudell, Andrew N. and Ross, Neil J. and van de Wetering, John and Yeh, Lia",
+%     title = "{Qutrit Metaplectic Gates Are a Subset of Clifford+T}",
+%     eprint = "2202.09235", archivePrefix = "arXiv", primaryClass = "quant-ph",
+%     doi = "10.4230/LIPIcs.TQC.2022.12", journal = "Leibniz Int. Proc. Inf.", volume = "232",
+%     pages = "12:1--12:15", year = "2022"}

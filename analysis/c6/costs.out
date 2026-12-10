@@ -1,0 +1,115 @@
+11 nt 2 point {'sum': 349, 'depth2': 165, 'T': 48, 't_depth': 18, 'zeta9': 224, 'single': 8, 'general': 8, 'nondiag': 94, 'rot': 8, 'fix': 326, 'units_i': 334, 'units_ii': 212}
+   step {'sum': 9772, 'depth2': 4620, 'T': 1344, 't_depth': 504, 'zeta9': 6272, 'single': 168, 'general': 168, 'nondiag': 2578, 'rot': 224, 'fix': 8962, 'units_i': 9186, 'units_ii': 5660} measured
+11 nt 3 point {'sum': 537, 'depth2': 183, 'T': 72, 't_depth': 18, 'zeta9': 336, 'single': 21, 'general': 12, 'nondiag': 141, 'rot': 21, 'fix': 489, 'units_i': 510, 'units_ii': 327}
+   step {'sum': 15036, 'depth2': 5124, 'T': 2016, 't_depth': 504, 'zeta9': 9408, 'single': 504, 'general': 252, 'nondiag': 3867, 'rot': 588, 'fix': 13443, 'units_i': 14031, 'units_ii': 8742} measured
+      W^dag {'sum': 195, 'T': 0, 'zeta9': 150, 'single': 0, 'general': 0, 'nondiag': 66, 'rot': 0, 'fix': 216}
+      flags {'sum': 60, 'T': 36, 'zeta9': 18, 'single': 0, 'general': 0, 'nondiag': 0, 'rot': 0, 'fix': 18}
+      D1 {'sum': 9, 'T': 0, 'zeta9': 0, 'single': 9, 'general': 0, 'nondiag': 0, 'rot': 9, 'fix': 0}
+      U2^dag {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 3, 'rot': 0, 'fix': 3}
+      D2 {'sum': 9, 'T': 0, 'zeta9': 0, 'single': 6, 'general': 0, 'nondiag': 0, 'rot': 6, 'fix': 0}
+      U3^dag U2 {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 3, 'rot': 0, 'fix': 3}
+      D3 {'sum': 9, 'T': 0, 'zeta9': 0, 'single': 6, 'general': 0, 'nondiag': 0, 'rot': 6, 'fix': 0}
+      U3 {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 3, 'rot': 0, 'fix': 3}
+      flags^dag {'sum': 60, 'T': 36, 'zeta9': 18, 'single': 0, 'general': 0, 'nondiag': 0, 'rot': 0, 'fix': 18}
+      W {'sum': 195, 'T': 0, 'zeta9': 150, 'single': 0, 'general': 0, 'nondiag': 66, 'rot': 0, 'fix': 216}
+      T^dag {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 12, 'nondiag': 0, 'rot': 0, 'fix': 12}
+11 nt 4 point {'sum': 734, 'depth2': 195, 'T': 96, 't_depth': 18, 'zeta9': 448, 'single': 40, 'general': 16, 'nondiag': 188, 'rot': 40, 'fix': 652, 'units_i': 692, 'units_ii': 448}
+   step {'sum': 20552, 'depth2': 5379, 'T': 2688, 't_depth': 504, 'zeta9': 12544, 'single': 1008, 'general': 336, 'nondiag': 5156, 'rot': 1120, 'fix': 17924, 'units_i': 19044, 'units_ii': 11992} measured
+   formula per point (a, b) [a N + b C(N,2)]: {'sum': (170.0, 9.0), 'depth2': (104.0, -43.0), 'T': (24.0, 0.0), 't_depth': (12.0, -6.0), 'zeta9': (112.0, 0.0), 'single': (1.0, 6.0), 'general': (4.0, 0.0), 'nondiag': (47.0, 0.0), 'rot': (1.0, 6.0), 'fix': (163.0, 0.0), 'units_i': (164.0, 6.0), 'units_ii': (103.0, 6.0)} N4 check {'sum': True, 'depth2': False, 'T': True, 't_depth': False, 'zeta9': True, 'single': True, 'general': True, 'nondiag': True, 'rot': True, 'fix': True, 'units_i': True, 'units_ii': True}
+   NT break-even N (SUM, vs 920 per pair term): 16
+11 ft 2 point {'sum': 765, 'depth2': 343, 'T': 636, 't_depth': 308, 'zeta9': 44, 'single': 8, 'general': 8, 'nondiag': 94, 'rot': 8, 'fix': 146, 'units_i': 154, 'units_ii': 212}
+   step {'sum': 21420, 'depth2': 9604, 'T': 17808, 't_depth': 8624, 'zeta9': 1232, 'single': 168, 'general': 224, 'nondiag': 2632, 'rot': 224, 'fix': 4032, 'units_i': 4256, 'units_ii': 5880} measured
+11 ft 3 point {'sum': 1161, 'depth2': 361, 'T': 954, 't_depth': 308, 'zeta9': 66, 'single': 21, 'general': 12, 'nondiag': 141, 'rot': 21, 'fix': 219, 'units_i': 240, 'units_ii': 327}
+   step {'sum': 32508, 'depth2': 10108, 'T': 26712, 't_depth': 8624, 'zeta9': 1848, 'single': 504, 'general': 336, 'nondiag': 3948, 'rot': 588, 'fix': 6048, 'units_i': 6636, 'units_ii': 9072} measured
+      W^dag {'sum': 480, 'T': 396, 'zeta9': 33, 'single': 0, 'general': 0, 'nondiag': 66, 'rot': 0, 'fix': 99}
+      flags {'sum': 87, 'T': 81, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 0, 'rot': 0, 'fix': 0}
+      D1 {'sum': 9, 'T': 0, 'zeta9': 0, 'single': 9, 'general': 0, 'nondiag': 0, 'rot': 9, 'fix': 0}
+      U2^dag {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 3, 'rot': 0, 'fix': 3}
+      D2 {'sum': 9, 'T': 0, 'zeta9': 0, 'single': 6, 'general': 0, 'nondiag': 0, 'rot': 6, 'fix': 0}
+      U3^dag U2 {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 3, 'rot': 0, 'fix': 3}
+      D3 {'sum': 9, 'T': 0, 'zeta9': 0, 'single': 6, 'general': 0, 'nondiag': 0, 'rot': 6, 'fix': 0}
+      U3 {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 3, 'rot': 0, 'fix': 3}
+      flags^dag {'sum': 87, 'T': 81, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 0, 'rot': 0, 'fix': 0}
+      W {'sum': 480, 'T': 396, 'zeta9': 33, 'single': 0, 'general': 0, 'nondiag': 66, 'rot': 0, 'fix': 99}
+      T^dag {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 12, 'nondiag': 0, 'rot': 0, 'fix': 12}
+11 ft 4 point {'sum': 1566, 'depth2': 373, 'T': 1272, 't_depth': 308, 'zeta9': 88, 'single': 40, 'general': 16, 'nondiag': 188, 'rot': 40, 'fix': 292, 'units_i': 332, 'units_ii': 448}
+   step {'sum': 43848, 'depth2': 10363, 'T': 35616, 't_depth': 8624, 'zeta9': 2464, 'single': 1008, 'general': 448, 'nondiag': 5264, 'rot': 1120, 'fix': 8064, 'units_i': 9184, 'units_ii': 12432} measured
+   formula per point (a, b) [a N + b C(N,2)]: {'sum': (378.0, 9.0), 'depth2': (222.66666666666666, -102.33333333333333), 'T': (318.0, 0.0), 't_depth': (205.33333333333334, -102.66666666666667), 'zeta9': (22.0, 0.0), 'single': (1.0, 6.0), 'general': (4.0, 0.0), 'nondiag': (47.0, 0.0), 'rot': (1.0, 6.0), 'fix': (73.0, 0.0), 'units_i': (74.0, 6.0), 'units_ii': (103.0, 6.0)} N4 check {'sum': True, 'depth2': False, 'T': True, 't_depth': False, 'zeta9': True, 'single': True, 'general': True, 'nondiag': True, 'rot': True, 'fix': True, 'units_i': True, 'units_ii': True}
+   FT break-even N (T, vs M/fit 336 per pair term): 54
+   FT break-even N (units_ii, vs M/fit 1275 per pair term): 7
+   FT break-even N (T, vs G/interleaved 5454 per pair term): 5
+   FT break-even N (units_ii, vs G/interleaved 641 per pair term): 14
+28 nt 2 point {'sum': 1649, 'depth2': 785, 'T': 240, 't_depth': 114, 'zeta9': 1324, 'single': 8, 'general': 8, 'nondiag': 350, 'rot': 8, 'fix': 1682, 'units_i': 1690, 'units_ii': 724}
+   step {'sum': 173145, 'depth2': 82425, 'T': 25200, 't_depth': 11970, 'zeta9': 139020, 'single': 840, 'general': 840, 'nondiag': 36750, 'rot': 840, 'fix': 176610, 'units_i': 177450, 'units_ii': 76020} L x point
+28 nt 3 point {'sum': 2487, 'depth2': 803, 'T': 360, 't_depth': 114, 'zeta9': 1986, 'single': 21, 'general': 12, 'nondiag': 525, 'rot': 21, 'fix': 2523, 'units_i': 2544, 'units_ii': 1095}
+   step {'sum': 261135, 'depth2': 84315, 'T': 37800, 't_depth': 11970, 'zeta9': 208530, 'single': 2205, 'general': 1260, 'nondiag': 55125, 'rot': 2205, 'fix': 264915, 'units_i': 267120, 'units_ii': 114975} L x point
+      W^dag {'sum': 1170, 'T': 144, 'zeta9': 975, 'single': 0, 'general': 0, 'nondiag': 258, 'rot': 0, 'fix': 1233}
+      flags {'sum': 60, 'T': 36, 'zeta9': 18, 'single': 0, 'general': 0, 'nondiag': 0, 'rot': 0, 'fix': 18}
+      D1 {'sum': 9, 'T': 0, 'zeta9': 0, 'single': 9, 'general': 0, 'nondiag': 0, 'rot': 9, 'fix': 0}
+      U2^dag {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 3, 'rot': 0, 'fix': 3}
+      D2 {'sum': 9, 'T': 0, 'zeta9': 0, 'single': 6, 'general': 0, 'nondiag': 0, 'rot': 6, 'fix': 0}
+      U3^dag U2 {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 3, 'rot': 0, 'fix': 3}
+      D3 {'sum': 9, 'T': 0, 'zeta9': 0, 'single': 6, 'general': 0, 'nondiag': 0, 'rot': 6, 'fix': 0}
+      U3 {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 3, 'rot': 0, 'fix': 3}
+      flags^dag {'sum': 60, 'T': 36, 'zeta9': 18, 'single': 0, 'general': 0, 'nondiag': 0, 'rot': 0, 'fix': 18}
+      W {'sum': 1170, 'T': 144, 'zeta9': 975, 'single': 0, 'general': 0, 'nondiag': 258, 'rot': 0, 'fix': 1233}
+      T^dag {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 12, 'nondiag': 0, 'rot': 0, 'fix': 12}
+   formula per point (a, b) [a N + b C(N,2)]: {'sum': (820.0, 9.0), 'depth2': (517.3333333333334, -249.66666666666666), 'T': (120.0, 0.0), 't_depth': (76.0, -38.0), 'zeta9': (662.0, 0.0), 'single': (1.0, 6.0), 'general': (4.0, 0.0), 'nondiag': (175.0, 0.0), 'rot': (1.0, 6.0), 'fix': (841.0, 0.0), 'units_i': (842.0, 6.0), 'units_ii': (359.0, 6.0)} N4 check {'sum': None, 'depth2': None, 'T': None, 't_depth': None, 'zeta9': None, 'single': None, 'general': None, 'nondiag': None, 'rot': None, 'fix': None, 'units_i': None, 'units_ii': None}
+   NT break-even N (SUM, vs 4900 per pair term): 45
+28 ft 2 point {'sum': 3477, 'depth2': 1527, 'T': 3036, 't_depth': 1412, 'zeta9': 164, 'single': 8, 'general': 8, 'nondiag': 334, 'rot': 8, 'fix': 506, 'units_i': 514, 'units_ii': 692}
+   step {'sum': 365085, 'depth2': 160335, 'T': 318780, 't_depth': 148260, 'zeta9': 17220, 'single': 840, 'general': 840, 'nondiag': 35070, 'rot': 840, 'fix': 53130, 'units_i': 53970, 'units_ii': 72660} L x point
+28 ft 3 point {'sum': 5229, 'depth2': 1545, 'T': 4554, 't_depth': 1412, 'zeta9': 246, 'single': 21, 'general': 12, 'nondiag': 501, 'rot': 21, 'fix': 759, 'units_i': 780, 'units_ii': 1047}
+   step {'sum': 549045, 'depth2': 162225, 'T': 478170, 't_depth': 148260, 'zeta9': 25830, 'single': 2205, 'general': 1260, 'nondiag': 52605, 'rot': 2205, 'fix': 79695, 'units_i': 81900, 'units_ii': 109935} L x point
+      W^dag {'sum': 2514, 'T': 2196, 'zeta9': 123, 'single': 0, 'general': 0, 'nondiag': 246, 'rot': 0, 'fix': 369}
+      flags {'sum': 87, 'T': 81, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 0, 'rot': 0, 'fix': 0}
+      D1 {'sum': 9, 'T': 0, 'zeta9': 0, 'single': 9, 'general': 0, 'nondiag': 0, 'rot': 9, 'fix': 0}
+      U2^dag {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 3, 'rot': 0, 'fix': 3}
+      D2 {'sum': 9, 'T': 0, 'zeta9': 0, 'single': 6, 'general': 0, 'nondiag': 0, 'rot': 6, 'fix': 0}
+      U3^dag U2 {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 3, 'rot': 0, 'fix': 3}
+      D3 {'sum': 9, 'T': 0, 'zeta9': 0, 'single': 6, 'general': 0, 'nondiag': 0, 'rot': 6, 'fix': 0}
+      U3 {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 3, 'rot': 0, 'fix': 3}
+      flags^dag {'sum': 87, 'T': 81, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 0, 'rot': 0, 'fix': 0}
+      W {'sum': 2514, 'T': 2196, 'zeta9': 123, 'single': 0, 'general': 0, 'nondiag': 246, 'rot': 0, 'fix': 369}
+      T^dag {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 12, 'nondiag': 0, 'rot': 0, 'fix': 12}
+   formula per point (a, b) [a N + b C(N,2)]: {'sum': (1734.0, 9.0), 'depth2': (1012.0, -497.0), 'T': (1518.0, 0.0), 't_depth': (941.3333333333334, -470.6666666666667), 'zeta9': (82.0, 0.0), 'single': (1.0, 6.0), 'general': (4.0, 0.0), 'nondiag': (167.0, 0.0), 'rot': (1.0, 6.0), 'fix': (253.0, 0.0), 'units_i': (254.0, 6.0), 'units_ii': (343.0, 6.0)} N4 check {'sum': None, 'depth2': None, 'T': None, 't_depth': None, 'zeta9': None, 'single': None, 'general': None, 'nondiag': None, 'rot': None, 'fix': None, 'units_i': None, 'units_ii': None}
+   FT break-even N (T, vs M/fit 352 per pair term): 907
+   FT break-even N (units_ii, vs M/fit 7379 per pair term): 12
+   FT break-even N (T, vs G/interleaved 40014 per pair term): 9
+   FT break-even N (units_ii, vs G/interleaved 5269 per pair term): 17
+35 nt 2 point {'sum': 1113, 'depth2': 507, 'T': 96, 't_depth': 24, 'zeta9': 948, 'single': 8, 'general': 12, 'nondiag': 270, 'rot': 8, 'fix': 1230, 'units_i': 1238, 'units_ii': 572}
+   step {'sum': 139125, 'depth2': 63375, 'T': 12000, 't_depth': 3000, 'zeta9': 118500, 'single': 1000, 'general': 1500, 'nondiag': 33750, 'rot': 1000, 'fix': 153750, 'units_i': 154750, 'units_ii': 71500} L x point
+35 nt 3 point {'sum': 1683, 'depth2': 525, 'T': 144, 't_depth': 24, 'zeta9': 1422, 'single': 21, 'general': 18, 'nondiag': 405, 'rot': 21, 'fix': 1845, 'units_i': 1866, 'units_ii': 867}
+   step {'sum': 210375, 'depth2': 65625, 'T': 18000, 't_depth': 3000, 'zeta9': 177750, 'single': 2625, 'general': 2250, 'nondiag': 50625, 'rot': 2625, 'fix': 230625, 'units_i': 233250, 'units_ii': 108375} L x point
+      W^dag {'sum': 732, 'T': 0, 'zeta9': 693, 'single': 0, 'general': 0, 'nondiag': 198, 'rot': 0, 'fix': 891}
+      flags {'sum': 96, 'T': 72, 'zeta9': 18, 'single': 0, 'general': 0, 'nondiag': 0, 'rot': 0, 'fix': 18}
+      D1 {'sum': 9, 'T': 0, 'zeta9': 0, 'single': 9, 'general': 0, 'nondiag': 0, 'rot': 9, 'fix': 0}
+      U2^dag {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 3, 'rot': 0, 'fix': 3}
+      D2 {'sum': 9, 'T': 0, 'zeta9': 0, 'single': 6, 'general': 0, 'nondiag': 0, 'rot': 6, 'fix': 0}
+      U3^dag U2 {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 3, 'rot': 0, 'fix': 3}
+      D3 {'sum': 9, 'T': 0, 'zeta9': 0, 'single': 6, 'general': 0, 'nondiag': 0, 'rot': 6, 'fix': 0}
+      U3 {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 3, 'rot': 0, 'fix': 3}
+      flags^dag {'sum': 96, 'T': 72, 'zeta9': 18, 'single': 0, 'general': 0, 'nondiag': 0, 'rot': 0, 'fix': 18}
+      W {'sum': 732, 'T': 0, 'zeta9': 693, 'single': 0, 'general': 0, 'nondiag': 198, 'rot': 0, 'fix': 891}
+      T^dag {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 18, 'nondiag': 0, 'rot': 0, 'fix': 18}
+   formula per point (a, b) [a N + b C(N,2)]: {'sum': (552.0, 9.0), 'depth2': (332.0, -157.0), 'T': (48.0, 0.0), 't_depth': (16.0, -8.0), 'zeta9': (474.0, 0.0), 'single': (1.0, 6.0), 'general': (6.0, 0.0), 'nondiag': (135.0, 0.0), 'rot': (1.0, 6.0), 'fix': (615.0, 0.0), 'units_i': (616.0, 6.0), 'units_ii': (283.0, 6.0)} N4 check {'sum': None, 'depth2': None, 'T': None, 't_depth': None, 'zeta9': None, 'single': None, 'general': None, 'nondiag': None, 'rot': None, 'fix': None, 'units_i': None, 'units_ii': None}
+   NT break-even N (SUM, vs 6526 per pair term): 27
+35 ft 2 point {'sum': 2589, 'depth2': 1191, 'T': 2316, 't_depth': 1106, 'zeta9': 128, 'single': 8, 'general': 12, 'nondiag': 262, 'rot': 8, 'fix': 402, 'units_i': 410, 'units_ii': 556}
+   step {'sum': 323625, 'depth2': 148875, 'T': 289500, 't_depth': 138250, 'zeta9': 16000, 'single': 1000, 'general': 1500, 'nondiag': 32750, 'rot': 1000, 'fix': 50250, 'units_i': 51250, 'units_ii': 69500} L x point
+35 ft 3 point {'sum': 3897, 'depth2': 1209, 'T': 3474, 't_depth': 1106, 'zeta9': 192, 'single': 21, 'general': 18, 'nondiag': 393, 'rot': 21, 'fix': 603, 'units_i': 624, 'units_ii': 843}
+   step {'sum': 487125, 'depth2': 151125, 'T': 434250, 't_depth': 138250, 'zeta9': 24000, 'single': 2625, 'general': 2250, 'nondiag': 49125, 'rot': 2625, 'fix': 75375, 'units_i': 78000, 'units_ii': 105375} L x point
+      W^dag {'sum': 1812, 'T': 1620, 'zeta9': 96, 'single': 0, 'general': 0, 'nondiag': 192, 'rot': 0, 'fix': 288}
+      flags {'sum': 123, 'T': 117, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 0, 'rot': 0, 'fix': 0}
+      D1 {'sum': 9, 'T': 0, 'zeta9': 0, 'single': 9, 'general': 0, 'nondiag': 0, 'rot': 9, 'fix': 0}
+      U2^dag {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 3, 'rot': 0, 'fix': 3}
+      D2 {'sum': 9, 'T': 0, 'zeta9': 0, 'single': 6, 'general': 0, 'nondiag': 0, 'rot': 6, 'fix': 0}
+      U3^dag U2 {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 3, 'rot': 0, 'fix': 3}
+      D3 {'sum': 9, 'T': 0, 'zeta9': 0, 'single': 6, 'general': 0, 'nondiag': 0, 'rot': 6, 'fix': 0}
+      U3 {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 3, 'rot': 0, 'fix': 3}
+      flags^dag {'sum': 123, 'T': 117, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 0, 'rot': 0, 'fix': 0}
+      W {'sum': 1812, 'T': 1620, 'zeta9': 96, 'single': 0, 'general': 0, 'nondiag': 192, 'rot': 0, 'fix': 288}
+      T^dag {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 18, 'nondiag': 0, 'rot': 0, 'fix': 18}
+   formula per point (a, b) [a N + b C(N,2)]: {'sum': (1290.0, 9.0), 'depth2': (788.0, -385.0), 'T': (1158.0, 0.0), 't_depth': (737.3333333333334, -368.6666666666667), 'zeta9': (64.0, 0.0), 'single': (1.0, 6.0), 'general': (6.0, 0.0), 'nondiag': (131.0, 0.0), 'rot': (1.0, 6.0), 'fix': (201.0, 0.0), 'units_i': (202.0, 6.0), 'units_ii': (275.0, 6.0)} N4 check {'sum': None, 'depth2': None, 'T': None, 't_depth': None, 'zeta9': None, 'single': None, 'general': None, 'nondiag': None, 'rot': None, 'fix': None, 'units_i': None, 'units_ii': None}
+   FT break-even N (T, vs M/fit 360 per pair term): 806
+   FT break-even N (units_ii, vs M/fit 11709 per pair term): 8
+   FT break-even N (T, vs G/interleaved 72222 per pair term): 6
+   FT break-even N (units_ii, vs G/interleaved 8599 per pair term): 10

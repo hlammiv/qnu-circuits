@@ -1,0 +1,22 @@
+[labels] 11 modes: 27 non-null Z, min lattice index 28 [(2, 7, 14)], cyclic L=28 a=[7, 2], power-of-3 L=81 a=[1, 4] (0.0s)
+[labels] 28 modes: 93 non-null Z, min lattice index 105 [(1, 11, 105), (1, 19, 105), (1, 86, 105), (1, 94, 105)], cyclic L=105 a=[1, 11], power-of-3 L=243 a=[1, 11] (0.5s)
+[labels] 35 modes: 113 non-null Z, min lattice index 125 [(1, 47, 125), (1, 78, 125)], cyclic L=125 a=[1, 8], power-of-3 L=243 a=[1, 8] (0.8s)
+[labels] 11 modes B(dE=0): seed 0: L=80 a=[78, 13, 44, 40, 28] (48 non-null (Z, shell))
+[labels] 11 modes B(dE=0): seed 1: L=90 a=[72, 35, 78, 54, 6] (48 non-null (Z, shell))
+[labels] 11 modes B(dE=0): seed 2: L=81 a=[12, 78, 29, 8, 63] (48 non-null (Z, shell))
+[recon] 11 A: {'max_err_G': 2.4444223875905513e-15, 'max_G': 1.5999999999999994, 'max_err_H_antisym': 2.916358429409494e-15, 'max_diff_H_full': 0.4800000000000007}
+[recon] 28 A: {'max_err_G': 1.3295355299040602e-14, 'max_G': 1.9999999999999998}
+[recon] 35 A: {'max_err_G': 9.547918427885197e-15, 'max_G': 1.8823529411764701}
+[recon] 11 B0 (L=80): {'max_err_G': 1.709692681835614e-14, 'max_G': 1.5999999999999994, 'max_err_H_antisym': 2.0467095304917834e-14, 'max_diff_H_full': 0.4800000000000007, 'L': 80}
+[W] 11 nt: err 6.5e-16 leak 0.0e+00 steps 11 {'n_P': 9, 'n_Y': 2, 'reflect': True, 'ctrl_hist': {1: 9, 2: 1, 0: 1}} SUM 65 T 0 nondiag 22 zeta9 50 anc 0
+[W] 11 ft: err 8.0e-15 leak 0.0e+00 steps 11 {'n_P': 9, 'n_Y': 2, 'reflect': True, 'ctrl_hist': {1: 9, 2: 1, 0: 1}} SUM 160 T 132 nondiag 22 zeta9 11 anc 2
+[W] 28 nt: err 3.0e-14 leak 0.0e+00 steps 43 {'n_P': 43, 'n_Y': 0, 'reflect': False, 'ctrl_hist': {1: 26, 2: 13, 3: 4}} SUM 390 T 48 nondiag 86 zeta9 325 anc 1
+[W] 28 ft: err 2.6e-14 leak 0.0e+00 steps 41 {'n_P': 41, 'n_Y': 0, 'reflect': False, 'ctrl_hist': {1: 27, 0: 1, 3: 8, 2: 5}} SUM 838 T 732 nondiag 82 zeta9 41 anc 3
+[W] 35 nt: err 6.9e-16 leak 0.0e+00 steps 33 {'n_P': 29, 'n_Y': 4, 'reflect': True, 'ctrl_hist': {1: 22, 2: 11}} SUM 244 T 0 nondiag 66 zeta9 231 anc 0
+[W] 35 ft: err 1.9e-14 leak 0.0e+00 steps 32 {'n_P': 28, 'n_Y': 4, 'reflect': True, 'ctrl_hist': {1: 21, 2: 9, 3: 2}} SUM 604 T 540 nondiag 64 zeta9 32 anc 3
+[point] 11 modes N=2 nt dt=2.1: {'max_err': 7.750915320995171e-15, 'max_leak': 0.0, 'n_inputs': 1089, 'k': 16, 'seconds': 20.103408813476562}
+[point] 11 modes N=2 ft dt=2.1: {'max_err': 8.338122314369755e-14, 'max_leak': 0.0, 'n_inputs': 1089, 'k': 16, 'seconds': 86.00241756439209}
+[point] 11 modes N=3 nt dt=0.9: {'max_err': 1.18483477650818e-14, 'max_leak': 0.0, 'n_inputs': 1331, 'k': 24, 'seconds': 375.976984500885}
+[point] 11 modes N=3 ft dt=0.9: {'max_err': 1.250395058164995e-13, 'max_leak': 0.0, 'n_inputs': 1331, 'k': 24, 'seconds': 1498.4065976142883}
+[step] N=3 11 modes nt dt=0.4 (mass basis, D_h frame, L=28): {'n_ops': 39588, 'qutrits': 24, 'inputs': array([2580, 2791, 4119, 5185]), 'err_vs_classical': 8.576467924915099e-14, 'register_leak': 0.0, 'antisym_leak': 5.2971366225792964e-15, 'classical_leak': 1.4744451236229195e-15, 'err_vs_exact': 0.1743357615686781, 'seconds': 159.04420733451843}
+[step] N=3 11 modes ft dt=0.4 (mass basis, D_h frame, L=28): {'n_ops': 146772, 'qutrits': 24, 'inputs': array([2580, 2791, 4119, 5185]), 'err_vs_classical': 1.3337627294228078e-12, 'register_leak': 0.0, 'antisym_leak': 8.408596832639862e-15, 'classical_leak': 1.4744451236229195e-15, 'err_vs_exact': 0.1743357615686781, 'seconds': 852.0706915855408}

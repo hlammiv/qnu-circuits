@@ -553,3 +553,221 @@ def trotter_error(H_terms: Sequence, t: float, n_steps: int, order: int = 1, *,
     except DenseTooLargeError:      # ... else expm_multiply (any size)
         b = evolve(Hsum, psi, t)
     return float(np.linalg.norm(a - b))
+
+
+# ----------------------------------------------------------------------------
+# C6: collective-twirl Trotter step (exactly leak-free; see qnu.twirl)
+# ----------------------------------------------------------------------------
+def antisym_isometry_N(n_sp: int, N: int) -> sp.csr_matrix:
+    """Isometry (n_sp^N x C(n_sp, N)) onto the antisymmetric subspace of N
+    particles: column for o_1 < ... < o_N (itertools.combinations order) is
+    (1/sqrt N!) sum_pi sgn(pi) |o_pi(1) ... o_pi(N)>.  N = 2 equals
+    :func:`qnu.hamiltonians.antisym_isometry` (default order)."""
+    import itertools
+    comb = np.array(list(itertools.combinations(range(n_sp), N)), dtype=np.int64)
+    ncol = len(comb)
+    rows, cols, vals = [], [], []
+    w = 1.0 / math.sqrt(math.factorial(N))
+    for pm in itertools.permutations(range(N)):
+        inv = sum(1 for a in range(N) for b in range(a + 1, N) if pm[a] > pm[b])
+        idx = np.zeros(ncol, dtype=np.int64)
+        for t in pm:
+            idx = idx * n_sp + comb[:, t]
+        rows.append(idx)
+        cols.append(np.arange(ncol))
+        vals.append(np.full(ncol, -w if inv % 2 else w))
+    return sp.csr_matrix((np.concatenate(vals).astype(complex),
+                          (np.concatenate(rows), np.concatenate(cols))), shape=(n_sp ** N, ncol))
+
+
+def apply_antisymmetrizer(psi: np.ndarray, n_sp: int, N: int) -> np.ndarray:
+    """P_A psi = (1/N!) sum_pi sgn(pi) pi psi on the product space (vector or
+    (dim, batch) array; no matrix is formed)."""
+    import itertools
+    psi = np.asarray(psi, dtype=complex)
+    batch = psi.shape[1:]
+    T = psi.reshape((n_sp,) * N + batch)
+    out = np.zeros_like(T)
+    nb = len(batch)
+    for pm in itertools.permutations(range(N)):
+        inv = sum(1 for a in range(N) for b in range(a + 1, N) if pm[a] > pm[b])
+        out += (-1.0 if inv % 2 else 1.0) * np.transpose(T, list(pm) + list(range(N, N + nb)))
+    return (out / math.factorial(N)).reshape(psi.shape)
+
+
+def _one_body(T: np.ndarray, U1: np.ndarray, N: int) -> np.ndarray:
+    """Apply the single-particle matrix U1 to each of the first N axes of T."""
+    for ax in range(N):
+        X = np.moveaxis(T, ax, 0)
+        sh = X.shape
+        X = (U1 @ X.reshape(sh[0], -1)).reshape(sh)
+        T = np.moveaxis(X, 0, ax)
+    return T
+
+
+class _Collective:
+    """Factor list of the collective step on the (3M)^N product space:
+    factor 0 = kinetic (if included), then the 3L groups in (k, g) order."""
+
+    def __init__(self, modes, params, N, twirl=None, dE_tol=None, kinetic=True):
+        from . import twirl as TW
+        self.tw = TW.build_twirl(modes, dE_tol) if twirl is None else twirl
+        if dE_tol is not None and twirl is not None and twirl.dE_tol != dE_tol:
+            raise ValueError("twirl was built for a different dE_tol")
+        self.N, self.M = N, len(modes)
+        self.n = NF * self.M
+        self.theta = 2.0 * params.mu * self.tw.weight
+        self.h1 = HM.h_kin_1(modes, params).toarray() if kinetic else None
+        self.groups = []
+        for k, g, B, _ in self.tw.groups():
+            Q, _r = np.linalg.qr(np.concatenate([B, np.eye(self.M)], axis=1))
+            Q[:, :2] = B                              # exact first two columns
+            Q, _r = np.linalg.qr(Q)
+            Q = Q * (np.diag(_r) / np.abs(np.diag(_r)))   # undo QR sign flips
+            Q[:, :2] = B
+            self.groups.append((g, np.kron(np.eye(NF), Q)))
+        lab = np.full(self.n, 2)
+        m = np.arange(self.n) % self.M
+        lab[m < 2] = m[m < 2]
+        self.E = []
+        for g in range(TW.N_GROUPS):
+            ph = np.zeros((3, 3))
+            ph[:2, :2] = TW.PHI[g]
+            Phi = ph[lab][:, lab]
+            E = np.zeros((self.n,) * N)
+            for i in range(N):
+                for j in range(i + 1, N):
+                    shp = [1] * N
+                    shp[i], shp[j] = self.n, self.n
+                    E = E + (Phi if i < j else Phi.T).reshape(shp)
+            self.E.append(E)
+        self.n_terms = len(self.groups) + (1 if kinetic else 0)
+        self._kcache = {}
+
+    def _kin(self, tau: float) -> np.ndarray:
+        key = round(tau, 15)
+        if key not in self._kcache:
+            w, V = np.linalg.eigh(self.h1)
+            self._kcache[key] = (V * np.exp(-1j * w * tau)) @ V.conj().T
+        return self._kcache[key]
+
+    def run(self, psi: np.ndarray, t: float, n_steps: int, order: int) -> np.ndarray:
+        """The state is stored in a frame F (true state = F^{(x)N} stored), so each
+        factor costs ONE one-body transformation: a group with basis R maps
+        stored -> (R^dag F) stored and then multiplies its diagonal phase."""
+        psi = np.asarray(psi, dtype=complex)
+        batch = psi.shape[1:]
+        N = self.N
+        T = psi.reshape((self.n,) * N + batch)
+        dt = t / n_steps
+        seq = _step_sequence(self.n_terms, order)
+        F = None                                   # None = identity frame
+        off = 1 if self.h1 is not None else 0
+        for _ in range(n_steps):
+            for term, frac in seq:
+                tau = frac * dt
+                if off and term == 0:
+                    K = self._kin(tau)
+                    T = _one_body(T, K if F is None else K @ F, N)
+                    F = None
+                    continue
+                g, R = self.groups[term - off]
+                T = _one_body(T, R.conj().T if F is None else R.conj().T @ F, N)
+                F = R
+                ph = np.exp(-1j * tau * self.theta * self.E[g])
+                T = T * ph.reshape(ph.shape + (1,) * (T.ndim - N))
+        if F is not None:
+            T = _one_body(T, F, N)
+        return T.reshape(psi.shape)
+
+
+def trotter_evolve_collective(modes: Sequence, params: HM.Params, N: int, psi: np.ndarray,
+                              t: float, n_steps: int, order: int = 1, *, twirl=None,
+                              dE_tol=None, kinetic: bool = True) -> np.ndarray:
+    """Collective-twirl product formula on a product-space state (or a
+    (dim, batch) array) of N neutrinos, dim = (3M)^N.  Factors: the kinetic
+    one-body term (first, if ``kinetic``), then the 3L collective groups of
+    :mod:`qnu.twirl` in (k, g) order; order 1, or 2 (palindromic Strang,
+    :func:`_step_sequence`).  Every factor is S_N invariant, so the
+    antisymmetric space is preserved exactly.  The generator is
+    H' = H_kin + sum_{i<j} 2 mu G_ij (x) 1_flavor, which equals H only ON the
+    antisymmetric space: compare there (:func:`collective_leak_error`)."""
+    C = _Collective(modes, params, N, twirl, dE_tol, kinetic)
+    return C.run(psi, t, n_steps, order)
+
+
+def trotter_U_collective(modes: Sequence, params: HM.Params, N: int, t: float, n_steps: int,
+                         order: int = 1, *, twirl=None, dE_tol=None, kinetic: bool = True,
+                         allow_large: bool = False) -> np.ndarray:
+    """Dense collective-twirl product formula on the (3M)^N product space
+    (guarded: (3M)^N <= MAX_DENSE_DIM unless allow_large)."""
+    dim = (NF * len(modes)) ** N
+    check_dense(dim, allow_large=allow_large, what="collective Trotter unitary")
+    C = _Collective(modes, params, N, twirl, dE_tol, kinetic)
+    return C.run(np.eye(dim, dtype=complex), t, n_steps, order)
+
+
+def collective_leak_error(modes: Sequence, params: HM.Params, N: int, t: float, n_steps: int,
+                          order: int = 1, *, psi: np.ndarray | None = None, twirl=None,
+                          dE_tol=None, kinetic: bool = True, allow_large: bool = False) -> dict:
+    """Leak and error of the collective step, restricted to the antisymmetric
+    space A (the collective generator differs from H off A).
+
+    psi None: operator norms with Q the isometry onto A (dense; guarded on
+              (3M)^N): leak = ||(1 - QQ^dag) U Q||_2,
+              err = ||Q^dag (U - U_exact) Q||_2 (in-space error),
+              err_full = ||(U - U_exact) Q||_2.
+    psi given (antisymmetric product-space vectors, (dim,) or (dim, batch)):
+              per state ||(1 - P_A) U psi|| and ||U psi - U_exact psi||
+              (maxima returned); any size.
+    U_exact = exp(-i H t) with H = :func:`qnu.nbody.first_quantized_H`."""
+    from . import nbody as NB
+    n = NF * len(modes)
+    H = NB.first_quantized_H(modes, params, N, include_kin=kinetic, dE_tol=dE_tol)
+    C = _Collective(modes, params, N, twirl, dE_tol, kinetic)
+    if psi is None:
+        dim = n ** N
+        check_dense(dim, allow_large=allow_large, what="collective leak/error operator")
+        Q = antisym_isometry_N(n, N).toarray()
+        UQ = C.run(Q, t, n_steps, order)
+        Uex = exact_U(H, t, allow_large=allow_large) @ Q
+        leak = np.linalg.norm(UQ - Q @ (Q.conj().T @ UQ), 2)
+        err = np.linalg.norm(Q.conj().T @ (UQ - Uex), 2)
+        return {"leak": float(leak), "err": float(err),
+                "err_full": float(np.linalg.norm(UQ - Uex, 2))}
+    P = np.asarray(psi, dtype=complex)
+    vec = P.ndim == 1
+    P2 = P[:, None] if vec else P
+    a = C.run(P2, t, n_steps, order)
+    b = np.stack([evolve(H, P2[:, i], t) for i in range(P2.shape[1])], axis=1)
+    lk = np.linalg.norm(a - apply_antisymmetrizer(a, n, N), axis=0)
+    er = np.linalg.norm(a - b, axis=0)
+    return {"leak": float(lk.max()), "err": float(er.max()), "leak_all": lk, "err_all": er}
+
+
+def pairwise_terms_N(modes: Sequence, params: HM.Params, N: int, *, dE_tol=None,
+                     kinetic: bool = True) -> list:
+    """Sparse terms of the PAIRWISE first-quantized product on (3M)^N:
+    [H_kin (sum over particles), h_01, h_02, ..., h_{N-2,N-1}] with
+    h_ij = :func:`qnu.hamiltonians.H_nunu` on particles (i, j).  Use with
+    :func:`trotter_evolve`; this product leaks out of the antisymmetric space
+    for N >= 3 (each factor commutes only with its own transposition)."""
+    n = NF * len(modes)
+    dim = n ** N
+    terms = []
+    if kinetic:
+        h1 = HM.h_kin_1(modes, params)
+        Hk = sp.csr_matrix((dim, dim), dtype=complex)
+        for a in range(N):
+            Hk = Hk + sp.kron(sp.kron(sp.identity(n ** a), h1), sp.identity(n ** (N - a - 1)))
+        terms.append(Hk.tocsr())
+    h2 = HM.H_nunu(modes, params, dE_tol=dE_tol)
+    base = sp.kron(h2, sp.identity(n ** (N - 2)), format="csr")
+    idx = np.arange(dim).reshape((n,) * N)
+    for a in range(N):
+        for b in range(a + 1, N):
+            perm = [a, b] + [c for c in range(N) if c not in (a, b)]
+            P = idx.transpose(perm).ravel()
+            Pm = sp.csr_matrix((np.ones(dim), (np.arange(dim), P)), shape=(dim, dim))
+            terms.append((Pm.T @ base @ Pm).tocsr())
+    return terms

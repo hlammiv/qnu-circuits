@@ -1,0 +1,68 @@
+# 1. sign step, built circuits (2 ancillas: sign qutrit + carry/chain scratch)
+#    near-term: n2 = SUM-type count, n2p = after SUM peephole, d2 = SUM depth
+#    FT: T = P9/T count, Td = T-depth, arb = non-Clifford+T gates (the |-> prep)
+
+## design = lex
+  n   L  qutrits |    n2   n2p    d2 |     T    Td arb
+  0   1        4 |    28    26    28 |    75    75   1
+  1   3        8 |    82    76    50 |   225   165   1
+  2   5       12 |   136   126    69 |   375   240   1
+  3   7       16 |   190   176    88 |   525   315   1
+  parts:  comparator/chain        |  controlled swap
+  0   1      21    19    21 |    60    60   0  |      7     7     7 |    15    15   0
+  1   3      61    55    37 |   180   120   0  |     21    21    13 |    45    45   0
+  2   5     101    91    53 |   300   180   0  |     35    35    19 |    75    75   0
+  3   7     141   127    69 |   420   240   0  |     49    49    25 |   105   105   0
+
+## design = diff
+  n   L  qutrits |    n2   n2p    d2 |     T    Td arb
+  0   1        4 |    14    14    14 |    21    20   1
+  1   3        8 |    48    48    40 |   111   110   1
+  2   5       12 |    82    82    63 |   201   198   1
+  3   7       16 |   116   116    86 |   291   273   1
+  parts:  comparator/chain        |  controlled swap
+  0   1       7     7     7 |     6     6   0  |      7     7     7 |    15    15   0
+  1   3      27    27    27 |    66    66   0  |     21    21    13 |    45    45   0
+  2   5      47    47    47 |   126   126   0  |     35    35    19 |    75    75   0
+  3   7      67    67    67 |   186   186   0  |     49    49    25 |   105   105   0
+
+formulas (checked above, L = 1 + 2n):
+  lex : SUM 27L+1 (cmp 20L+1, cswap 7L);   T 75L (cmp 60L, cswap 15L)
+  diff: SUM 17L-3 (chain 10L-3, cswap 7L); T 45L-24 (chain 30L-24, cswap 15L)
+
+# 2. 'diff' orientation vs codebase s order: fraction of pairs with eps = -1
+   11 modes, key s  : 0.748 of 528 columns flipped
+   11 modes, key csy: 0.843 of 528 columns flipped
+   28 modes, key s  : 0.711 of 3486 columns flipped
+   28 modes, key csy: 0.801 of 3486 columns flipped
+   35 modes, key s  : 0.718 of 5460 columns flipped
+   35 modes, key csy: 0.717 of 5460 columns flipped
+
+# 3. C9b pieces on 11 modes (n = 2, L = 5)
+  phase oracle near-term: {'n2': 202, 'depth2': 106}
+  equality flag near-term: {'n2': 61, 'depth2': 29}
+  phase oracle FT: {'t_count': 600, 't_depth': 360, 'n_zeta9': 1, 'n_other': 0} (+ diag(1,-1,1): 39 T with a borrowed ancilla, GRWY Thm 22)
+  equality flag FT: {'t_count': 51, 't_depth': 26, 'n_zeta9': 0, 'n_other': 0}
+  postselection success 1 - 1/M = 10/11; ancillas: oracle 1 + carry 1, flag 1 + tree L-1 = 4
+
+# 4. ESTIMATE (not built): general-N sorting-network antisymmetriser
+#    Berry et al. arXiv:1711.10460: seed of N keys (m trits, 3^m >= N^2: F|0>, Clifford),
+#    sort seed with S(N) comparators (record qutrit each), reject collisions (N-1 adjacent
+#    equality tests, P_success > 1/2), then per comparator in reverse: controlled swap of
+#    the system registers, diag(1,-1,1) on the record, comparator to erase the record.
+#    S(N) = odd-even mergesort (p^2-p+4) 2^(p-2) - 1, depth p(p+1)/2, N = 2^p.
+#    per seed comparator: 27m+1 SUM / 75m T; per system comparator: 27L+1 SUM / 75L T + 39 T.
+
+   N  S(N) depth  m |  L |  SUM (est)     T (est)  record+seed anc
+   2     1     1  2 |  5 |       210         579       5
+   4     5     3  3 |  5 |      1189        3276      17
+   8    19     6  4 |  5 |      4984       13839      51
+  16    63    10  6 |  5 |     19962       55377     159
+  32   191    15  7 |  5 |     65025      181674     415
+   2     1     1  2 |  7 |       264         729       5
+   4     5     3  3 |  7 |      1459        4026      17
+   8    19     6  4 |  7 |      6010       16689      51
+  16    63    10  6 |  7 |     23364       64827     159
+  32   191    15  7 |  7 |     75339      210324     415
+
+   N = 2 direct sign step (built): L=5: 136 SUM, 375 T + 1 arbitrary rotation; L=7: 190 SUM, 525 T + 1 rotation.

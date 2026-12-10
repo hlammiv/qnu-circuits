@@ -1,0 +1,78 @@
+% C9 results: replaces the \ttodo{C9: antisymmetric state preparation} box.
+% New bib entry (INSPIRE):
+% @article{Berry:2018ggo,
+%     author = "Berry, Dominic W. and Kieferov{\'a}, M{\'a}ria and Scherer, Artur and Sanders, Yuval R. and Low, Guang Hao and Wiebe, Nathan and Gidney, Craig and Babbush, Ryan",
+%     title = "{Improved techniques for preparing eigenstates of fermionic Hamiltonians}",
+%     eprint = "1711.10460",
+%     archivePrefix = "arXiv",
+%     primaryClass = "quant-ph",
+%     doi = "10.1038/s41534-018-0071-5",
+%     journal = "npj Quantum Inf.",
+%     volume = "4",
+%     pages = "22",
+%     year = "2018"
+% }
+% (Glaudell:2022vvu and Bocharov:2016wjv are already in wise.bib.)
+
+\paragraph{Antisymmetric state preparation (C9).}
+For $N=2$ the sign step (Fig.~\ref{fig:c9-sign}) maps a sorted pair $\ket{a}\ket{b}$, $a<b$, to
+$(\ket{ab}-\ket{ba})/\sqrt2$ (\qnucode, \texttt{qnu/antisym.py}, \texttt{analysis/c9}).
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}
+  \item \emph{Order.} The comparator reads a register as an unsigned base-3 number: flavor,
+    then $z_x$ and $z_y$ trits (most significant first), each shifted by $X^{+1}$, so balanced
+    $-1,0,1\to0,1,2$. Read in the order $(\alpha,z_x,z_y)$ this is the code's
+    single-particle order $s=\alpha M+m$. Read as $(z_y,z_x,\alpha)$ it is CSY's Fock order.
+    The output is then exactly the corresponding column of $Q$, with no sign map and the same cost.
+  \item \emph{Comparator.} This is the comparison of Ref.~\cite{Bocharov:2016wjv}: $[A>B]$ is the carry out of
+    $A+(3^L-1-B)$, with $2L$ Carry cells, one SUM and one ancilla. Its cost is $20L+1$ SUM and $60L$ $T$.
+  \item \emph{Controlled swap.} We use $\mathcal V\,\mathrm{SWAP}\,\mathcal V^\dagger=1\otimes X_{12}$, i.e.\ C-SWAP $=\mathcal V^\dagger C_1(X_{12})\mathcal V$
+    per qutrit pair. Its cost is $7L$ SUM and $15L$ $T$.
+  \item \emph{Exactness.} The comparator and the swap are exactly Clifford+$T$. The state $\ket{-}=(\ket0-\ket1)/\sqrt2$ is not,
+    for any number of ancillas, because $1/\sqrt2\notin\mathbb Z[\tfrac13,\zeta_9]$. A unitary qutrit antisymmetrizer
+    therefore needs one synthesized rotation per pair.
+  \item \emph{Cheaper variant.} The comparator can be replaced by the sign of $v=x-y$ on the $\mathcal V$-rotated
+    register (the C9.0 trick at register level). This costs $17L-3$ SUM and $45L-24$ $T$, but
+    the variant flips the sign of $\approx75\%$ of the columns of $Q$. It is fine for basis-state inputs and wrong for superpositions.
+  \item \emph{Checks.} We checked every sorted pair on registers with 1, 2 and 3 qutrits (pair spaces of dimension 9, 81 and 729) and all 528
+    physical pairs on 11 modes (28 and 35 modes in the slow run). In every case the output equals the column of $Q$, the ancillas return to $\ket0$, and the leakage is zero.
+    The comparator was checked exhaustively on $3^{10}$ register pairs, unphysical codes included.
+  \item \emph{CSY states.} Basis states use a sorted product state and the sign step. The uniform $e$-$e$ state uses a uniform product state,
+    the phase oracle $(-1)^{[a>b]}$ (two comparators and the gate $R$, at $39$ $T$~\cite{Glaudell:2022vvu}), and postselection on
+    $a\neq b$ (success $10/11$). It equals the regression vector exactly.
+  \item \emph{General $N$} (estimate). We follow Ref.~\cite{Berry:2018ggo} with a ternary seed, whose preparation $F\ket0$ is Clifford. With odd-even
+    mergesort we estimate $\approx S(N)\,27(L+m)$ SUM and $S(N)[75(L+m)+39]$ $T$, where $m=\lceil2\log_3N\rceil$ and $S(4)=5$, $S(8)=19$.
+    For $L=5$ this gives $N=4$: $1.2\times10^3$ SUM and $3.3\times10^3$ $T$.
+    The construction is exact Clifford+$T$ plus measurement.
+\end{itemize}
+
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{lccccc}
+\hline
+ & SUM & $T$ & arb.\ angles & ancillas & $n=2$ / $n=3$ (SUM; $T$) \\
+\hline
+comparator      & $20L+1$ & $60L$ & 0 & 1 & 101 / 141; 300 / 420 \\
+controlled swap & $7L$    & $15L$ & 0 & 0 & 35 / 49; 75 / 105 \\
+sign step (lex) & $27L+1$ & $75L$ & 1 & 2 & 136 / 190; 375 / 525 \\
+sign step (diff)& $17L-3$ & $45L-24$ & 1 & 2 & 82 / 116; 201 / 291 \\
+\hline
+\end{tabular}
+\caption{Built $N=2$ antisymmetrizer costs, with $L=1+2n$ qutrits per neutrino. SUM counts SUM-type gates. The $T$ count is the number of P9 gates, each exact.}
+\label{tab:c9-costs}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\begin{quantikz}[row sep=0.2cm,column sep=0.3cm]
+  \lstick{$\ket{a}$}    & \qwbundle{L} & & \swap{1}  & \gate[4]{c\to c-[a>b]} & \rstick[2]{$\tfrac{\ket{ab}-\ket{ba}}{\sqrt2}$} \\
+  \lstick{$\ket{b}$}    & \qwbundle{L} & & \targX{}  &                                     & \\
+  \lstick{$\ket{0}_c$}  & & \gate{R_{01}} & \ctrl{-1} &                                     & \rstick{$\ket0$} \\
+  \lstick{$\ket{0}_s$}  & & &               &                                     & \rstick{$\ket0$}
+\end{quantikz}
+\caption{The $N=2$ sign step. $R_{01}\ket0=\ket-$; the swap acts when $c=1$ and is built as
+$\mathcal V^\dagger C_1(X_{12})\mathcal V$; the comparator uses the scratch qutrit $s$.}
+\label{fig:c9-sign}
+\end{figure}
+
+% One-line plan item (replaces the C9 entry under "Immediate chunks"):
+% \item[\textbf{C9}] $N=2$ antisymmetrizer built and verified ($27L+1$ SUM, $75L$ $T$, one rotation); next: cheaper Carry (C1f) and the general-$N$ sorting network.

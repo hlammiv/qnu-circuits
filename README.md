@@ -30,6 +30,7 @@ All conventions (units, the CSY mapping, phase conventions, register encoding, b
 | flavor pair gate | `qnu.flavor` | C3: `pair_flavor_gate` (4 SUM), controlled (square-sum flag tree) and multiplexed versions, n-qutrit diagonal synthesis, Turro et al. comparison; costs in `analysis/c3/RESULTS.md` |
 | N=2 antisymmetrizer | `qnu.antisym` | C9: one-comparator preparation of (|ab>-|ba>)/sqrt2 on two registers (lexicographic ternary comparator + sign); costs in `analysis/c9/RESULTS.md` |
 | kinetic step | `qnu.kinetic` | C2: U_kin = U_PMNS D(t) U_PMNS^dag; PMNS as three Givens rotations; designs for the diagonal D: `identity`, `walk` (one closed SUM walk, no ancillas: 13/38/50 SUM on 11/28/35 modes), `flags` (exact Clifford+T plus one angle per distinct phase); costs in `analysis/c2/RESULTS.md` |
+| pair-term state prep | `qnu.stateprep`, `qnu.pairterm` | C5: W preparing the block vectors f_B on the z1 register (`build_W_mux`: multiplexed tree, no ancillas; `build_W_givens`: flags + Givens), and the full pair term A^dag W M W^dag A (adder, W, flavor stage), verified against `U_pair_rank1`; costs in `analysis/c5/RESULTS.md` |
 | memory guard | `qnu._guard` | `MAX_DENSE_DIM = 4096`, `check_dense`, `DenseTooLargeError` |
 
 `legacy/` holds verbatim copies of the exploratory scripts that `grid`/`weights` port (see `legacy/README.md`). The tests import only the function definitions from `legacy/t6_dictionary.py`; do not run the script itself.
@@ -61,6 +62,7 @@ bash -c 'ulimit -v 3500000; OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 timeout 120
 | `tests/test_flavor.py` | flavor gate exact incl. global phase; controlled versions (k=1-4 dense/all columns, k=6 sampled); multiplexer vs `pair_term_target`; FT exactness criteria |
 | `tests/test_antisym.py` | comparator and antisymmetrizer exact on all sorted physical pairs (11 modes); key orders (`s`, `csy`); CSY reference states; cost counts |
 | `tests/test_kinetic.py` | PMNS factors; all designs vs `U_kin_1` incl. global phase on 11/28/35 modes (flags: sparse, all inputs, 35 modes in the slow set); zero leakage; walk lower bound; angles linear in t; mass-basis commutation |
+| `tests/test_stateprep.py`, `tests/test_pairterm.py` | W building blocks vs dense targets; W on every block (11 modes; 28/35 in the slow set); full pair term vs `U_pair_rank1` incl. global phase, zero leakage, clean ancillas (all 1089 columns in the slow set) |
 | `tests/test_c4_table.py` | C4 block table rebuilds `H_nunu/(2 mu)`; partition; rank one; zero leakage of the reference code |
 | `tests/test_csy_regression.py` | CSY `|c20|^2` and KL numbers on the 11-mode grid (see CONVENTIONS.md section 1) |
 | `tests/test_qutrit_sim.py`, `tests/test_embedding.py` | gates, circuits vs dense unitary, controlled ops, isometries, negation circuit, two-neutrino register comparisons, zero leakage |

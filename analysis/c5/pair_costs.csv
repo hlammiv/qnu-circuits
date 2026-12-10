@@ -1,0 +1,101 @@
+grid,treatment,variant,piece,sum,t_count,n_rot,n_fixed,depth2,t_depth,qutrits,ancillas
+11,A,NT: mux W + fit flavor,adder,120,0,0,80,54,0,,
+11,A,NT: mux W + fit flavor,W,692,0,614,32,682,0,,
+11,A,NT: mux W + fit flavor,flavor,108,48,50,2,74,36,,
+11,A,NT: mux W + fit flavor,total,920,48,664,114,800,36,18,8
+11,A,NT: mux W + C3 flavor,adder,120,0,0,80,54,0,,
+11,A,NT: mux W + C3 flavor,W,692,0,614,32,682,0,,
+11,A,NT: mux W + C3 flavor,flavor,403,36,364,2,372,24,,
+11,A,NT: mux W + C3 flavor,total,1215,36,978,114,1097,24,17,7
+11,A,NT: givens W + fit flavor,adder,120,0,0,80,54,0,,
+11,A,NT: givens W + fit flavor,W,3004,1578,384,1104,2440,1206,,
+11,A,NT: givens W + fit flavor,flavor,108,48,50,2,74,36,,
+11,A,NT: givens W + fit flavor,total,3232,1626,434,1186,2560,1242,18,8
+11,A,NT: givens W + C3 flavor (BCRS adder),adder,176,0,0,192,76,0,,
+11,A,NT: givens W + C3 flavor (BCRS adder),W,3100,1674,384,1104,2488,1254,,
+11,A,NT: givens W + C3 flavor (BCRS adder),flavor,403,36,364,2,372,24,,
+11,A,NT: givens W + C3 flavor (BCRS adder),total,3679,1710,748,1298,2936,1278,17,7
+11,A,FT: givens W + C3 flavor,adder,300,288,0,0,106,88,,
+11,A,FT: givens W + C3 flavor,W,4522,4146,138,300,3770,3708,,
+11,A,FT: givens W + C3 flavor,flavor,2458,2454,13,2,1458,1430,,
+11,A,FT: givens W + C3 flavor,total,7280,6888,151,302,5320,5206,23,13
+11,A,FT: mux W + C3 flavor,adder,300,288,0,0,106,88,,
+11,A,FT: mux W + C3 flavor,W,692,0,614,32,682,0,,
+11,A,FT: mux W + C3 flavor,flavor,2458,2454,13,2,1458,1430,,
+11,A,FT: mux W + C3 flavor,total,3450,2742,627,34,2232,1518,23,13
+11,A,"FT: givens W, interleaved",adder,300,288,0,0,106,88,,
+11,A,"FT: givens W, interleaved",W M W^dag,5546,5166,165,302,4292,4234,,
+11,A,"FT: givens W, interleaved",total,5846,5454,165,302,4391,4312,25,15
+11,A,FT: givens W + C3 flavor (BCRS adder),adder,720,480,0,0,318,210,,
+11,A,FT: givens W + C3 flavor (BCRS adder),W,4618,4242,138,300,3818,3756,,
+11,A,FT: givens W + C3 flavor (BCRS adder),flavor,2458,2454,13,2,1458,1430,,
+11,A,FT: givens W + C3 flavor (BCRS adder),total,7796,7176,151,302,5594,5396,23,13
+11,B0,NT: mux W + fit flavor,adder,120,0,0,80,54,0,,
+11,B0,NT: mux W + fit flavor,W,904,4,800,128,866,4,,
+11,B0,NT: mux W + fit flavor,flavor,400,192,180,8,276,144,,
+11,B0,NT: mux W + fit flavor,total,1424,196,980,216,1183,146,18,8
+11,B0,NT: mux W + C3 flavor,adder,120,0,0,80,54,0,,
+11,B0,NT: mux W + C3 flavor,W,904,4,800,128,866,4,,
+11,B0,NT: mux W + C3 flavor,flavor,1126,144,970,8,1006,96,,
+11,B0,NT: mux W + C3 flavor,total,2150,148,1770,216,1915,98,17,7
+11,B0,NT: givens W + fit flavor,adder,120,0,0,80,54,0,,
+11,B0,NT: givens W + fit flavor,W,3440,1524,24,1734,2822,1176,,
+11,B0,NT: givens W + fit flavor,flavor,496,24,446,2,478,24,,
+11,B0,NT: givens W + fit flavor,total,4056,1548,470,1816,3346,1200,17,7
+11,B0,FT: givens W + C3 flavor,adder,300,288,0,0,106,88,,
+11,B0,FT: givens W + C3 flavor,W,5030,4506,12,354,4118,4032,,
+11,B0,FT: givens W + C3 flavor,flavor,6352,6348,12,2,3168,3072,,
+11,B0,FT: givens W + C3 flavor,total,11682,11142,24,356,7378,7172,23,13
+11,B0,FT: mux W + C3 flavor,adder,300,288,0,0,106,88,,
+11,B0,FT: mux W + C3 flavor,W,904,4,800,128,866,4,,
+11,B0,FT: mux W + C3 flavor,flavor,4144,4128,18,8,2520,2460,,
+11,B0,FT: mux W + C3 flavor,total,5348,4420,818,136,3475,2548,23,13
+11,B0,"FT: givens W, interleaved",adder,300,288,0,0,106,88,,
+11,B0,"FT: givens W, interleaved",W M W^dag,7314,6786,60,356,5392,5306,,
+11,B0,"FT: givens W, interleaved",total,7614,7074,60,356,5491,5384,24,14
+28,A,NT: mux W + fit flavor,adder,120,0,0,80,54,0,,
+28,A,NT: mux W + fit flavor,W,4564,16,4242,32,4564,16,,
+28,A,NT: mux W + fit flavor,flavor,216,48,157,2,176,36,,
+28,A,NT: mux W + fit flavor,total,4900,64,4399,114,4781,52,18,8
+28,A,FT: givens W + C3 flavor,adder,300,288,0,0,106,88,,
+28,A,FT: givens W + C3 flavor,W,39866,37302,1614,2172,33138,32952,,
+28,A,FT: givens W + C3 flavor,flavor,12142,12138,16,2,6138,5952,,
+28,A,FT: givens W + C3 flavor,total,52308,49728,1630,2174,39362,38966,25,15
+28,A,FT: mux W + C3 flavor,adder,300,288,0,0,106,88,,
+28,A,FT: mux W + C3 flavor,W,4564,16,4242,32,4564,16,,
+28,A,FT: mux W + C3 flavor,flavor,12142,12138,16,2,6138,5952,,
+28,A,FT: mux W + C3 flavor,total,17006,12442,4258,34,10790,6056,25,15
+28,A,"FT: givens W, interleaved",adder,300,288,0,0,106,88,,
+28,A,"FT: givens W, interleaved",W M W^dag,42294,39726,1707,2174,34422,34234,,
+28,A,"FT: givens W, interleaved",total,42594,40014,1707,2174,34514,34302,26,16
+35,A,NT: mux W + fit flavor,adder,124,0,0,80,54,0,,
+35,A,NT: mux W + fit flavor,W,6144,0,5834,44,6138,0,,
+35,A,NT: mux W + fit flavor,flavor,258,72,179,2,203,42,,
+35,A,NT: mux W + fit flavor,total,6526,72,6013,126,6382,42,22,8
+35,A,FT: givens W + C3 flavor,adder,304,288,0,0,106,88,,
+35,A,FT: givens W + C3 flavor,W,70770,66750,2772,3450,57130,56876,,
+35,A,FT: givens W + C3 flavor,flavor,12910,12906,55,2,6102,5986,,
+35,A,FT: givens W + C3 flavor,total,83984,79944,2827,3452,63338,62950,28,14
+35,A,FT: mux W + C3 flavor,adder,304,288,0,0,106,88,,
+35,A,FT: mux W + C3 flavor,W,6144,0,5834,44,6138,0,,
+35,A,FT: mux W + C3 flavor,flavor,12910,12906,55,2,6102,5986,,
+35,A,FT: mux W + C3 flavor,total,19358,13194,5889,46,12340,6074,28,14
+35,A,"FT: givens W, interleaved",adder,304,288,0,0,106,88,,
+35,A,"FT: givens W, interleaved",W M W^dag,75958,71934,2885,3452,59380,59116,,
+35,A,"FT: givens W, interleaved",total,76262,72222,2885,3452,59486,59204,28,14
+11,A,FT: mux W + fit flavor,adder,300,288,0,0,106,88,,
+11,A,FT: mux W + fit flavor,W,692,0,614,32,682,0,,
+11,A,FT: mux W + fit flavor,flavor,108,48,50,2,74,36,,
+11,A,FT: mux W + fit flavor,total,1100,336,664,34,852,124,18,8
+11,B0,FT: mux W + fit flavor,adder,300,288,0,0,106,88,,
+11,B0,FT: mux W + fit flavor,W,904,4,800,128,866,4,,
+11,B0,FT: mux W + fit flavor,flavor,400,192,180,8,276,144,,
+11,B0,FT: mux W + fit flavor,total,1604,484,980,136,1235,234,18,8
+28,A,FT: mux W + fit flavor,adder,300,288,0,0,106,88,,
+28,A,FT: mux W + fit flavor,W,4564,16,4242,32,4564,16,,
+28,A,FT: mux W + fit flavor,flavor,216,48,157,2,176,36,,
+28,A,FT: mux W + fit flavor,total,5080,352,4399,34,4833,140,18,8
+35,A,FT: mux W + fit flavor,adder,304,288,0,0,106,88,,
+35,A,FT: mux W + fit flavor,W,6144,0,5834,44,6138,0,,
+35,A,FT: mux W + fit flavor,flavor,258,72,179,2,203,42,,
+35,A,FT: mux W + fit flavor,total,6706,360,6013,46,6434,130,22,8

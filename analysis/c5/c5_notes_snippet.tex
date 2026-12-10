@@ -1,0 +1,39 @@
+% C5 result: replaces the C5 \ttodo box (main.tex) and the C5 item of "Immediate chunks".
+% Figure file: analysis/c5/c5_costs.pdf (qnu-circuits). Data: analysis/c5/*.csv.
+\paragraph{State preparation $W$ and the first pair term (C5).}
+$W$ need only map $\ket{\mathbf Z,\mathbf z_1{=}r}\to e^{i\alpha_{\mathbf Z}}\ket{\mathbf Z,\hat f_{\mathbf Z}}$:
+$W\,\mathfrak U_F\,W^\dagger$ is exact for any $\mathbf Z$-preserving $W$ with clean ancillas, so the
+phase per block, the action on other inputs, and null or unphysical $\mathbf Z$ are free.
+Two designs, both built and checked on every block (error $\le4\times10^{-12}$, no leakage):
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}
+  \item \emph{Multiplexed tree} (M)~\cite{Mottonen:2004dis}: uniformly controlled $R^{(01)},R^{(12)}$ per $\mathbf z_1$ trit; each is a fixed frame around a diagonal, fitted by a sparse Fourier expansion on the used $(\mathbf Z,\text{prefix})$ points only (don't-care pruning in the spirit of~\cite{Balaji:2025afl}) and synthesized by a SUM walk. No ancillas, no $T$; every rotation is a single-level phase.
+  \item \emph{Flag + Givens} (G): one flag per $\mathbf Z$ on the minimal separating subset of $\mathbf Z$ trits (2--4 of 6 on 11 modes), then a reference transfer, $u{-}1$ data splits and $u$ fixed antisymmetric splits $(\ket{\mathbf z_1\mathbf z_2}-\ket{\mathbf z_2\mathbf z_1})/\sqrt2$, each a SUM ladder around a pruned controlled phase reflection. Fewer data angles (69 vs 307 on 11 modes), many more $T$; cost linear in the block support, $\approx34\,T$ per amplitude on 35 modes.
+  \item (B): one Givens $W$ serves all classes, the $j$th class of $\mathbf Z$ using the $j$th unphysical $\mathbf z_1$ code as reference; the tree needs one layer per class index.
+  \item Pair term $A^\dagger W M W^\dagger A$: equal to the exact pair unitary on all $1089$ physical columns (11 modes, $t=0.37,0.9,2.1$, (A) and (B) at $\Delta E_{\rm tol}=0$) and on 400 sampled columns at 28/35 modes; max error $10^{-11}$, zero leakage. Best in both metrics: tree $W$ plus a fitted flavor diagonal (Table~\ref{tab:c5}, Fig.~\ref{fig:c5}).
+  \item Dominant cost: $W,W^\dagger$ (75--94\% of SUM; 93--97\% of the arbitrary phases). With the C3 multiplexer the flavor stage dominates the $T$ count instead. The Givens $W$ wins in FT only if one phase costs more than 27 (11 modes) or 78 (28 modes) $T$, and never on 35 modes.
+\end{itemize}
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l|ccc|ccc}
+ & \multicolumn{3}{c|}{NT: SUM (M/fit)} & \multicolumn{3}{c}{FT: $T$\,/\,arbitrary 1q (M/fit; G/C3)}\\
+grid & $A,A^\dagger$ & $W,W^\dagger$ & total & $A,A^\dagger$ & $W,W^\dagger$ & total\\\hline
+11 & 120 & 692  & 920  & 288/0 & 0/646;\ 4146/438     & 336/698;\ 6888/453\\
+28 & 120 & 4564 & 4900 & 288/0 & 16/4274;\ 37302/3786 & 352/4433;\ 49728/3804\\
+35 & 124 & 6144 & 6526 & 288/0 & 0/5878;\ 66750/6222  & 360/6059;\ 79944/6279
+\end{tabular}
+\caption{One pair term, treatment (A), built and verified. M/fit: tree $W$, fitted flavor
+diagonal; G/C3: flag/Givens $W$, C3 multiplexer. ``Arbitrary 1q'' = single-qutrit gates outside
+Clifford+$T$. Estimate beyond 35 modes: $\approx120+(5.3\text{--}7)\sum_{\mathbf Z}s_{\mathbf Z}$ SUM and as many
+single-level phases ($\sum s=100/724/1150$).}\label{tab:c5}
+\end{table}
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{c5_costs.pdf}
+\caption{Cost of one pair term by piece (adder, $W,W^\dagger$, flavor stage), (A).}\label{fig:c5}
+\end{figure}
+% First pair-term cost paragraph (for the resource section):
+% \paragraph{First full pair term.} On the 11-mode grid one pair term costs 920 SUM gates near
+% term (18 qutrits, 8 ancillas) and 336 $T$ plus 698 single-level phases fault tolerantly,
+% 75\% and 93\% of it in $W,W^\dagger$; on 35 modes, 6.5k SUM and 360 $T$ plus 6.1k phases.
+% State preparation, not the adder or the flavor gate, sets the cost of $H_{\nu\nu}$.
+%
+% Plan list item, replacing "\item[\textbf{C5}] Z-controlled state preparation W ...":
+% \item[\textbf{C5}] \emph{Done} (Table~\ref{tab:c5}): tree $W$ + fitted flavor diagonal; open: rotation synthesis constant, serial depth.

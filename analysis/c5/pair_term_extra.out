@@ -1,0 +1,24 @@
+{'grid': '11', 'treatment': 'A', 'variant': 'FT: mux W + fit flavor', 't': 0.37, 'n_cols': 1089, 'max_err': '4.7e-14', 'max_leak': '0.0e+00', 'seconds': '2.2'}
+{'grid': '11', 'treatment': 'A', 'variant': 'FT: mux W + fit flavor', 't': 0.9, 'n_cols': 1089, 'max_err': '4.7e-14', 'max_leak': '0.0e+00', 'seconds': '1.5'}
+    {'grid': '11', 'treatment': 'A', 'variant': 'FT: mux W + fit flavor', 'piece': 'adder', 'sum': 300, 't_count': 288, 'n_rot': 0, 'n_fixed': 0, 'depth2': 106, 't_depth': 88, 'qutrits': '', 'ancillas': ''}
+    {'grid': '11', 'treatment': 'A', 'variant': 'FT: mux W + fit flavor', 'piece': 'W', 'sum': 692, 't_count': 0, 'n_rot': 614, 'n_fixed': 32, 'depth2': 682, 't_depth': 0, 'qutrits': '', 'ancillas': ''}
+    {'grid': '11', 'treatment': 'A', 'variant': 'FT: mux W + fit flavor', 'piece': 'flavor', 'sum': 108, 't_count': 48, 'n_rot': 50, 'n_fixed': 2, 'depth2': 74, 't_depth': 36, 'qutrits': '', 'ancillas': ''}
+    {'grid': '11', 'treatment': 'A', 'variant': 'FT: mux W + fit flavor', 'piece': 'total', 'sum': 1100, 't_count': 336, 'n_rot': 664, 'n_fixed': 34, 'depth2': 852, 't_depth': 124, 'qutrits': 18, 'ancillas': 8}
+{'grid': '11', 'treatment': 'A', 'variant': 'FT: mux W + fit flavor', 't': 2.1, 'n_cols': 1089, 'max_err': '4.8e-14', 'max_leak': '0.0e+00', 'seconds': '1.5'}
+{'grid': '11', 'treatment': 'B0', 'variant': 'FT: mux W + fit flavor', 't': 0.37, 'n_cols': 1089, 'max_err': '7.4e-14', 'max_leak': '0.0e+00', 'seconds': '4.1'}
+{'grid': '11', 'treatment': 'B0', 'variant': 'FT: mux W + fit flavor', 't': 0.9, 'n_cols': 1089, 'max_err': '7.2e-14', 'max_leak': '0.0e+00', 'seconds': '3.2'}
+    {'grid': '11', 'treatment': 'B0', 'variant': 'FT: mux W + fit flavor', 'piece': 'adder', 'sum': 300, 't_count': 288, 'n_rot': 0, 'n_fixed': 0, 'depth2': 106, 't_depth': 88, 'qutrits': '', 'ancillas': ''}
+    {'grid': '11', 'treatment': 'B0', 'variant': 'FT: mux W + fit flavor', 'piece': 'W', 'sum': 904, 't_count': 4, 'n_rot': 800, 'n_fixed': 128, 'depth2': 866, 't_depth': 4, 'qutrits': '', 'ancillas': ''}
+    {'grid': '11', 'treatment': 'B0', 'variant': 'FT: mux W + fit flavor', 'piece': 'flavor', 'sum': 400, 't_count': 192, 'n_rot': 180, 'n_fixed': 8, 'depth2': 276, 't_depth': 144, 'qutrits': '', 'ancillas': ''}
+    {'grid': '11', 'treatment': 'B0', 'variant': 'FT: mux W + fit flavor', 'piece': 'total', 'sum': 1604, 't_count': 484, 'n_rot': 980, 'n_fixed': 136, 'depth2': 1235, 't_depth': 234, 'qutrits': 18, 'ancillas': 8}
+{'grid': '11', 'treatment': 'B0', 'variant': 'FT: mux W + fit flavor', 't': 2.1, 'n_cols': 1089, 'max_err': '7.4e-14', 'max_leak': '0.0e+00', 'seconds': '3.1'}
+{'grid': '28', 'treatment': 'A', 'variant': 'FT: mux W + fit flavor', 't': 0.9, 'n_cols': 400, 'max_err': '1.9e-13', 'max_leak': '0.0e+00', 'seconds': '9.2'}
+    {'grid': '28', 'treatment': 'A', 'variant': 'FT: mux W + fit flavor', 'piece': 'adder', 'sum': 300, 't_count': 288, 'n_rot': 0, 'n_fixed': 0, 'depth2': 106, 't_depth': 88, 'qutrits': '', 'ancillas': ''}
+    {'grid': '28', 'treatment': 'A', 'variant': 'FT: mux W + fit flavor', 'piece': 'W', 'sum': 4564, 't_count': 16, 'n_rot': 4242, 'n_fixed': 32, 'depth2': 4564, 't_depth': 16, 'qutrits': '', 'ancillas': ''}
+    {'grid': '28', 'treatment': 'A', 'variant': 'FT: mux W + fit flavor', 'piece': 'flavor', 'sum': 216, 't_count': 48, 'n_rot': 157, 'n_fixed': 2, 'depth2': 176, 't_depth': 36, 'qutrits': '', 'ancillas': ''}
+    {'grid': '28', 'treatment': 'A', 'variant': 'FT: mux W + fit flavor', 'piece': 'total', 'sum': 5080, 't_count': 352, 'n_rot': 4399, 'n_fixed': 34, 'depth2': 4833, 't_depth': 140, 'qutrits': 18, 'ancillas': 8}
+{'grid': '35', 'treatment': 'A', 'variant': 'FT: mux W + fit flavor', 't': 0.9, 'n_cols': 400, 'max_err': '1.7e-13', 'max_leak': '0.0e+00', 'seconds': '74.1'}
+    {'grid': '35', 'treatment': 'A', 'variant': 'FT: mux W + fit flavor', 'piece': 'adder', 'sum': 304, 't_count': 288, 'n_rot': 0, 'n_fixed': 0, 'depth2': 106, 't_depth': 88, 'qutrits': '', 'ancillas': ''}
+    {'grid': '35', 'treatment': 'A', 'variant': 'FT: mux W + fit flavor', 'piece': 'W', 'sum': 6144, 't_count': 0, 'n_rot': 5834, 'n_fixed': 44, 'depth2': 6138, 't_depth': 0, 'qutrits': '', 'ancillas': ''}
+    {'grid': '35', 'treatment': 'A', 'variant': 'FT: mux W + fit flavor', 'piece': 'flavor', 'sum': 258, 't_count': 72, 'n_rot': 179, 'n_fixed': 2, 'depth2': 203, 't_depth': 42, 'qutrits': '', 'ancillas': ''}
+    {'grid': '35', 'treatment': 'A', 'variant': 'FT: mux W + fit flavor', 'piece': 'total', 'sum': 6706, 't_count': 360, 'n_rot': 6013, 'n_fixed': 46, 'depth2': 6434, 't_depth': 130, 'qutrits': 22, 'ancillas': 8}

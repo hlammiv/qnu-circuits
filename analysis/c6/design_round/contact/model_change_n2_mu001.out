@@ -1,0 +1,2 @@
+mu=0.010 h_minus=weyl  e/mu pair : max_t<=50 wrong-helicity pop 1.77e-02, infidelity 3.04e-01, |d<N_e>| 1.78e-02
+mu=0.010 h_minus=weyl  random    : max_t<=50 wrong-helicity pop 8.12e-03, infidelity 1.28e-01, |d<N_e>| 5.74e-03

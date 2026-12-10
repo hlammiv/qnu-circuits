@@ -1,0 +1,4 @@
+N4 CSY t=19.2 dt=0.1 strang     L=7.21e-05 E=1.87e-04
+N4 CSY t=19.2 dt=0.1 strang+A4  L=9.75e-06 E=1.87e-04
+N4 CSY t=19.2 dt=0.1 strang     L=1.80e-05 E=4.67e-05
+N4 CSY t=19.2 dt=0.1 strang+A4  L=3.18e-07 E=4.67e-05

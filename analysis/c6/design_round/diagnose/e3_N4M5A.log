@@ -1,0 +1,16 @@
+N4M5A exact done 21s leak of exact 1.8035193411630116e-15
+N4M5A first            dt=0.4    pairs/step=6.00  t=4.8: L=4.12e-02 E=5.18e-03 t=9.6: L=5.96e-02 E=8.52e-03 t=19.2: L=6.12e-02 E=1.20e-02
+N4M5A first            dt=0.2    pairs/step=6.00  t=4.8: L=2.06e-02 E=2.45e-03 t=9.6: L=2.98e-02 E=4.04e-03 t=19.2: L=3.06e-02 E=5.65e-03
+N4M5A first            dt=0.1    pairs/step=6.00  t=4.8: L=1.03e-02 E=1.20e-03 t=9.6: L=1.49e-02 E=1.98e-03 t=19.2: L=1.53e-02 E=2.74e-03
+N4M5A first_twirl      dt=0.4    pairs/step=6.00  t=4.8: L=9.99e-03 E=5.29e-03 t=9.6: L=1.29e-02 E=9.29e-03 t=19.2: L=7.51e-03 E=1.51e-02
+N4M5A first_twirl      dt=0.2    pairs/step=6.00  t=4.8: L=2.39e-03 E=2.47e-03 t=9.6: L=3.10e-03 E=4.19e-03 t=19.2: L=1.84e-03 E=6.28e-03
+N4M5A first_twirl      dt=0.1    pairs/step=6.00  t=4.8: L=5.92e-04 E=1.21e-03 t=9.6: L=7.68e-04 E=2.01e-03 t=19.2: L=4.58e-04 E=2.88e-03
+N4M5A strang           dt=0.4    pairs/step=11.00  t=4.8: L=6.94e-04 E=4.43e-04 t=9.6: L=9.57e-04 E=8.80e-04 t=19.2: L=8.34e-04 E=1.74e-03
+N4M5A strang           dt=0.2    pairs/step=11.00  t=4.8: L=1.73e-04 E=1.11e-04 t=9.6: L=2.39e-04 E=2.20e-04 t=19.2: L=2.09e-04 E=4.36e-04
+N4M5A strang           dt=0.1    pairs/step=11.00  t=4.8: L=4.34e-05 E=2.77e-05 t=9.6: L=5.98e-05 E=5.50e-05 t=19.2: L=5.21e-05 E=1.09e-04
+N4M5A strang_twirlpal  dt=0.4    pairs/step=11.00  t=4.8: L=1.73e-04 E=4.44e-04 t=9.6: L=2.66e-04 E=8.81e-04 t=19.2: L=1.28e-04 E=1.74e-03
+N4M5A strang_twirlpal  dt=0.2    pairs/step=11.00  t=4.8: L=9.92e-06 E=1.11e-04 t=9.6: L=1.23e-05 E=2.20e-04 t=19.2: L=5.29e-06 E=4.36e-04
+N4M5A strang_twirlpal  dt=0.1    pairs/step=11.00  t=4.8: L=5.82e-07 E=2.77e-05 t=9.6: L=7.23e-07 E=5.50e-05 t=19.2: L=3.08e-07 E=1.09e-04
+N4M5A strang_randsig   dt=0.4    pairs/step=11.00  t=4.8: L=2.55e-04 E=4.44e-04 t=9.6: L=3.60e-04 E=8.81e-04 t=19.2: L=5.50e-04 E=1.74e-03
+N4M5A strang_randsig   dt=0.2    pairs/step=11.00  t=4.8: L=4.00e-05 E=1.11e-04 t=9.6: L=3.57e-05 E=2.20e-04 t=19.2: L=3.19e-05 E=4.36e-04
+N4M5A strang_randsig   dt=0.1    pairs/step=11.00  t=4.8: L=3.70e-06 E=2.77e-05 t=9.6: L=6.13e-06 E=5.50e-05 t=19.2: L=1.54e-05 E=1.09e-04

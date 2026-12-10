@@ -1,0 +1,18 @@
+[11 modes] M=11  lattice L=[5, 9] V=45  ||G-Gcontact||max=1.11e-15  ||G||max=1.60  Gram(psi_x) const: 48.5508..48.5508
+   realignment rank G (momentum only, d=M): 89  (max M^2 = 121 )
+   treatment B dE_tol=0.0: rank 103  ||G_B||max 1.60
+   treatment B dE_tol=0.3: rank 105  ||G_B||max 1.60
+   treatment B dE_tol=1.0: rank 105  ||G_B||max 1.60
+   ||H_nunu - 2mu G(x)Pi_sym|| = 1.1839999999999995
+   ||P_A (H_nunu - 2mu G(x)1_f) P_A|| = 0.0  ||H-H1|| = 0.5919999999999997
+   realignment rank H_nunu (d=33): 801   G(x)1_f: 89
+[28 modes] M=28  lattice L=[13, 13] V=169  ||G-Gcontact||max=6.88e-15  ||G||max=2.00  Gram(psi_x) const: 784.0000..784.0000
+   realignment rank G (momentum only, d=M): 327  (max M^2 = 784 )
+   treatment B dE_tol=0.0: rank 703  ||G_B||max 2.00
+   treatment B dE_tol=0.3: rank 719  ||G_B||max 2.00
+   treatment B dE_tol=1.0: rank 743  ||G_B||max 2.00
+[35 modes] M=35  lattice L=[9, 17] V=153  ||G-Gcontact||max=6.00e-15  ||G||max=1.88  Gram(psi_x) const: 593.0868..593.0868
+   realignment rank G (momentum only, d=M): 425  (max M^2 = 1225 )
+   treatment B dE_tol=0.0: rank 1147  ||G_B||max 1.88
+   treatment B dE_tol=0.3: rank 1163  ||G_B||max 1.88
+   treatment B dE_tol=1.0: rank 1043  ||G_B||max 1.88

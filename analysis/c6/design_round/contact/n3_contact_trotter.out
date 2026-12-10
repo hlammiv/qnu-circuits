@@ -1,0 +1,12 @@
+L=3 theta=(0.5, 0.25) d1=54 dim=157464  |p| range 0.559..1.953
+||H_I(full P_S x Pi_sym) psi - H_I(flavor-blind 3 groups) psi|| = 9.056313893989598e-16  (||H_I psi|| = 1.1677022142887772 )
+same on a NON-antisymmetric random state (expected nonzero): 0.6045023649149488
+[G_z, G_x] != 0 check: ||UzUx psi - UxUz psi|| = 0.01710837962700665
+exact evolved to T=0.8: norm 1.000000000000, antisym leak 8.84e-32
+
+ dt    | contact 1st order: leak, err | contact Strang: leak, err | pairwise 1st: leak, err
+ 0.400 | 9.3e-31  2.90e-01      | 1.6e-30  8.24e-02   | 3.2e-03  2.91e-01
+ 0.200 | 1.9e-30  1.43e-01      | 3.2e-30  1.95e-02   | 1.2e-03  1.45e-01
+ 0.100 | 3.9e-30  7.13e-02      | 6.9e-30  4.81e-03   | 3.4e-04  7.31e-02
+ 0.050 | 8.6e-30  3.57e-02      | 1.6e-29  1.20e-03   | 8.8e-05  3.67e-02
+elapsed 86.2s

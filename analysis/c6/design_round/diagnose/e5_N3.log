@@ -1,0 +1,10 @@
+N3M11A exact at t=20.0: <e-fraction>=0.467507  <occ(1,0)>/N=0.314349
+first            dt=0.5    leak=8.50e-02 leak^2=7.23e-03 | d<e>=+4.38e-04 (in-space +5.85e-05, leaked-part +3.76e-03, norm-loss -3.38e-03) d<occ>=-2.46e-03
+first            dt=0.25   leak=4.17e-02 leak^2=1.74e-03 | d<e>=+1.01e-04 (in-space +5.62e-06, leaked-part +9.09e-04, norm-loss -8.14e-04) d<occ>=-5.86e-04
+first            dt=0.125  leak=2.08e-02 leak^2=4.31e-04 | d<e>=+2.14e-05 (in-space -2.44e-06, leaked-part +2.26e-04, norm-loss -2.02e-04) d<occ>=-1.48e-04
+strang           dt=0.5    leak=1.23e-02 leak^2=1.52e-04 | d<e>=+5.76e-04 (in-space +5.76e-04, leaked-part +7.12e-05, norm-loss -7.10e-05) d<occ>=-1.84e-03
+strang           dt=0.25   leak=2.99e-03 leak^2=8.91e-06 | d<e>=+1.39e-04 (in-space +1.39e-04, leaked-part +4.17e-06, norm-loss -4.17e-06) d<occ>=-4.02e-04
+strang           dt=0.125  leak=7.41e-04 leak^2=5.48e-07 | d<e>=+3.46e-05 (in-space +3.46e-05, leaked-part +2.56e-07, norm-loss -2.56e-07) d<occ>=-9.69e-05
+strang_twirlpal  dt=0.5    leak=8.18e-03 leak^2=6.70e-05 | d<e>=+5.77e-04 (in-space +5.78e-04, leaked-part +3.03e-05, norm-loss -3.13e-05) d<occ>=-1.85e-03
+strang_twirlpal  dt=0.25   leak=2.38e-04 leak^2=5.65e-08 | d<e>=+1.39e-04 (in-space +1.39e-04, leaked-part +2.60e-08, norm-loss -2.64e-08) d<occ>=-4.02e-04
+strang_twirlpal  dt=0.125  leak=2.33e-05 leak^2=5.44e-10 | d<e>=+3.45e-05 (in-space +3.45e-05, leaked-part +2.47e-10, norm-loss -2.54e-10) d<occ>=-9.69e-05

@@ -1,0 +1,21 @@
+N3 M6 PMNS mu=.1 dm31=.6 A |[h01,h12]psi|=2.458e-02  |P_A [.]psi|=2.41e-18
+  first                  dt=0.40 L=4.40e-03 E=7.99e-03 dt=0.20 L=1.10e-03 E=2.01e-03 dt=0.10 L=2.76e-04 E=5.03e-04 dt=0.05 L=6.90e-05 E=1.26e-04 | slope L 2.00 E 2.00
+  strang                 dt=0.40 L=1.29e-04 E=5.95e-04 dt=0.20 L=1.61e-05 E=7.48e-05 dt=0.10 L=2.02e-06 E=9.37e-06 dt=0.05 L=2.52e-07 E=1.17e-06 | slope L 3.00 E 3.00
+  C3pal strang           dt=0.40 L=8.72e-05 E=1.71e-03 dt=0.20 L=4.60e-06 E=3.77e-04 dt=0.10 L=1.68e-07 E=5.38e-05 dt=0.05 L=5.45e-09 E=6.95e-06 | slope L 4.86 E 2.88
+  C3 nonpal strang       dt=0.40 L=7.15e-05 E=1.52e-03 dt=0.20 L=4.72e-06 E=2.16e-04 dt=0.10 L=2.99e-07 E=2.78e-05 dt=0.05 L=1.88e-08 E=3.51e-06 | slope L 3.99 E 2.97
+  C3pal first            dt=0.40 L=2.62e-03 E=2.29e-02 dt=0.20 L=2.28e-04 E=1.03e-02 dt=0.10 L=1.58e-05 E=2.91e-03 dt=0.05 L=1.01e-06 E=7.48e-04 | slope L 3.91 E 1.89
+  strang x6 (no twirl)   dt=0.40 L=6.80e-04 E=1.71e-03 dt=0.20 L=9.37e-05 E=3.77e-04 dt=0.10 L=1.20e-05 E=5.38e-05 dt=0.05 L=1.51e-06 E=6.95e-06 | slope L 2.98 E 2.88
+N3 M6 PMNS mu=.3 dm21=.3 dm31=1.5 A |[h01,h12]psi|=2.386e-01  |P_A [.]psi|=2.43e-17
+  first                  dt=0.40 L=3.73e-02 E=2.44e-02 dt=0.20 L=9.64e-03 E=5.92e-03 dt=0.10 L=2.43e-03 E=1.47e-03 dt=0.05 L=6.08e-04 E=3.66e-04 | slope L 1.99 E 2.01
+  strang                 dt=0.40 L=3.38e-03 E=4.06e-03 dt=0.20 L=4.35e-04 E=5.13e-04 dt=0.10 L=5.49e-05 E=6.44e-05 dt=0.05 L=6.88e-06 E=8.05e-06 | slope L 2.99 E 3.00
+  C3pal strang           dt=0.40 L=7.96e-03 E=1.55e-02 dt=0.20 L=4.19e-04 E=2.38e-03 dt=0.10 L=1.62e-05 E=3.58e-04 dt=0.05 L=5.41e-07 E=4.74e-05 | slope L 4.80 E 2.83
+  C3 nonpal strang       dt=0.40 L=4.40e-03 E=9.67e-03 dt=0.20 L=3.15e-04 E=1.44e-03 dt=0.10 L=2.04e-05 E=1.90e-04 dt=0.05 L=1.29e-06 E=2.40e-05 | slope L 3.97 E 2.95
+  C3pal first            dt=0.40 L=6.56e-02 E=7.04e-02 dt=0.20 L=6.90e-03 E=2.40e-02 dt=0.10 L=5.14e-04 E=7.99e-03 dt=0.05 L=3.38e-05 E=2.15e-03 | slope L 3.84 E 1.74
+  strang x6 (no twirl)   dt=0.40 L=9.01e-03 E=1.52e-02 dt=0.20 L=2.00e-03 E=2.38e-03 dt=0.10 L=3.05e-04 E=3.58e-04 dt=0.05 L=4.04e-05 E=4.74e-05 | slope L 2.82 E 2.82
+N3 M6 PMNS mu=.3 B(dE=0) |[h01,h12]psi|=2.387e-01  |P_A [.]psi|=2.24e-17
+  first                  dt=0.40 L=3.64e-02 E=9.86e-03 dt=0.20 L=9.44e-03 E=1.50e-03 dt=0.10 L=2.38e-03 E=2.89e-04 dt=0.05 L=5.96e-04 E=6.58e-05 | slope L 1.99 E 2.26
+  strang                 dt=0.40 L=3.23e-03 E=2.41e-03 dt=0.20 L=4.14e-04 E=2.98e-04 dt=0.10 L=5.21e-05 E=3.71e-05 dt=0.05 L=6.53e-06 E=4.63e-06 | slope L 2.99 E 3.00
+  C3pal strang           dt=0.40 L=7.37e-03 E=1.45e-02 dt=0.20 L=3.53e-04 E=1.79e-03 dt=0.10 L=1.23e-05 E=2.23e-04 dt=0.05 L=3.94e-07 E=2.78e-05 | slope L 4.90 E 3.00
+  C3 nonpal strang       dt=0.40 L=4.05e-03 E=7.26e-03 dt=0.20 L=2.83e-04 E=8.95e-04 dt=0.10 L=1.82e-05 E=1.11e-04 dt=0.05 L=1.15e-06 E=1.39e-05 | slope L 3.97 E 3.00
+  C3pal first            dt=0.40 L=6.14e-02 E=6.46e-02 dt=0.20 L=5.99e-03 E=9.07e-03 dt=0.10 L=4.20e-04 E=1.72e-03 dt=0.05 L=2.70e-05 E=3.94e-04 | slope L 3.90 E 2.26
+  strang x6 (no twirl)   dt=0.40 L=8.66e-03 E=1.42e-02 dt=0.20 L=1.96e-03 E=1.79e-03 dt=0.10 L=2.95e-04 E=2.23e-04 dt=0.05 L=3.86e-05 E=2.78e-05 | slope L 2.83 E 3.00

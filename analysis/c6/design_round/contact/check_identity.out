@@ -1,0 +1,21 @@
+grid 11 (zmax3 flux)  L=None  max|C-H| = 6.940e-17   ||C-H||_F/||H||_F = 3.742e-16  nnz(H)=7320 nnz(C)=7320
+grid 11 (zmax3 flux)  L=9     max|C-H| = 6.940e-17   ||C-H||_F/||H||_F = 3.742e-16  nnz(H)=7320 nnz(C)=7320
+grid 11 (zmax3 flux)  L=13    max|C-H| = 6.940e-17   ||C-H||_F/||H||_F = 3.742e-16  nnz(H)=7320 nnz(C)=7320
+grid 11 (zmax3 flux)  L=27    max|C-H| = 6.940e-17   ||C-H||_F/||H||_F = 3.742e-16  nnz(H)=7320 nnz(C)=7320
+grid 11 (zmax3 flux)  L=81    max|C-H| = 6.940e-17   ||C-H||_F/||H||_F = 3.742e-16  nnz(H)=7320 nnz(C)=7320
+grid 28 (zmax3 full)  L=None  max|C-H| = 1.495e-16   ||C-H||_F/||H||_F = 4.609e-16  nnz(H)=129600 nnz(C)=129600
+grid 28 (zmax3 full)  L=9     max|C-H| = 4.024e-02   ||C-H||_F/||H||_F = 3.514e-02  nnz(H)=129600 nnz(C)=134400
+grid 28 (zmax3 full)  L=13    max|C-H| = 1.495e-16   ||C-H||_F/||H||_F = 4.609e-16  nnz(H)=129600 nnz(C)=129600
+grid 28 (zmax3 full)  L=27    max|C-H| = 1.495e-16   ||C-H||_F/||H||_F = 4.609e-16  nnz(H)=129600 nnz(C)=129600
+grid 28 (zmax3 full)  L=81    max|C-H| = 1.495e-16   ||C-H||_F/||H||_F = 4.609e-16  nnz(H)=129600 nnz(C)=129600
+grid 35 (zmax5 flux)  L=None  max|C-H| = 1.388e-16   ||C-H||_F/||H||_F = 5.025e-16  nnz(H)=267540 nnz(C)=267540
+grid 35 (zmax5 flux)  L=9     max|C-H| = 6.333e-02   ||C-H||_F/||H||_F = 2.095e-01  nnz(H)=267540 nnz(C)=376500
+grid 35 (zmax5 flux)  L=13    max|C-H| = 2.796e-02   ||C-H||_F/||H||_F = 2.936e-02  nnz(H)=267540 nnz(C)=280980
+grid 35 (zmax5 flux)  L=27    max|C-H| = 1.388e-16   ||C-H||_F/||H||_F = 5.025e-16  nnz(H)=267540 nnz(C)=267540
+grid 35 (zmax5 flux)  L=81    max|C-H| = 1.388e-16   ||C-H||_F/||H||_F = 5.025e-16  nnz(H)=267540 nnz(C)=267540
+
+grid 11 on 9x9 lattice: fraction of ||C psi||^2 staying in grid&helicity: mean 0.0083, min 0.0003, max 0.0247
+grid 11 on 27x27 lattice: fraction of ||C psi||^2 staying in grid&helicity: mean 0.0009, min 0.0000, max 0.0027
+grid 28 on 9x9 lattice: fraction of ||C psi||^2 staying in grid&helicity: mean 0.0509, min 0.0003, max 0.1728
+grid 28 on 27x27 lattice: fraction of ||C psi||^2 staying in grid&helicity: mean 0.0056, min 0.0000, max 0.0192
+grid 35 on 27x27 lattice: fraction of ||C psi||^2 staying in grid&helicity: mean 0.0032, min 0.0000, max 0.0095

@@ -1,0 +1,40 @@
+# E1: single-step operator norms of leak and in-space error for several schemes, N=3
+def _prod(m, seqs, dt, v):
+    for s in seqs: v = m.run(s, dt, v)
+    return v
+from lib import *
+import json
+M4_csyT10_A first(12,13,23)                  dt=0.40: L=5.52e-03 E=4.79e-04 dt=0.20: L=1.38e-03 E=1.08e-04 dt=0.10: L=3.46e-04 E=2.57e-05 dt=0.05: L=8.66e-05 E=6.24e-06 | slopes leak 2.00 in-space 2.09
+M4_csyT10_A first(13,12,23)                  dt=0.40: L=5.52e-03 E=4.79e-04 dt=0.20: L=1.38e-03 E=1.08e-04 dt=0.10: L=3.46e-04 E=2.57e-05 dt=0.05: L=8.66e-05 E=6.24e-06 | slopes leak 2.00 in-space 2.09
+M4_csyT10_A altFR_2steps                     dt=0.40: L=6.71e-04 E=7.69e-04 dt=0.20: L=8.45e-05 E=9.60e-05 dt=0.10: L=1.06e-05 E=1.20e-05 dt=0.05: L=1.32e-06 E=1.50e-06 | slopes leak 3.00 in-space 3.00
+M4_csyT10_A strang                           dt=0.40: L=8.45e-05 E=9.60e-05 dt=0.20: L=1.06e-05 E=1.20e-05 dt=0.10: L=1.32e-06 E=1.50e-06 dt=0.05: L=1.65e-07 E=1.88e-07 | slopes leak 3.00 in-space 3.00
+M4_csyT10_A suzuki4                          dt=0.40: L=6.03e-09 E=2.84e-09 dt=0.20: L=1.89e-10 E=8.91e-11 dt=0.10: L=5.89e-12 E=2.79e-12 dt=0.05: L=1.87e-13 E=8.90e-14 | slopes leak 4.99 in-space 4.99
+M4_csyT10_A S3avg_first(6 sub-steps dt/6)    dt=0.40: L=2.15e-05 E=6.72e-05 dt=0.20: L=2.69e-06 E=1.65e-05 dt=0.10: L=3.37e-07 E=4.08e-06 dt=0.05: L=4.21e-08 E=1.02e-06 | slopes leak 3.00 in-space 2.02
+M4_csyT10_A C3twirl_strang_pal(6 steps)      dt=0.40: L=6.37e-06 E=5.76e-04 dt=0.20: L=2.01e-07 E=7.20e-05 dt=0.10: L=6.29e-09 E=9.00e-06 dt=0.05: L=1.97e-10 E=1.13e-06 | slopes leak 4.99 in-space 3.00
+M4_csyT10_A C3twirl_first(3 steps)           dt=0.40: L=1.14e-03 E=1.43e-03 dt=0.20: L=1.44e-04 E=3.25e-04 dt=0.10: L=1.80e-05 E=7.70e-05 dt=0.05: L=2.25e-06 E=1.87e-05 | slopes leak 3.00 in-space 2.09
+M4_csyT10_A_nokin first(12,13,23)                  dt=0.40: L=5.52e-03 E=3.83e-04 dt=0.20: L=1.38e-03 E=4.80e-05 dt=0.10: L=3.46e-04 E=6.00e-06 dt=0.05: L=8.66e-05 E=7.50e-07 | slopes leak 2.00 in-space 3.00
+M4_csyT10_A_nokin first(13,12,23)                  dt=0.40: L=5.52e-03 E=3.83e-04 dt=0.20: L=1.38e-03 E=4.80e-05 dt=0.10: L=3.46e-04 E=6.00e-06 dt=0.05: L=8.66e-05 E=7.50e-07 | slopes leak 2.00 in-space 3.00
+M4_csyT10_A_nokin altFR_2steps                     dt=0.40: L=6.71e-04 E=7.69e-04 dt=0.20: L=8.45e-05 E=9.60e-05 dt=0.10: L=1.06e-05 E=1.20e-05 dt=0.05: L=1.32e-06 E=1.50e-06 | slopes leak 3.00 in-space 3.00
+M4_csyT10_A_nokin strang                           dt=0.40: L=8.45e-05 E=9.60e-05 dt=0.20: L=1.06e-05 E=1.20e-05 dt=0.10: L=1.32e-06 E=1.50e-06 dt=0.05: L=1.65e-07 E=1.88e-07 | slopes leak 3.00 in-space 3.00
+M4_csyT10_A_nokin suzuki4                          dt=0.40: L=6.03e-09 E=2.84e-09 dt=0.20: L=1.89e-10 E=8.91e-11 dt=0.10: L=5.89e-12 E=2.79e-12 dt=0.05: L=1.87e-13 E=8.86e-14 | slopes leak 4.99 in-space 4.99
+M4_csyT10_A_nokin S3avg_first(6 sub-steps dt/6)    dt=0.40: L=2.15e-05 E=1.07e-05 dt=0.20: L=2.69e-06 E=1.33e-06 dt=0.10: L=3.37e-07 E=1.67e-07 dt=0.05: L=4.21e-08 E=2.08e-08 | slopes leak 3.00 in-space 3.00
+M4_csyT10_A_nokin C3twirl_strang_pal(6 steps)      dt=0.40: L=6.37e-06 E=5.76e-04 dt=0.20: L=2.01e-07 E=7.20e-05 dt=0.10: L=6.29e-09 E=9.00e-06 dt=0.05: L=1.97e-10 E=1.13e-06 | slopes leak 4.99 in-space 3.00
+M4_csyT10_A_nokin C3twirl_first(3 steps)           dt=0.40: L=1.14e-03 E=1.15e-03 dt=0.20: L=1.44e-04 E=1.44e-04 dt=0.10: L=1.80e-05 E=1.80e-05 dt=0.05: L=2.25e-06 E=2.25e-06 | slopes leak 3.00 in-space 3.00
+M4_csyT10_B0 first(12,13,23)                  dt=0.40: L=5.52e-03 E=4.79e-04 dt=0.20: L=1.38e-03 E=1.08e-04 dt=0.10: L=3.46e-04 E=2.57e-05 dt=0.05: L=8.66e-05 E=6.24e-06 | slopes leak 2.00 in-space 2.09
+M4_csyT10_B0 first(13,12,23)                  dt=0.40: L=5.52e-03 E=4.79e-04 dt=0.20: L=1.38e-03 E=1.08e-04 dt=0.10: L=3.46e-04 E=2.57e-05 dt=0.05: L=8.66e-05 E=6.24e-06 | slopes leak 2.00 in-space 2.09
+M4_csyT10_B0 altFR_2steps                     dt=0.40: L=6.71e-04 E=7.69e-04 dt=0.20: L=8.45e-05 E=9.60e-05 dt=0.10: L=1.06e-05 E=1.20e-05 dt=0.05: L=1.32e-06 E=1.50e-06 | slopes leak 3.00 in-space 3.00
+M4_csyT10_B0 strang                           dt=0.40: L=8.45e-05 E=9.60e-05 dt=0.20: L=1.06e-05 E=1.20e-05 dt=0.10: L=1.32e-06 E=1.50e-06 dt=0.05: L=1.65e-07 E=1.88e-07 | slopes leak 3.00 in-space 3.00
+M4_csyT10_B0 suzuki4                          dt=0.40: L=6.03e-09 E=2.84e-09 dt=0.20: L=1.89e-10 E=8.91e-11 dt=0.10: L=5.89e-12 E=2.79e-12 dt=0.05: L=1.87e-13 E=8.90e-14 | slopes leak 4.99 in-space 4.99
+M4_csyT10_B0 S3avg_first(6 sub-steps dt/6)    dt=0.40: L=2.15e-05 E=6.72e-05 dt=0.20: L=2.69e-06 E=1.65e-05 dt=0.10: L=3.37e-07 E=4.08e-06 dt=0.05: L=4.21e-08 E=1.02e-06 | slopes leak 3.00 in-space 2.02
+M4_csyT10_B0 C3twirl_strang_pal(6 steps)      dt=0.40: L=6.37e-06 E=5.76e-04 dt=0.20: L=2.01e-07 E=7.20e-05 dt=0.10: L=6.29e-09 E=9.00e-06 dt=0.05: L=1.97e-10 E=1.13e-06 | slopes leak 4.99 in-space 3.00
+M4_csyT10_B0 C3twirl_first(3 steps)           dt=0.40: L=1.14e-03 E=1.43e-03 dt=0.20: L=1.44e-04 E=3.25e-04 dt=0.10: L=1.80e-05 E=7.70e-05 dt=0.05: L=2.25e-06 E=1.87e-05 | slopes leak 3.00 in-space 2.09
+M5_defaultPMNS_mu0.1_A first(12,13,23)                  dt=0.40: L=2.88e-02 E=8.27e-02 dt=0.20: L=7.31e-03 E=2.09e-02 dt=0.10: L=1.83e-03 E=5.21e-03 dt=0.05: L=4.59e-04 E=1.30e-03 | slopes leak 1.99 in-space 2.00
+M5_defaultPMNS_mu0.1_A first(13,12,23)                  dt=0.40: L=2.88e-02 E=8.27e-02 dt=0.20: L=7.31e-03 E=2.09e-02 dt=0.10: L=1.83e-03 E=5.21e-03 dt=0.05: L=4.59e-04 E=1.30e-03 | slopes leak 1.99 in-space 2.00
+M5_defaultPMNS_mu0.1_A altFR_2steps                     dt=0.40: L=8.62e-03 E=7.44e-02 dt=0.20: L=1.10e-03 E=9.80e-03 dt=0.10: L=1.39e-04 E=1.24e-03 dt=0.05: L=1.73e-05 E=1.56e-04 | slopes leak 2.99 in-space 2.97
+M5_defaultPMNS_mu0.1_A strang                           dt=0.40: L=1.10e-03 E=9.80e-03 dt=0.20: L=1.39e-04 E=1.24e-03 dt=0.10: L=1.73e-05 E=1.56e-04 dt=0.05: L=2.17e-06 E=1.95e-05 | slopes leak 3.00 in-space 2.99
+M5_defaultPMNS_mu0.1_A suzuki4                          dt=0.40: L=5.27e-06 E=4.83e-05 dt=0.20: L=1.66e-07 E=1.52e-06 dt=0.10: L=5.21e-09 E=4.78e-08 dt=0.05: L=1.63e-10 E=1.49e-09 | slopes leak 4.99 in-space 4.99
+M5_defaultPMNS_mu0.1_A S3avg_first(6 sub-steps dt/6)    dt=0.40: L=5.29e-04 E=1.34e-02 dt=0.20: L=6.74e-05 E=3.43e-03 dt=0.10: L=8.47e-06 E=8.63e-04 dt=0.05: L=1.06e-06 E=2.16e-04 | slopes leak 2.99 in-space 1.98
+M5_defaultPMNS_mu0.1_A C3twirl_strang_pal(6 steps)      dt=0.40: L=1.92e-03 E=2.18e-02 dt=0.20: L=1.03e-04 E=5.43e-03 dt=0.10: L=3.82e-06 E=8.64e-04 dt=0.05: L=1.25e-07 E=1.15e-04 | slopes leak 4.65 in-space 2.54
+M5_defaultPMNS_mu0.1_A C3twirl_first(3 steps)           dt=0.40: L=2.45e-02 E=1.87e-01 dt=0.20: L=3.47e-03 E=5.81e-02 dt=0.10: L=4.48e-04 E=1.53e-02 dt=0.05: L=5.65e-05 E=3.88e-03 | slopes leak 2.92 in-space 1.87
+
+[exited with code 0]

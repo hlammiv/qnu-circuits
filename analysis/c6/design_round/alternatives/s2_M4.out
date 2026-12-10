@@ -1,0 +1,31 @@
+[11 modes] M=11  lattice L=[5, 9] V=45  ||G-Gcontact||max=1.11e-15  ||G||max=1.60  Gram(psi_x) const: 48.5508..48.5508
+   realignment rank G (momentum only, d=M): 89  (max M^2 = 121 )
+   treatment B dE_tol=0.0: rank 103  ||G_B||max 1.60
+   treatment B dE_tol=0.3: rank 105  ||G_B||max 1.60
+   treatment B dE_tol=1.0: rank 105  ||G_B||max 1.60
+   ||H_nunu - 2mu G(x)Pi_sym|| = 1.1839999999999995
+   ||P_A (H_nunu - 2mu G(x)1_f) P_A|| = 0.0  ||H-H1|| = 0.5919999999999997
+   realignment rank H_nunu (d=33): 801   G(x)1_f: 89
+[28 modes] M=28  lattice L=[13, 13] V=169  ||G-Gcontact||max=6.88e-15  ||G||max=2.00  Gram(psi_x) const: 784.0000..784.0000
+   realignment rank G (momentum only, d=M): 327  (max M^2 = 784 )
+   treatment B dE_tol=0.0: rank 703  ||G_B||max 2.00
+   treatment B dE_tol=0.3: rank 719  ||G_B||max 2.00
+   treatment B dE_tol=1.0: rank 743  ||G_B||max 2.00
+[35 modes] M=35  lattice L=[9, 17] V=153  ||G-Gcontact||max=6.00e-15  ||G||max=1.88  Gram(psi_x) const: 593.0868..593.0868
+   realignment rank G (momentum only, d=M): 425  (max M^2 = 1225 )
+   treatment B dE_tol=0.0: rank 1147  ||G_B||max 1.88
+   treatment B dE_tol=0.3: rank 1163  ||G_B||max 1.88
+   treatment B dE_tol=1.0: rank 1043  ||G_B||max 1.88
+M= 4 check H_nunu==2mu G(x)Pi_sym: 0.0
+contact groups: 21 (V=7 x 3)  ||sum groups - 2mu G|| = 3.3374149830319126e-16
+generic SF groups: 15  ||recon - 2mu G|| = 1.1657341758564144e-15
+||psi0 - PA psi0||^2 = 1.8287816808578017e-32  leak exact = 4.86606452148642e-31
+pairwise Lie (h=G x Pi_sym)           dt=0.4: leak=3.08e-02 err=1.85e-01  dt=0.2: leak=8.10e-03 err=9.22e-02  dt=0.1: leak=2.05e-03 err=4.61e-02  dt=0.05: leak=5.16e-04 err=2.30e-02
+pairwise Lie (h'=G x 1_f, equal on L^2)dt=0.4: leak=4.60e-02 err=2.22e-01  dt=0.2: leak=1.25e-02 err=1.14e-01  dt=0.1: leak=3.19e-03 err=5.71e-02  dt=0.05: leak=8.04e-04 err=2.86e-02
+pairwise Strang (palindromic)         dt=0.4: leak=1.55e-04 err=2.55e-02  dt=0.2: leak=9.78e-06 err=6.39e-03  dt=0.1: leak=6.13e-07 err=1.60e-03  dt=0.05: leak=3.83e-08 err=3.99e-04
+random pair order each step (avg 24)  dt=0.4: leak=1.35e-02 err=1.42e-01  dt=0.2: leak=1.52e-03 err=4.65e-02  dt=0.1: leak=2.40e-04 err=1.80e-02  dt=0.05: leak=2.77e-05 err=6.60e-03
+pairwise Lie + P_A projection/step    dt=0.4: leak=1.41e-32 err=8.05e-02 psucc=0.986130  dt=0.2: leak=1.57e-32 err=2.49e-02 psucc=0.998091  dt=0.1: leak=1.57e-32 err=9.11e-03 psucc=0.999756  dt=0.05: leak=1.92e-32 err=3.98e-03 psucc=0.999969
+kin | exact interaction (2 factors)   dt=0.4: leak=1.47e-31 err=3.10e-02  dt=0.2: leak=2.48e-31 err=1.51e-02  dt=0.1: leak=4.68e-31 err=7.48e-03  dt=0.05: leak=8.37e-31 err=3.73e-03
+contact factorization Lie             dt=0.4: leak=5.40e-30 err=2.97e-01  dt=0.2: leak=1.17e-29 err=1.48e-01  dt=0.1: leak=2.45e-29 err=7.38e-02  dt=0.05: leak=5.81e-29 err=3.68e-02
+contact factorization Strang          dt=0.4: leak=1.15e-29 err=2.64e-02  dt=0.2: leak=2.61e-29 err=6.58e-03  dt=0.1: leak=6.28e-29 err=1.64e-03  dt=0.05: leak=1.58e-28 err=4.11e-04
+generic symmetric SF Lie              dt=0.4: leak=2.69e-30 err=1.33e-01  dt=0.2: leak=5.98e-30 err=6.55e-02  dt=0.1: leak=1.19e-29 err=3.24e-02  dt=0.05: leak=2.66e-29 err=1.61e-02

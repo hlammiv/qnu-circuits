@@ -1,0 +1,14 @@
+== N=3, 11 modes, mu=0.3, T=0.8
+  M=11: |h P_A - h' P_A| = 0.0e+00  |h - h'| = 0.48
+  dt=0.4    steps=   2 PAIR    : |psi-psi_exact|(T)=1.764e-01  leak^2 after 1 step=5.96e-03  leak^2(T)=1.74e-02  (2.0s)
+  dt=0.4    steps=   2 PAIR1   : |psi-psi_exact|(T)=1.857e-01  leak^2 after 1 step=7.52e-03  leak^2(T)=2.21e-02  (2.3s)
+  dt=0.4    steps=   2 SCHMIDT : |psi-psi_exact|(T)=1.745e-01  leak^2 after 1 step=2.22e-16  leak^2(T)=-1.11e-16  (0.8s)
+  dt=0.4    steps=   2 TWIRL   : |psi-psi_exact|(T)=2.122e-01  leak^2 after 1 step=0.00e+00  leak^2(T)=2.22e-16  (0.7s)
+  dt=0.2    steps=   4 PAIR    : |psi-psi_exact|(T)=8.672e-02  leak^2 after 1 step=4.48e-04  leak^2(T)=4.92e-03  (2.9s)
+  dt=0.2    steps=   4 PAIR1   : |psi-psi_exact|(T)=9.328e-02  leak^2 after 1 step=5.39e-04  leak^2(T)=6.22e-03  (3.1s)
+  dt=0.2    steps=   4 SCHMIDT : |psi-psi_exact|(T)=8.548e-02  leak^2 after 1 step=3.33e-16  leak^2(T)=-1.11e-16  (1.2s)
+  dt=0.2    steps=   4 TWIRL   : |psi-psi_exact|(T)=1.054e-01  leak^2 after 1 step=0.00e+00  leak^2(T)=0.00e+00  (0.8s)
+  dt=0.1    steps=   8 PAIR    : |psi-psi_exact|(T)=4.312e-02  leak^2 after 1 step=2.91e-05  leak^2(T)=1.27e-03  (1.9s)
+  dt=0.1    steps=   8 PAIR1   : |psi-psi_exact|(T)=4.672e-02  leak^2 after 1 step=3.46e-05  leak^2(T)=1.60e-03  (1.6s)
+  dt=0.1    steps=   8 SCHMIDT : |psi-psi_exact|(T)=4.256e-02  leak^2 after 1 step=1.11e-16  leak^2(T)=3.33e-16  (2.6s)
+  dt=0.1    steps=   8 TWIRL   : |psi-psi_exact|(T)=5.292e-02  leak^2 after 1 step=2.22e-16  leak^2(T)=2.22e-16  (3.2s)

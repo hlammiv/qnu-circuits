@@ -1,0 +1,13 @@
+N=2 L=3 nf=1 d=18 dim=324 mu=0.05 c=3.6
+||(H_full-H_blind)psi_antisym|| = 0.0  ||H psi||= 1.9251163098841024
+non-antisym state diff: 0.0
+[random antisym] exact leak 0.0e+00, norm 1.000000000000, (0s)
+  dt=0.4: contact1 leak 1.0e-31 err 1.616e-01 | sym-split leak 1.9e-31 err 3.750e-02 | pairwise leak 7.2e-32 err 1.616e-01 (0s)
+  dt=0.2: contact1 leak 2.5e-31 err 7.869e-02 | sym-split leak 3.7e-31 err 8.795e-03 | pairwise leak 1.8e-31 err 7.869e-02 (1s)
+  dt=0.1: contact1 leak 4.1e-31 err 3.915e-02 | sym-split leak 5.6e-31 err 2.167e-03 | pairwise leak 3.2e-31 err 3.915e-02 (1s)
+  dt=0.05: contact1 leak 7.6e-31 err 1.956e-02 | sym-split leak 1.3e-30 err 5.397e-04 | pairwise leak 6.0e-31 err 1.956e-02 (1s)
+[helicity-locked antisym] exact leak 0.0e+00, norm 1.000000000000, (1s)
+  dt=0.4: contact1 leak 1.0e-31 err 2.026e-01 | sym-split leak 1.9e-31 err 5.834e-02 | pairwise leak 7.0e-32 err 2.026e-01 (1s)
+  dt=0.2: contact1 leak 1.9e-31 err 9.803e-02 | sym-split leak 3.1e-31 err 1.379e-02 | pairwise leak 1.3e-31 err 9.803e-02 (1s)
+  dt=0.1: contact1 leak 3.8e-31 err 4.877e-02 | sym-split leak 7.2e-31 err 3.399e-03 | pairwise leak 3.0e-31 err 4.877e-02 (1s)
+  dt=0.05: contact1 leak 9.9e-31 err 2.439e-02 | sym-split leak 1.3e-30 err 8.469e-04 | pairwise leak 7.1e-31 err 2.439e-02 (2s)

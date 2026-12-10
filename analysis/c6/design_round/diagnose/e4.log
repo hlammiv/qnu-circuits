@@ -1,0 +1,32 @@
+M5_defaultPMNS_mu0.1_A suzuki4                          dt=0.40: L=5.27e-06 E=4.83e-05 dt=0.20: L=1.66e-07 E=1.52e-06 dt=0.10: L=5.21e-09 E=4.78e-08 dt=0.05: L=1.63e-10 E=1.49e-09 | slopes leak 4.99 in-space 4.99
+M5_defaultPMNS_mu0.1_A S3avg_first(6 sub-steps dt/6)    dt=0.40: L=5.29e-04 E=1.34e-02 dt=0.20: L=6.74e-05 E=3.43e-03 dt=0.10: L=8.47e-06 E=8.63e-04 dt=0.05: L=1.06e-06 E=2.16e-04 | slopes leak 2.99 in-space 1.98
+M5_defaultPMNS_mu0.1_A C3twirl_strang_pal(6 steps)      dt=0.40: L=1.92e-03 E=2.18e-02 dt=0.20: L=1.03e-04 E=5.43e-03 dt=0.10: L=3.82e-06 E=8.64e-04 dt=0.05: L=1.25e-07 E=1.15e-04 | slopes leak 4.65 in-space 2.54
+{'C3': 3, 'C4': 4, 'V4': 4, 'A4': 12, 'D4': 8, 'S4': 24}
+first dt 0.1 leak 2.665e-04 irreps {'[4]': '4.426e-26', '[3,1]': '2.371e-02', '[2,2]': '6.955e-05', '[2,1,1]': '9.762e-01', '[1,1,1,1]': '9.566e-26'}
+strang dt 0.1 leak 1.600e-06 irreps {'[4]': '2.281e-21', '[3,1]': '2.714e-02', '[2,2]': '1.206e-01', '[2,1,1]': '8.523e-01', '[1,1,1,1]': '2.679e-21'}
+  first: ||avg_G sgn g g leak||/||leak|| for G=C3: 7.705e-01
+  first: ||avg_G sgn g g leak||/||leak|| for G=C4: 1.540e-01
+  first: ||avg_G sgn g g leak||/||leak|| for G=V4: 8.340e-03
+  first: ||avg_G sgn g g leak||/||leak|| for G=A4: 3.741e-13
+  first: ||avg_G sgn g g leak||/||leak|| for G=D4: 2.074e-03
+  first: ||avg_G sgn g g leak||/||leak|| for G=S4: 3.093e-13
+  strang: ||avg_G sgn g g leak||/||leak|| for G=C3: 7.610e-01
+  strang: ||avg_G sgn g g leak||/||leak|| for G=C4: 1.743e-01
+  strang: ||avg_G sgn g g leak||/||leak|| for G=V4: 3.472e-01
+  strang: ||avg_G sgn g g leak||/||leak|| for G=A4: 7.043e-11
+  strang: ||avg_G sgn g g leak||/||leak|| for G=D4: 8.636e-02
+  strang: ||avg_G sgn g g leak||/||leak|| for G=S4: 5.176e-11
+first_none(cycle 1 steps)          dt=0.2: L=1.07e-03 E=1.98e-04 dt=0.1: L=2.66e-04 E=4.89e-05 dt=0.05: L=6.66e-05 E=1.22e-05 | slope leak 2.00 in-space 2.01
+first_C4(cycle 4 steps)            dt=0.2: L=6.98e-04 E=7.89e-04 dt=0.1: L=1.67e-04 E=1.95e-04 dt=0.05: L=4.12e-05 E=4.87e-05 | slope leak 2.04 in-space 2.01
+first_V4(cycle 4 steps)            dt=0.2: L=3.52e-04 E=7.89e-04 dt=0.1: L=4.42e-05 E=1.95e-04 dt=0.05: L=5.54e-06 E=4.87e-05 | slope leak 3.00 in-space 2.01
+first_A4(cycle 12 steps)           dt=0.2: L=1.92e-03 E=2.30e-03 dt=0.1: L=2.47e-04 E=5.81e-04 dt=0.05: L=3.11e-05 E=1.46e-04 | slope leak 2.97 in-space 1.99
+strang_none(cycle 1 steps)         dt=0.2: L=1.28e-05 E=1.06e-05 dt=0.1: L=1.60e-06 E=1.33e-06 dt=0.05: L=2.00e-07 E=1.66e-07 | slope leak 3.00 in-space 3.00
+strang_C4(cycle 4 steps)           dt=0.2: L=9.50e-06 E=4.26e-05 dt=0.1: L=1.13e-06 E=5.32e-06 dt=0.05: L=1.40e-07 E=6.65e-07 | slope leak 3.04 in-space 3.00
+strang_V4(cycle 4 steps)           dt=0.2: L=1.82e-05 E=4.26e-05 dt=0.1: L=2.24e-06 E=5.32e-06 dt=0.05: L=2.78e-07 E=6.65e-07 | slope leak 3.02 in-space 3.00
+strang_A4(cycle 12 steps)          dt=0.2: L=2.44e-05 E=1.28e-04 dt=0.1: L=1.58e-06 E=1.60e-05 dt=0.05: L=9.97e-08 E=1.99e-06 | slope leak 3.97 in-space 3.00
+strang_pal_none(cycle 2 steps)     dt=0.2: L=2.56e-05 E=2.13e-05 dt=0.1: L=3.20e-06 E=2.66e-06 dt=0.05: L=4.00e-07 E=3.32e-07 | slope leak 3.00 in-space 3.00
+strang_pal_C4(cycle 8 steps)       dt=0.2: L=1.72e-05 E=8.51e-05 dt=0.1: L=2.21e-06 E=1.06e-05 dt=0.05: L=2.78e-07 E=1.33e-06 | slope leak 2.98 in-space 3.00
+strang_pal_V4(cycle 8 steps)       dt=0.2: L=3.43e-05 E=8.51e-05 dt=0.1: L=4.40e-06 E=1.06e-05 dt=0.05: L=5.54e-07 E=1.33e-06 | slope leak 2.98 in-space 3.00
+strang_pal_A4(cycle 24 steps)      dt=0.2: L=3.19e-05 E=2.54e-04 dt=0.1: L=1.14e-06 E=3.19e-05 dt=0.05: L=3.67e-08 E=3.99e-06 | slope leak 4.88 in-space 3.00
+
+[exited with code 0]

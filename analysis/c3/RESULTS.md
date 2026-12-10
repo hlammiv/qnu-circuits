@@ -42,7 +42,7 @@ Column key:
 | circuit | SUM | SUM depth | ancillas | T | T-depth | rot | fixed |
 |---|---|---|---|---|---|---|---|
 | **U_F** (C3a) | **4** | 4 | 0 | 0 | 0 | 0 | 1 (G(θ)) |
-| Turro et al. Fig. 2 (corrected reading, below) | 4 | 4 | 0 | 0 | 0 | 1 | 1 |
+| Turro et al. Fig. 1 (corrected reading, below) | 4 | 4 | 0 | 0 | 0 | 1 | 1 |
 | controlled, k=1, direct (no ancilla) | **7** | 7 | 0 | 0 | 0 | 4 | 2 |
 | controlled, k=1, anc_ft | 16 | 12 | 1 | **12** | 12 | **1** | 2 |
 | controlled, k=4, direct | 124 | 120 | 0 | 0 | 0 | 121 | 2 |
@@ -105,7 +105,7 @@ Multiplexed, with one reference control and a label register of L qutrits carryi
   - These are loose, conditional upper bounds. Bocharov–Roetteler–Svore (Bocharov:2017lmy, Sec. V.F.4) state that no efficient direct Clifford+P9 synthesis is known.
   - Since B12 is fixed, its approximation is compiled once, but its T-count is paid on every use.
 
-**Turro et al. (arXiv:2407.13914, Fig. `fig:qutrit_qc`), checked against the LaTeX source.**
+**Turro et al. (arXiv:2407.13914, Fig. 1 = `fig:qutrit_qc`; the uncaptioned logo float is unnumbered), checked against the LaTeX source.**
 - Their gate e^{−iJt λ·λ} equals e^{8iJt/3} U_F(4Jt), using λ·λ = 2 SWAP − 2/3.
 - Their circuit reproduces it (up to global phase) **only** under two conditions; the primer's reading is **confirmed**:
   - the drawn row is read as an operator product, rightmost gate first;

@@ -5,7 +5,7 @@ See README / module docstrings for the agreed conventions.
 """
 from ._guard import MAX_DENSE_DIM, DenseTooLargeError, check_dense
 from . import grid, weights, qutrit_sim, embedding
-from . import hamiltonians, evolution
+from . import hamiltonians, evolution, nbody, arith
 
-__all__ = ["MAX_DENSE_DIM", "DenseTooLargeError", "check_dense", "grid", "weights", "qutrit_sim", "embedding", "hamiltonians", "evolution"]
+__all__ = ["MAX_DENSE_DIM", "DenseTooLargeError", "check_dense", "grid", "weights", "qutrit_sim", "embedding", "hamiltonians", "evolution", "nbody", "arith"]
 __version__ = "0.0.1"

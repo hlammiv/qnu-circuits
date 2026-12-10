@@ -24,6 +24,8 @@ All conventions (units, the CSY mapping, phase conventions, register encoding, b
 | exact unitaries | `qnu.evolution` | `exact_U` (guarded dense); `evolve`/`evolve_times` (expm_multiply, or `method="blocks"`); `BlockEvolver` and `block_structure` (one eigh per total-momentum block, reused for all times); `blockwise_expm`; per-term targets `U_kin_1`, `U_kin`, `U_pair`, `U_pair_rank1` (notes eq:pair-evolution, Householder `W`; `blocks=` selects Z / (Z, class) terms); single-term chunk target `pair_term_target(modes, params, t, Z, cls)` |
 | Trotter reference | `qnu.evolution` | `trotter_U` (dense; order 1 or 2 Strang), `trotter_evolve` (statevector), `trotter_error` |
 | register embedding | `qnu.qutrit_sim`, `qnu.embedding` | statevector qutrit simulator (gates, controlled gates, permutations, `Circuit`); sparse isometries `V1`, `V2`; `leakage`; `compare_on_physical` (streams test states: one register vector alive at a time) |
+| N neutrinos | `qnu.nbody` | Fock-basis sector Hamiltonians for any N: `sector_sizes` (exact counts, no enumeration), `sector_basis`, `sector_H` (one total-momentum sector, sparse, chunked build, memory guard), `estimate_sector_bytes`; first-quantized references for checks |
+| arithmetic circuits | `qnu.arith` | balanced-ternary adders (task C1a) and native doubly-controlled shifts (C1c); see `analysis/c1a/RESULTS.md` |
 | memory guard | `qnu._guard` | `MAX_DENSE_DIM = 4096`, `check_dense`, `DenseTooLargeError` |
 
 `legacy/` holds verbatim copies of the exploratory scripts that `grid`/`weights` port (see `legacy/README.md`). The tests import only the function definitions from `legacy/t6_dictionary.py`; do not run the script itself.
@@ -49,6 +51,8 @@ bash -c 'ulimit -v 3500000; OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 timeout 120
 | `tests/test_hamiltonians.py` | Hermiticity, total momentum, particle exchange; F = Pi_sym; two-flavor limit = notes eq:Hkin-2flavor; `H_eff1` limits and kinetic-energy conservation; one-body piece; Fock cross-check (11 modes, plus 28/35 in the slow set) |
 | `tests/test_block_evolution.py` | block paths (`BlockEvolver`, `evolve_times(method="blocks")`, `exact_U` methods, `blockwise_expm`, `trotter_U`/`trotter_error`) vs verbatim copies of the old algorithms to `1e-10`; guards; 28 modes (35 in the slow set) |
 | `tests/test_evolution.py` | rank-one pair unitary == expm == blockwise; Trotter order 1 and 2 scaling; expm_multiply vs dense; guard; 28/35-mode sparse paths |
+| `tests/test_nbody.py` | `sector_H` == antisymmetrised first-quantized H (all sectors): N=1-3 on 11 modes, N=4-5 on a 4-mode grid; `dE_tol`, non-normal-ordered, kinetic/interaction only, CSY parameters; N=2 spectrum vs `restrict_antisym(H_full)`; sector counts; dynamics; chunking; memory guard |
+| `tests/test_arith.py` | adders and controlled shifts are exact permutations; carry truth tables; n=1-5 adders vs balanced-ternary arithmetic; subtraction via negation |
 | `tests/test_csy_regression.py` | CSY `|c20|^2` and KL numbers on the 11-mode grid (see CONVENTIONS.md section 1) |
 | `tests/test_qutrit_sim.py`, `tests/test_embedding.py` | gates, circuits vs dense unitary, controlled ops, isometries, negation circuit, two-neutrino register comparisons, zero leakage |
 
@@ -75,6 +79,33 @@ Guard semantics are unchanged. Every block must pass `check_dense`. Functions th
 
 Benchmarks are in `benchmarks/`. `bench_dynamics.py` holds the cases, `BASELINE.md` has the profile before this change and `RESULTS.md` the before/after comparison.
 
+## N neutrinos (`qnu.nbody`)
+
+The two-neutrino code above is first quantized on the full product space, (3M)^N states, which is hopeless beyond N≈3. `qnu.nbody` works in the antisymmetric (Fock) basis instead and builds one total-momentum sector at a time; H never connects sectors.
+
+```python
+from qnu import grid, hamiltonians as HM, nbody as NB
+modes, P = grid.modes(3, flux=True), HM.Params()
+Z, dim = NB.largest_sector(modes, 6)          # ((10, 0), 36783)
+H, S = NB.sector_H(modes, P, 6, Z)             # sparse Hermitian, dim x dim
+psi = S.basis_state(S.occ[0])                  # b+_{o1}...b+_{oN}|0>
+# evolve with qnu.evolution.evolve(H, psi, t) / scipy expm_multiply
+```
+
+- The pair operator is taken from `hamiltonians.H_nunu`, so `dE_tol` (first-order H_eff, classes on pair energy) and `blocks` work exactly as for N=2. The one-body piece removed by normal ordering is added once per particle.
+- `sector_H` refuses to build above `max_bytes` (default 2 GiB) unless you raise it.
+- Largest sector, measured on this repo's dev machine (single process, 4 BLAS threads, loaded machine):
+
+| grid | N | dim | nnz/row | CSR | build | one H·ψ | expm(t=1) | peak RSS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 11 modes | 6 | 36,783 | 47 | 0.04 GB | 2 s | 4 ms | 0.3 s | 0.3 GB |
+| 11 modes | 7 | 125,625 | 59 | 0.15 GB | 6 s | 19 ms | 1.6 s | 0.7 GB |
+| 11 modes | 8 | 384,177 | 70 | 0.54 GB | 40 s | 87 ms | 10 s | 2.3 GB |
+| 28 modes | 4 | 30,189 | 73 | 0.04 GB | 2 s | 5 ms | 0.6 s | 0.4 GB |
+| 35 modes | 4 | 63,774 | 93 | 0.12 GB | 7 s | 45 ms | 2.5 s | 0.6 GB |
+
+`benchmarks/bench_nbody.py GRID N ...` reproduces the table. Peak RSS is about 4x the final CSR size. Larger cases (11 modes N≈10, 28/35 modes N≈5-6) need a machine with tens of GB.
+
 ## Memory policy
 
 - Never form a dense matrix with dimension above `qnu.MAX_DENSE_DIM = 4096`. Every dense routine goes through `check_dense` and raises `DenseTooLargeError` unless you pass `allow_large=True` explicitly.
@@ -87,4 +118,3 @@ Benchmarks are in `benchmarks/`. `bench_dynamics.py` holds the cases, `BASELINE.
 - The second-order term of notes `eq:Heff` is not implemented. `H_eff1` is first order.
 - The CSY off-grid toy model (real-valued momenta) is not supported, because `grid.kinetic_energy` casts components to `int`.
 - The two-neutrino register comparison uses the ordered product basis. A fermionic projector or isometry on the register is not provided yet; `hamiltonians.antisym_isometry` works on the physical product space.
-- The notes `eq:Hnunu-cart-bare` and `eq:pair-evolution` still need the prefactor `2 mu` (see CONVENTIONS.md section 5).

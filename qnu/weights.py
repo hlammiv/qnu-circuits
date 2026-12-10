@@ -103,9 +103,28 @@ def make_block(Z, pairs) -> ZBlock:
                   lam=0.0 if null else lam, fhat=fhat, null=null)
 
 
+_Z_BLOCK_CACHE: dict = {}
+_Z_BLOCK_CACHE_MAX = 8
+
+
+def _copy_block(b: ZBlock) -> ZBlock:
+    return ZBlock(Z=b.Z, pairs=list(b.pairs), energies=b.energies.copy(),
+                  fvals=b.fvals.copy(), lam=b.lam, fhat=b.fhat.copy(), null=b.null)
+
+
 def z_blocks(mode_list: Sequence) -> list[ZBlock]:
-    """All Z blocks of the grid as :class:`ZBlock` objects (sorted by Z)."""
-    return [make_block(Z, prs) for Z, prs in blocks_by_Z(mode_list).items()]
+    """All Z blocks of the grid as :class:`ZBlock` objects (sorted by Z).
+
+    The blocks of the last few grids are cached (keyed by the mode tuple);
+    every call returns fresh copies, so callers may modify the result."""
+    key = tuple(tuple(int(c) for c in z) for z in mode_list)
+    cached = _Z_BLOCK_CACHE.get(key)
+    if cached is None:
+        cached = [make_block(Z, prs) for Z, prs in blocks_by_Z(mode_list).items()]
+        if len(_Z_BLOCK_CACHE) >= _Z_BLOCK_CACHE_MAX:
+            _Z_BLOCK_CACHE.pop(next(iter(_Z_BLOCK_CACHE)))
+        _Z_BLOCK_CACHE[key] = cached
+    return [_copy_block(b) for b in cached]
 
 
 def block_g_matrix(block: ZBlock, *, allow_large: bool = False) -> np.ndarray:

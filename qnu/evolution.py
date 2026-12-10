@@ -7,6 +7,16 @@ Memory policy: dense matrices only through :func:`qnu._guard.check_dense`
 (dimension <= MAX_DENSE_DIM unless allow_large=True).  For large spaces use
 :func:`evolve` (expm_multiply on a state vector), :func:`blockwise_expm`
 (sparse exact exponential of a block-diagonal H), or :func:`trotter_evolve`.
+
+Block structure: every Hamiltonian of :mod:`qnu.hamiltonians` conserves the total
+momentum Z = z1 + z2, so it is block diagonal (the connected components of its
+sparsity graph are the Z blocks or finer, at most 9 * 32 = 288 states on the
+35-mode grid).  :class:`BlockEvolver` diagonalises each block ONCE and then
+evolves to any number of times for the cost of small dense mat-vecs;
+:func:`exact_U`, :func:`blockwise_expm`, :func:`trotter_U` and
+:func:`trotter_error` (operator norm) work block by block internally.  Only the
+per-block dense matrices are guarded by MAX_DENSE_DIM there; functions that
+RETURN a dense full-space matrix still guard the full dimension.
 """
 from __future__ import annotations
 
@@ -18,11 +28,199 @@ import scipy.sparse as sp
 import scipy.sparse.linalg as spla
 from scipy.sparse.csgraph import connected_components
 
-from ._guard import check_dense
+from ._guard import DenseTooLargeError, check_dense
 from . import hamiltonians as HM
 from . import weights as W
 
 NF = HM.NF
+
+
+# ----------------------------------------------------------------------------
+# block structure
+# ----------------------------------------------------------------------------
+def _csr(H) -> sp.csr_matrix:
+    return (H if sp.issparse(H) else sp.csr_matrix(np.asarray(H))).tocsr()
+
+
+def block_structure(*Hs) -> list[np.ndarray]:
+    """Connected components of the union sparsity graph of ``Hs`` (all of the
+    same dimension), as a list of ascending index arrays.  Every H in ``Hs`` is
+    block diagonal on these components.  For the qnu Hamiltonians they are the
+    total-momentum blocks (or finer)."""
+    A = None
+    for H in Hs:
+        B = abs(_csr(H))
+        A = B if A is None else A + B
+    ncomp, lab = connected_components(A + A.T, directed=False)
+    order = np.argsort(lab, kind="stable")
+    bounds = np.searchsorted(lab[order], np.arange(ncomp + 1))
+    return [order[bounds[c]:bounds[c + 1]] for c in range(ncomp)]
+
+
+class _BlockLayout:
+    """Components grouped by size, for batched (stacked) dense linear algebra.
+
+    ``groups`` is a list of index arrays of shape (n_blocks, k), one per distinct
+    block size k; row b is the (ascending) index set of one block."""
+
+    def __init__(self, n: int, comps: Sequence[np.ndarray]):
+        self.n = int(n)
+        by_size: dict = {}
+        for c in comps:
+            by_size.setdefault(len(c), []).append(np.asarray(c, dtype=np.int64))
+        self.groups = [np.array(by_size[k]) for k in sorted(by_size)]
+        # where every basis index lives: group, block-in-group, position-in-block
+        self.gid = np.full(self.n, -1, dtype=np.int64)
+        self.bid = np.empty(self.n, dtype=np.int64)
+        self.pos = np.empty(self.n, dtype=np.int64)
+        for g, idx in enumerate(self.groups):
+            nb, k = idx.shape
+            self.gid[idx] = g
+            self.bid[idx] = np.arange(nb)[:, None]
+            self.pos[idx] = np.arange(k)[None, :]
+        if (self.gid < 0).any():
+            raise ValueError("components do not cover every basis index")
+
+    @classmethod
+    def of(cls, *Hs) -> "_BlockLayout":
+        return cls(_csr(Hs[0]).shape[0], block_structure(*Hs))
+
+    def stack(self, H) -> list[np.ndarray]:
+        """Dense diagonal blocks of H as stacks [(n_blocks, k, k) per group].
+        Raises ValueError if H has an entry between different blocks."""
+        C = _csr(H).copy()
+        C.sum_duplicates()
+        C = C.tocoo()
+        r, c, v = C.row, C.col, C.data
+        g = self.gid[r]
+        if np.any(g != self.gid[c]) or np.any(self.bid[r] != self.bid[c]):
+            raise ValueError("H is not block diagonal in this block layout")
+        out = []
+        for gi, idx in enumerate(self.groups):
+            nb, k = idx.shape
+            B = np.zeros((nb, k, k), dtype=complex)
+            m = g == gi
+            B[self.bid[r[m]], self.pos[r[m]], self.pos[c[m]]] = v[m]   # no duplicates
+            out.append(B)
+        return out
+
+    def to_sparse(self, blocks: Sequence[np.ndarray]) -> sp.csr_matrix:
+        """Assemble block stacks into a canonical CSR matrix directly (rows of a
+        block hold exactly that block's ascending columns; no COO round trip)."""
+        n = self.n
+        rowlen = np.empty(n, dtype=np.int64)
+        for idx in self.groups:
+            rowlen[idx] = idx.shape[1]
+        indptr = np.zeros(n + 1, dtype=np.int64)
+        np.cumsum(rowlen, out=indptr[1:])
+        nnz = int(indptr[-1])
+        itype = np.int32 if max(n, nnz) < 2**31 - 1 else np.int64
+        data = np.empty(nnz, dtype=complex)
+        indices = np.empty(nnz, dtype=itype)
+        for idx, B in zip(self.groups, blocks):
+            nb, k = idx.shape
+            pos = indptr[idx.reshape(-1)][:, None] + np.arange(k)[None, :]   # (nb*k, k)
+            data[pos] = B.reshape(nb * k, k)
+            indices[pos] = np.repeat(idx, k, axis=0)
+        return sp.csr_matrix((data, indices, indptr.astype(itype)), shape=(n, n))
+
+    def to_dense(self, blocks: Sequence[np.ndarray], *, allow_large: bool = False,
+                 what: str = "matrix") -> np.ndarray:
+        check_dense(self.n, allow_large=allow_large, what=what)
+        U = np.zeros((self.n, self.n), dtype=complex)
+        for idx, B in zip(self.groups, blocks):
+            U[idx[:, :, None], idx[:, None, :]] = B
+        return U
+
+    def check_blocks(self, allow_large: bool, what: str) -> None:
+        for idx in self.groups:
+            if idx.shape[1] > 1:
+                check_dense(idx.shape[1], allow_large=allow_large, what=what)
+
+
+def _check_hermitian(H, herm_tol: float) -> None:
+    Hs = _csr(H)
+    D = (Hs - Hs.conj().T).tocoo()
+    if D.nnz and np.abs(D.data).max() > herm_tol:
+        raise ValueError("H is not Hermitian")
+
+
+def _expm_stack(B: np.ndarray, t: float) -> np.ndarray:
+    """exp(-i B t) for a stack of Hermitian blocks (n_blocks, k, k) via eigh."""
+    w, V = np.linalg.eigh(B)
+    return (V * np.exp(-1j * w * t)[:, None, :]) @ V.conj().transpose(0, 2, 1)
+
+
+class BlockEvolver:
+    """Exact exp(-i H t) for a block-diagonal Hermitian H, from ONE
+    eigendecomposition per block (connected component of H's sparsity graph;
+    for the qnu Hamiltonians these are the total-momentum Z blocks or finer).
+
+    Construction costs one batched ``eigh`` per distinct block size; afterwards
+    :meth:`evolve_times` costs O(sum_b k_b^2) per time point, independent of
+    ||H|| t (expm_multiply's cost grows linearly with ||H|| t).  Results agree
+    with :func:`exact_U` / :func:`evolve` to rounding (~1e-13).
+
+    Memory guard: each block must pass :func:`qnu._guard.check_dense`
+    (dimension <= MAX_DENSE_DIM unless ``allow_large``); the full space is
+    never dense except in :meth:`dense_U`, which guards the full dimension.
+
+    H        : sparse or dense Hermitian matrix.
+    blocks   : optional list of index arrays (a partition of range(dim) on which
+               H is block diagonal, e.g. from :func:`block_structure`).
+    herm_tol : Hermiticity tolerance (None skips the check).
+    """
+
+    def __init__(self, H, *, blocks=None, allow_large: bool = False,
+                 herm_tol: float | None = 1e-10):
+        Hs = _csr(H)
+        if herm_tol is not None:
+            _check_hermitian(Hs, herm_tol)
+        self.dim = Hs.shape[0]
+        comps = block_structure(Hs) if blocks is None else blocks
+        self.layout = _BlockLayout(self.dim, comps)
+        self.layout.check_blocks(allow_large, "H block in BlockEvolver")
+        self.eig = []
+        for B in self.layout.stack(Hs):
+            w, V = np.linalg.eigh(B)
+            self.eig.append((w, V))
+
+    @property
+    def block_sizes(self) -> list[int]:
+        return [int(k) for idx in self.layout.groups for k in [idx.shape[1]] * idx.shape[0]]
+
+    def evolve_times(self, psi: np.ndarray, times: Sequence[float]) -> np.ndarray:
+        """States exp(-i H t) psi for every t in ``times`` (any real values, any
+        order); array (len(times), dim).  Rows with t == 0 are psi exactly."""
+        times = np.asarray(times, dtype=float).reshape(-1)
+        psi = np.asarray(psi, dtype=complex).reshape(-1)
+        if psi.size != self.dim:
+            raise ValueError(f"state has length {psi.size}, H has dimension {self.dim}")
+        out = np.empty((times.size, self.dim), dtype=complex)
+        for idx, (w, V) in zip(self.layout.groups, self.eig):
+            c = (V.conj().transpose(0, 2, 1) @ psi[idx][:, :, None])[:, :, 0]  # (nb, k)
+            ph = np.exp(-1j * w[:, :, None] * times[None, None, :]) * c[:, :, None]
+            out[:, idx] = (V @ ph).transpose(2, 0, 1)                         # (nt, nb, k)
+        out[times == 0.0] = psi
+        return out
+
+    def evolve(self, psi: np.ndarray, t: float) -> np.ndarray:
+        """exp(-i H t) psi."""
+        return self.evolve_times(psi, [t])[0]
+
+    def blocks_U(self, t: float) -> list[np.ndarray]:
+        """exp(-i H t) on every block, as stacks [(n_blocks, k, k) per size]."""
+        return [(V * np.exp(-1j * w * t)[:, None, :]) @ V.conj().transpose(0, 2, 1)
+                for w, V in self.eig]
+
+    def U(self, t: float) -> sp.csr_matrix:
+        """exp(-i H t) as a sparse matrix (block diagonal)."""
+        return self.layout.to_sparse(self.blocks_U(t))
+
+    def dense_U(self, t: float, *, allow_large: bool = False) -> np.ndarray:
+        """exp(-i H t) as a dense array (guards the FULL dimension)."""
+        return self.layout.to_dense(self.blocks_U(t), allow_large=allow_large,
+                                    what="unitary in BlockEvolver.dense_U")
 
 
 # ----------------------------------------------------------------------------
@@ -33,8 +231,22 @@ def _dense(H, allow_large=False, what="matrix") -> np.ndarray:
     return H.toarray() if sp.issparse(H) else np.asarray(H)
 
 
-def exact_U(H, t: float, *, allow_large: bool = False, herm_tol: float = 1e-10) -> np.ndarray:
-    """Dense exp(-i H t) via eigh (H Hermitian; guarded)."""
+def exact_U(H, t: float, *, allow_large: bool = False, herm_tol: float = 1e-10,
+            method: str = "auto") -> np.ndarray:
+    """Dense exp(-i H t) via eigh (H Hermitian; guarded on the full dimension).
+
+    method : 'eigh'   one dense eigh of the full matrix (the reference path);
+             'blocks' eigh per connected component (:class:`BlockEvolver`);
+             'auto'   (default) 'blocks' if H has more than one component,
+                      else 'eigh'.  Both agree to rounding (~1e-13)."""
+    if method not in ("auto", "eigh", "blocks"):
+        raise ValueError("method must be 'auto', 'eigh' or 'blocks'")
+    check_dense(H.shape[0], allow_large=allow_large, what="Hamiltonian for exact_U")
+    if method != "eigh":
+        comps = block_structure(H)
+        if method == "blocks" or len(comps) > 1:
+            return BlockEvolver(H, blocks=comps, allow_large=allow_large,
+                                herm_tol=herm_tol).dense_U(t, allow_large=allow_large)
     Hd = _dense(H, allow_large, "Hamiltonian for exact_U")
     if Hd.size and np.abs(Hd - Hd.conj().T).max() > herm_tol:
         raise ValueError("H is not Hermitian")
@@ -42,15 +254,39 @@ def exact_U(H, t: float, *, allow_large: bool = False, herm_tol: float = 1e-10) 
     return (V * np.exp(-1j * w * t)) @ V.conj().T
 
 
-def evolve(H, psi: np.ndarray, t: float) -> np.ndarray:
-    """exp(-i H t) psi via scipy.sparse.linalg.expm_multiply (never dense)."""
+def evolve(H, psi: np.ndarray, t: float, *, method: str = "expm") -> np.ndarray:
+    """exp(-i H t) psi.
+
+    method : 'expm'   (default) scipy.sparse.linalg.expm_multiply (never dense);
+             'blocks' :class:`BlockEvolver` (dense eigh per block; each block
+                      guarded).  Faster when ||H|| t is large; for many times
+                      reuse one BlockEvolver or use :func:`evolve_times`."""
+    if method == "blocks":
+        return BlockEvolver(H).evolve(psi, t)
+    if method != "expm":
+        raise ValueError("method must be 'expm' or 'blocks'")
     Hs = H if sp.issparse(H) else sp.csr_matrix(H)
     return spla.expm_multiply((-1j * t) * Hs.tocsr(), np.asarray(psi, dtype=complex))
 
 
-def evolve_times(H, psi: np.ndarray, times: Sequence[float]) -> np.ndarray:
-    """States at each of ``times`` (ascending, may start at 0), stepping with
-    expm_multiply.  Returns array (len(times), dim)."""
+def evolve_times(H, psi: np.ndarray, times: Sequence[float], *,
+                 method: str = "expm") -> np.ndarray:
+    """States at each of ``times`` (ascending, may start at 0).  Returns array
+    (len(times), dim).
+
+    method : 'expm'   (default) step from time to time with expm_multiply;
+             'blocks' one :class:`BlockEvolver` (eigh per block of H, reused
+                      for every time point; no stepping error accumulation).
+                      Much faster for many points or long times on the qnu
+                      Hamiltonians (block diagonal in total momentum).
+    The ascending/non-negative requirement is enforced for both methods."""
+    if method not in ("expm", "blocks"):
+        raise ValueError("method must be 'expm' or 'blocks'")
+    tt = np.asarray(times, dtype=float).reshape(-1)
+    if tt.size and (tt[0] < 0 or np.any(np.diff(tt) < 0)):
+        raise ValueError("times must be ascending and >= 0")
+    if method == "blocks":
+        return BlockEvolver(H).evolve_times(psi, tt)
     Hs = (H if sp.issparse(H) else sp.csr_matrix(H)).tocsr()
     out = np.empty((len(times), len(psi)), dtype=complex)
     cur = np.asarray(psi, dtype=complex)
@@ -69,28 +305,10 @@ def blockwise_expm(H, t: float, *, allow_large: bool = False) -> sp.csr_matrix:
     """Exact exp(-i H t) as a SPARSE matrix, using the connected components of
     H's sparsity graph (each component exponentiated densely via eigh; each is
     guarded separately).  Exact for any Hermitian H; efficient when H is
-    block-diagonal (H_kin: per mode; H_nunu: per (Z, flavor-swap orbit))."""
-    Hs = (H if sp.issparse(H) else sp.csr_matrix(H)).tocsr()
-    n = Hs.shape[0]
-    ncomp, lab = connected_components(abs(Hs) + abs(Hs).T, directed=False)
-    order = np.argsort(lab, kind="stable")
-    bounds = np.searchsorted(lab[order], np.arange(ncomp + 1))
-    rows, cols, vals = [], [], []
-    for c in range(ncomp):
-        idx = order[bounds[c]:bounds[c + 1]]
-        if len(idx) == 1:
-            i = idx[0]
-            rows.append([i]); cols.append([i]); vals.append([np.exp(-1j * Hs[i, i] * t)])
-            continue
-        check_dense(len(idx), allow_large=allow_large, what="H component in blockwise_expm")
-        sub = Hs[idx][:, idx].toarray()
-        w, V = np.linalg.eigh(sub)
-        Ub = (V * np.exp(-1j * w * t)) @ V.conj().T
-        rows.append(np.repeat(idx, len(idx))); cols.append(np.tile(idx, len(idx)))
-        vals.append(Ub.ravel())
-    U = sp.csr_matrix((np.concatenate(vals).astype(complex),
-                       (np.concatenate(rows), np.concatenate(cols))), shape=(n, n))
-    return U
+    block-diagonal (H_kin: per mode; H_nunu: per (Z, flavor-swap orbit)).
+    Implemented with :class:`BlockEvolver` (equal-size blocks are diagonalised
+    in one batched eigh); to evaluate many times, build the BlockEvolver once."""
+    return BlockEvolver(H, allow_large=allow_large, herm_tol=None).U(t)
 
 
 # ----------------------------------------------------------------------------
@@ -252,21 +470,43 @@ def _step_sequence(n_terms: int, order: int):
     raise ValueError("order must be 1 or 2")
 
 
+def _trotter_blocks(H_terms: Sequence, t: float, n_steps: int, order: int,
+                    allow_large: bool, herm_tol: float = 1e-10):
+    """Product-formula unitary block by block on the common block structure of
+    all terms: returns (layout, [stack per size group]).  Mathematically
+    identical to the dense product (all factors are block diagonal there)."""
+    seq = _step_sequence(len(H_terms), order)
+    for Hk in H_terms:
+        _check_hermitian(Hk, herm_tol)
+    layout = _BlockLayout.of(*H_terms)
+    layout.check_blocks(allow_large, "block of the Trotter product")
+    stacks = [layout.stack(Hk) for Hk in H_terms]
+    dt = t / n_steps
+    out = []
+    for g in range(len(layout.groups)):
+        cache = {}
+        step = None
+        for k, frac in seq:
+            key = (k, frac)
+            if key not in cache:
+                cache[key] = _expm_stack(stacks[k][g], frac * dt)
+            step = cache[key] if step is None else cache[key] @ step
+        out.append(np.linalg.matrix_power(step, n_steps))
+    return layout, out
+
+
 def trotter_U(H_terms: Sequence, t: float, n_steps: int, order: int = 1, *,
               allow_large: bool = False) -> np.ndarray:
     """Dense product formula.  Order 1: (e^{-iH_K dt} ... e^{-iH_1 dt})^n, so
     H_terms[0] acts first.  Order 2 (Strang):
     (e^{-iH_1 dt/2} ... e^{-iH_{K-1} dt/2} e^{-iH_K dt} e^{-iH_{K-1} dt/2} ... e^{-iH_1 dt/2})^n.
-    Each factor is an exact term exponential.  Guarded."""
-    dt = t / n_steps
-    cache = {}
-    step = None
-    for k, frac in _step_sequence(len(H_terms), order):
-        key = (k, frac)
-        if key not in cache:
-            cache[key] = exact_U(H_terms[k], frac * dt, allow_large=allow_large)
-        step = cache[key] if step is None else cache[key] @ step
-    return np.linalg.matrix_power(step, n_steps)
+    Each factor is an exact term exponential.  Guarded (full dimension).
+    Computed block by block on the common block structure of the terms
+    (:func:`block_structure`) and assembled densely at the end."""
+    _step_sequence(len(H_terms), order)              # validates order
+    check_dense(H_terms[0].shape[0], allow_large=allow_large, what="Trotter unitary")
+    layout, blocks = _trotter_blocks(H_terms, t, n_steps, order, allow_large)
+    return layout.to_dense(blocks, allow_large=allow_large, what="Trotter unitary")
 
 
 def trotter_evolve(H_terms: Sequence, psi: np.ndarray, t: float, n_steps: int,
@@ -286,15 +526,30 @@ def trotter_evolve(H_terms: Sequence, psi: np.ndarray, t: float, n_steps: int,
 def trotter_error(H_terms: Sequence, t: float, n_steps: int, order: int = 1, *,
                   psi: np.ndarray | None = None, allow_large: bool = False) -> float:
     """Error of the product formula vs exact exp(-i sum_k H_k t).
-    psi None: spectral norm ||U_trot - U_exact||_2 (dense, guarded);
-    else: ||U_trot psi - U_exact psi|| (sparse, any size)."""
+    psi None: spectral norm ||U_trot - U_exact||_2 (guarded on the full
+              dimension; computed as the max over the common blocks);
+    else: ||U_trot psi - U_exact psi|| (statevector, any size; the exact state
+          comes from :class:`BlockEvolver` when every block of sum_k H_k passes
+          the guard, otherwise from expm_multiply)."""
     Hsum = H_terms[0]
     for Hk in H_terms[1:]:
         Hsum = Hsum + Hk
     if psi is None:
-        Ut = trotter_U(H_terms, t, n_steps, order, allow_large=allow_large)
-        Ue = exact_U(Hsum, t, allow_large=allow_large)
-        return float(np.linalg.norm(Ut - Ue, 2))
+        # ||U_trot - U_exact||_2 = max over the common blocks (both block diagonal);
+        # the full-dimension guard is kept for backward compatibility, but only
+        # the blocks are ever dense.
+        _step_sequence(len(H_terms), order)
+        check_dense(Hsum.shape[0], allow_large=allow_large, what="Trotter error operator")
+        _check_hermitian(Hsum, 1e-10)
+        layout, Ut = _trotter_blocks(H_terms, t, n_steps, order, allow_large)
+        err = 0.0
+        for Utb, Hb in zip(Ut, layout.stack(Hsum)):
+            D = Utb - _expm_stack(Hb, t)
+            err = max(err, float(np.linalg.norm(D, 2, axis=(1, 2)).max()))
+        return err
     a = trotter_evolve(H_terms, psi, t, n_steps, order)
-    b = evolve(Hsum, psi, t)
+    try:            # exact reference: one eigh per block if every block is small ...
+        b = BlockEvolver(Hsum).evolve(psi, t)
+    except DenseTooLargeError:      # ... else expm_multiply (any size)
+        b = evolve(Hsum, psi, t)
     return float(np.linalg.norm(a - b))

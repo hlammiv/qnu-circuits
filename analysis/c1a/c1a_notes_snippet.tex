@@ -1,0 +1,50 @@
+% ---------------------------------------------------------------------------
+% C1a / C1c snippet for Q_Nu_simulations/main.tex (Sec. Quantum Circuit).
+% (1) Put the figure just BEFORE the \ttodo{C1: balanced-ternary arithmetic} box
+%     (figures cannot float inside a todonotes box).
+% (2) Replace the items C1a.0--C1a.5 and C1c of that box by the items below;
+%     C1.0, C1b and C1d stay as they are.
+% Needs only quantikz2 (already loaded). Code: qnu/arith.py, tests/test_arith.py,
+% numbers: analysis/c1a/RESULTS.md in qnu-circuits.
+% ---------------------------------------------------------------------------
+
+\begin{figure}[t]
+\centering
+\begin{tabular}{c}
+\begin{quantikz}[row sep=0.2cm,column sep=0.3cm]
+  \lstick{$\ket{a}$}        & \gate[4]{T_{c}} & \ctrl{1} &           & \rstick{$\ket{a}$}\\
+  \lstick{$\ket{b}$}        &                 & \targ{}  & \targ{}   & \rstick{$\ket{s}$}\\
+  \lstick{$\ket{c_{\rm in}}$} &               &          & \ctrl{-1} & \rstick{$\ket{c_{\rm in}}$}\\
+  \lstick{$\ket{0}$}        &                 &          &           & \rstick{$\ket{c_{\rm out}}$}
+\end{quantikz}
+\\[2pt]
+{\footnotesize (a) full-adder cell (C1a.3), $a+b+c_{\rm in}=s+3c_{\rm out}$; 15 SUM-type gates}
+\\[8pt]
+\begin{quantikz}[row sep=0.2cm,column sep=0.13cm]
+  \lstick{$\ket{x_1}$} & & & \ctrl{2} & & & & \ctrl{2} & & & & \ctrl{2} & & & & \ctrl{2} & & \\
+  \lstick{$\ket{x_2}$} & & & & & \ctrl{1} & & & & \ctrl{1} & & & & \ctrl{1} & & & & \\
+  \lstick{$\ket{t}$} & \gate{F^\dagger} & & \targ{} & \gate{\theta_{10}} & \targ{} & \gate{\theta_{11}} & \gate{-} & \gate{\theta_{01}} & \targ{} & \gate{\theta_{02}} & \gate{-} & \gate{\theta_{22}} & \targ{} & \gate{\theta_{20}} & \targ{} & \gate{F} &
+\end{quantikz}
+\\[2pt]
+{\footnotesize (b) native $T_{c}$ for the half carry $c(x_1,x_2)$: $\oplus=\mathrm{SUM}$, $\boxed{-}=\mathrm{SUM}^\dagger$; 7 SUM-type gates}
+\end{tabular}
+\caption{Balanced-ternary adder primitives. $T_f:\ket{\mathbf x}\ket t\to\ket{\mathbf x}\ket{t+f(\mathbf x)}$
+is a shift of one qutrit by a function of the controls. Natively,
+$X^{f}=F Z^{-f}F^\dagger$ turns it into the phase $e^{-\frac{2\pi i}{3} f(\mathbf x)t}$.
+That phase splits into one-qutrit phases $\theta_{\ell}(t+\ell\cdot\mathbf x)$ on Fourier lines $\ell$.
+The target visits these lines along a closed SUM/SUM$^\dagger$ walk.}
+\label{fig:c1a-cell}
+\end{figure}
+
+% ---- replacement items for the C1 box ----
+  \item \textbf{C1a} (done, Fig.~\ref{fig:c1a-cell}; \qnucode\ \texttt{qnu/arith.py}) every piece is checked as an exact permutation, with ancillas returned to $\ket0$:
+  \begin{itemize}\setlength{\itemsep}{0pt}
+    \item one-trit add $=$ SUM; the half carry $c=\pm1$ only on $(\pm1,\pm1)$ is $CC\text{-}X^{+1}[1,1]$ and $CC\text{-}X^{-1}[2,2]$ (18 SUMs) or one fused $T_c$ (7).
+    \item 2-trit mod-9 adder without ancilla: SUM$(a_1\!\to\!b_1)$, $T_c(a_0,b_0\!\to\!b_1)$, SUM$(a_0\!\to\!b_0)$; 9 SUMs, $81\times81$ checked.
+    \item full-adder cell: $T_c(a,b,c_{\rm in}\!\to\!c_{\rm out})$ (13) plus 2 SUMs.
+    \item $n$-trit ripple adder: carries are computed with $b$ untouched, the last carry is added straight into $b_{n-1}$, and the rest are uncomputed. It uses $n-2$ ancillas and $28n-53$ SUMs ($n\ge3$; 1, 9, 31, 59 for $n=1..4$). The result wraps mod $3^n$ into $[-\tfrac{3^n-1}2,\tfrac{3^n-1}2]$.
+    \item sizing ($z_{\max}=3$): $\mathbf z_1$ keeps $n=2$ (a leading $0$ trit keeps a balanced-ternary value), and $\mathbf Z$ gets $n=3$ by padding $\mathbf z_2$ with one $\ket0$. The cost is 30 SUMs and 1 ancilla per component, with no wrap ($|Z|\le8$).
+    \item with $\mathfrak U_{-1}$ on $\mathbf z_1$ before and after, the adder gives $\ket{\mathbf z_1}\ket{\mathbf z_2-\mathbf z_1}$ (tested).
+  \end{itemize}
+  \item \textbf{C1a.5} (open, optional) offset relabel plus the unsigned adder of Ref.~\cite{Bocharov:2016wjv}; compare with $28n-53$.
+  \item \textbf{C1c} (done) native $CC\text{-}X^{\pm1}$ for any control values: 9 SUM/SUM$^\dagger$, no ancilla, $27\times27$ checked. It is the $T_f$ construction of Fig.~\ref{fig:c1a-cell} with all 9 lines. To do: compare with Refs.~\cite{Di:2011cvl,Bullock:2004oum,Gokhale:2019ujm}, and try to lower it with an ancilla or another phase lift (C0a.1).

@@ -724,15 +724,22 @@ def ctrl_negate(fw: int, tw: int, k: int) -> Circuit:
     return C.gate(_VNEG, [tw], label="V")
 
 
-def reflection_circuit(L, phys_z: Sequence[tuple], axes: str, zc, flag_wires: Sequence[int]):
+def reflection_circuit(L, phys_z: Sequence[tuple], axes: str, zc, flag_wires: Sequence[int],
+                       negate=None, inverse: bool = False):
     """S: for each axis a in ``axes`` ('x', 'y'), flag f_a = [Z_a < 0] (from
     the Z_a trits, exact on the physical Z), then Z_a -> -Z_a and z1_a -> -z1_a
     controlled on f_a.  On physical inputs S maps (Z, z1) to the canonical
     quadrant (Z_a >= 0) and keeps the flags; S^dag (the exact inverse)
-    restores them and clears the flags.  Returns (Circuit, canon(Z) map)."""
+    restores them and clears the flags.  Returns (Circuit, canon(Z) map).
+    ``negate(f, t)`` (optional, L1c2): builder of the controlled negation
+    (default :func:`ctrl_negate`); ``inverse=True`` builds S^dag explicitly
+    (negations are involutions on f in {0, 1}; for builders that are not
+    exactly invertible, e.g. with measurement-based uncompute)."""
     k = L.k
     n = L.n
+    neg = (lambda f_, t_: ctrl_negate(f_, t_, k)) if negate is None else negate
     C = Circuit(k)
+    parts = []
     for ai, ax in enumerate(axes):
         comp = {"x": 0, "y": 1}[ax]
         Zw = L.Zx if comp == 0 else L.Zy
@@ -750,12 +757,20 @@ def reflection_circuit(L, phys_z: Sequence[tuple], axes: str, zc, flag_wires: Se
                 raise RuntimeError("sign not a function of the varying trits")
             table[key] = g
         fw = flag_wires[ai]
-        C.extend(shift_lookup([Zw[i] for i in vary], table, fw, k))
+        look = shift_lookup([Zw[i] for i in vary], table, fw, k)
         nonzero = [i for i in range(len(Zw)) if any(c[i] for c in codes)]
-        for i in nonzero:
-            C.extend(ctrl_negate(fw, Zw[i], k))
-        for w in z1w:
-            C.extend(ctrl_negate(fw, w, k))
+        tw = [Zw[i] for i in nonzero] + list(z1w)
+        parts.append((look, fw, tw))
+    if not inverse:
+        for look, fw, tw in parts:
+            C.extend(look)
+            for w in tw:
+                C.extend(neg(fw, w))
+    else:
+        for look, fw, tw in reversed(parts):
+            for w in reversed(tw):
+                C.extend(neg(fw, w))
+            C.extend(look.inverse())
 
     def canon(Z):
         Z = list(Z)
@@ -799,7 +814,8 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
                    n_pool: int = 4, lines: str = "half", phase: str = "union",
                    flavor_share: bool = True, label_offsets: bool = True,
                    line_gate: str = "general", n_pivots: int = 1, order=None, sym: str = "",
-                   fit: str = "rank", W_cache=None):
+                   fit: str = "rank", W_cache=None, ft_opt: str | None = None,
+                   ft_negate: bool = False):
     """A^dag Phi [prod_j T_j M_j T_j^dag] Phi^dag A (time order: A, Phi^dag,
     flavor head, per layer T_j^dag, flag, D_j, flag^dag, T_j, flavor tail,
     Phi (+ label-offset compensation), A^dag).  ``phase='layer'``: one Phi_j
@@ -811,7 +827,23 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
     serve the canonical Z (|fhat| is reflection invariant; the phases, which
     are conjugated, stay in Phi, which acts in the original frame).  Returns a
     :class:`qnu.pairterm.PairTerm` with the same layout conventions as
-    ``pair_term_circuit``."""
+    ``pair_term_circuit``.
+
+    L1c2 fault-tolerant options (``adder='ours_ft'`` only; :mod:`qnu.ftmbu`):
+    ``ft_opt='exact'``: the adder with one-product carry shifts (192 instead of
+    288 T); ``ft_opt='mbu'``: in addition measurement-based uncomputation
+    (deferred form in the circuit; cost on ``ftmbu.realize``) of the adder
+    carries and pads, of the z1 = 0 flag tree, and of h (which is then
+    computed per layer: h = (y - v)^2 - (b + 1)^2, cleared by measurement).
+    ``ft_negate=True``: the controlled negations of S by
+    :func:`qnu.ftmbu.ctrl_negate_ft` (Clifford+T) instead of the fixed
+    non-Clifford V gates."""
+    if ft_opt not in (None, "exact", "mbu"):
+        raise ValueError(ft_opt)
+    if (ft_opt or ft_negate) and adder != "ours_ft":
+        raise ValueError("ft_opt / ft_negate need adder='ours_ft'")
+    mbu = ft_opt == "mbu"
+    from . import ftmbu as FM
     from . import pairterm as PTm
     n = grid.n_trits_needed(modes)
     L = PTm.make_layout(n, n_pool)
@@ -832,11 +864,15 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
     a, b = L.a1, L.a2
     if sym:
         flag_w = list(L.add_anc[:len(sym)])
-        Sc, canon = reflection_circuit(L, [b_.Z for b_ in blocks], sym, zc, flag_w)
+        negf = (lambda f_, t_: FM.ctrl_negate_ft(f_, t_, L.pool[0], L.k, mbu=mbu)) \
+            if ft_negate else None
+        Sc, canon = reflection_circuit(L, [b_.Z for b_ in blocks], sym, zc, flag_w, negate=negf)
+        Sc_dag = Sc.inverse() if not (ft_negate and mbu) else reflection_circuit(
+            L, [b_.Z for b_ in blocks], sym, zc, flag_w, negate=negf, inverse=True)[0]
         canon_ok = lambda Z: canon(Z) == tuple(Z)
         phys_c = sorted({tuple(zc(b_.Z)) for b_ in blocks if canon_ok(b_.Z)})
     else:
-        flag_w, Sc = [], None
+        flag_w, Sc, Sc_dag = [], None, None
         canon_ok = lambda Z: True
         phys_c = phys_z
     # ancillas: flag tree (len(z1) - 1) and h from the pool; depth copies from
@@ -874,6 +910,14 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
     tree_y, ((yw, yv),) = fl.zero_flag_tree(ctrl_wires, [0] * len(ctrl_wires), ranc, k, n_out=1)
     hy = Circuit(k)
     SP._sq_into(hy, yw, yv, h, k)
+    if mbu:   # h per layer, cleared by measurement; the tree by measurement
+        head = Circuit(k).extend(fl.relmap(a, b, k))
+        head.gate(fl.B12, [b], label="fix:B12^dag")
+        tail = Circuit(k).gate(fl.B12, [b], label="fix:B12")
+        tail.extend(fl.relmap(a, b, k).inverse())
+        hy = Circuit(k).extend(hb).extend(hy)
+        h_clear = FM.mbu_clear(h, lambda m: FM._qp([(b, 2, m), (yw, yv, -m)], k), k)
+        tree_clear = FM.tree_uncompute_mbu(ctrl_wires, [0] * len(ctrl_wires), ranc, k)
     comp = {zcode: 0.0 for zcode in phys_c}
     cores, finfo = [], []
     for grp in groups:
@@ -895,8 +939,12 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
         D, alpha, nl = _label_diag(th_p, lw, h, k, label_offsets, line_gate, fit)
         for zcode in phys_c:
             comp[zcode] -= alpha[tuple(zcode[s] for s in S)]
-        core = Circuit(k).extend(tree_y).extend(hy).extend(D).extend(hy.inverse()) \
-            .extend(tree_y.inverse())
+        if mbu:
+            core = Circuit(k).extend(tree_y).extend(hy).extend(D).extend(h_clear) \
+                .extend(tree_clear)
+        else:
+            core = Circuit(k).extend(tree_y).extend(hy).extend(D).extend(hy.inverse()) \
+                .extend(tree_y.inverse())
         if not flavor_share:
             core = Circuit(k).extend(head).extend(core).extend(tail)
         cores.append(core)
@@ -910,7 +958,11 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
     if label_offsets and any(abs(v) > 1e-14 for v in comp.values()):
         cz, _ = SP.fit_sparse_fourier(list(comp), [comp[z] for z in comp], nZ)
         extra = np.broadcast_to(cz.reshape((3,) * nZ + (1,) * nz1), (3,) * (nZ + nz1)).copy()
-    A = PTm.adder_circuit(L, adder)
+    if ft_opt:
+        A, A_dag = FM.adder_pair(L, mbu=mbu)
+    else:
+        A = PTm.adder_circuit(L, adder)
+        A_dag = A.inverse()
     C = Circuit(k).extend(A)
     pieces = {"adder": A}
     info = {"n_terms": len(terms), "n_groups": len(groups), "tree": tinfo, "flavor": finfo}
@@ -937,8 +989,8 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
             C.extend(tail)
             pieces["flavor_tail"] = tail
         if Sc is not None:
-            C.extend(Sc.inverse())
-            pieces["S^dag"] = Sc.inverse()
+            C.extend(Sc_dag)
+            pieces["S^dag"] = Sc_dag
         C.extend(Ph_end)
         pieces["Phi"] = Ph_end
     elif phase == "layer":
@@ -964,6 +1016,7 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
             pieces["flavor_tail"] = tail
     else:
         raise ValueError(phase)
-    C.extend(A.inverse())
-    pieces["adder^dag"] = A.inverse()
+    C.extend(A_dag)
+    pieces["adder^dag"] = A_dag
+    info["ft_opt"], info["ft_negate"] = ft_opt, ft_negate
     return PTm.PairTerm(C, L, pieces, info)

@@ -296,12 +296,15 @@ class Assembly:
 def build_assembly(modes, params: HM.Params, N: int, dt: float, *, order: int = 1,
                    mode: str = "nt", tw: TW.Twirl | None = None, Wd: TW.WData | None = None,
                    kinetic_design: str = "walk", flavor_gate: np.ndarray | None = None,
-                   ordering: str = "kg") -> Assembly:
+                   ordering: str = "kg", fuse: bool = False) -> Assembly:
     """Build every part of the circuit for N neutrinos, step dt, order 1 or 2,
     mode 'nt' (native SUM gates) or 'ft' (Clifford + P9 where exact).
     ``ordering``: order of the 3L collective groups in a step, as in
     :func:`qnu.evolution.trotter_evolve_collective` ('kg' default, the
-    analysis/m1 circuit; 'gk' needs 3x the W / flag layers per step)."""
+    analysis/m1 circuit; 'gk' needs 3x the W / flag layers per step).
+    ``fuse`` (C6c, default False): apply the exact SUM fusion
+    :func:`qnu.twirl_opt.fuse_sums` to every point body.  A cheaper W
+    (:func:`qnu.twirl_opt.build_W_opt`, incl. pruned flags) is passed as ``Wd``."""
     if kinetic_design != "walk":
         raise NotImplementedError("only the ancilla-free walk kinetic design fits the pool")
     tw = TW.build_twirl(modes) if tw is None else tw
@@ -315,10 +318,13 @@ def build_assembly(modes, params: HM.Params, N: int, dt: float, *, order: int = 
     kin_full = _kin(tw, params, dt, L, kinetic_design, walk)
     kin_half = _kin(tw, params, dt / 2, L, kinetic_design, walk) if order == 2 else None
     bodies = point_bodies(tw, params, dt, N, mode, order, Wd, L, ordering)
+    if fuse:
+        from . import twirl_opt as TO
+        bodies = {name: TO.fuse_sums(B) for name, B in bodies.items()}
     npt = tw.L if ordering == "kg" else TW.N_GROUPS * tw.L
     return Assembly(tw, params, N, mode, order, dt, L, Wd, spec, prep, fin, fout,
                     kin_full, kin_half, bodies, kinetic_design,
-                    {"points_per_step": npt if order == 1 else 2 * npt - 1}, ordering)
+                    {"points_per_step": npt if order == 1 else 2 * npt - 1, "fuse": fuse}, ordering)
 
 
 # ----------------------------------------------------------------------------

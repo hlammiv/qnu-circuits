@@ -86,3 +86,30 @@ def test_census_per_step_additive():
     c = AB.census_per_step(asm)
     c3 = AB.count_b(asm, 9)
     assert abs(c["offset"]["sum"] + 9 * c["per_step"]["sum"] - c3["sum"]) < 1e-9
+
+
+@pytest.mark.parametrize("kd,ko,po", [
+    ("flags", {}, {}),
+    ("flagsq", {}, dict(ft_opt="exact")),
+    ("flagsq", {"mbu": True}, dict(ft_opt="mbu", ft_negate=True)),
+])
+def test_ft_kinetic_and_pair_options_small_grid(kd, ko, po):
+    """L1c2: the kinetic layer on the shared block ('flags', 'flagsq') and the
+    FT pair-term options, N = 3 on 4 modes, FT: 3 compiled steps vs the
+    classical product, 1 step through the plain simulator; per-step T equal
+    on both measurement branches."""
+    asm = AB.build_assembly_b(M4, P, 3, 0.2, 0.0, mode="ft", kinetic_design=kd, kinetic_opts=ko,
+                              pair_design="mux2", pair_opts=dict(sym="y", **po))
+    orbs = [(0, 1, 2), (0, 5, 10)]
+    rows0 = AB.sorted_rows_b(asm, orbs)
+    psi0 = np.stack([AY.slater_state(o, 12) for o in orbs], 1)
+    r = AB.run_compiled(asm, 3, rows0=rows0)
+    assert r["piece_leak"] < 1e-24
+    cl = AB.classical_states(asm, psi0, 3)
+    for j in range(4):
+        assert np.abs(r["states"][j] - cl[j]).max() < 1e-11
+    v, lk = AB.run_direct(asm, 1, rows0)
+    assert np.abs(v - cl[1]).max() < 1e-11 and lk.max() < 1e-24
+    assert asm.k == 3 * 5 + 8
+    c1, c2 = AB.census_per_step(asm), AB.census_per_step(asm, branch=2)
+    assert c1["per_step"]["T"] == c2["per_step"]["T"]

@@ -30,7 +30,10 @@ same pair when every factor between them acts on disjoint registers (N = 4,
 layered order: P03/2 P12 P03/2 = P03 P12, 10 pair terms per Strang step).
 
 K(tau) = C2 mass-basis kinetic diagonal, design 'walk' (no ancillas), as in
-:mod:`qnu.assembly`.
+:mod:`qnu.assembly`; ``kinetic_design='flags'`` (L1c2): C2's FT design
+(energy-class flags, exact Clifford+T plus one single-level angle per
+distinct phase), run register by register on the first 2n+1 qutrits of the
+shared block (clean between pieces).
 
 Simulation.  :func:`run_compiled` is an exact gate-level simulation in which
 every distinct piece (pair term, kinetic layer, frame, all as built) is
@@ -125,11 +128,24 @@ class AssemblyB:
         return 0.5 if self.order == 2 else None
 
     # -- pieces on the N-register wires -----------------------------------------
+    def kin_wire_map(self, r: int) -> dict:
+        """Local kinetic wires -> global: 0..2n on register r, the local
+        ancillas (2n+1, ... ; 'flags' design) on the shared block."""
+        w = len(self.regs[r])
+        m = {q: self.regs[r][q] for q in range(w)}
+        for q in range(w, self.kin_k):
+            m[q] = self.shared[q - w]
+        return m
+
+    @property
+    def kin_k(self) -> int:
+        return max((C.k or 0) for C in self.kin_local.values())
+
     def kin_circuit(self, frac: float) -> Circuit:
         C = Circuit(self.k)
         loc = self.kin_local[frac]
         for r in range(self.N):
-            C.extend(SP.remap(loc, {q: self.regs[r][q] for q in range(len(self.regs[r]))}, self.k))
+            C.extend(SP.remap(loc, self.kin_wire_map(r), self.k))
         return C
 
     def pair_wire_map(self, i: int, j: int, frac: float) -> dict:
@@ -188,16 +204,23 @@ def build_assembly_b(modes, params: HM.Params, N: int, dt: float, dE_tol, *, ord
                      mode: str = "nt", cycle="layers-cyclic", n_pool: int = 4,
                      flavor_gate: np.ndarray | None = None, W_cache: dict | None = None,
                      kinetic_design: str = "walk", pair_design: str = "mux",
-                     pair_opts: dict | None = None) -> AssemblyB:
+                     pair_opts: dict | None = None, kinetic_opts: dict | None = None) -> AssemblyB:
     """Build the (B) circuit for N >= 2 neutrinos, step dt, window dE_tol
     (None = treatment (A) with the pairwise product), order 1 or 2, mode 'nt'
     (native adder, NT flavor fit, native antisymmetrizer) or 'ft' (Clifford+T
     adder, Clifford+P9 antisymmetrizer).  ``cycle``: relabeling schedule of
     :func:`qnu.pairwise.pair_order_cycle`.  ``pair_design``: 'mux' (default,
     the C5 mux-layered pair term) or 'mux2' (the C5w pair term,
-    :func:`qnu.muxw.pair_term_mux2`, options ``pair_opts``)."""
-    if kinetic_design != "walk":
-        raise NotImplementedError("only the ancilla-free walk kinetic design is assembled")
+    :func:`qnu.muxw.pair_term_mux2`, options ``pair_opts``, e.g. the L1c2
+    FT options ``ft_opt`` / ``ft_negate``).  ``kinetic_design``: 'walk'
+    (default, no ancillas), 'flags' (C2's FT design) or 'flagsq' (L1c2,
+    quadratic class indicators; ``kinetic_opts={'mbu': True}`` for
+    measurement-based uncompute); the last two run register by register on
+    the shared block.  Circuits with measurement-based uncompute are in
+    deferred form; :func:`count_b` counts the executed branch
+    (:func:`qnu.ftmbu.realize`)."""
+    if kinetic_design not in ("walk", "flags", "flagsq"):
+        raise NotImplementedError("kinetic_design must be 'walk', 'flags' or 'flagsq'")
     if order not in (1, 2):
         raise ValueError("order must be 1 or 2")
     modes = [tuple(z) for z in modes]
@@ -222,6 +245,10 @@ def build_assembly_b(modes, params: HM.Params, N: int, dt: float, dE_tol, *, ord
             raise ValueError(pair_design)
     L0 = next(iter(pts.values())).layout
     n_sh = max(L0.k - 2 * w, AS.antisym_n_ancillas(N))
+    if kinetic_design == "flags":
+        n_sh = max(n_sh, KN.flags_ancillas(n))
+    if kinetic_design == "flagsq":
+        n_sh = max(n_sh, KN.flagsq_ancillas(n))
     shared = list(range(N * w, N * w + n_sh))
     k = N * w + n_sh
     spec = AS.RegSpec(n, 2)
@@ -235,13 +262,21 @@ def build_assembly_b(modes, params: HM.Params, N: int, dt: float, dE_tol, *, ord
     for r in range(N):
         fin.extend(KN.pmns_circuit(params, regs[r][0], k, dagger=True))
         fout.extend(KN.pmns_circuit(params, regs[r][0], k))
-    walk = KN.find_walk(modes, n)
     kin = {}
-    for f in ({1.0, 0.5} if order == 2 else {1.0}):
-        kin[f] = KN.kinetic_step(modes, params, f * dt, n, design=kinetic_design,
-                                 wires=list(range(w)), k=w, mass_basis=True, walk=walk)
+    if kinetic_design == "walk":
+        walk = KN.find_walk(modes, n)
+        for f in ({1.0, 0.5} if order == 2 else {1.0}):
+            kin[f] = KN.kinetic_step(modes, params, f * dt, n, design="walk",
+                                     wires=list(range(w)), k=w, mass_basis=True, walk=walk)
+    else:   # 'flags' / 'flagsq' (exact Clifford+T + one angle per phase), ancillas from the block
+        na = KN.flags_ancillas(n) if kinetic_design == "flags" else KN.flagsq_ancillas(n)
+        for f in ({1.0, 0.5} if order == 2 else {1.0}):
+            kin[f] = KN.kinetic_step(modes, params, f * dt, n, design=kinetic_design,
+                                     wires=list(range(w)), ancillas=list(range(w, w + na)),
+                                     k=w + na, mass_basis=True, **(kinetic_opts or {}))
     info = {"pairs_per_step": [len(step_pair_items(o, order)) for o in orders],
-            "cycle_length": len(orders), "n_shared": n_sh, "fracs": fracs}
+            "cycle_length": len(orders), "n_shared": n_sh, "fracs": fracs,
+            "kinetic_design": kinetic_design}
     return AssemblyB(modes, params, N, dE_tol, dt, order, mode, cycle, n, regs, shared, k,
                      prep, fin, fout, pts, kin, orders, info)
 
@@ -311,12 +346,12 @@ class _Compiled:
         self.cache = {}
         self.max_leak = 0.0
 
-    def _one_rows(self):
+    def _one_rows(self, k_loc=None):
         w = 1 + 2 * self.asm.n
-        rows = np.zeros((self.n_sp, w), dtype=np.int8)
+        rows = np.zeros((self.n_sp, max(w, k_loc or 0)), dtype=np.int8)
         for s in range(self.n_sp):
             rows[s, 0] = s // self.asm.M
-            rows[s, 1:] = self.codes[s % self.asm.M]
+            rows[s, 1:w] = self.codes[s % self.asm.M]
         return rows
 
     def one(self, key, C_local: Circuit) -> np.ndarray:
@@ -324,10 +359,13 @@ class _Compiled:
         if key not in self.cache:
             M = self.asm.M
 
+            w = 1 + 2 * self.asm.n
+
             def pidx(r):
-                m = np.array([self.lut.get(tuple(int(x) for x in c), -1) for c in r[:, 1:]])
-                return np.where(m >= 0, r[:, 0].astype(np.int64) * M + m, -1)
-            Mx, lk = _compile(C_local, self._one_rows(), pidx)
+                m = np.array([self.lut.get(tuple(int(x) for x in c), -1) for c in r[:, 1:w]])
+                ok = (m >= 0) & ~np.any(r[:, w:] != 0, axis=1)
+                return np.where(ok, r[:, 0].astype(np.int64) * M + m, -1)
+            Mx, lk = _compile(C_local, self._one_rows(C_local.k), pidx)
             self.max_leak = max(self.max_leak, float(lk.max()))
             self.cache[key] = Mx
         return self.cache[key]
@@ -445,10 +483,14 @@ def classical_states(asm: AssemblyB, psi0: np.ndarray, n_steps: int) -> dict:
 # ----------------------------------------------------------------------------
 # costs
 # ----------------------------------------------------------------------------
-def count_b(asm: AssemblyB, n_steps: int, *, with_prep: bool = True, merge: bool = True) -> dict:
+def count_b(asm: AssemblyB, n_steps: int, *, with_prep: bool = True, merge: bool = True,
+            branch: int = 1) -> dict:
     """Census (:func:`qnu.twirl.census` after :func:`qnu.twirl.merge_1q`) of the
-    whole n-step circuit as built."""
-    C = asm.circuit(n_steps, with_prep=with_prep)
+    whole n-step circuit as built; measurement-based uncomputes are counted on
+    the executed branch with every outcome = ``branch``
+    (:func:`qnu.ftmbu.realize`; identity without them)."""
+    from . import ftmbu as FM
+    C = FM.realize(asm.circuit(n_steps, with_prep=with_prep), branch)
     c = TW.census(TW.merge_1q(C) if merge else C)
     c["n_ops"] = len(C.ops)
     c["qutrits"] = asm.k
@@ -457,12 +499,13 @@ def count_b(asm: AssemblyB, n_steps: int, *, with_prep: bool = True, merge: bool
     return c
 
 
-def census_per_step(asm: AssemblyB, *, merge: bool = True) -> dict:
+def census_per_step(asm: AssemblyB, *, merge: bool = True, branch: int = 1) -> dict:
     """Per-step cost averaged over one relabeling cycle (R steps) and the
     offset (prep + frames + the extra K(dt/2)): measured on the n = R and
     n = 2R circuits, per step = (c(2R) - c(R)) / R, offset = c(R) - R per step."""
     R = len(asm.orders)
-    c1, c2 = count_b(asm, R, merge=merge), count_b(asm, 2 * R, merge=merge)
+    c1, c2 = count_b(asm, R, merge=merge, branch=branch), count_b(asm, 2 * R, merge=merge,
+                                                                  branch=branch)
     keys = [kk for kk, v in c1.items() if isinstance(v, (int, float)) and not isinstance(v, bool)
             and kk not in ("qutrits", "qutrits_touched")]
     per = {kk: (c2[kk] - c1[kk]) / R for kk in keys}

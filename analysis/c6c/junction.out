@@ -1,0 +1,59 @@
+nt C6 J structure {'D': 16, 'nnz_J_on_D': 200, 'D2': 256, 'leaves_span_D': 0.5458630927175109, 'J_diag_on_D': False}
+nt C6 reference F^dag W T^dag W^dag F: 170 SUM 24 T 94 units_ii
+nt C6 literal J synthesis {'steps': 267, 'cost_model': 4914}
+nt C6 two-row junctions, 4-trit frame
+  junction 0: 24 steps, {'sum': 282, 'T': 60, 'units_ii': 90, 'n_anc': 1}, column err 2.1e-15
+  junction 1: 25 steps, {'sum': 282, 'T': 60, 'units_ii': 90, 'n_anc': 1}, column err 8.0e-16
+  junction 2: 25 steps, {'sum': 282, 'T': 60, 'units_ii': 90, 'n_anc': 1}, column err 1.3e-15
+  junction 3: 25 steps, {'sum': 282, 'T': 60, 'units_ii': 90, 'n_anc': 1}, column err 1.4e-15
+  junction 4: 25 steps, {'sum': 282, 'T': 60, 'units_ii': 90, 'n_anc': 1}, column err 1.1e-15
+nt C6 two-row junctions, 5-trit frame
+  junction 0: 25 steps, {'sum': 272, 'T': 36, 'units_ii': 96, 'n_anc': 1}, column err 1.6e-15
+  junction 1: 23 steps, {'sum': 205, 'T': 12, 'units_ii': 90, 'n_anc': 1}, column err 1.4e-15
+  junction 2: 23 steps, {'sum': 205, 'T': 12, 'units_ii': 90, 'n_anc': 1}, column err 6.6e-16
+  junction 3: 23 steps, {'sum': 205, 'T': 12, 'units_ii': 90, 'n_anc': 1}, column err 1.8e-15
+  junction 4: 23 steps, {'sum': 205, 'T': 12, 'units_ii': 90, 'n_anc': 1}, column err 2.4e-15
+nt C6c J structure {'D': 20, 'nnz_J_on_D': 340, 'D2': 400, 'leaves_span_D': 0.5351592604536543, 'J_diag_on_D': False}
+nt C6c reference F^dag W T^dag W^dag F: 116 SUM 12 T 88 units_ii
+nt C6c two-row junctions, 4-trit frame
+  junction 0: 24 steps, {'sum': 298, 'T': 0, 'units_ii': 80, 'n_anc': 0}, column err 9.3e-15
+  junction 1: 22 steps, {'sum': 265, 'T': 0, 'units_ii': 70, 'n_anc': 0}, column err 8.5e-16
+  junction 2: 22 steps, {'sum': 265, 'T': 0, 'units_ii': 70, 'n_anc': 0}, column err 9.1e-16
+  junction 3: 22 steps, {'sum': 265, 'T': 0, 'units_ii': 70, 'n_anc': 0}, column err 1.1e-15
+  junction 4: 22 steps, {'sum': 265, 'T': 0, 'units_ii': 70, 'n_anc': 0}, column err 5.2e-16
+nt C6c two-row junctions, 5-trit frame
+  junction 0: 27 steps, {'sum': 347, 'T': 24, 'units_ii': 96, 'n_anc': 1}, column err 2.0e-15
+  junction 1: 25 steps, {'sum': 312, 'T': 36, 'units_ii': 90, 'n_anc': 1}, column err 8.1e-16
+  junction 2: 25 steps, {'sum': 312, 'T': 36, 'units_ii': 90, 'n_anc': 1}, column err 8.5e-16
+  junction 3: 25 steps, {'sum': 312, 'T': 36, 'units_ii': 90, 'n_anc': 1}, column err 8.9e-16
+  junction 4: 25 steps, {'sum': 312, 'T': 36, 'units_ii': 90, 'n_anc': 1}, column err 7.2e-16
+nt B = Y^dag T^dag Y on the 11 physical codes: nnz 19 of 121
+ft C6 J structure {'D': 17, 'nnz_J_on_D': 231, 'D2': 289, 'leaves_span_D': 0.5458630927175109, 'J_diag_on_D': False}
+ft C6 reference F^dag W T^dag W^dag F: 378 SUM 318 T 96 units_ii
+ft C6 two-row junctions, 4-trit frame
+  junction 0: 23 steps, {'sum': 530, 'T': 504, 'units_ii': 84, 'n_anc': 3}, column err 7.7e-16
+  junction 1: 21 steps, {'sum': 465, 'T': 408, 'units_ii': 80, 'n_anc': 3}, column err 1.8e-15
+  junction 2: 21 steps, {'sum': 465, 'T': 408, 'units_ii': 80, 'n_anc': 3}, column err 7.9e-16
+  junction 3: 21 steps, {'sum': 465, 'T': 408, 'units_ii': 80, 'n_anc': 3}, column err 1.6e-15
+  junction 4: 21 steps, {'sum': 465, 'T': 408, 'units_ii': 80, 'n_anc': 3}, column err 2.6e-15
+ft C6 two-row junctions, 5-trit frame
+  junction 0: 24 steps, {'sum': 534, 'T': 504, 'units_ii': 86, 'n_anc': 3}, column err 1.9e-15
+  junction 1: 25 steps, {'sum': 454, 'T': 408, 'units_ii': 94, 'n_anc': 2}, column err 8.5e-16
+  junction 2: 25 steps, {'sum': 454, 'T': 408, 'units_ii': 94, 'n_anc': 2}, column err 1.2e-15
+  junction 3: 25 steps, {'sum': 454, 'T': 408, 'units_ii': 94, 'n_anc': 2}, column err 5.5e-16
+  junction 4: 25 steps, {'sum': 454, 'T': 408, 'units_ii': 94, 'n_anc': 2}, column err 7.1e-16
+ft C6c J structure {'D': 36, 'nnz_J_on_D': 1248, 'D2': 1296, 'leaves_span_D': 0.520180521665127, 'J_diag_on_D': False}
+ft C6c reference F^dag W T^dag W^dag F: 282 SUM 234 T 88 units_ii
+ft C6c two-row junctions, 4-trit frame
+  junction 0: 43 steps, {'sum': 1439, 'T': 1392, 'units_ii': 150, 'n_anc': 3}, column err 2.0e-15
+  junction 1: 43 steps, {'sum': 1439, 'T': 1392, 'units_ii': 150, 'n_anc': 3}, column err 2.0e-15
+  junction 2: 43 steps, {'sum': 1439, 'T': 1392, 'units_ii': 150, 'n_anc': 3}, column err 4.4e-15
+  junction 3: 43 steps, {'sum': 1439, 'T': 1392, 'units_ii': 150, 'n_anc': 3}, column err 1.9e-15
+  junction 4: 43 steps, {'sum': 1439, 'T': 1392, 'units_ii': 150, 'n_anc': 3}, column err 1.3e-15
+ft C6c two-row junctions, 5-trit frame
+  junction 0: 43 steps, {'sum': 1485, 'T': 1428, 'units_ii': 160, 'n_anc': 4}, column err 1.5e-15
+  junction 1: 43 steps, {'sum': 1485, 'T': 1428, 'units_ii': 160, 'n_anc': 4}, column err 1.1e-13
+  junction 2: 43 steps, {'sum': 1485, 'T': 1428, 'units_ii': 160, 'n_anc': 4}, column err 6.4e-15
+  junction 3: 43 steps, {'sum': 1485, 'T': 1428, 'units_ii': 160, 'n_anc': 4}, column err 8.3e-15
+  junction 4: 43 steps, {'sum': 1485, 'T': 1428, 'units_ii': 160, 'n_anc': 4}, column err 2.6e-14
+ft B = Y^dag T^dag Y on the 11 physical codes: nnz 19 of 121

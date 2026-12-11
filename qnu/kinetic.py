@@ -461,16 +461,197 @@ def diag_flags(modes: Sequence, params: Params, t: float, n: int, *,
 
 
 # ----------------------------------------------------------------------------
+# design 'flagsq' (L1c2): one quadratic class indicator per class
+# ----------------------------------------------------------------------------
+def _forms(m: int):
+    """Nonzero linear forms on Z_3^m up to sign (first nonzero coefficient 1)."""
+    for q in itertools.product(range(3), repeat=m):
+        nz = [v for v in q if v]
+        if nz and nz[0] == 1:
+            yield q
+
+
+def class_indicators(modes: Sequence, n: int | None = None) -> list:
+    """For every energy class j (:func:`energy_classes`) the cheapest exact
+    indicator on the physical z codes, as (kind, s, form, lin, c):
+    value s form(z)^2 + lin . z + c (mod 3), with
+
+    * kind 'bin0': affine (s = 0), values 0 on class j and 1 elsewhere: 0 T;
+    * kind 'bin1': rank one, values 0 / 1: one C'(X) (3 T);
+    * kind 'u1':   rank one, 0 exactly on class j (any nonzero value
+      elsewhere); the binary indicator is then a = u^2 (two C'(X), 6 T).
+
+    Unphysical codes are don't-cares.  Raises if some class has none (then
+    use design 'flags')."""
+    grid.check_modes(modes)
+    n = grid.n_trits_needed(modes) if n is None else n
+    X = physical_levels(modes, n)[:len(modes), 1:].astype(np.int64)
+    m = X.shape[1]
+    affs = np.array(list(itertools.product(range(3), repeat=m + 1)), dtype=np.int64)
+    Aval = (affs[:, :m] @ X.T + affs[:, m:]) % 3                  # (n_aff, M)
+    forms = list(_forms(m))
+    Fv = [(np.array(q) @ X.T) % 3 for q in forms]
+    out = []
+    for e, idx in energy_classes(modes):
+        mk = np.isin(np.arange(len(modes)), idx)
+        best = None
+        for s in (0, 1, 2):
+            for qi, q in enumerate(forms if s else [None]):
+                base = 0 if s == 0 else (s * Fv[qi] ** 2) % 3
+                V = (Aval + base) % 3
+                zero_ok = np.all((V == 0) == mk[None, :], axis=1)
+                if not zero_ok.any():
+                    continue
+                for kind_val, kind in ((1, "bin"), (2, "bin2")):
+                    ok = zero_ok & np.all(mk[None, :] | (V == kind_val), axis=1)
+                    if ok.any():
+                        i = int(np.argmax(ok))
+                        a = affs[i]
+                        sc = 1 if kind_val == 1 else 2      # scale to values {0, 1}
+                        cand = ("bin0" if s == 0 else "bin1", (s * sc) % 3, q,
+                                tuple(int(v) for v in (sc * a[:m]) % 3), int(sc * a[m] % 3))
+                        cost = 0 if s == 0 else 3
+                        if best is None or cost < best[0]:
+                            best = (cost, cand)
+                if s and (best is None or best[0] > 6):
+                    i = int(np.argmax(zero_ok))
+                    a = affs[i]
+                    best = (6, ("u1", s, q, tuple(int(v) for v in a[:m]), int(a[m])))
+            if best is not None and best[0] == 0:
+                break
+        if best is None:
+            raise RuntimeError(f"no rank <= 1 indicator for class |z| = {e:g}")
+        out.append(best[1])
+    return out
+
+
+def _ind_value_circuit(C: Circuit, ind: tuple, zw: Sequence[int], tgt: int, k, sign: int = 1):
+    """tgt += sign (s form(z)^2 + lin . z + c) (s != 0: one C'(X), the form
+    prepared in place on a z trit and undone)."""
+    kind, s, q, lin, c = ind
+    sg = 1 if sign > 0 else 2
+    if s:
+        piv = next(i for i, v in enumerate(q) if v)            # q[piv] = 1
+        prep = Circuit(k)
+        for i, v in enumerate(q):
+            if i != piv and v:
+                prep.gate(SUM if v == 1 else SUM_DAG, [zw[i], zw[piv]], label="SUM")
+        C.extend(prep)
+        C.extend(bc.cprime_x_p9(zw[piv], tgt, k, inverse=((s * sg) % 3 == 2)))
+        C.extend(prep.inverse())
+    for i, v in enumerate(lin):
+        v = (v * sg) % 3
+        if v:
+            C.gate(SUM if v == 1 else SUM_DAG, [zw[i], tgt], label="SUM")
+    if (c * sg) % 3:
+        C.gate(np.linalg.matrix_power(X_PLUS, (c * sg) % 3), [tgt], label="X")
+
+
+def _ind_phase(ind: tuple, zw: Sequence[int], cm: int, k) -> Circuit:
+    """w^{cm (s form(z)^2 + lin . z + c)} (Clifford)."""
+    from . import ftmbu as FM
+    kind, s, q, lin, c = ind
+    C = Circuit(k)
+    if s:
+        piv = next(i for i, v in enumerate(q) if v)
+        prep = Circuit(k)
+        for i, v in enumerate(q):
+            if i != piv and v:
+                prep.gate(SUM if v == 1 else SUM_DAG, [zw[i], zw[piv]], label="SUM")
+        C.extend(prep)
+        C.gate(FM._wdiag(lambda x: cm * s * x * x), [zw[piv]], label="fix:mbu")
+        C.extend(prep.inverse())
+    for i, v in enumerate(lin):
+        if (cm * v) % 3 or (i == 0 and (cm * c) % 3):
+            C.gate(FM._wdiag(lambda x, v=v, i=i: cm * v * x + (cm * c if i == 0 else 0)),
+                   [zw[i]], label="fix:mbu")
+    return C
+
+
+def flagsq_ancillas(n: int) -> int:
+    """q1, q2, u, a, h."""
+    return 5
+
+
+def diag_flagsq(modes: Sequence, params: Params, t: float, n: int, *,
+                wires: Sequence[int] | None = None, ancillas: Sequence[int] | None = None,
+                k: int | None = None, mbu: bool = False, tol: float = 1e-12) -> Circuit:
+    """D with one quadratic class indicator per energy class
+    (:func:`class_indicators`, don't-cares on unphysical codes) and
+    q_c = (i - c)^2 computed once (L1c2).  Per class j: a_j in {0, 1} (0 iff
+    |z| = e_j), diag(e^{i alpha_j}, 1, 1) on a_j, and for c = 1, 2:
+    h = a_j + q_c (two SUM; 0 iff a_j = 0 and i = c), diag(e^{i beta_jc}, 1, 1)
+    on h, undo.  Same 3K single-level angles as 'flags'.  ``mbu``: every
+    ancilla is cleared by Fourier measurement with Clifford corrections
+    (:mod:`qnu.ftmbu`; deferred form, cost on ``ftmbu.realize``); otherwise
+    by exact inverses.  T (11 modes): 36 with mbu, 72 without (flags: 1002)."""
+    from . import ftmbu as FM
+    W = 1 + 2 * n
+    wires = list(range(W)) if wires is None else list(wires)
+    anc = list(range(W, W + 5)) if ancillas is None else list(ancillas)
+    if len(anc) < 5:
+        raise ValueError("need 5 ancillas")
+    q_w, u, a, h = anc[:2], anc[2], anc[3], anc[4]
+    fw, zw = wires[0], wires[1:]
+    m2 = mass_spectrum(params)
+    inds = class_indicators(modes, n)
+    classes = energy_classes(modes)
+    betas = [[-t * (m2[c] - m2[0]) / (2 * e) for c in (1, 2)] for e, _ in classes]
+    used_c = [c for c in (1, 2) if any(abs(np.angle(np.exp(1j * b[c - 1]))) > tol for b in betas)]
+    C = Circuit(k)
+    qc = {}
+    for c in used_c:
+        w_ = q_w[c - 1]
+        qc[c] = w_
+        FL._sq_into(C, fw, c, w_, k)                               # q_c = (i - c)^2
+    for (e, idx), ind in zip(classes, inds):
+        comp = Circuit(k)
+        if ind[0] == "u1":
+            _ind_value_circuit(comp, ind, zw, u, k)               # u (0 iff class)
+            comp.extend(bc.cprime_x_p9(u, a, k))                  # a = u^2
+        else:
+            _ind_value_circuit(comp, ind, zw, a, k)
+        C.extend(comp)
+        al = -t * (e + m2[0] / (2 * e))
+        if abs(np.angle(np.exp(1j * al))) > tol:
+            C.gate(qs.phase([al, 0.0, 0.0]), [a], label="Rz(class)")
+        for c in used_c:
+            b = betas[classes.index((e, idx))][c - 1]
+            if abs(np.angle(np.exp(1j * b))) <= tol:
+                continue
+            hc = Circuit(k).gate(SUM, [a, h], label="SUM").gate(SUM, [qc[c], h], label="SUM")
+            C.extend(hc)
+            C.gate(qs.phase([b, 0.0, 0.0]), [h], label="Rz(mass)")
+            C.extend(hc.inverse())
+        if not mbu:
+            C.extend(comp.inverse())
+            continue
+        if ind[0] == "u1":
+            C.extend(FM.mbu_clear(a, lambda mm: Circuit(k).gate(
+                FM._wdiag(lambda x, mm=mm: -mm * x * x), [u], label="fix:mbu"), k))
+            C.extend(FM.mbu_clear(u, lambda mm, ind=ind: _ind_phase(ind, zw, -mm, k), k))
+        else:
+            C.extend(FM.mbu_clear(a, lambda mm, ind=ind: _ind_phase(ind, zw, -mm, k), k))
+    for c in reversed(used_c):
+        if mbu:
+            C.extend(FM.mbu_clear(qc[c], lambda mm, c=c: FM._qp([(fw, c, -mm)], k), k))
+        else:
+            FL._sq_into(C, fw, c, qc[c], k, sign=-1)
+    return C
+
+
+# ----------------------------------------------------------------------------
 # the full step
 # ----------------------------------------------------------------------------
-DESIGNS = ("identity", "walk", "flags")
+DESIGNS = ("identity", "walk", "flags", "flagsq")
 
 
 def kinetic_diag(modes: Sequence, params: Params, t: float, n: int | None = None, *,
                  design: str = "walk", wires: Sequence[int] | None = None,
                  ancillas: Sequence[int] | None = None, k: int | None = None,
-                 walk: KineticWalk | None = None) -> Circuit:
-    """The mass-basis diagonal D(t) on (mass index, z) by ``design``."""
+                 walk: KineticWalk | None = None, mbu: bool = False) -> Circuit:
+    """The mass-basis diagonal D(t) on (mass index, z) by ``design``
+    (``mbu``: design 'flagsq' only)."""
     n = grid.n_trits_needed(modes) if n is None else n
     if design == "identity":
         return diag_identity(modes, params, t, n, wires=wires, k=k)
@@ -478,13 +659,16 @@ def kinetic_diag(modes: Sequence, params: Params, t: float, n: int | None = None
         return diag_walk(modes, params, t, n, walk=walk, wires=wires, k=k)
     if design == "flags":
         return diag_flags(modes, params, t, n, wires=wires, ancillas=ancillas, k=k)
+    if design == "flagsq":
+        return diag_flagsq(modes, params, t, n, wires=wires, ancillas=ancillas, k=k, mbu=mbu)
     raise ValueError(f"design must be one of {DESIGNS}")
 
 
 def kinetic_step(modes: Sequence, params: Params, t: float, n: int | None = None, *,
                  design: str = "walk", wires: Sequence[int] | None = None,
                  ancillas: Sequence[int] | None = None, k: int | None = None,
-                 walk: KineticWalk | None = None, mass_basis: bool = False) -> Circuit:
+                 walk: KineticWalk | None = None, mass_basis: bool = False,
+                 mbu: bool = False) -> Circuit:
     """U_kin(t) = U_PMNS D(t) U_PMNS^dag on one neutrino register
     (``wires`` = [flavor, zx..., zy...], default 0..2n).  ``mass_basis=True``
     returns D alone (the per-Trotter-step cost when the whole simulation runs
@@ -492,7 +676,7 @@ def kinetic_step(modes: Sequence, params: Params, t: float, n: int | None = None
     n = grid.n_trits_needed(modes) if n is None else n
     wires = list(range(1 + 2 * n)) if wires is None else list(wires)
     D = kinetic_diag(modes, params, t, n, design=design, wires=wires,
-                     ancillas=ancillas, k=k, walk=walk)
+                     ancillas=ancillas, k=k, walk=walk, mbu=mbu)
     if mass_basis:
         return D
     C = pmns_circuit(params, wires[0], k, dagger=True)
@@ -542,5 +726,6 @@ __all__ = [
     "pmns_factors", "pmns_circuit", "mass_spectrum", "kinetic_phases", "physical_levels",
     "energy_classes", "distinct_phase_count", "diag_identity", "KineticWalk", "find_walk", "walk_for_rows",
     "walk_lower_bound", "rows_lower_bound", "walk_angles", "diag_walk", "flags_ancillas", "diag_flags",
+    "class_indicators", "flagsq_ancillas", "diag_flagsq",
     "DESIGNS", "kinetic_diag", "kinetic_step", "verify_sparse",
 ]

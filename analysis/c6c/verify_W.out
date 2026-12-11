@@ -1,0 +1,6 @@
+[      0s] W 11 nt {'max_err': 5.761693123161546e-16, 'leak': 0.0, 'steps': 11, 'flag_ctrls': [0, 2]}
+[      0s] W 11 ft {'max_err': 6.328322396592972e-15, 'leak': 0.0, 'steps': 11, 'flag_ctrls': [0, 2]}
+[      1s] W 28 nt {'max_err': 1.1759029306690395e-15, 'leak': 0.0, 'steps': 28, 'flag_ctrls': [1, 2, 3]}
+[      1s] W 28 ft {'max_err': 1.2268028529083094e-14, 'leak': 0.0, 'steps': 22, 'flag_ctrls': [0, 1, 2]}
+[      4s] W 35 nt {'max_err': 1.048436512645309e-15, 'leak': 0.0, 'steps': 32, 'flag_ctrls': [0, 3, 4]}
+[      5s] W 35 ft {'max_err': 1.659813379102913e-14, 'leak': 0.0, 'steps': 29, 'flag_ctrls': [0, 1, 3]}

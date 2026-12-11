@@ -1,0 +1,1406 @@
+{
+ "dt": 0.1,
+ "params": {
+  "mu": 0.3,
+  "dm21": 0.3,
+  "dm31": 1.0
+ },
+ "B": {
+  "nt order1 N2 C6": {
+   "sum": 9798,
+   "depth2": 4633,
+   "T": 1344,
+   "t_depth": 504,
+   "zeta9": 6272,
+   "single": 168,
+   "general": 202,
+   "nondiag": 2578,
+   "units_ii": 5728,
+   "rot": 224,
+   "fix": 8996,
+   "qutrits": 16
+  },
+  "nt order1 N2 C6c": {
+   "sum": 6886,
+   "depth2": 3289,
+   "T": 672,
+   "t_depth": 336,
+   "zeta9": 5600,
+   "single": 168,
+   "general": 258,
+   "nondiag": 2408,
+   "units_ii": 5500,
+   "rot": 224,
+   "fix": 8210,
+   "qutrits": 16
+  },
+  "nt order1 N3 C6": {
+   "sum": 15075,
+   "depth2": 5137,
+   "T": 2016,
+   "t_depth": 504,
+   "zeta9": 9408,
+   "single": 504,
+   "general": 303,
+   "nondiag": 3867,
+   "units_ii": 8844,
+   "rot": 588,
+   "fix": 13494,
+   "qutrits": 24
+  },
+  "nt order1 N3 fuse": {
+   "sum": 13731,
+   "depth2": 4801,
+   "T": 2016,
+   "t_depth": 504,
+   "zeta9": 9408,
+   "single": 504,
+   "general": 303,
+   "nondiag": 3363,
+   "units_ii": 7836,
+   "rot": 588,
+   "fix": 12990,
+   "qutrits": 24
+  },
+  "nt order1 N3 prune": {
+   "sum": 12723,
+   "depth2": 4633,
+   "T": 1008,
+   "t_depth": 336,
+   "zeta9": 9408,
+   "single": 504,
+   "general": 303,
+   "nondiag": 3363,
+   "units_ii": 7836,
+   "rot": 588,
+   "fix": 12990,
+   "qutrits": 24
+  },
+  "nt order1 N3 C6c": {
+   "sum": 10707,
+   "depth2": 3793,
+   "T": 1008,
+   "t_depth": 336,
+   "zeta9": 8400,
+   "single": 504,
+   "general": 387,
+   "nondiag": 3612,
+   "units_ii": 8502,
+   "rot": 588,
+   "fix": 12315,
+   "qutrits": 24
+  },
+  "nt order1 N4 C6": {
+   "sum": 20604,
+   "depth2": 5392,
+   "T": 2688,
+   "t_depth": 504,
+   "zeta9": 12544,
+   "single": 1008,
+   "general": 404,
+   "nondiag": 5156,
+   "units_ii": 12128,
+   "rot": 1120,
+   "fix": 17992,
+   "qutrits": 32
+  },
+  "nt order1 N4 C6c": {
+   "sum": 14780,
+   "depth2": 4048,
+   "T": 1344,
+   "t_depth": 336,
+   "zeta9": 11200,
+   "single": 1008,
+   "general": 516,
+   "nondiag": 4816,
+   "units_ii": 11672,
+   "rot": 1120,
+   "fix": 16420,
+   "qutrits": 32
+  },
+  "nt order2 N2 C6": {
+   "sum": 19227,
+   "depth2": 9094,
+   "T": 2640,
+   "t_depth": 990,
+   "zeta9": 12320,
+   "single": 334,
+   "general": 358,
+   "nondiag": 5064,
+   "units_ii": 11178,
+   "rot": 446,
+   "fix": 17630,
+   "qutrits": 16
+  },
+  "nt order2 N2 C6c": {
+   "sum": 13507,
+   "depth2": 6454,
+   "T": 1320,
+   "t_depth": 660,
+   "zeta9": 11000,
+   "single": 334,
+   "general": 466,
+   "nondiag": 4732,
+   "units_ii": 10730,
+   "rot": 446,
+   "fix": 16086,
+   "qutrits": 16
+  },
+  "nt order2 N3 C6": {
+   "sum": 29592,
+   "depth2": 10096,
+   "T": 3960,
+   "t_depth": 990,
+   "zeta9": 18480,
+   "single": 1002,
+   "general": 537,
+   "nondiag": 7596,
+   "units_ii": 17268,
+   "rot": 1170,
+   "fix": 26445,
+   "qutrits": 24
+  },
+  "nt order2 N3 fuse": {
+   "sum": 26952,
+   "depth2": 9436,
+   "T": 3960,
+   "t_depth": 990,
+   "zeta9": 18480,
+   "single": 1002,
+   "general": 537,
+   "nondiag": 6606,
+   "units_ii": 15288,
+   "rot": 1170,
+   "fix": 25455,
+   "qutrits": 24
+  },
+  "nt order2 N3 prune": {
+   "sum": 24972,
+   "depth2": 9106,
+   "T": 1980,
+   "t_depth": 660,
+   "zeta9": 18480,
+   "single": 1002,
+   "general": 537,
+   "nondiag": 6606,
+   "units_ii": 15288,
+   "rot": 1170,
+   "fix": 25455,
+   "qutrits": 24
+  },
+  "nt order2 N3 C6c": {
+   "sum": 21012,
+   "depth2": 7456,
+   "T": 1980,
+   "t_depth": 660,
+   "zeta9": 16500,
+   "single": 1002,
+   "general": 699,
+   "nondiag": 7098,
+   "units_ii": 16596,
+   "rot": 1170,
+   "fix": 24129,
+   "qutrits": 24
+  },
+  "nt order2 N4 C6": {
+   "sum": 40458,
+   "depth2": 10603,
+   "T": 5280,
+   "t_depth": 990,
+   "zeta9": 24640,
+   "single": 2004,
+   "general": 716,
+   "nondiag": 10128,
+   "units_ii": 23692,
+   "rot": 2228,
+   "fix": 35260,
+   "qutrits": 32
+  },
+  "nt order2 N4 C6c": {
+   "sum": 29018,
+   "depth2": 7963,
+   "T": 2640,
+   "t_depth": 660,
+   "zeta9": 22000,
+   "single": 2004,
+   "general": 932,
+   "nondiag": 9464,
+   "units_ii": 22796,
+   "rot": 2228,
+   "fix": 32172,
+   "qutrits": 32
+  },
+  "ft order1 N2 C6": {
+   "sum": 21446,
+   "depth2": 9617,
+   "T": 17808,
+   "t_depth": 8624,
+   "zeta9": 1232,
+   "single": 168,
+   "general": 258,
+   "nondiag": 2632,
+   "units_ii": 5948,
+   "rot": 224,
+   "fix": 4066,
+   "qutrits": 16
+  },
+  "ft order1 N2 C6c": {
+   "sum": 16182,
+   "depth2": 7937,
+   "T": 13104,
+   "t_depth": 6384,
+   "zeta9": 1232,
+   "single": 168,
+   "general": 258,
+   "nondiag": 2408,
+   "units_ii": 5500,
+   "rot": 224,
+   "fix": 3842,
+   "qutrits": 16
+  },
+  "ft order1 N3 C6": {
+   "sum": 32547,
+   "depth2": 10121,
+   "T": 26712,
+   "t_depth": 8624,
+   "zeta9": 1848,
+   "single": 504,
+   "general": 387,
+   "nondiag": 3948,
+   "units_ii": 9174,
+   "rot": 588,
+   "fix": 6099,
+   "qutrits": 24
+  },
+  "ft order1 N3 fuse": {
+   "sum": 31035,
+   "depth2": 10121,
+   "T": 26712,
+   "t_depth": 8624,
+   "zeta9": 1848,
+   "single": 504,
+   "general": 387,
+   "nondiag": 3612,
+   "units_ii": 8502,
+   "rot": 588,
+   "fix": 5763,
+   "qutrits": 24
+  },
+  "ft order1 N3 prune": {
+   "sum": 30027,
+   "depth2": 9953,
+   "T": 25704,
+   "t_depth": 8456,
+   "zeta9": 1848,
+   "single": 504,
+   "general": 387,
+   "nondiag": 3612,
+   "units_ii": 8502,
+   "rot": 588,
+   "fix": 5763,
+   "qutrits": 24
+  },
+  "ft order1 N3 C6c": {
+   "sum": 24651,
+   "depth2": 8441,
+   "T": 19656,
+   "t_depth": 6384,
+   "zeta9": 1848,
+   "single": 504,
+   "general": 387,
+   "nondiag": 3612,
+   "units_ii": 8502,
+   "rot": 588,
+   "fix": 5763,
+   "qutrits": 24
+  },
+  "ft order1 N4 C6": {
+   "sum": 43900,
+   "depth2": 10376,
+   "T": 35616,
+   "t_depth": 8624,
+   "zeta9": 2464,
+   "single": 1008,
+   "general": 516,
+   "nondiag": 5264,
+   "units_ii": 12568,
+   "rot": 1120,
+   "fix": 8132,
+   "qutrits": 32
+  },
+  "ft order1 N4 C6c": {
+   "sum": 33372,
+   "depth2": 8696,
+   "T": 26208,
+   "t_depth": 6384,
+   "zeta9": 2464,
+   "single": 1008,
+   "general": 516,
+   "nondiag": 4816,
+   "units_ii": 11672,
+   "rot": 1120,
+   "fix": 7684,
+   "qutrits": 32
+  },
+  "ft order2 N2 C6": {
+   "sum": 42107,
+   "depth2": 18884,
+   "T": 34980,
+   "t_depth": 16940,
+   "zeta9": 2420,
+   "single": 334,
+   "general": 466,
+   "nondiag": 5172,
+   "units_ii": 11610,
+   "rot": 446,
+   "fix": 7946,
+   "qutrits": 16
+  },
+  "ft order2 N2 C6c": {
+   "sum": 31767,
+   "depth2": 15584,
+   "T": 25740,
+   "t_depth": 12540,
+   "zeta9": 2420,
+   "single": 334,
+   "general": 466,
+   "nondiag": 4732,
+   "units_ii": 10730,
+   "rot": 446,
+   "fix": 7506,
+   "qutrits": 16
+  },
+  "ft order2 N3 C6": {
+   "sum": 63912,
+   "depth2": 19886,
+   "T": 52470,
+   "t_depth": 16940,
+   "zeta9": 3630,
+   "single": 1002,
+   "general": 699,
+   "nondiag": 7758,
+   "units_ii": 17916,
+   "rot": 1170,
+   "fix": 11919,
+   "qutrits": 24
+  },
+  "ft order2 N3 fuse": {
+   "sum": 60942,
+   "depth2": 19886,
+   "T": 52470,
+   "t_depth": 16940,
+   "zeta9": 3630,
+   "single": 1002,
+   "general": 699,
+   "nondiag": 7098,
+   "units_ii": 16596,
+   "rot": 1170,
+   "fix": 11259,
+   "qutrits": 24
+  },
+  "ft order2 N3 prune": {
+   "sum": 58962,
+   "depth2": 19556,
+   "T": 50490,
+   "t_depth": 16610,
+   "zeta9": 3630,
+   "single": 1002,
+   "general": 699,
+   "nondiag": 7098,
+   "units_ii": 16596,
+   "rot": 1170,
+   "fix": 11259,
+   "qutrits": 24
+  },
+  "ft order2 N3 C6c": {
+   "sum": 48402,
+   "depth2": 16586,
+   "T": 38610,
+   "t_depth": 12540,
+   "zeta9": 3630,
+   "single": 1002,
+   "general": 699,
+   "nondiag": 7098,
+   "units_ii": 16596,
+   "rot": 1170,
+   "fix": 11259,
+   "qutrits": 24
+  },
+  "ft order2 N4 C6": {
+   "sum": 86218,
+   "depth2": 20393,
+   "T": 69960,
+   "t_depth": 16940,
+   "zeta9": 4840,
+   "single": 2004,
+   "general": 932,
+   "nondiag": 10344,
+   "units_ii": 24556,
+   "rot": 2228,
+   "fix": 15892,
+   "qutrits": 32
+  },
+  "ft order2 N4 C6c": {
+   "sum": 65538,
+   "depth2": 17093,
+   "T": 51480,
+   "t_depth": 12540,
+   "zeta9": 4840,
+   "single": 2004,
+   "general": 932,
+   "nondiag": 9464,
+   "units_ii": 22796,
+   "rot": 2228,
+   "fix": 15012,
+   "qutrits": 32
+  }
+ },
+ "A": {
+  "11 nt C6": {
+   "point": {
+    "sum": 170,
+    "T": 24,
+    "units_ii": 94
+   },
+   "W": {
+    "sum": 65,
+    "T": 0
+   },
+   "flags": {
+    "sum": 20,
+    "T": 12
+   },
+   "W_steps": 11,
+   "flag_ctrls": null,
+   "reflect": true,
+   "n_anc": 0
+  },
+  "11 nt fuse": {
+   "point": {
+    "sum": 152,
+    "T": 24,
+    "units_ii": 82
+   },
+   "W": {
+    "sum": 57,
+    "T": 0
+   },
+   "flags": {
+    "sum": 20,
+    "T": 12
+   },
+   "W_steps": 11,
+   "flag_ctrls": null,
+   "reflect": true,
+   "n_anc": 0
+  },
+  "11 nt prune": {
+   "point": {
+    "sum": 140,
+    "T": 12,
+    "units_ii": 82
+   },
+   "W": {
+    "sum": 57,
+    "T": 0
+   },
+   "flags": {
+    "sum": 14,
+    "T": 6
+   },
+   "W_steps": 11,
+   "flag_ctrls": [
+    0,
+    3
+   ],
+   "reflect": true,
+   "n_anc": 0
+  },
+  "11 nt C6c": {
+   "point": {
+    "sum": 116,
+    "T": 12,
+    "units_ii": 88
+   },
+   "W": {
+    "sum": 45,
+    "T": 0
+   },
+   "flags": {
+    "sum": 14,
+    "T": 6
+   },
+   "W_steps": 11,
+   "flag_ctrls": [
+    0,
+    2
+   ],
+   "reflect": "general",
+   "n_anc": 0
+  },
+  "11 ft C6": {
+   "point": {
+    "sum": 378,
+    "T": 318,
+    "units_ii": 96
+   },
+   "W": {
+    "sum": 160,
+    "T": 132
+   },
+   "flags": {
+    "sum": 29,
+    "T": 27
+   },
+   "W_steps": 11,
+   "flag_ctrls": null,
+   "reflect": true,
+   "n_anc": 2
+  },
+  "11 ft fuse": {
+   "point": {
+    "sum": 356,
+    "T": 318,
+    "units_ii": 88
+   },
+   "W": {
+    "sum": 151,
+    "T": 132
+   },
+   "flags": {
+    "sum": 29,
+    "T": 27
+   },
+   "W_steps": 11,
+   "flag_ctrls": null,
+   "reflect": true,
+   "n_anc": 2
+  },
+  "11 ft prune": {
+   "point": {
+    "sum": 344,
+    "T": 306,
+    "units_ii": 88
+   },
+   "W": {
+    "sum": 151,
+    "T": 132
+   },
+   "flags": {
+    "sum": 23,
+    "T": 21
+   },
+   "W_steps": 11,
+   "flag_ctrls": [
+    0,
+    3
+   ],
+   "reflect": true,
+   "n_anc": 2
+  },
+  "11 ft C6c": {
+   "point": {
+    "sum": 282,
+    "T": 234,
+    "units_ii": 88
+   },
+   "W": {
+    "sum": 119,
+    "T": 96
+   },
+   "flags": {
+    "sum": 23,
+    "T": 21
+   },
+   "W_steps": 11,
+   "flag_ctrls": [
+    0,
+    2
+   ],
+   "reflect": "general",
+   "n_anc": 2
+  },
+  "28 nt C6": {
+   "point": {
+    "sum": 820,
+    "T": 120,
+    "units_ii": 326
+   },
+   "W": {
+    "sum": 390,
+    "T": 48
+   },
+   "flags": {
+    "sum": 20,
+    "T": 12
+   },
+   "W_steps": 43,
+   "flag_ctrls": null,
+   "reflect": false,
+   "n_anc": 1
+  },
+  "28 nt fuse": {
+   "point": {
+    "sum": 810,
+    "T": 120,
+    "units_ii": 318
+   },
+   "W": {
+    "sum": 386,
+    "T": 48
+   },
+   "flags": {
+    "sum": 20,
+    "T": 12
+   },
+   "W_steps": 43,
+   "flag_ctrls": null,
+   "reflect": false,
+   "n_anc": 1
+  },
+  "28 nt prune": {
+   "point": {
+    "sum": 810,
+    "T": 120,
+    "units_ii": 318
+   },
+   "W": {
+    "sum": 386,
+    "T": 48
+   },
+   "flags": {
+    "sum": 20,
+    "T": 12
+   },
+   "W_steps": 43,
+   "flag_ctrls": [
+    0,
+    1,
+    3
+   ],
+   "reflect": false,
+   "n_anc": 1
+  },
+  "28 nt C6c": {
+   "point": {
+    "sum": 404,
+    "T": 48,
+    "units_ii": 216
+   },
+   "W": {
+    "sum": 183,
+    "T": 12
+   },
+   "flags": {
+    "sum": 20,
+    "T": 12
+   },
+   "W_steps": 28,
+   "flag_ctrls": [
+    1,
+    2,
+    3
+   ],
+   "reflect": "general",
+   "n_anc": 1
+  },
+  "28 ft C6": {
+   "point": {
+    "sum": 1734,
+    "T": 1518,
+    "units_ii": 332
+   },
+   "W": {
+    "sum": 838,
+    "T": 732
+   },
+   "flags": {
+    "sum": 29,
+    "T": 27
+   },
+   "W_steps": 41,
+   "flag_ctrls": null,
+   "reflect": false,
+   "n_anc": 3
+  },
+  "28 ft fuse": {
+   "point": {
+    "sum": 1682,
+    "T": 1518,
+    "units_ii": 332
+   },
+   "W": {
+    "sum": 814,
+    "T": 732
+   },
+   "flags": {
+    "sum": 29,
+    "T": 27
+   },
+   "W_steps": 41,
+   "flag_ctrls": null,
+   "reflect": false,
+   "n_anc": 3
+  },
+  "28 ft prune": {
+   "point": {
+    "sum": 1682,
+    "T": 1518,
+    "units_ii": 332
+   },
+   "W": {
+    "sum": 814,
+    "T": 732
+   },
+   "flags": {
+    "sum": 29,
+    "T": 27
+   },
+   "W_steps": 41,
+   "flag_ctrls": [
+    0,
+    1,
+    3
+   ],
+   "reflect": false,
+   "n_anc": 3
+  },
+  "28 ft C6c": {
+   "point": {
+    "sum": 786,
+    "T": 702,
+    "units_ii": 174
+   },
+   "W": {
+    "sum": 366,
+    "T": 324
+   },
+   "flags": {
+    "sum": 29,
+    "T": 27
+   },
+   "W_steps": 22,
+   "flag_ctrls": [
+    0,
+    1,
+    2
+   ],
+   "reflect": "general",
+   "n_anc": 3
+  },
+  "35 nt C6": {
+   "point": {
+    "sum": 552,
+    "T": 48,
+    "units_ii": 248
+   },
+   "W": {
+    "sum": 244,
+    "T": 0
+   },
+   "flags": {
+    "sum": 32,
+    "T": 24
+   },
+   "W_steps": 33,
+   "flag_ctrls": null,
+   "reflect": true,
+   "n_anc": 0
+  },
+  "35 nt fuse": {
+   "point": {
+    "sum": 538,
+    "T": 48,
+    "units_ii": 248
+   },
+   "W": {
+    "sum": 238,
+    "T": 0
+   },
+   "flags": {
+    "sum": 32,
+    "T": 24
+   },
+   "W_steps": 33,
+   "flag_ctrls": null,
+   "reflect": true,
+   "n_anc": 0
+  },
+  "35 nt prune": {
+   "point": {
+    "sum": 514,
+    "T": 24,
+    "units_ii": 248
+   },
+   "W": {
+    "sum": 238,
+    "T": 0
+   },
+   "flags": {
+    "sum": 20,
+    "T": 12
+   },
+   "W_steps": 33,
+   "flag_ctrls": [
+    0,
+    1,
+    4
+   ],
+   "reflect": true,
+   "n_anc": 0
+  },
+  "35 nt C6c": {
+   "point": {
+    "sum": 458,
+    "T": 48,
+    "units_ii": 236
+   },
+   "W": {
+    "sum": 210,
+    "T": 12
+   },
+   "flags": {
+    "sum": 20,
+    "T": 12
+   },
+   "W_steps": 32,
+   "flag_ctrls": [
+    0,
+    3,
+    4
+   ],
+   "reflect": "general",
+   "n_anc": 1
+  },
+  "35 ft C6": {
+   "point": {
+    "sum": 1290,
+    "T": 1158,
+    "units_ii": 252
+   },
+   "W": {
+    "sum": 604,
+    "T": 540
+   },
+   "flags": {
+    "sum": 41,
+    "T": 39
+   },
+   "W_steps": 32,
+   "flag_ctrls": null,
+   "reflect": true,
+   "n_anc": 3
+  },
+  "35 ft fuse": {
+   "point": {
+    "sum": 1266,
+    "T": 1158,
+    "units_ii": 252
+   },
+   "W": {
+    "sum": 594,
+    "T": 540
+   },
+   "flags": {
+    "sum": 41,
+    "T": 39
+   },
+   "W_steps": 32,
+   "flag_ctrls": null,
+   "reflect": true,
+   "n_anc": 3
+  },
+  "35 ft prune": {
+   "point": {
+    "sum": 1242,
+    "T": 1134,
+    "units_ii": 252
+   },
+   "W": {
+    "sum": 594,
+    "T": 540
+   },
+   "flags": {
+    "sum": 29,
+    "T": 27
+   },
+   "W_steps": 32,
+   "flag_ctrls": [
+    0,
+    1,
+    4
+   ],
+   "reflect": true,
+   "n_anc": 3
+  },
+  "35 ft C6c": {
+   "point": {
+    "sum": 1034,
+    "T": 960,
+    "units_ii": 208
+   },
+   "W": {
+    "sum": 492,
+    "T": 456
+   },
+   "flags": {
+    "sum": 26,
+    "T": 24
+   },
+   "W_steps": 29,
+   "flag_ctrls": [
+    0,
+    1,
+    3
+   ],
+   "reflect": "general",
+   "n_anc": 3
+  }
+ },
+ "C": {
+  "11 nt C6": {
+   "points": {
+    "2": {
+     "sum": 349,
+     "T": 48,
+     "units_ii": 206
+    },
+    "3": {
+     "sum": 537,
+     "T": 72,
+     "units_ii": 318
+    },
+    "4": {
+     "sum": 734,
+     "T": 96,
+     "units_ii": 436
+    }
+   },
+   "fit": {
+    "sum": {
+     "a": 170.0,
+     "b": 9.0,
+     "N4_check": true
+    },
+    "T": {
+     "a": 24.0,
+     "b": 0.0,
+     "N4_check": true
+    },
+    "units_ii": {
+     "a": 100.0,
+     "b": 6.0,
+     "N4_check": true
+    }
+   },
+   "L": 28
+  },
+  "11 nt C6c": {
+   "points": {
+    "2": {
+     "sum": 245,
+     "T": 24,
+     "units_ii": 194
+    },
+    "3": {
+     "sum": 381,
+     "T": 36,
+     "units_ii": 300
+    },
+    "4": {
+     "sum": 526,
+     "T": 48,
+     "units_ii": 412
+    }
+   },
+   "fit": {
+    "sum": {
+     "a": 118.0,
+     "b": 9.0,
+     "N4_check": true
+    },
+    "T": {
+     "a": 12.0,
+     "b": 0.0,
+     "N4_check": true
+    },
+    "units_ii": {
+     "a": 94.0,
+     "b": 6.0,
+     "N4_check": true
+    }
+   },
+   "L": 28
+  },
+  "11 ft C6": {
+   "points": {
+    "2": {
+     "sum": 765,
+     "T": 636,
+     "units_ii": 210
+    },
+    "3": {
+     "sum": 1161,
+     "T": 954,
+     "units_ii": 324
+    },
+    "4": {
+     "sum": 1566,
+     "T": 1272,
+     "units_ii": 444
+    }
+   },
+   "fit": {
+    "sum": {
+     "a": 378.0,
+     "b": 9.0,
+     "N4_check": true
+    },
+    "T": {
+     "a": 318.0,
+     "b": 0.0,
+     "N4_check": true
+    },
+    "units_ii": {
+     "a": 102.0,
+     "b": 6.0,
+     "N4_check": true
+    }
+   },
+   "L": 28
+  },
+  "11 ft C6c": {
+   "points": {
+    "2": {
+     "sum": 577,
+     "T": 468,
+     "units_ii": 194
+    },
+    "3": {
+     "sum": 879,
+     "T": 702,
+     "units_ii": 300
+    },
+    "4": {
+     "sum": 1190,
+     "T": 936,
+     "units_ii": 412
+    }
+   },
+   "fit": {
+    "sum": {
+     "a": 284.0,
+     "b": 9.0,
+     "N4_check": true
+    },
+    "T": {
+     "a": 234.0,
+     "b": 0.0,
+     "N4_check": true
+    },
+    "units_ii": {
+     "a": 94.0,
+     "b": 6.0,
+     "N4_check": true
+    }
+   },
+   "L": 28
+  },
+  "28 nt C6": {
+   "points": {
+    "2": {
+     "sum": 1649,
+     "T": 240,
+     "units_ii": 670
+    },
+    "3": {
+     "sum": 2487,
+     "T": 360,
+     "units_ii": 1014
+    },
+    "4": {
+     "sum": 3334,
+     "T": 480,
+     "units_ii": 1364
+    }
+   },
+   "fit": {
+    "sum": {
+     "a": 820.0,
+     "b": 9.0,
+     "N4_check": true
+    },
+    "T": {
+     "a": 120.0,
+     "b": 0.0,
+     "N4_check": true
+    },
+    "units_ii": {
+     "a": 332.0,
+     "b": 6.0,
+     "N4_check": true
+    }
+   },
+   "L": 105
+  },
+  "28 nt C6c": {
+   "points": {
+    "2": {
+     "sum": 821,
+     "T": 96,
+     "units_ii": 450
+    },
+    "3": {
+     "sum": 1245,
+     "T": 144,
+     "units_ii": 684
+    },
+    "4": {
+     "sum": 1678,
+     "T": 192,
+     "units_ii": 924
+    }
+   },
+   "fit": {
+    "sum": {
+     "a": 406.0,
+     "b": 9.0,
+     "N4_check": true
+    },
+    "T": {
+     "a": 48.0,
+     "b": 0.0,
+     "N4_check": true
+    },
+    "units_ii": {
+     "a": 222.0,
+     "b": 6.0,
+     "N4_check": true
+    }
+   },
+   "L": 105
+  },
+  "28 ft C6": {
+   "points": {
+    "2": {
+     "sum": 3477,
+     "T": 3036,
+     "units_ii": 682
+    },
+    "3": {
+     "sum": 5229,
+     "T": 4554,
+     "units_ii": 1032
+    },
+    "4": {
+     "sum": 6990,
+     "T": 6072,
+     "units_ii": 1388
+    }
+   },
+   "fit": {
+    "sum": {
+     "a": 1734.0,
+     "b": 9.0,
+     "N4_check": true
+    },
+    "T": {
+     "a": 1518.0,
+     "b": 0.0,
+     "N4_check": true
+    },
+    "units_ii": {
+     "a": 338.0,
+     "b": 6.0,
+     "N4_check": true
+    }
+   },
+   "L": 105
+  },
+  "28 ft C6c": {
+   "points": {
+    "2": {
+     "sum": 1589,
+     "T": 1404,
+     "units_ii": 366
+    },
+    "3": {
+     "sum": 2397,
+     "T": 2106,
+     "units_ii": 558
+    },
+    "4": {
+     "sum": 3214,
+     "T": 2808,
+     "units_ii": 756
+    }
+   },
+   "fit": {
+    "sum": {
+     "a": 790.0,
+     "b": 9.0,
+     "N4_check": true
+    },
+    "T": {
+     "a": 702.0,
+     "b": 0.0,
+     "N4_check": true
+    },
+    "units_ii": {
+     "a": 180.0,
+     "b": 6.0,
+     "N4_check": true
+    }
+   },
+   "L": 105
+  },
+  "35 nt C6": {
+   "points": {
+    "2": {
+     "sum": 1113,
+     "T": 96,
+     "units_ii": 514
+    },
+    "3": {
+     "sum": 1683,
+     "T": 144,
+     "units_ii": 780
+    },
+    "4": {
+     "sum": 2262,
+     "T": 192,
+     "units_ii": 1052
+    }
+   },
+   "fit": {
+    "sum": {
+     "a": 552.0,
+     "b": 9.0,
+     "N4_check": true
+    },
+    "T": {
+     "a": 48.0,
+     "b": 0.0,
+     "N4_check": true
+    },
+    "units_ii": {
+     "a": 254.0,
+     "b": 6.0,
+     "N4_check": true
+    }
+   },
+   "L": 125
+  },
+  "35 nt C6c": {
+   "points": {
+    "2": {
+     "sum": 929,
+     "T": 96,
+     "units_ii": 490
+    },
+    "3": {
+     "sum": 1407,
+     "T": 144,
+     "units_ii": 744
+    },
+    "4": {
+     "sum": 1894,
+     "T": 192,
+     "units_ii": 1004
+    }
+   },
+   "fit": {
+    "sum": {
+     "a": 460.0,
+     "b": 9.0,
+     "N4_check": true
+    },
+    "T": {
+     "a": 48.0,
+     "b": 0.0,
+     "N4_check": true
+    },
+    "units_ii": {
+     "a": 242.0,
+     "b": 6.0,
+     "N4_check": true
+    }
+   },
+   "L": 125
+  },
+  "35 ft C6": {
+   "points": {
+    "2": {
+     "sum": 2589,
+     "T": 2316,
+     "units_ii": 522
+    },
+    "3": {
+     "sum": 3897,
+     "T": 3474,
+     "units_ii": 792
+    },
+    "4": {
+     "sum": 5214,
+     "T": 4632,
+     "units_ii": 1068
+    }
+   },
+   "fit": {
+    "sum": {
+     "a": 1290.0,
+     "b": 9.0,
+     "N4_check": true
+    },
+    "T": {
+     "a": 1158.0,
+     "b": 0.0,
+     "N4_check": true
+    },
+    "units_ii": {
+     "a": 258.0,
+     "b": 6.0,
+     "N4_check": true
+    }
+   },
+   "L": 125
+  },
+  "35 ft C6c": {
+   "points": {
+    "2": {
+     "sum": 2081,
+     "T": 1920,
+     "units_ii": 434
+    },
+    "3": {
+     "sum": 3135,
+     "T": 2880,
+     "units_ii": 660
+    },
+    "4": {
+     "sum": 4198,
+     "T": 3840,
+     "units_ii": 892
+    }
+   },
+   "fit": {
+    "sum": {
+     "a": 1036.0,
+     "b": 9.0,
+     "N4_check": true
+    },
+    "T": {
+     "a": 960.0,
+     "b": 0.0,
+     "N4_check": true
+    },
+    "units_ii": {
+     "a": 214.0,
+     "b": 6.0,
+     "N4_check": true
+    }
+   },
+   "L": 125
+  }
+ }
+}

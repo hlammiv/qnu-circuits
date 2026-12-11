@@ -1,0 +1,138 @@
+{
+ "small": {
+  "nt order1": {
+   "max_err_vs_classical": 9.036560719766055e-15,
+   "register_leak": 0.0,
+   "antisym_dev": 2.8220256295081005e-15
+  },
+  "nt order2": {
+   "max_err_vs_classical": 1.5820998032419933e-14,
+   "register_leak": 0.0,
+   "antisym_dev": 2.771691314352821e-15
+  },
+  "ft order1": {
+   "max_err_vs_classical": 1.8676348174055574e-13,
+   "register_leak": 0.0,
+   "antisym_dev": 1.628039599553501e-15
+  },
+  "ft order2": {
+   "max_err_vs_classical": 3.015451634924661e-13,
+   "register_leak": 0.0,
+   "antisym_dev": 1.794321355023758e-15
+  }
+ },
+ "m1": {
+  "nt order2": {
+   "max_err_vs_classical": 5.413487200067104e-14,
+   "register_leak": 0.0,
+   "antisym_dev": 2.3884313880191314e-15,
+   "n_steps": 2,
+   "dt": 0.2,
+   "qutrits": 24,
+   "seconds": 9.7
+  },
+  "nt order1": {
+   "max_err_vs_classical": 3.2739404497164245e-14,
+   "register_leak": 0.0,
+   "antisym_dev": 2.178591690736909e-15,
+   "n_steps": 2,
+   "dt": 0.2,
+   "qutrits": 24,
+   "seconds": 4.9
+  },
+  "ft order2": {
+   "max_err_vs_classical": 3.897630676012156e-12,
+   "register_leak": 0.0,
+   "antisym_dev": 1.0163999321966297e-15,
+   "n_steps": 2,
+   "dt": 0.2,
+   "qutrits": 24,
+   "seconds": 67.7
+  },
+  "ft order1": {
+   "max_err_vs_classical": 2.0214892740615306e-12,
+   "register_leak": 0.0,
+   "antisym_dev": 1.1298258127427696e-15,
+   "n_steps": 2,
+   "dt": 0.2,
+   "qutrits": 24,
+   "seconds": 32.0
+  }
+ },
+ "W": {
+  "11 nt": {
+   "max_err": 5.761693123161546e-16,
+   "leak": 0.0,
+   "steps": 11,
+   "flag_ctrls": [
+    0,
+    2
+   ]
+  },
+  "11 ft": {
+   "max_err": 6.328322396592972e-15,
+   "leak": 0.0,
+   "steps": 11,
+   "flag_ctrls": [
+    0,
+    2
+   ]
+  },
+  "28 nt": {
+   "max_err": 1.1759029306690395e-15,
+   "leak": 0.0,
+   "steps": 28,
+   "flag_ctrls": [
+    1,
+    2,
+    3
+   ]
+  },
+  "28 ft": {
+   "max_err": 1.2268028529083094e-14,
+   "leak": 0.0,
+   "steps": 22,
+   "flag_ctrls": [
+    0,
+    1,
+    2
+   ]
+  },
+  "35 nt": {
+   "max_err": 1.048436512645309e-15,
+   "leak": 0.0,
+   "steps": 32,
+   "flag_ctrls": [
+    0,
+    3,
+    4
+   ]
+  },
+  "35 ft": {
+   "max_err": 1.659813379102913e-14,
+   "leak": 0.0,
+   "steps": 29,
+   "flag_ctrls": [
+    0,
+    1,
+    3
+   ]
+  }
+ },
+ "point": {
+  "11 N2 nt": {
+   "max_err": 3.0867394805640034e-15,
+   "max_leak": 0.0,
+   "n_inputs": 1089,
+   "k": 16,
+   "seconds": 6.8
+  },
+  "11 N2 ft": {
+   "max_err": 6.461500313302773e-14,
+   "max_leak": 0.0,
+   "n_inputs": 1089,
+   "k": 16,
+   "seconds": 54.9
+  }
+ }
+}

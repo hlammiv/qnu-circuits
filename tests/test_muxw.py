@@ -166,3 +166,32 @@ def test_assembly_b_mux2_11_modes():
     asm = _check_asm(m, 3, 0.3, [tuple(lo), (lo[0], lo[1], 11 + lo[2])], 2, 1,
                      dict(sym="y", fit="best"))
     assert asm.k == 23
+
+
+# ---------------------------------------------------------------------------
+# L1c2 fault-tolerant options
+# ---------------------------------------------------------------------------
+@pytest.mark.parametrize("opts", [dict(ft_opt="exact"), dict(ft_opt="mbu"),
+                                  dict(ft_opt="mbu", ft_negate=True),
+                                  dict(ft_opt="exact", ft_negate=True),
+                                  dict(ft_opt="mbu", line_gate="single")])
+@pytest.mark.parametrize("dE", [0.0, 1.0])
+def test_pair_term_mux2_ft_options(m11, dE, opts):
+    from qnu import ftmbu as FM
+    from qnu import twirl as TW
+    PT = MW.pair_term_mux2(m11, P, 0.37, dE_tol=dE, adder="ours_ft", sym="y", W_cache=_CACHE,
+                           **opts)
+    r = PTm.verify_pair_term(PT, m11, P, 0.37, dE_tol=dE, cols=_cols(150))
+    assert r["max_err"] < 1e-12 and r["max_leak"] < 1e-24
+    T = [TW.census(FM.realize(PT.circuit, m))["T"] for m in (1, 2)]
+    assert T[0] == T[1]
+    ref = {0.0: 462, 1.0: 378}[dE]               # C5w, same tree options
+    if opts == dict(ft_opt="mbu"):    # single-level lines: Phi may land a few T-type phases
+        assert T[0] == {0.0: 192, 1.0: 144}[dE]
+    if opts == dict(ft_opt="exact"):
+        assert T[0] == ref - 96
+
+
+def test_ft_opt_needs_ft_adder():
+    with pytest.raises(ValueError):
+        MW.pair_term_mux2(M4, P, 0.3, dE_tol=0.0, ft_opt="mbu")

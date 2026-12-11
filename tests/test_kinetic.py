@@ -255,3 +255,35 @@ def test_flags_35_modes():
     C = KN.kinetic_step(ms, p, t, n, design="flags", k=k)
     r = KN.verify_sparse(C, ms, EV.U_kin_1(ms, p, t), n, k)
     assert r["max_err"] < 1e-10 and r["leak"] < 1e-20 and r["n_inputs"] == 105
+
+
+# ---------------------------------------------------------------------------
+# 'flagsq' design (L1c2: quadratic class indicators, optional MBU)
+# ---------------------------------------------------------------------------
+@pytest.mark.parametrize("name", list(PARAMS))
+@pytest.mark.parametrize("mbu", [False, True])
+def test_flagsq_11_modes_all(name, mbu):
+    from qnu import ftmbu as FM
+    ms, n = _grid(3, True)
+    k, p = 1 + 2 * n + KN.flagsq_ancillas(n), PARAMS[name]
+    for t in (0.3, 1.7):
+        C = KN.kinetic_step(ms, p, t, n, design="flagsq", k=k, mbu=mbu)
+        r = KN.verify_sparse(C, ms, EV.U_kin_1(ms, p, t), n, k)
+        assert r["max_err"] < 1e-12 and r["leak"] < 1e-24
+    D = KN.kinetic_diag(ms, p, 1.7, n, design="flagsq", k=k, mbu=mbu)
+    ft = [R.ft_counts(FM.realize(D, m)) for m in (1, 2)]
+    assert ft[0]["t_count"] == ft[1]["t_count"]
+    assert ft[0]["n_approx"] == KN.distinct_phase_count(ms, p)
+    if name == "pdg":
+        assert ft[0]["t_count"] == (36 if mbu else 72)          # flags: 1002
+
+
+def test_class_indicators_11():
+    ms, n = _grid(3, True)
+    X = KN.physical_levels(ms, n)[:len(ms), 1:]
+    for (e, idx), (kind, s, q, lin, c) in zip(KN.energy_classes(ms), KN.class_indicators(ms, n)):
+        v = (s * (X @ np.array(q if q is not None else [0] * 4)) ** 2 + X @ np.array(lin) + c) % 3
+        inside = np.isin(np.arange(len(ms)), idx)
+        assert np.all((v == 0) == inside)
+        if kind.startswith("bin"):
+            assert np.all(v[~inside] == 1)

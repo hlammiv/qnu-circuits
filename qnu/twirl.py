@@ -474,7 +474,8 @@ def _step_cost(m: int, nlad: int, mode: str) -> int:
     return SP._ctrl_cost(m, mode, "phase") + (2 * nlad if mode == "nt" else 0)
 
 
-def synth_isometry(cols, nq: int, mode: str = "nt", *, col_order=None) -> tuple:
+def synth_isometry(cols, nq: int, mode: str = "nt", *, col_order=None, keep=None,
+                   max_ctrls: int | None = None) -> tuple:
     """Givens elimination for a few columns on an nq-qutrit register.
 
     cols: [(start code, target vector (3**nq,))], targets orthonormal.  Finds
@@ -484,7 +485,13 @@ def synth_isometry(cols, nq: int, mode: str = "nt", *, col_order=None) -> tuple:
     (steps of W = E^-1 in time order, phases a_j with W|start_j> = e^{i a_j} target_j).
     Steps act on 2 or 3 pivot levels; controls separate the step's line from
     every other occupied code of every column (finished columns stay put).
-    Greedy: minimal (cost / codes removed), cost = :func:`_step_cost`."""
+    Greedy: minimal (cost / codes removed), cost = :func:`_step_cost`.
+
+    ``keep`` (C6c, optional): extra codes that carry amplitude of states the
+    caller needs preserved (e.g. the whole frame space of a junction,
+    analysis/c6c/junction.py); they count as occupied, so no step moves amplitude
+    from a ``keep`` code onto a code outside ``keep`` and the occupied set.
+    ``max_ctrls``: reject steps with more controls (ancilla budget)."""
     starts = [tuple(int(x) for x in c) for c, _ in cols]
     vecs = [np.asarray(v, dtype=complex).copy() for _, v in cols]
     allc = list(itertools.product(range(3), repeat=nq))
@@ -497,7 +504,7 @@ def synth_isometry(cols, nq: int, mode: str = "nt", *, col_order=None) -> tuple:
             occ = [allc[i] for i in np.nonzero(np.abs(vecs[j]) > _TOL)[0]]
             if occ == [cj]:
                 break
-            occ_all = set()
+            occ_all = set() if keep is None else {tuple(int(x) for x in c) for c in keep}
             for jj, v in enumerate(vecs):
                 for i in np.nonzero(np.abs(v) > _TOL)[0]:
                     occ_all.add(allc[i])
@@ -532,7 +539,7 @@ def synth_isometry(cols, nq: int, mode: str = "nt", *, col_order=None) -> tuple:
                             confl = [img[c] for c in occ_all if c not in on and img[c][p] in S]
                             cand = [q for q in range(nq) if q != p]
                             ch = _min_ctrls(confl, pattern, cand)
-                            if ch is None:
+                            if ch is None or (max_ctrls is not None and len(ch) > max_ctrls):
                                 continue
                             cost = _step_cost(len(ch), len(lad), mode)
                             key = (cost / red, cost, len(S), p, a, b)
@@ -737,7 +744,8 @@ def make_layout(N: int, n: int, n_pool: int) -> RegLayout:
 
 
 def _flag_circuit(Wd: WData, L: RegLayout, r: int, mode: str) -> Circuit:
-    """Zero test of the non-pivot trits (tree -> flag y), then the move
+    """Zero test of the non-pivot trits (tree -> flag y; only the trits in
+    ``Wd.info['flag_ctrls']`` if set, C6c), then the move
     f += [y = yv] h(t), t -= h^-1(f): special codes become (t = t3, f in {1, 2})
     (f = 1 for c1, 2 for c2); every other code keeps f = 0."""
     k = L.k
@@ -745,6 +753,10 @@ def _flag_circuit(Wd: WData, L: RegLayout, r: int, mode: str) -> Circuit:
     tree_anc, f = L.flag_wires(r)
     nq = 2 * L.n
     ctr = [q for q in range(nq) if q != Wd.piv]
+    if Wd.info.get("flag_ctrls") is not None:
+        # C6c (qnu.twirl_opt.flag_controls): only the trits that separate c1, c2
+        # from the codes physical states occupy in the W frame (exact there)
+        ctr = [q for q in ctr if q in Wd.info["flag_ctrls"]]
     tree, ((yw, yv),) = fl.zero_flag_tree([mom[q] for q in ctr], [Wd.c1[q] for q in ctr],
                                           tree_anc, k, n_out=1)
     t = mom[Wd.piv]

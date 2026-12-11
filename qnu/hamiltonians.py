@@ -366,13 +366,13 @@ def antisym_projector(n_sp: int) -> sp.csr_matrix:
 
 
 def total_momentum_ops(modes: Sequence) -> tuple:
-    """Diagonal sparse operators (Z_x, Z_y) = z1 + z2 on the product space."""
+    """Diagonal sparse operators (Z_x, Z_y[, Z_z]) = z1 + z2 on the product
+    space (one per momentum component: 2 for 2D modes, 3 for 3D modes)."""
     M = len(modes)
     n = NF * M
     zs = np.array([modes[s % M] for s in range(n)], dtype=float)  # s = a*M + m
-    Zx = (zs[:, 0][:, None] + zs[:, 0][None, :]).ravel()
-    Zy = (zs[:, 1][:, None] + zs[:, 1][None, :]).ravel()
-    return sp.diags(Zx, format="csr"), sp.diags(Zy, format="csr")
+    return tuple(sp.diags((zs[:, c][:, None] + zs[:, c][None, :]).ravel(), format="csr")
+                 for c in range(zs.shape[1]))
 
 
 def total_kinetic_op(modes: Sequence) -> sp.csr_matrix:
@@ -493,7 +493,7 @@ def fock_H(modes: Sequence, params: Params, *, order: Sequence[int] | None = Non
     for i in range(M):
         for j in range(M):
             for k in range(M):
-                zl = (zarr[i][0] + zarr[j][0] - zarr[k][0], zarr[i][1] + zarr[j][1] - zarr[k][1])
+                zl = tuple(a + b - c for a, b, c in zip(zarr[i], zarr[j], zarr[k]))
                 l = midx.get(zl)
                 if l is None:
                     continue

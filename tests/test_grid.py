@@ -37,11 +37,12 @@ def test_mode_index_and_energies(m28):
     assert grid.kinetic_energy((3, 4)) == 5.0
 
 
-def test_3d_hook_not_implemented():
+def test_unsupported_d_not_implemented():
+    # d = 3 is implemented since C10d (tests/test_c10_truncation.py)
     with pytest.raises(NotImplementedError):
-        grid.modes(2, d=3)
+        grid.modes(2, d=4)
     with pytest.raises(NotImplementedError):
-        grid.qutrits_per_neutrino(2, d=3)
+        grid.qutrits_per_neutrino(2, d=4)
 
 
 # ----------------------------------------------------------------------------- balanced ternary

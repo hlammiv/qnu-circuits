@@ -7,6 +7,13 @@ Conventions (agreed; do not change)
       f(p, q) = (exp(-i phi_p) - exp(-i phi_q)) / sqrt(2),
       g(p', p, q', q) = conj(f(p', q')) * f(p, q)          (notes eq:g).
   |f(p,q)|^2 = 1 - phat.qhat is convention independent.
+* 3+1d (task C10d, additive): for 3-vectors, f is notes eq:f with the polar
+  axis along z,
+      f(p, q) = sqrt(2) (chi_0(p) chi_1(q) - chi_1(p) chi_0(q)),
+      chi(z) = (exp(-i phi) sin(theta/2), cos(theta/2))       (:func:`spinor`),
+  phi = atan2(z_y, z_x) (phi = 0 on the z axis).  When both momenta have
+  z_z = 0 the 2D formula above is used verbatim, so a 3D grid restricted to
+  z_z = 0 reproduces the 2D f, g, blocks and Hamiltonians bit for bit.
 * Blocks: ordered pairs (z1, z2) of grid modes grouped by Z = z1 + z2.  Block
   keys are sorted lexicographically; pairs within a block appear in the order
   (z1 outer, z2 inner) over the grid's mode ordering (deterministic).
@@ -43,15 +50,42 @@ SQRT2 = math.sqrt(2.0)
 # f and g
 # ----------------------------------------------------------------------------
 def azimuth(z: Sequence[int]) -> float:
-    if len(z) != 2:
-        raise NotImplementedError("only d=2 implemented")
-    if z[0] == 0 and z[1] == 0:
+    """phi = atan2(z_y, z_x).  For d = 3 a vector on the z axis gets phi = 0."""
+    if len(z) not in (2, 3):
+        raise NotImplementedError("only d=2 and d=3 implemented")
+    if all(c == 0 for c in z):
         raise ValueError("azimuth undefined for z=0")
+    if len(z) == 3 and z[0] == 0 and z[1] == 0:
+        return 0.0
     return math.atan2(z[1], z[0])
 
 
+def spinor(z: Sequence[int]) -> np.ndarray:
+    """chi(z) = (exp(-i phi) sin(theta/2), cos(theta/2)) of notes eq:f (polar
+    axis z; a 2-vector is taken in the x-y plane, theta = pi/2).  Half angles
+    from cos(theta) = z_z/|z| (no atan round trip)."""
+    if len(z) not in (2, 3):
+        raise NotImplementedError("only d=2 and d=3 implemented")
+    r = kinetic_energy(z)
+    if r == 0:
+        raise ValueError("spinor undefined for z=0")
+    zz = float(z[2]) if len(z) == 3 else 0.0
+    c = math.sqrt(max(0.0, (r + zz) / (2.0 * r)))
+    s = math.sqrt(max(0.0, (r - zz) / (2.0 * r)))
+    return np.array([cmath.exp(-1j * azimuth(z)) * s, c], dtype=complex)
+
+
 def f(p: Sequence[int], q: Sequence[int]) -> complex:
-    """CSY f(p,q) in the 2D (theta=pi/2) convention."""
+    """CSY f(p,q) (notes eq:f).  2-vectors: the 2D (theta=pi/2) convention.
+    3-vectors: the spinor singlet sqrt2 eps_ab chi_a(p) chi_b(q); identical to
+    the 2D formula when both z_z vanish."""
+    if len(p) != len(q):
+        raise ValueError("f: p and q have different dimension")
+    if len(p) == 3:
+        if p[2] == 0 and q[2] == 0:
+            return f(tuple(p[:2]), tuple(q[:2]))
+        a, b = spinor(p), spinor(q)
+        return complex(SQRT2 * (a[0] * b[1] - a[1] * b[0]))
     return (cmath.exp(-1j * azimuth(p)) - cmath.exp(-1j * azimuth(q))) / SQRT2
 
 

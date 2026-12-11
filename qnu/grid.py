@@ -7,8 +7,14 @@ Conventions (agreed; do not change)
 * Grid: 2D Cartesian, z in Z^2 with 0 < |z| <= zmax; optional flux restriction
   z_x > 0.  Mode ordering is that of ``t6_dictionary.cart_modes`` (z_x outer
   loop ascending, z_y inner loop ascending).  Counts: zmax=3 flux -> 11,
-  zmax=3 full -> 28, zmax=5 flux -> 35.  ``d`` is a hook for 3D; only d=2 is
-  implemented.
+  zmax=3 full -> 28, zmax=5 flux -> 35.
+* 3+1d (task C10d, additive): ``d=3`` gives z in Z^3 with the same ball cutoff
+  and flux cut, ordered z_x outer, z_y, z_z inner (ascending).  The z_z = 0
+  slice of the 3D grid is the 2D grid in the same order.  Register layout
+  ``[flavor, z_x trits, z_y trits, z_z trits]``.  d = 2 stays the default.
+* Cutoff (C10b): ``cutoff="ball"`` (default) keeps |z| <= zmax;
+  ``cutoff="box"`` keeps max_a |z_a| <= zmax (comparison only).  z = 0 is
+  always excluded.
 * Register encoding (one neutrino): qutrits ``[flavor, z_x trits..., z_y trits...]``.
   Each momentum component uses ``n`` balanced-ternary trits t in {-1,0,+1},
   LEAST significant trit first; trit t is stored as qutrit level ``t mod 3``
@@ -22,6 +28,7 @@ Conventions (agreed; do not change)
 """
 from __future__ import annotations
 
+import itertools
 import math
 from typing import Iterable, Sequence
 
@@ -36,25 +43,32 @@ FLAVOR_LABELS = ("e", "mu", "tau")
 # ----------------------------------------------------------------------------
 # modes
 # ----------------------------------------------------------------------------
+SUPPORTED_D = (2, 3)
+
+
 def _check_d(d: int) -> None:
-    if d != 2:
-        raise NotImplementedError(f"only d=2 is implemented (got d={d}); 3D is a hook")
+    if d not in SUPPORTED_D:
+        raise NotImplementedError(f"only d=2 and d=3 are implemented (got d={d})")
 
 
-def modes(zmax: int, flux: bool = False, d: int = 2) -> list[Mode]:
+def modes(zmax: int, flux: bool = False, d: int = 2, cutoff: str = "ball") -> list[Mode]:
     """Integer modes z with 0<|z|<=zmax (and z_x>0 if ``flux``), in
-    ``t6_dictionary.cart_modes`` order."""
+    ``t6_dictionary.cart_modes`` order (z_x outer, ..., last component inner,
+    all ascending).  ``d`` = 2 (default) or 3; ``cutoff`` = "ball" (default,
+    |z| <= zmax) or "box" (max |z_a| <= zmax)."""
     _check_d(d)
+    if cutoff not in ("ball", "box"):
+        raise ValueError(f"cutoff must be 'ball' or 'box' (got {cutoff!r})")
+    rng = range(-zmax, zmax + 1)
     out = []
-    for zx in range(-zmax, zmax + 1):
-        for zy in range(-zmax, zmax + 1):
-            if (zx, zy) == (0, 0):
-                continue
-            if zx * zx + zy * zy > zmax * zmax:
-                continue
-            if flux and zx <= 0:
-                continue
-            out.append((zx, zy))
+    for z in itertools.product(rng, repeat=d):
+        if not any(z):
+            continue
+        if cutoff == "ball" and sum(c * c for c in z) > zmax * zmax:
+            continue
+        if flux and z[0] <= 0:
+            continue
+        out.append(tuple(z))
     return out
 
 
@@ -167,11 +181,15 @@ def register_dim(n: int, d: int = 2) -> int:
 def register_slices(n: int, d: int = 2) -> dict:
     """Positions of the sub-registers inside one neutrino register."""
     _check_d(d)
-    return {"flavor": slice(0, 1), "zx": slice(1, 1 + n), "zy": slice(1 + n, 1 + 2 * n)}
+    out = {"flavor": slice(0, 1), "zx": slice(1, 1 + n), "zy": slice(1 + n, 1 + 2 * n)}
+    if d == 3:
+        out["zz"] = slice(1 + 2 * n, 1 + 3 * n)
+    return out
 
 
 def register_levels(alpha: int, z: Sequence[int], n: int) -> list[int]:
-    """Qutrit levels [flavor, zx trits (LSB first), zy trits (LSB first)]."""
+    """Qutrit levels [flavor, zx trits (LSB first), zy trits (LSB first)
+    (, zz trits for d = 3)]."""
     if alpha not in (0, 1, 2):
         raise ValueError(f"bad flavor {alpha}")
     _check_d(len(z))
@@ -200,7 +218,7 @@ def index_to_levels(idx: int, nq: int) -> list[int]:
 
 
 def register_index(alpha: int, z: Sequence[int], n: int) -> int:
-    """Basis index of |alpha, z> in the 3**(1+2n)-dim one-neutrino register."""
+    """Basis index of |alpha, z> in the 3**(1+d n)-dim one-neutrino register."""
     return levels_to_index(register_levels(alpha, z, n))
 
 

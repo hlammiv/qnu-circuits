@@ -135,6 +135,34 @@ def test_assembly_small_grid_vs_classical_and_plain_sim(order):
     assert np.abs(v - res["states"][n]).max() < 1e-11 and np.sum(np.abs(a[bad]) ** 2) < 1e-13
 
 
+@pytest.mark.parametrize("order", [1, 2])
+def test_assembly_gk_ordering_small_grid(order):
+    """The non-default ordering 'gk': circuit == classical gk product, and gk
+    and kg really differ (so this tests the ordering)."""
+    tw = _tw(M4)
+    asm = AY.build_assembly(M4, P, 3, 0.3, order=order, tw=tw, ordering="gk")
+    orbs = [(0, 1, 2), (3, 4, 9)]
+    res = AY.run_evolution(asm, 2, rows0=AY.sorted_rows(asm, orbs))
+    psi0 = np.stack([AY.slater_state(o, 12) for o in orbs], 1)
+    kg = EV.trotter_evolve_collective(M4, P, 3, psi0, 0.6, 2, order, twirl=tw, ordering="kg")
+    gk = EV.trotter_evolve_collective(M4, P, 3, psi0, 0.6, 2, order, twirl=tw, ordering="gk")
+    assert np.abs(res["states"][2] - gk).max() < 1e-11 and res["leak"][2].max() < 1e-13
+    assert np.abs(gk - kg).max() > 1e-4
+
+
+def test_gk_point_count_and_order():
+    tw = _tw(M4)
+    a1 = AY.build_assembly(M4, P, 3, 0.2, order=1, tw=tw, ordering="gk")
+    a2 = AY.build_assembly(M4, P, 3, 0.2, order=2, tw=tw, ordering="gk")
+    assert a1.ordering == "gk" and a1.info["points_per_step"] == 3 * tw.L
+    assert a2.info["points_per_step"] == 6 * tw.L - 1
+    assert sum(op.label == "fix:T" for op in a2.bodies["mid"].ops) == 0
+    pos = EV.collective_group_order(tw.L, "gk")
+    assert pos[:tw.L] == [3 * k for k in range(tw.L)] and sorted(pos) == list(range(3 * tw.L))
+    with pytest.raises(ValueError):
+        EV.collective_group_order(tw.L, "xyz")
+
+
 @pytest.mark.slow
 @pytest.mark.parametrize("order", [1, 2])
 def test_assembly_small_grid_ft(order):
@@ -143,8 +171,8 @@ def test_assembly_small_grid_ft(order):
 
 def test_second_order_point_count(m11):
     tw = _tw(m11)
-    a1 = AY.build_assembly(M4, P, 3, 0.2, order=1, tw=_tw(M4))
-    a2 = AY.build_assembly(M4, P, 3, 0.2, order=2, tw=_tw(M4))
+    a1 = AY.build_assembly(M4, P, 3, 0.2, order=1, tw=_tw(M4), ordering="kg")
+    a2 = AY.build_assembly(M4, P, 3, 0.2, order=2, tw=_tw(M4), ordering="kg")
     assert a1.info["points_per_step"] == a1.tw.L and a2.info["points_per_step"] == 2 * a2.tw.L - 1
     # the merged middle point has no T layer and one D3 layer at the full dt
     labels = [op.label for op in a2.bodies["mid"].ops]

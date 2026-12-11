@@ -1,0 +1,21 @@
+[runs N3/0.0/layers-cyclic/0.2] circ-classical 1.7e-12  leak max 1.34e-04  err_A(6) 2.54e-03  err(6) 2.54e-03  29 s
+[runs N3/0.0/layers-cyclic/0.1] circ-classical 3.4e-12  leak max 1.67e-05  err_A(6) 6.34e-04  err(6) 6.34e-04  31 s
+[runs N3/0.0/layers-cyclic/0.05] circ-classical 6.9e-12  leak max 2.09e-06  err_A(6) 1.59e-04  err(6) 1.59e-04  31 s
+[runs N3/0.0/alt/0.2] circ-classical 1.7e-12  leak max 1.35e-04  err_A(6) 2.54e-03  err(6) 2.54e-03  16 s
+[runs N3/0.0/alt/0.1] circ-classical 3.4e-12  leak max 1.58e-05  err_A(6) 6.34e-04  err(6) 6.34e-04  20 s
+[runs N3/0.0/alt/0.05] circ-classical 6.9e-12  leak max 1.91e-06  err_A(6) 1.59e-04  err(6) 1.59e-04  30 s
+[runs N3/0.3/layers-cyclic/0.2] circ-classical 5.4e-13  leak max 2.49e-04  err_A(6) 4.11e-03  err(6) 4.12e-03  10 s
+[runs N3/0.3/layers-cyclic/0.1] circ-classical 1.1e-12  leak max 3.08e-05  err_A(6) 1.03e-03  err(6) 1.03e-03  14 s
+[runs N3/0.3/layers-cyclic/0.05] circ-classical 2.2e-12  leak max 3.84e-06  err_A(6) 2.57e-04  err(6) 2.57e-04  25 s
+[runs N3/0.3/alt/0.2] circ-classical 5.3e-13  leak max 2.92e-04  err_A(6) 4.11e-03  err(6) 4.11e-03  10 s
+[runs N3/0.3/alt/0.1] circ-classical 1.1e-12  leak max 3.32e-05  err_A(6) 1.03e-03  err(6) 1.03e-03  15 s
+[runs N3/0.3/alt/0.05] circ-classical 2.2e-12  leak max 3.99e-06  err_A(6) 2.57e-04  err(6) 2.57e-04  24 s
+[runs N3/1.0/layers-cyclic/0.2] circ-classical 5.8e-13  leak max 1.52e-03  err_A(6) 2.01e-02  err(6) 2.01e-02  12 s
+[runs N3/1.0/layers-cyclic/0.1] circ-classical 1.2e-12  leak max 1.89e-04  err_A(6) 4.99e-03  err(6) 4.99e-03  16 s
+[runs N3/1.0/layers-cyclic/0.05] circ-classical 2.3e-12  leak max 2.35e-05  err_A(6) 1.25e-03  err(6) 1.25e-03  26 s
+[runs N3/1.0/alt/0.2] circ-classical 5.8e-13  leak max 2.21e-03  err_A(6) 2.01e-02  err(6) 2.01e-02  11 s
+[runs N3/1.0/alt/0.1] circ-classical 1.2e-12  leak max 1.97e-04  err_A(6) 4.99e-03  err(6) 4.99e-03  16 s
+[runs N3/1.0/alt/0.05] circ-classical 2.3e-12  leak max 2.38e-05  err_A(6) 1.25e-03  err(6) 1.25e-03  27 s
+[n4run N4/0.3/layers-cyclic/0.2] circ-classical 4.5e-13  leak max 4.09e-04  err_A(6) 4.53e-03  104 s
+[n4run N4/0.3/layers-cyclic/0.1] circ-classical 8.9e-13  leak max 5.18e-05  err_A(6) 1.13e-03  200 s
+done

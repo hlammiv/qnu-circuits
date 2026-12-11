@@ -134,7 +134,7 @@ if "plain" in SECTIONS:
     out = {}
     for order in (1, 2):
         t0 = time.time()
-        asm = AY.build_assembly(m, P, N, 0.1, order=order, mode="nt", tw=tw)
+        asm = AY.build_assembly(m, P, N, 0.1, order=order, mode="nt", tw=tw, ordering="kg")
         rows0 = AY.sorted_rows(asm, [STATES["eemu"][0]])
         fast = AY.run_evolution(asm, 1, rows0=rows0, record=[1])
         C = asm.circuit(1)
@@ -158,7 +158,7 @@ if "ft" in SECTIONS:
         t0 = time.time()
         st = {}
         for mode in ("nt", "ft"):
-            asm = AY.build_assembly(m, P, N, 0.2, order=order, mode=mode, tw=tw)
+            asm = AY.build_assembly(m, P, N, 0.2, order=order, mode=mode, tw=tw, ordering="kg")
             r, a, tg = prep_rows(asm)
             st[mode] = AY.run_evolution(asm, 2, rows0=r, amps0=a, tags0=tg, prep=False)
         d = max(float(np.abs(st["nt"]["states"][j] - st["ft"]["states"][j]).max()) for j in (0, 1, 2))
@@ -228,7 +228,7 @@ if "main" in SECTIONS:
         for dt in DTS[order]:
             n = int(round(T / dt))
             t0 = time.time()
-            asm = AY.build_assembly(m, P, N, dt, order=order, mode="nt", tw=tw)
+            asm = AY.build_assembly(m, P, N, dt, order=order, mode="nt", tw=tw, ordering="kg")
             r, a, tg = prep_rows(asm)
             run = AY.run_evolution(asm, n, rows0=r, amps0=a, tags0=tg, prep=False)
             prep_err = float(np.abs(run["states"][0] - psi0).max())
@@ -236,7 +236,7 @@ if "main" in SECTIONS:
                 metrics("circuit", order, dt, j, run["states"][j], run["leak"][j])
             ef, eA, lk, F = metrics("circuit", order, dt, n, run["states"][n], run["leak"][n])
             series[-3:] = []                                     # (duplicate of j = n)
-            cl = EV.trotter_evolve_collective(m, P, N, psi0, T, n, order, twirl=tw)
+            cl = EV.trotter_evolve_collective(m, P, N, psi0, T, n, order, twirl=tw, ordering="kg")
             d_cl = float(np.abs(cl - run["states"][n]).max())
             maxleak_reg = max(float(v.max()) for v in run["leak"].values())
             maxleak_A = max(s["leak_A"] for s in series if s["scheme"] == "circuit"

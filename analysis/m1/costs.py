@@ -38,7 +38,7 @@ for mode in ("nt", "ft"):
     Wd = TW.build_W(tw, mode)
     for order in (1, 2):
         t0 = time.time()
-        asm = AY.build_assembly(m, P, N, DT, order=order, mode=mode, tw=tw, Wd=Wd)
+        asm = AY.build_assembly(m, P, N, DT, order=order, mode=mode, tw=tw, Wd=Wd, ordering="kg")
         parts = AY.census_parts(asm)
         tot = {n: AY.count_assembly(asm, n) for n in (1, 2, 3)}
         lin = {k: (tot[2][k] - tot[1][k], 2 * tot[1][k] - tot[2][k]) for k in KEYS}

@@ -172,7 +172,8 @@ def test_full_step_circuit_small_grid():
     def conj(x, U):
         return EV._one_body(x.reshape((n_sp,) * N + (x.shape[1],)), U, N).reshape(x.shape)
 
-    ref = conj(EV.trotter_evolve_collective(M4, P, N, conj(psi, U1), dt, 1, 1, twirl=tw),
+    ref = conj(EV.trotter_evolve_collective(M4, P, N, conj(psi, U1), dt, 1, 1, twirl=tw,
+                                            ordering="kg"),   # collective_step_circuit is kg
                U1.conj().T)
     assert np.abs(out - ref).max() < 1e-12 and leak.max() < 1e-14
     assert np.abs(out - EV.apply_antisymmetrizer(out, n_sp, N)).max() < 1e-12

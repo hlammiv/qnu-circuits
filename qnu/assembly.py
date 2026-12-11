@@ -14,6 +14,11 @@ a clean ancilla pool per register, :func:`qnu.twirl.make_layout`):
              order 2: K(dt/2), body, K(dt), body, ..., body, K(dt/2), with
              body = forward sweep of L points at dt/2, merged middle point,
              backward sweep (the inverse of the forward sweep at -dt/2);
+             this is ordering 'kg' (the default).  Ordering 'gk' (all L points
+             of group type 0, then type 1, then type 2; analysis/c6e) uses
+             points that carry one group each, X_g = U_g^dag D_g U_g, so a
+             step has 3L (order 1) or 6L - 1 (order 2) points and costs about 2.9x
+             kg in gates, more than its accuracy gain (analysis/l1c);
     frame_out D_h, then U_PMNS.
 
 K(tau) = the C2 mass-basis kinetic diagonal D(tau) on every register (design
@@ -125,17 +130,61 @@ def _cat(pieces) -> Circuit:
     return C
 
 
+def _type_point(pieces, g: int, inv: bool = False) -> list:
+    """One gk point of group type g from the pieces of a kg point:
+    [W^dag, flags, U_g^dag, D_g, U_g, flags^dag, W, T^dag] (U_0 = 1)."""
+    d = dict(pieces)
+    if g == 0:
+        mid = [("D1", d["D1"])]
+    elif g == 1:
+        mid = [("U2^dag", d["U2^dag"]), ("D2", d["D2"]), ("U2", d["U2^dag"].inverse())]
+    else:
+        mid = [("U3^dag", d["U3"].inverse()), ("D3", d["D3"]), ("U3", d["U3"])]
+    return ([("W^dag", d["W^dag"]), ("flags", d["flags"])] + mid
+            + [("flags^dag", d["flags^dag"]), ("W", d["W"]), ("T^dag", d["T^dag"])])
+
+
 def point_bodies(tw: TW.Twirl, params: HM.Params, dt: float, N: int, mode: str, order: int,
-                 Wd: TW.WData, L: TW.RegLayout) -> dict:
+                 Wd: TW.WData, L: TW.RegLayout, ordering: str = "kg") -> dict:
     """The interaction part of one Trotter step as named point circuits.
-    order 1: {'point': P(dt)}, body = point x L.
-    order 2: {'fwd': P(dt/2), 'mid': merged junction, 'bwd': P(-dt/2)^-1},
-    body = fwd x (L-1), mid, bwd x (L-1)."""
+
+    ordering 'kg' (twirl point outer, group type inner; analysis/m1):
+      order 1: {'point': P(dt)}, body = point x L;
+      order 2: {'fwd': P(dt/2), 'mid': merged junction, 'bwd': P(-dt/2)^-1},
+      body = fwd x (L-1), mid, bwd x (L-1).
+    ordering 'gk' (group type outer; :func:`qnu.evolution.collective_group_order`):
+      P_g(tau) = [W^dag, flags, U_g^dag, D_g(tau), U_g, flags^dag, W, T^dag];
+      order 1: {'p0', 'p1', 'p2'} at dt, body = p0 x L, p1 x L, p2 x L;
+      order 2: {'f0', 'f1', 'f2'} = P_g(dt/2), {'b0', 'b1', 'b2'} = P_g(-dt/2)^-1,
+      'mid' = the merged junction of the last type-2 point (T^dag T, W W^dag,
+      flags^dag flags and U_3 U_3^dag cancel; one D3 at dt);
+      body = f0 x L, f1 x L, f2 x (L-1), mid, b2 x (L-1), b1 x L, b0 x L.
+      A gk point carries one group instead of three, so W and the flags are
+      applied 3x as often as in kg (cost: analysis/l1c)."""
+    if ordering not in ("kg", "gk"):
+        raise ValueError("ordering must be 'kg' or 'gk'")
+    if order not in (1, 2):
+        raise ValueError("order must be 1 or 2")
+    if ordering == "gk":
+        if order == 1:
+            pieces, _, _ = TW.point_pieces(tw, params, dt, N, mode, Wd=Wd, layout=L)
+            return {f"p{g}": _cat(_type_point(pieces, g)) for g in range(TW.N_GROUPS)}
+        tau = dt / 2
+        pf, _, _ = TW.point_pieces(tw, params, tau, N, mode, Wd=Wd, layout=L)
+        pm, _, _ = TW.point_pieces(tw, params, -tau, N, mode, Wd=Wd, layout=L)
+        p2, _, _ = TW.point_pieces(tw, params, 2 * tau, N, mode, Wd=Wd, layout=L)
+        out = {}
+        for g in range(TW.N_GROUPS):
+            out[f"f{g}"] = _cat(_type_point(pf, g))
+            out[f"b{g}"] = _cat(_type_point(pm, g)).inverse()
+        f2 = _type_point(pf, 2)
+        names = [n for n, _ in f2]
+        assert names == ["W^dag", "flags", "U3^dag", "D3", "U3", "flags^dag", "W", "T^dag"], names
+        out["mid"] = _cat(f2[:3] + [("D3(dt)", dict(p2)["D3"])] + f2[4:-1])
+        return out
     if order == 1:
         pieces, _, _ = TW.point_pieces(tw, params, dt, N, mode, Wd=Wd, layout=L)
         return {"point": _cat(pieces)}
-    if order != 2:
-        raise ValueError("order must be 1 or 2")
     tau = dt / 2
     pf, _, _ = TW.point_pieces(tw, params, tau, N, mode, Wd=Wd, layout=L)
     pm, _, _ = TW.point_pieces(tw, params, -tau, N, mode, Wd=Wd, layout=L)
@@ -175,6 +224,7 @@ class Assembly:
     bodies: dict
     kinetic_design: str = "walk"
     info: dict = field(default_factory=dict)
+    ordering: str = "kg"
 
     @property
     def k(self) -> int:
@@ -183,6 +233,19 @@ class Assembly:
     def body(self) -> Circuit:
         """Interaction part of one step (shares Op objects between points)."""
         C = Circuit(self.k)
+        L = self.tw.L
+        if self.ordering == "gk":
+            b = self.bodies
+            if self.order == 1:
+                for g in range(TW.N_GROUPS):
+                    for _ in range(L):
+                        C.extend(b[f"p{g}"])
+                return C
+            for name, reps in (("f0", L), ("f1", L), ("f2", L - 1), ("mid", 1), ("b2", L - 1),
+                               ("b1", L), ("b0", L)):
+                for _ in range(reps):
+                    C.extend(b[name])
+            return C
         if self.order == 1:
             for _ in range(self.tw.L):
                 C.extend(self.bodies["point"])
@@ -232,9 +295,13 @@ class Assembly:
 
 def build_assembly(modes, params: HM.Params, N: int, dt: float, *, order: int = 1,
                    mode: str = "nt", tw: TW.Twirl | None = None, Wd: TW.WData | None = None,
-                   kinetic_design: str = "walk", flavor_gate: np.ndarray | None = None) -> Assembly:
+                   kinetic_design: str = "walk", flavor_gate: np.ndarray | None = None,
+                   ordering: str = "kg") -> Assembly:
     """Build every part of the circuit for N neutrinos, step dt, order 1 or 2,
-    mode 'nt' (native SUM gates) or 'ft' (Clifford + P9 where exact)."""
+    mode 'nt' (native SUM gates) or 'ft' (Clifford + P9 where exact).
+    ``ordering``: order of the 3L collective groups in a step, as in
+    :func:`qnu.evolution.trotter_evolve_collective` ('kg' default, the
+    analysis/m1 circuit; 'gk' needs 3x the W / flag layers per step)."""
     if kinetic_design != "walk":
         raise NotImplementedError("only the ancilla-free walk kinetic design fits the pool")
     tw = TW.build_twirl(modes) if tw is None else tw
@@ -247,10 +314,11 @@ def build_assembly(modes, params: HM.Params, N: int, dt: float, *, order: int = 
     fin, fout = frame_circuits(tw, params, L)
     kin_full = _kin(tw, params, dt, L, kinetic_design, walk)
     kin_half = _kin(tw, params, dt / 2, L, kinetic_design, walk) if order == 2 else None
-    bodies = point_bodies(tw, params, dt, N, mode, order, Wd, L)
+    bodies = point_bodies(tw, params, dt, N, mode, order, Wd, L, ordering)
+    npt = tw.L if ordering == "kg" else TW.N_GROUPS * tw.L
     return Assembly(tw, params, N, mode, order, dt, L, Wd, spec, prep, fin, fout,
                     kin_full, kin_half, bodies, kinetic_design,
-                    {"points_per_step": tw.L if order == 1 else 2 * tw.L - 1})
+                    {"points_per_step": npt if order == 1 else 2 * npt - 1}, ordering)
 
 
 # ----------------------------------------------------------------------------

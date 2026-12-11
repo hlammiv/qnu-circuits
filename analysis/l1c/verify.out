@@ -1,0 +1,10 @@
+[verify N3/0.0/nt] 3 steps: direct-classical 2.0e-13, direct-compiled 5.2e-15, compiled-classical (all j) 2.1e-13, leak 0.0e+00, prep 1.1e-14/0.0e+00, k=23, 22 s
+[verify N3/0.0/ft] 3 steps: direct-classical 4.5e-13, direct-compiled 1.5e-14, compiled-classical (all j) 4.6e-13, leak 0.0e+00, prep 5.1e-14/0.0e+00, k=23, 33 s
+[verify N3/0.3/nt] 3 steps: direct-classical 8.9e-14, direct-compiled 7.0e-15, compiled-classical (all j) 9.1e-14, leak 0.0e+00, prep 1.1e-14/0.0e+00, k=23, 19 s
+[verify N3/0.3/ft] 3 steps: direct-classical 3.4e-13, direct-compiled 1.3e-14, compiled-classical (all j) 3.5e-13, leak 0.0e+00, prep 5.1e-14/0.0e+00, k=23, 21 s
+[verify N3/1.0/nt] 3 steps: direct-classical 9.5e-14, direct-compiled 9.5e-14, compiled-classical (all j) 9.6e-14, leak 0.0e+00, prep 1.1e-14/0.0e+00, k=23, 26 s
+[verify N3/1.0/ft] 3 steps: direct-classical 3.3e-13, direct-compiled 9.5e-14, compiled-classical (all j) 3.4e-13, leak 0.0e+00, prep 5.1e-14/0.0e+00, k=23, 51 s
+[verify N4/0.0/nt] {'steps': 3, 'compiled_vs_classical': 2.0163683548514825e-13, 'piece_leak': 0.0, 'prep_err': 1.1296799140271015e-14, 'prep_leak': 0.0, 'k': 28}  40 s
+[verify N4/0.3/nt] {'steps': 3, 'compiled_vs_classical': 8.564086303679789e-14, 'piece_leak': 0.0, 'prep_err': 1.1296799140271015e-14, 'prep_leak': 0.0, 'k': 28, 'direct_vs_classical_1step': 1.1723678793107553e-13, 'direct_leak': 0.0}  62 s
+[verify N4/1.0/nt] {'steps': 3, 'compiled_vs_classical': 9.039241053162721e-14, 'piece_leak': 0.0, 'prep_err': 1.1296799140271015e-14, 'prep_leak': 0.0, 'k': 28}  37 s
+done

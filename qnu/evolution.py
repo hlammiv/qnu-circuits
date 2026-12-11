@@ -605,11 +605,39 @@ def _one_body(T: np.ndarray, U1: np.ndarray, N: int) -> np.ndarray:
     return T
 
 
+COLLECTIVE_ORDERINGS = ("gk", "kg")
+
+
+def collective_group_order(L: int, ordering="kg", n_groups: int = 3) -> list:
+    """Positions (into the (k, g) list of :meth:`qnu.twirl.Twirl.groups`,
+    position = n_groups k + g) of the 3L collective groups in step order.
+
+    ordering:
+      "kg"  (default) twirl point outer, type inner (the order of analysis/c6,
+            m1; the cheapest circuit, one W / flag layer per point);
+      "gk"  group type outer, twirl point inner: all L points of
+            type 0, then of type 1, then of type 2 (analysis/c6e: never worse
+            than 1.09x the best ordering tested, 1.2-4x better than kg at
+            N = 3, 4; its circuit costs about 2.9x kg per step, analysis/l1c);
+      a sequence of positions: used as given (must be a permutation)."""
+    if isinstance(ordering, str):
+        if ordering == "kg":
+            return list(range(n_groups * L))
+        if ordering == "gk":
+            return [n_groups * k + g for g in range(n_groups) for k in range(L)]
+        raise ValueError(f"unknown ordering {ordering!r}; use one of {COLLECTIVE_ORDERINGS}")
+    pos = [int(i) for i in ordering]
+    if sorted(pos) != list(range(n_groups * L)):
+        raise ValueError("ordering must be a permutation of range(3L)")
+    return pos
+
+
 class _Collective:
     """Factor list of the collective step on the (3M)^N product space:
-    factor 0 = kinetic (if included), then the 3L groups in (k, g) order."""
+    factor 0 = kinetic (if included), then the 3L groups in the order
+    ``ordering`` (:func:`collective_group_order`; default "kg")."""
 
-    def __init__(self, modes, params, N, twirl=None, dE_tol=None, kinetic=True):
+    def __init__(self, modes, params, N, twirl=None, dE_tol=None, kinetic=True, ordering="kg"):
         from . import twirl as TW
         self.tw = TW.build_twirl(modes, dE_tol) if twirl is None else twirl
         if dE_tol is not None and twirl is not None and twirl.dE_tol != dE_tol:
@@ -626,6 +654,9 @@ class _Collective:
             Q = Q * (np.diag(_r) / np.abs(np.diag(_r)))   # undo QR sign flips
             Q[:, :2] = B
             self.groups.append((g, np.kron(np.eye(NF), Q)))
+        self.ordering = ordering
+        self.groups = [self.groups[i] for i in collective_group_order(self.tw.L, ordering,
+                                                                      TW.N_GROUPS)]
         lab = np.full(self.n, 2)
         m = np.arange(self.n) % self.M
         lab[m < 2] = m[m < 2]
@@ -683,35 +714,41 @@ class _Collective:
 
 def trotter_evolve_collective(modes: Sequence, params: HM.Params, N: int, psi: np.ndarray,
                               t: float, n_steps: int, order: int = 1, *, twirl=None,
-                              dE_tol=None, kinetic: bool = True) -> np.ndarray:
+                              dE_tol=None, kinetic: bool = True, ordering="kg") -> np.ndarray:
     """Collective-twirl product formula on a product-space state (or a
     (dim, batch) array) of N neutrinos, dim = (3M)^N.  Factors: the kinetic
     one-body term (first, if ``kinetic``), then the 3L collective groups of
-    :mod:`qnu.twirl` in (k, g) order; order 1, or 2 (palindromic Strang,
+    :mod:`qnu.twirl` in the order ``ordering`` ("kg", the default: point outer, type inner;
+    "gk": all points of group type 0, then 1, then 2, more accurate per step
+    (analysis/c6e) but a costlier circuit; see :func:`collective_group_order`); order 1, or
+    2 (palindromic Strang,
     :func:`_step_sequence`).  Every factor is S_N invariant, so the
     antisymmetric space is preserved exactly.  The generator is
     H' = H_kin + sum_{i<j} 2 mu G_ij (x) 1_flavor, which equals H only ON the
     antisymmetric space: compare there (:func:`collective_leak_error`)."""
-    C = _Collective(modes, params, N, twirl, dE_tol, kinetic)
+    C = _Collective(modes, params, N, twirl, dE_tol, kinetic, ordering)
     return C.run(psi, t, n_steps, order)
 
 
 def trotter_U_collective(modes: Sequence, params: HM.Params, N: int, t: float, n_steps: int,
                          order: int = 1, *, twirl=None, dE_tol=None, kinetic: bool = True,
-                         allow_large: bool = False) -> np.ndarray:
+                         allow_large: bool = False, ordering="kg") -> np.ndarray:
     """Dense collective-twirl product formula on the (3M)^N product space
-    (guarded: (3M)^N <= MAX_DENSE_DIM unless allow_large)."""
+    (guarded: (3M)^N <= MAX_DENSE_DIM unless allow_large); ``ordering`` as in
+    :func:`trotter_evolve_collective`."""
     dim = (NF * len(modes)) ** N
     check_dense(dim, allow_large=allow_large, what="collective Trotter unitary")
-    C = _Collective(modes, params, N, twirl, dE_tol, kinetic)
+    C = _Collective(modes, params, N, twirl, dE_tol, kinetic, ordering)
     return C.run(np.eye(dim, dtype=complex), t, n_steps, order)
 
 
 def collective_leak_error(modes: Sequence, params: HM.Params, N: int, t: float, n_steps: int,
                           order: int = 1, *, psi: np.ndarray | None = None, twirl=None,
-                          dE_tol=None, kinetic: bool = True, allow_large: bool = False) -> dict:
+                          dE_tol=None, kinetic: bool = True, allow_large: bool = False,
+                          ordering="kg") -> dict:
     """Leak and error of the collective step, restricted to the antisymmetric
-    space A (the collective generator differs from H off A).
+    space A (the collective generator differs from H off A); ``ordering`` as
+    in :func:`trotter_evolve_collective`.
 
     psi None: operator norms with Q the isometry onto A (dense; guarded on
               (3M)^N): leak = ||(1 - QQ^dag) U Q||_2,
@@ -724,7 +761,7 @@ def collective_leak_error(modes: Sequence, params: HM.Params, N: int, t: float, 
     from . import nbody as NB
     n = NF * len(modes)
     H = NB.first_quantized_H(modes, params, N, include_kin=kinetic, dE_tol=dE_tol)
-    C = _Collective(modes, params, N, twirl, dE_tol, kinetic)
+    C = _Collective(modes, params, N, twirl, dE_tol, kinetic, ordering)
     if psi is None:
         dim = n ** N
         check_dense(dim, allow_large=allow_large, what="collective leak/error operator")

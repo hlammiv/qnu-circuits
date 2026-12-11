@@ -42,7 +42,7 @@ Scripts:
   - At N = 4, kg is **1.68×** worse than gk on 11 modes, and **4.1×** worse on 5 modes. On 5 modes kg is 3.0× worse than pairwise, and the other three orderings agree within 6%.
   - At N = 3, kg is 1.23× gk, and random is best (0.92× gk).
   - At N = 2 all orderings agree within 1.22×.
-  - **Recommendation:** use gk as the default ordering of the collective step. It is never worse than 1.09× the best ordering tested and costs the same: the group basis changes telescope either way, because each factor is one basis change plus one diagonal.
+  - **Recommendation (corrected by L1c):** gk is never worse than 1.09× the best ordering tested for the *classical* product, where each factor is one basis change plus one diagonal. As a *circuit* it costs 2.93× kg per step: in kg one W/flag layer serves the three groups of a point, in gk each group needs its own (`analysis/l1c`). At equal accuracy kg is ≈ 2.3–2.6× cheaper, so the default stays kg; gk is available as `ordering="gk"`.
 - **The layered pairwise order of L1h.**
   - **5 modes:** it is the most accurate product at N = 4. err_A is 2.6e-4 at δt = 0.1, against 6.6–6.9e-4 for the collective step (non-kg orderings) and 9.3e-4 for lexicographic pairwise.
   - **11 modes:** it gains only 1.19× over lexicographic pairwise (1.72e-2 vs 2.05e-2), and collective gk is 2.2× better still (7.9e-3).

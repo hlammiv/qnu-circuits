@@ -1,0 +1,21 @@
+[costs N3/0.0/nt] per step: SUM 7159 depth2 5923 T 980 T-depth 730 rot 4900 fix 616 units_ii 8742; offset SUM 447 T 0; k = 23 (anc 8, touched 23)  17 s
+[costs N3/0.0/ft] per step: SUM 8059 depth2 6186 T 2420 T-depth 1170 rot 4900 fix 216 units_ii 8742; offset SUM 1752 T 1125; k = 23 (anc 8, touched 23)  22 s
+[costs N3/0.3/nt] per step: SUM 5479 depth2 4667 T 490 T-depth 370 rot 3750 fix 531 units_ii 7002; offset SUM 447 T 0; k = 23 (anc 8, touched 23)  12 s
+[costs N3/0.3/ft] per step: SUM 6379 depth2 4930 T 1930 T-depth 810 rot 3750 fix 131 units_ii 7002; offset SUM 1752 T 1125; k = 23 (anc 8, touched 23)  16 s
+[costs N3/1.0/nt] per step: SUM 5749 depth2 4908 T 490 T-depth 360 rot 4060 fix 551 units_ii 7772; offset SUM 447 T 0; k = 23 (anc 8, touched 23)  12 s
+[costs N3/1.0/ft] per step: SUM 6649 depth2 5173 T 1930 T-depth 800 rot 4060 fix 151 units_ii 7772; offset SUM 1752 T 1125; k = 23 (anc 8, touched 23)  17 s
+[costs N4/0.0/nt] per step: SUM 14292 depth2 11839 T 1960 T-depth 1460 rot 9800 fix 1198 units_ii 17416; offset SUM 871 T 0; k = 28 (anc 8, touched 28)  28 s
+[costs N4/0.0/ft] per step: SUM 16092 depth2 12331 T 4840 T-depth 2310 rot 9800 fix 398 units_ii 17416; offset SUM 3481 T 2250; k = 28 (anc 8, touched 28)  38 s
+[costs N4/0.3/nt] per step: SUM 10932 depth2 9323 T 980 T-depth 740 rot 7500 fix 1028 units_ii 13936; offset SUM 871 T 0; k = 28 (anc 8, touched 28)  20 s
+[costs N4/0.3/ft] per step: SUM 12732 depth2 9815 T 3860 T-depth 1590 rot 7500 fix 228 units_ii 13936; offset SUM 3481 T 2250; k = 28 (anc 8, touched 28)  30 s
+[costs N4/1.0/nt] per step: SUM 11472 depth2 9809 T 980 T-depth 720 rot 8120 fix 1068 units_ii 15476; offset SUM 871 T 0; k = 28 (anc 8, touched 28)  22 s
+[costs N4/1.0/ft] per step: SUM 13272 depth2 10303 T 3860 T-depth 1570 rot 8120 fix 268 units_ii 15476; offset SUM 3481 T 2250; k = 28 (anc 8, touched 28)  30 s
+[gk N3/o1/nt/kg] {'sum': 15075, 'depth2': 5137, 'T': 2016, 't_depth': 504, 'rot': 588, 'fix': 13494, 'units_ii': 8844, 'points': 28}  4 s
+[gk N3/o1/nt/gk] {'sum': 43635, 'depth2': 13873, 'T': 6048, 't_depth': 1512, 'rot': 588, 'fix': 40206, 'units_ii': 24552, 'points': 84}  11 s
+[gk N3/o2/nt/kg] {'sum': 29592, 'depth2': 10096, 'T': 3960, 't_depth': 990, 'rot': 1170, 'fix': 26445, 'units_ii': 17268, 'points': 55}  8 s
+[gk N3/o2/nt/gk] {'sum': 86712, 'depth2': 27568, 'T': 12024, 't_depth': 3006, 'rot': 1170, 'fix': 79869, 'units_ii': 48684, 'points': 167}  21 s
+[gk N3/o1/ft/kg] {'sum': 32547, 'depth2': 10121, 'T': 26712, 't_depth': 8624, 'rot': 588, 'fix': 6099, 'units_ii': 9174, 'points': 28}  11 s
+[gk N3/o1/ft/gk] {'sum': 96051, 'depth2': 28825, 'T': 80136, 't_depth': 25872, 'rot': 588, 'fix': 18027, 'units_ii': 25554, 'points': 84}  29 s
+[gk N3/o2/ft/kg] {'sum': 63912, 'depth2': 19886, 'T': 52470, 't_depth': 16940, 'rot': 1170, 'fix': 11919, 'units_ii': 17916, 'points': 55}  20 s
+[gk N3/o2/ft/gk] {'sum': 190920, 'depth2': 57294, 'T': 159318, 't_depth': 51436, 'rot': 1170, 'fix': 35775, 'units_ii': 50676, 'points': 167}  52 s
+done

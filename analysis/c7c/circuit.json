@@ -1,0 +1,42 @@
+{
+ "max_err": 3.4056894305085558e-15,
+ "max_ancilla_leak": 1.1521978307425316e-15,
+ "full": {
+  "n2": 90,
+  "n_sum": 90,
+  "n_swap": 0,
+  "n2_other": 0,
+  "n_multi": 0,
+  "n1": 117,
+  "depth2": 90,
+  "native": true
+ },
+ "cswap": {
+  "n2": 12,
+  "n_sum": 12,
+  "n_swap": 0,
+  "n2_other": 0,
+  "n_multi": 0,
+  "n1": 14,
+  "depth2": 12,
+  "native": true
+ },
+ "controlled_cycle": {
+  "n2": 46,
+  "n_sum": 46,
+  "n_swap": 0,
+  "n2_other": 0,
+  "n_multi": 0,
+  "n1": 56,
+  "depth2": 46,
+  "native": true
+ },
+ "ft": {
+  "t_count": 0,
+  "t_depth": 0,
+  "n_zeta9": 80,
+  "n_approx": 1,
+  "n_other": 16,
+  "exact": false
+ }
+}

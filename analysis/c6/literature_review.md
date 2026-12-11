@@ -44,6 +44,7 @@ We found no exactly permutation-invariant product formula for flavor- or spin-de
 | Cirigliano, Sen, Yamauchi, PRD 110, 123028 (2024) | 2404.16690 | **full, non-forward** | second quantization | classical exact | N ≤ 10 | n/a | no |
 | Froustey, Rrapaj, Liu, Li, Iancu, Cirigliano (2026) | 2606.12404 | **full, non-forward** | second quantization (JW, BK, HattMapper) | 1st-order Trotter, mass basis | 24 qubits (3ν × 3 flavors × 8 modes); estimate ~10^10 gates at ~100 modes | no | no |
 
+- **Froustey et al. 2606.12404, second half (Sec. IV.2, V).** First-order Trotter split into one-body and individual two-body terms; commutator bound ∝ N_F³ N³ N_PS² (N = number of momentum modes, N_PS the non-forward phase-space factor, O(1) on their grids). Circuits are Qiskit-transpiled (CZ, RZ, H, S); qubits N_q = N_F × N; RZ count ∝ N_q², CZ from fits. HattMapper beats Jordan–Wigner and Bravyi–Kitaev by up to 10×. Estimate: ~10^10 gates for 100 modes at 10³ steps. State-vector simulations only (24 qubits), no hardware. No first-quantized encodings; antisymmetry only in the initial state, automatic thereafter.
 - **Discussion of statistics.** Only the second-quantized papers (2404.16690, 2606.12404) treat antisymmetry and exchange explicitly. The forward-scattering papers do not discuss why the neutrinos can be treated as distinguishable. This was checked in the full text of 2102.12556 and 2407.13914, and at abstract level only for the others.
 - **Dicke encodings.** A beam of N_i neutrinos with spin N_i/2 is treated as distinguishable but exchange-symmetric. A non-forward extension changes N_i, so the fixed-irrep registers no longer apply.
 - **Related work that is not a quantum algorithm or is out of scope:**
@@ -109,7 +110,6 @@ We found no exactly permutation-invariant product formula for flavor- or spin-de
 
 ## Open checks
 - 2406.03147: check Eq. 92 and Eqs. 146–154 by eye before quoting.
-- The second half of 2606.12404.
 
 ## References (arXiv ids checked)
 Neutrino: 2102.12556, 2104.03273, 2202.12340, 2207.03189, 2210.08656, 2308.09123, 2405.20436, 2407.13914, 2503.00607, 2508.11610, 2604.07452, 2605.01099, 2606.12404, 2611.08595, 2305.01150, 2404.16690, 2412.12268, 2603.12192, 2605.31242, 2510.22005, 2507.02040, 2511.16506, 2406.06625, 2412.15617, 2606.18755, 1911.06368.

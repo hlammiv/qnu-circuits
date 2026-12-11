@@ -726,3 +726,332 @@ def verify_antisym3(mode_list: Sequence[tuple], *, mode: str = "composite", key:
 
 __all__ += ["INSERT3_SIGNS", "Antisym3", "antisymmetrizer3", "antisym3_reference",
             "verify_antisym3"]
+
+
+# ----------------------------------------------------------------------------
+# C9d for general N: the insertion-sort network run backwards
+# ----------------------------------------------------------------------------
+def insertion_record_sizes(N: int) -> dict:
+    """Record qutrits per insertion stage j = 2..N: ceil((j - 1) / 2) (each
+    qutrit carries two units of the insertion depth r_j in {0..j-1})."""
+    return {j: (j - 1 + 1) // 2 for j in range(2, N + 1)}
+
+
+def insertion_record_vectors(j: int) -> list:
+    """Signed amplitude vectors of the record qutrits t_1..t_m of stage j.
+    The record state is (1/sqrt j) sum_{r=0}^{j-1} (-1)^r |enc(r)>, with the
+    thermometer code t_k = clamp(r - 2(k-1), 0, 2).  t_1 is prepared from |0>
+    with the first vector; t_k (k >= 2) is prepared iff t_{k-1} = 2, with the
+    k-th vector (the conditional amplitudes; (-1)^{t_k} carries the sign)."""
+    m = insertion_record_sizes(j)[j]
+    out = []
+    for kk in range(1, m + 1):
+        rem = j - 2 * (kk - 1)                       # values left: 2, 3, ... (never 1)
+        v = np.array([1.0, -1.0, math.sqrt(max(rem - 2, 0))]) / math.sqrt(rem)
+        out.append(v)
+    return out
+
+
+def _record_gate(v: np.ndarray) -> list:
+    """Single-qutrit gates (time order) mapping |0> -> v.  (1,-1,0)/sqrt2 is
+    :data:`MINUS_PREP`; (1,-1,1)/sqrt3 is F then diag(1,-1,1) (exact
+    Clifford+T up to the zeta9-class diag); otherwise one real rotation."""
+    if abs(v[2]) < 1e-15:
+        return [(MINUS_PREP, "|->")]
+    if np.allclose(v, INSERT3_SIGNS):
+        return [(qs.HADAMARD, "F"), (PHASE_MINUS1, "diag(1,-1,1)")]
+    return [(_real_completion(v), "rec-prep")]
+
+
+def record_prep(wires: Sequence[int], j: int, k: int | None = None, *,
+                mode: str = "native") -> Circuit:
+    """|0..0> -> (1/sqrt j) sum_r (-1)^r |enc(r)> on the stage-j record
+    ``wires`` (t_1 first).  Controlled preparations are C_2(G) gates
+    (:func:`qnu.arith_bcrs.controlled_u_native`, <= 3 SUM each; composite: one
+    controlled op)."""
+    vecs = insertion_record_vectors(j)
+    wires = list(wires)
+    if len(wires) != len(vecs):
+        raise ValueError(f"stage {j} needs {len(vecs)} record qutrits")
+    C = Circuit(k)
+    for kk, (w, v) in enumerate(zip(wires, vecs)):
+        gates = _record_gate(v)
+        if kk == 0:
+            for U, lab in gates:
+                C.gate(U, [w], label=lab)
+            continue
+        G = np.eye(3, dtype=complex)
+        for U, _ in gates:
+            G = U @ G
+        if mode == "composite":
+            C.controlled(G, [wires[kk - 1]], [2], [w], label="C2(rec-prep)")
+        else:
+            C.extend(bc.controlled_u_native(G, wires[kk - 1], 2, w, k))
+    return C
+
+
+@dataclass
+class AntisymN:
+    """Circuit and wires of :func:`antisymmetrizer_n`.  ``record[j]``: the
+    record qutrits of insertion stage j (t_1 first); ``scratch[j]``: the
+    comparator carry used by stage j."""
+    circuit: Circuit
+    spec: RegSpec
+    N: int
+    key: str
+    layout: str
+    regs: list
+    record: dict
+    scratch: dict
+
+    @property
+    def k(self) -> int:
+        return self.circuit.k
+
+    @property
+    def ancillas(self) -> list:
+        a = {w for ws in self.record.values() for w in ws} | set(self.scratch.values())
+        return sorted(a)
+
+
+def antisym_n_ancillas(N: int, layout: str = "compact") -> int:
+    """Ancilla count of :func:`antisymmetrizer_n`:
+    compact ceil((N-1)/2) + 1; pipelined sum_j ceil((j-1)/2) + (N - 1)."""
+    sz = insertion_record_sizes(N)
+    if N < 2:
+        return 0
+    if layout == "compact":
+        return max(sz.values()) + 1
+    if layout == "pipelined":
+        return sum(sz.values()) + (N - 1)
+    raise ValueError("layout must be 'compact' or 'pipelined'")
+
+
+def antisymmetrizer_n(spec: RegSpec, N: int, *, key: str = "s", mode: str = "native",
+                      layout: str = "compact", regs=None, ancillas=None,
+                      k: int | None = None) -> AntisymN:
+    """General-N antisymmetrizer (C9d).
+
+    |o_1>...|o_N> with o_1 < ... < o_N in key order  ->
+        (1/sqrt N!) sum_pi sgn(pi) |o_pi(1) ... o_pi(N)>
+    (the column of :func:`qnu.evolution.antisym_isometry_N` for ``key='s'``,
+    and the image of the Fock state b+_{o_1}...b+_{o_N}|0> under
+    :func:`qnu.nbody.first_quantized_isometry`), global phase included, all
+    ancillas returned to |0>.
+
+    Construction.  Insertion sort inserts element j into the sorted prefix
+    1..j-1 with the compare-and-swap cells CAS(j-1,j), ..., CAS(1,2); its
+    record is the insertion depth r_j in {0..j-1}, and (r_2, ..., r_N) is the
+    Lehmer code of the permutation, sgn = (-1)^{sum r_j}.  Every permutation
+    has exactly one record, so the record state is the PRODUCT over j of
+    (1/sqrt j) sum_r (-1)^r |r> (Fisher-Yates; no seed or collision step as in
+    Berry et al., arXiv:1711.10460).  The network is run backwards on the
+    sorted input, stage j = N, N-1, ..., 2:
+      * prepare the stage-j record (:func:`record_prep`) on ceil((j-1)/2)
+        qutrits in the thermometer code t_k = clamp(r - 2(k-1), 0, 2);
+      * for i = 1..j-1 (unit u = j - i, qutrit t = t_ceil(u/2), value
+        v = 2 if u even else 1): swap(reg_i, reg_{i+1}) iff t = v, then
+        t -= [reg_i > reg_{i+1}].  The moving element sits at position j - r;
+        the swap fires exactly when it is at position i and the comparator
+        returns 1 exactly then (all other prefix pairs are sorted), so each
+        cell decrements r by one while walking the element to position j.
+      * the stage-j record is then |0>; with ``layout='compact'`` it is reused
+        by stage j-1.
+    For N = 2 this is the sign step, for N = 3 it is :func:`antisymmetrizer3`
+    (same gates, the two records share one qutrit).
+
+    Cost: N(N-1)/2 cells of (controlled swap + comparator) = N(N-1)/2 (27L + 1)
+    SUM, plus 3 SUM per controlled record preparation (sum_j
+    (ceil((j-1)/2) - 1) of them; 1 at N = 4).  FT: 75L P9 per cell.
+
+    Layouts: ``'compact'`` (default): ceil((N-1)/2) record qutrits + 1
+    scratch, stages strictly sequential.  ``'pipelined'``: separate record and
+    scratch per stage, all records prepared first, so stage j-1's cells can run
+    as soon as stage j has moved past (the ASAP depth sees the overlap).
+    Default wires: regs 0..Nq-1, then the ancillas (``ancillas`` overrides:
+    a flat list, records for j = N..2 (t_1 first) then scratches)."""
+    if N < 2:
+        raise ValueError("N >= 2")
+    q = spec.nq
+    if regs is None:
+        regs = [list(range(r * q, (r + 1) * q)) for r in range(N)]
+    regs = [list(w) for w in regs]
+    if len(regs) != N:
+        raise ValueError("need N register wire lists")
+    sz = insertion_record_sizes(N)
+    na = antisym_n_ancillas(N, layout)
+    if ancillas is None:
+        base = max(max(w) for w in regs) + 1
+        ancillas = list(range(base, base + na))
+    ancillas = [int(a) for a in ancillas]
+    if len(ancillas) != na:
+        raise ValueError(f"need {na} ancillas")
+    record, scratch = {}, {}
+    if layout == "compact":
+        mmax = na - 1
+        for j in range(N, 1, -1):
+            record[j] = ancillas[:sz[j]]
+            scratch[j] = ancillas[mmax]
+    else:
+        pos = 0
+        for j in range(N, 1, -1):
+            record[j] = ancillas[pos:pos + sz[j]]
+            pos += sz[j]
+        for j in range(N, 1, -1):
+            scratch[j] = ancillas[pos]
+            pos += 1
+    if k is None:
+        k = max(max(max(w) for w in regs), max(ancillas)) + 1
+    kw = key_wires(spec, key)
+    fm = [w == 0 for w in kw]
+    kregs = [[reg[w] for w in kw] for reg in regs]
+    C = Circuit(k)
+    if layout == "pipelined":
+        for j in range(N, 1, -1):
+            C.extend(record_prep(record[j], j, k, mode=mode))
+    for j in range(N, 1, -1):
+        if layout == "compact":
+            C.extend(record_prep(record[j], j, k, mode=mode))
+        for i in range(1, j):
+            u = j - i
+            t = record[j][(u + 1) // 2 - 1]
+            v = 2 if u % 2 == 0 else 1
+            _cswap_on_value(C, regs[i - 1], regs[i], t, v, k, mode)
+            C.extend(register_comparator(kregs[i - 1], kregs[i], fm, scratch[j], t, k,
+                                         mode=mode, sign=-1))
+    return AntisymN(C, spec, N, key, layout, regs, record, scratch)
+
+
+def antisym_n_reference(orbitals: Sequence[int], n_sp: int) -> dict:
+    """Sparse target {product index: amplitude} for sorted orbitals
+    o_1 < ... < o_N: (1/sqrt N!) sum_pi sgn(pi) |o_pi(1)...o_pi(N)>, index
+    sum_t o_pi(t) n_sp^(N-1-t) (the row convention of
+    :func:`qnu.nbody.first_quantized_isometry`)."""
+    a = [int(x) for x in orbitals]
+    N = len(a)
+    if any(x >= y for x, y in zip(a, a[1:])):
+        raise ValueError("orbitals must be strictly increasing")
+    w = 1.0 / math.sqrt(math.factorial(N))
+    out = {}
+    for pm in itertools.permutations(range(N)):
+        inv = sum(1 for x in range(N) for y in range(x + 1, N) if pm[x] > pm[y])
+        idx = 0
+        for t in pm:
+            idx = idx * n_sp + a[t]
+        out[idx] = -w if inv % 2 else w
+    return out
+
+
+def simulate_antisym_n(mode_list: Sequence[tuple], N: int, tuples, *, mode: str = "composite",
+                       key: str = "s", layout: str = "compact", chunk: int = 1024,
+                       circuit: AntisymN | None = None):
+    """Run sorted orbital N-tuples (orbital s = alpha*M + m) through
+    :func:`antisymmetrizer_n` with the sparse simulator.  Yields, per chunk,
+    (tuples, flat product indices, amplitudes, tags, bad) where ``bad`` marks
+    branches with a dirty ancilla or an unphysical register code."""
+    from .stateprep import sim_sparse
+    n = grid.n_trits_needed(mode_list)
+    spec = RegSpec(n, 2)
+    M = len(mode_list)
+    n_sp = 3 * M
+    q = spec.nq
+    A = circuit or antisymmetrizer_n(spec, N, key=key, mode=mode, layout=layout)
+    lv = np.array([spec.levels(s // M, mode_list[s % M]) for s in range(n_sp)], dtype=np.int8)
+    phys = np.full(3 ** q, -1, dtype=np.int64)
+    phys[np.asarray(grid.physical_indices(mode_list, n), dtype=np.int64)] = np.arange(n_sp)
+    pw = 3 ** np.arange(q - 1, -1, -1)
+    anc = A.ancillas
+    tuples = np.asarray(tuples, dtype=np.int64).reshape(-1, N)
+    for i0 in range(0, len(tuples), chunk):
+        tr = tuples[i0:i0 + chunk]
+        rows0 = np.zeros((len(tr), A.k), dtype=np.int8)
+        for r in range(N):
+            rows0[:, A.regs[r]] = lv[tr[:, r]]
+        rows, amps, tags = sim_sparse(A.circuit, rows0, np.ones(len(tr)), np.arange(len(tr)))
+        dirty = np.any(rows[:, anc] != 0, axis=1)
+        s_idx = [phys[rows[:, A.regs[r]].astype(np.int64) @ pw] for r in range(N)]
+        bad = dirty | np.any(np.array(s_idx) < 0, axis=0)
+        flat = np.zeros(len(rows), dtype=np.int64)
+        for r in range(N):
+            flat = flat * n_sp + np.where(s_idx[r] < 0, 0, s_idx[r])
+        yield tr, flat, amps, tags, bad
+
+
+def verify_antisym_n(mode_list: Sequence[tuple], N: int, *, mode: str = "composite",
+                     key: str = "s", layout: str = "compact", tuples=None,
+                     chunk: int = 1024) -> dict:
+    """Exact check (no phase fit) of :func:`antisymmetrizer_n` against
+    :func:`antisym_n_reference` on sorted orbital N-tuples (default: all
+    C(3M, N)).  Returns max error, max norm^2 with a dirty ancilla or an
+    unphysical code, and the number checked."""
+    if key != "s":
+        raise NotImplementedError("verification is for the codebase order key='s'")
+    n = grid.n_trits_needed(mode_list)
+    spec = RegSpec(n, 2)
+    n_sp = 3 * len(mode_list)
+    A = antisymmetrizer_n(spec, N, key=key, mode=mode, layout=layout)
+    if tuples is None:
+        tuples = list(itertools.combinations(range(n_sp), N))
+    tuples = np.asarray(tuples, dtype=np.int64).reshape(-1, N)
+    err = leak = 0.0
+    n_out = 0
+    for tr, flat, amps, tags, bad in simulate_antisym_n(mode_list, N, tuples, chunk=chunk,
+                                                         circuit=A):
+        lk = np.zeros(len(tr))
+        np.add.at(lk, tags[bad], np.abs(amps[bad]) ** 2)
+        leak = max(leak, float(lk.max()))
+        got = [dict() for _ in range(len(tr))]
+        for f, a, t in zip(flat[~bad], amps[~bad], tags[~bad]):
+            got[t][int(f)] = got[t].get(int(f), 0) + a
+        for j, o in enumerate(tr):
+            want = antisym_n_reference(o, n_sp)
+            n_out += len(got[j])
+            keys = set(want) | set(got[j])
+            err = max(err, max(abs(got[j].get(x, 0) - want.get(x, 0)) for x in keys))
+    return {"max_err": err, "max_leak": leak, "n_tuples": len(tuples), "N": N, "mode": mode,
+            "layout": layout, "qutrits": A.k, "n_ops": len(A.circuit.ops),
+            "mean_terms": n_out / max(len(tuples), 1)}
+
+
+def antisym_n_sector_isometry(mode_list: Sequence[tuple], N: int, Z, *, mode: str = "composite",
+                              layout: str = "compact", chunk: int = 1024):
+    """Circuit image of a whole (N, Z) Fock sector of :func:`qnu.nbody.sector_basis`:
+    returns (W, S, leak) with W the (3M)^N x dim sparse matrix whose column r is
+    the circuit output on the sorted occupied orbitals S.occ[r] (clean-ancilla,
+    physical branches), to compare with :func:`qnu.nbody.first_quantized_isometry`."""
+    import scipy.sparse as sp
+    from . import nbody as NB
+    S = NB.sector_basis(mode_list, N, Z)
+    n_sp = 3 * len(mode_list)
+    rows_, cols_, vals_ = [], [], []
+    leak = 0.0
+    off = 0
+    for tr, flat, amps, tags, bad in simulate_antisym_n(mode_list, N, S.occ.astype(np.int64),
+                                                         mode=mode, layout=layout, chunk=chunk):
+        lk = np.zeros(len(tr))
+        np.add.at(lk, tags[bad], np.abs(amps[bad]) ** 2)
+        leak = max(leak, float(lk.max()))
+        rows_.append(flat[~bad]); cols_.append(tags[~bad] + off); vals_.append(amps[~bad])
+        off += len(tr)
+    W = sp.csr_matrix((np.concatenate(vals_), (np.concatenate(rows_), np.concatenate(cols_))),
+                      shape=(n_sp ** N, S.dim))
+    return W, S, leak
+
+
+def antisym_n_formula(N: int, L: int) -> dict:
+    """Closed-form counts of :func:`antisymmetrizer_n` (native SUM-type
+    gates, FT P9 count of the cells); asserted against the built circuits in
+    tests/test_antisym_n.py and analysis/c9d."""
+    cells = N * (N - 1) // 2
+    sz = insertion_record_sizes(N)
+    n_cprep = sum(m - 1 for m in sz.values())
+    return {"cells": cells, "controlled_preps": n_cprep,
+            "sum": cells * (27 * L + 1) + 3 * n_cprep, "t_cells": 75 * L * cells,
+            "ancillas_compact": antisym_n_ancillas(N, "compact"),
+            "ancillas_pipelined": antisym_n_ancillas(N, "pipelined")}
+
+
+__all__ += ["insertion_record_sizes", "insertion_record_vectors", "record_prep", "AntisymN",
+            "antisym_n_ancillas", "antisymmetrizer_n", "antisym_n_reference",
+            "simulate_antisym_n", "verify_antisym_n", "antisym_n_sector_isometry",
+            "antisym_n_formula"]

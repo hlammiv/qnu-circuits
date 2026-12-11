@@ -67,3 +67,68 @@ def test_converges_to_exact():
     ex = EV.evolve(H, psi, 1.0)
     e = [np.linalg.norm(pw.run(psi, 1.0, n, order=2, twirl=True) - ex) for n in (6, 12)]
     assert e[1] < e[0] / 3
+
+
+# -- L1h: alternative relabeling schedules (cycle=) ---------------------------
+
+@pytest.mark.parametrize("N", [2, 3, 4, 5, 6])
+def test_one_factorization(N):
+    lay = PW.one_factorization(N)
+    allp = sorted(p for L in lay for p in L)
+    assert allp == [(i, j) for i in range(N) for j in range(i + 1, N)]
+    assert len(lay) == (N - 1 if N % 2 == 0 else N)
+    for L in lay:                                   # each layer: disjoint pairs
+        regs = [r for p in L for r in p]
+        assert len(regs) == len(set(regs))
+
+
+def test_cycle_default_equivalences():
+    pw = PW.PairwiseProduct(M4, P, 3, dE_tol=0.3)
+    psi = _antisym_state(pw, 4)
+    for twirl, cyc in ((True, "alt"), (False, "none")):
+        a = pw.run(psi, 0.9, 7, order=2, twirl=twirl)
+        b = pw.run(psi, 0.9, 7, order=2, cycle=cyc)
+        assert np.linalg.norm(a - b) < 1e-13
+    # explicit relabelings == "alt"
+    a = pw.run(psi, 0.9, 7, order=2, cycle=PW.relabel_cycle(3))
+    b = pw.run(psi, 0.9, 7, order=2, cycle="alt")
+    assert np.linalg.norm(a - b) < 1e-13
+
+
+def test_cycle_layers_N3_is_C3():
+    alt = {tuple(tuple(sorted(p)) for p in o) for o in PW.pair_order_cycle(3, "alt")}
+    lay = {tuple(tuple(sorted(p)) for p in o) for o in PW.pair_order_cycle(3, "layers")}
+    assert alt == lay
+    c = PW.pair_order_cycle(4, "layers")
+    assert len(c) == 6 and c == c[::-1]
+
+
+def test_cycle_bad_input():
+    with pytest.raises(ValueError):
+        PW.pair_order_cycle(4, "nope")
+    with pytest.raises(ValueError):
+        PW.pair_order_cycle(3, [[(0, 1), (0, 2)]])
+
+
+def test_layers_N4_cancels_dt3_leak():
+    """N = 4: the 6-step layered cycle removes the dt^3 leak of one cycle; the
+    leak after one cycle drops by >= 16x when dt halves (no twirl: 8x)."""
+    pw = PW.PairwiseProduct(M4, P, 4, dE_tol=None)
+    psi = _antisym_state(pw, 5)
+    lk = {}
+    for cyc in ("none", "layers"):
+        lk[cyc] = [pw.leak(pw.to_tensor(pw.run(psi, 6 * dt, 6, order=2, cycle=cyc)))[0]
+                   for dt in (0.02, 0.01)]
+    assert lk["none"][0] / lk["none"][1] < 9
+    assert lk["layers"][0] / lk["layers"][1] > 16
+    assert lk["layers"][1] < lk["none"][1] / 10
+
+
+def test_layers_cyclic_N4():
+    c = PW.pair_order_cycle(4, "layers-cyclic")
+    assert len(c) == 3
+    pw = PW.PairwiseProduct(M4, P, 4, dE_tol=0.3)
+    psi = _antisym_state(pw, 6)
+    lk = {cyc: pw.leak(pw.to_tensor(pw.run(psi, 0.6, 30, order=2, cycle=cyc)))[0]
+          for cyc in ("none", "layers-cyclic")}
+    assert lk["layers-cyclic"] < lk["none"] / 5

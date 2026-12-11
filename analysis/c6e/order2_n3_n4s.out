@@ -1,0 +1,43 @@
+[n3] N=3, M=11, sector (4, 0) dim 243, L=28; exact 0 s
+[n3] collective/kg     dt=0.4   err 2.275e-01 leak 8.4e-15  12 s
+[n3] collective/kg     dt=0.2   err 5.438e-02 leak 1.2e-14  24 s
+[n3] collective/kg     dt=0.1   err 1.344e-02 leak 1.8e-14  43 s
+[n3] collective/kg     dt=0.05  err 3.350e-03 leak 2.7e-14  91 s
+[n3] collective/gk     dt=0.4   err 1.853e-01 leak 1.3e-14  12 s
+[n3] collective/gk     dt=0.2   err 4.421e-02 leak 1.9e-14  22 s
+[n3] collective/gk     dt=0.1   err 1.092e-02 leak 2.7e-14  44 s
+[n3] collective/gk     dt=0.05  err 2.722e-03 leak 3.8e-14  98 s
+[n3] collective/stride dt=0.4   err 2.410e-01 leak 8.7e-15  11 s
+[n3] collective/stride dt=0.2   err 5.800e-02 leak 1.2e-14  21 s
+[n3] collective/stride dt=0.1   err 1.435e-02 leak 1.8e-14  37 s
+[n3] collective/stride dt=0.05  err 3.580e-03 leak 2.7e-14  61 s
+[n3] collective/random dt=0.4   err 1.732e-01 leak 1.3e-14  10 s
+[n3] collective/random dt=0.2   err 4.069e-02 leak 1.8e-14  23 s
+[n3] collective/random dt=0.1   err 1.002e-02 leak 2.7e-14  43 s
+[n3] collective/random dt=0.05  err 2.496e-03 leak 3.7e-14  84 s
+[n3] pairwise          dt=0.4   err_A 2.942e-01 err 2.970e-01 leak 4.1e-02  2 s
+[n3] pairwise          dt=0.2   err_A 7.145e-02 err 7.206e-02 leak 9.3e-03  3 s
+[n3] pairwise          dt=0.1   err_A 1.772e-02 err 1.787e-02 leak 2.3e-03  5 s
+[n3] pairwise          dt=0.05  err_A 4.421e-03 err 4.457e-03 leak 5.7e-04  10 s
+[n4s] N=4, M=5, sector (6, 0) dim 126, L=8; exact 0 s
+[n4s] collective/kg     dt=0.4   err 4.493e-02 leak 4.5e-15  1 s
+[n4s] collective/kg     dt=0.2   err 1.132e-02 leak 6.9e-15  3 s
+[n4s] collective/kg     dt=0.1   err 2.837e-03 leak 1.1e-14  5 s
+[n4s] collective/kg     dt=0.05  err 7.095e-04 leak 1.8e-14  11 s
+[n4s] collective/gk     dt=0.4   err 1.105e-02 leak 5.7e-15  1 s
+[n4s] collective/gk     dt=0.2   err 2.772e-03 leak 8.1e-15  3 s
+[n4s] collective/gk     dt=0.1   err 6.937e-04 leak 1.2e-14  5 s
+[n4s] collective/gk     dt=0.05  err 1.735e-04 leak 1.9e-14  11 s
+[n4s] collective/stride dt=0.4   err 1.109e-02 leak 4.5e-15  1 s
+[n4s] collective/stride dt=0.2   err 2.778e-03 leak 7.0e-15  3 s
+[n4s] collective/stride dt=0.1   err 6.948e-04 leak 1.1e-14  5 s
+[n4s] collective/stride dt=0.05  err 1.737e-04 leak 1.8e-14  11 s
+[n4s] collective/random dt=0.4   err 1.048e-02 leak 5.9e-15  1 s
+[n4s] collective/random dt=0.2   err 2.625e-03 leak 8.3e-15  3 s
+[n4s] collective/random dt=0.1   err 6.565e-04 leak 1.2e-14  5 s
+[n4s] collective/random dt=0.05  err 1.641e-04 leak 1.7e-14  10 s
+[n4s] pairwise          dt=0.4   err_A 1.491e-02 err 1.635e-02 leak 6.7e-03  0 s
+[n4s] pairwise          dt=0.2   err_A 3.730e-03 err 4.090e-03 leak 1.7e-03  1 s
+[n4s] pairwise          dt=0.1   err_A 9.326e-04 err 1.023e-03 leak 4.2e-04  1 s
+[n4s] pairwise          dt=0.05  err_A 2.331e-04 err 2.557e-04 leak 1.1e-04  2 s
+done

@@ -1,0 +1,26 @@
+[n2] N=2, M=11, sector (2, 0) dim 21, L=28; exact 0 s
+[n2] collective/kg     dt=0.4   err 1.548e-01 leak 6.5e-15  0 s
+[n2] collective/kg     dt=0.2   err 3.734e-02 leak 1.0e-14  1 s
+[n2] collective/kg     dt=0.1   err 9.250e-03 leak 1.2e-14  2 s
+[n2] collective/kg     dt=0.05  err 2.307e-03 leak 1.9e-14  3 s
+[n2] collective/gk     dt=0.4   err 1.445e-01 leak 9.7e-15  0 s
+[n2] collective/gk     dt=0.2   err 3.469e-02 leak 1.3e-14  1 s
+[n2] collective/gk     dt=0.1   err 8.586e-03 leak 2.1e-14  2 s
+[n2] collective/gk     dt=0.05  err 2.141e-03 leak 2.9e-14  3 s
+[n2] collective/stride dt=0.4   err 1.731e-01 leak 5.9e-15  0 s
+[n2] collective/stride dt=0.2   err 4.227e-02 leak 8.3e-15  1 s
+[n2] collective/stride dt=0.1   err 1.050e-02 leak 1.6e-14  2 s
+[n2] collective/stride dt=0.05  err 2.621e-03 leak 2.0e-14  3 s
+[n2] collective/random dt=0.4   err 1.532e-01 leak 8.9e-15  0 s
+[n2] collective/random dt=0.2   err 3.696e-02 leak 1.4e-14  1 s
+[n2] collective/random dt=0.1   err 9.157e-03 leak 2.1e-14  2 s
+[n2] collective/random dt=0.05  err 2.284e-03 leak 2.6e-14  4 s
+[n2] pairwise/none     dt=0.4   err_A 1.428e-01 err 1.428e-01 leak 1.2e-14  0 s
+[n2] pairwise/none     dt=0.2   err_A 3.427e-02 err 3.427e-02 leak 2.4e-14  0 s
+[n2] pairwise/none     dt=0.1   err_A 8.480e-03 err 8.480e-03 leak 4.7e-14  0 s
+[n2] pairwise/none     dt=0.05  err_A 2.114e-03 err 2.114e-03 leak 9.5e-14  1 s
+[n2] pairwise/layers-fixed  dt=0.4   err_A 1.428e-01 err 1.428e-01 leak 1.2e-14  0 s
+[n2] pairwise/layers-fixed  dt=0.2   err_A 3.427e-02 err 3.427e-02 leak 2.4e-14  0 s
+[n2] pairwise/layers-fixed  dt=0.1   err_A 8.480e-03 err 8.480e-03 leak 4.7e-14  0 s
+[n2] pairwise/layers-fixed  dt=0.05  err_A 2.114e-03 err 2.114e-03 leak 9.5e-14  0 s
+done

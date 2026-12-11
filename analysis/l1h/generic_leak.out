@@ -1,0 +1,45 @@
+11 modes: |H_nunu P_sym| for dE_tol = None, 0, 0.3, 1: {'None': 0.0, '0.0': 0.0, '0.3': 0.0, '1.0': 0.0}
+
+== N=3, n=5, generic: |X(base)| 46.970; BCH check 4.6e-06; law dev 1.4e-15
+   irreps of X(base): triv 0.403, (21) 0.915
+   C3                       |G|=  3: r = 0.403   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.40, (21) 0.92
+   S3                       |G|=  6: r = 0.000   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.40, (21) 0.92
+   {e,(01)}                 |G|=  2: r = 0.752   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.40, (21) 0.92
+   layers rotation          |G|=  3: r = 0.403   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.40, (21) 0.92
+   layers fixed (1 order)   |G|=  1: r = 1.000   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.40, (21) 0.92
+
+== N=4, n=5, generic: |X(base)| 64.603; BCH check 1.7e-05; law dev 6.8e-15
+   irreps of X(base): triv 0.369, (31) 0.574, (211) 0.621, (22) 0.385
+   V4                       |G|=  4: r = 0.533   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.37, (31) 0.57, (211) 0.62, (22) 0.39
+   C4                       |G|=  4: r = 0.556   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.37, (31) 0.57, (211) 0.62, (22) 0.39
+   C3 (fix 3)               |G|=  3: r = 0.675   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.37, (31) 0.57, (211) 0.62, (22) 0.39
+   S3 (fix 3)               |G|=  6: r = 0.457   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.37, (31) 0.57, (211) 0.62, (22) 0.39
+   D4                       |G|=  8: r = 0.191   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.37, (31) 0.57, (211) 0.62, (22) 0.39
+   A4                       |G|= 12: r = 0.369   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.37, (31) 0.57, (211) 0.62, (22) 0.39
+   layers rotation          |G|=  3: r = 1.103   |X(first)|/|X(base)| = 1.969   irreps of X(first): triv 0.56, (31) 0.00, (211) 0.00, (22) 0.83
+   layers fixed (1 order)   |G|=  1: r = 1.969   |X(first)|/|X(base)| = 1.969   irreps of X(first): triv 0.56, (31) 0.00, (211) 0.00, (22) 0.83
+
+== N=3, n=5, physical: |X(base)| 32.420; BCH check 7.7e-07; law dev 2.0e-15
+   irreps of X(base): triv 0.000, (21) 1.000
+   C3                       |G|=  3: r = 0.000   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.00, (21) 1.00
+   S3                       |G|=  6: r = 0.000   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.00, (21) 1.00
+   {e,(01)}                 |G|=  2: r = 0.888   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.00, (21) 1.00
+   layers rotation          |G|=  3: r = 0.000   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.00, (21) 1.00
+   layers fixed (1 order)   |G|=  1: r = 1.000   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.00, (21) 1.00
+
+== N=4, n=5, physical: |X(base)| 44.327; BCH check 1.8e-06; law dev 1.2e-15
+   irreps of X(base): triv 0.000, (31) 0.265, (211) 0.875, (22) 0.404
+   V4                       |G|=  4: r = 0.404   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.00, (31) 0.27, (211) 0.88, (22) 0.40
+   C4                       |G|=  4: r = 0.263   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.00, (31) 0.27, (211) 0.88, (22) 0.40
+   C3 (fix 3)               |G|=  3: r = 0.711   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.00, (31) 0.27, (211) 0.88, (22) 0.40
+   S3 (fix 3)               |G|=  6: r = 0.696   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.00, (31) 0.27, (211) 0.88, (22) 0.40
+   D4                       |G|=  8: r = 0.084   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.00, (31) 0.27, (211) 0.88, (22) 0.40
+   A4                       |G|= 12: r = 0.000   |X(first)|/|X(base)| = 1.000   irreps of X(first): triv 0.00, (31) 0.27, (211) 0.88, (22) 0.40
+   layers rotation          |G|=  3: r = 0.000   |X(first)|/|X(base)| = 1.991   irreps of X(first): triv 0.00, (31) 0.00, (211) 0.00, (22) 1.00
+   layers fixed (1 order)   |G|=  1: r = 1.991   |X(first)|/|X(base)| = 1.991   irreps of X(first): triv 0.00, (31) 0.00, (211) 0.00, (22) 1.00
+   all 720 pair orders: |X|/|X(base)| min 1.000 median 1.505 max 2.015
+
+== N=5, n=6, physical: |X(base)| 125.739; BCH check nan; law dev 3.8e-15
+   A5                       |G|= 60: r = 0.000   |X(first)|/|X(base)| = 1.000
+   layers rotation          |G|=  5: r = 0.487   |X(first)|/|X(base)| = 2.192
+   layers fixed (1 order)   |G|=  1: r = 2.192   |X(first)|/|X(base)| = 2.192

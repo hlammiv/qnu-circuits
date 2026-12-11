@@ -1,0 +1,29 @@
+[n2] N=2, M=11, sector (2, 0) dim 21, L=28; exact 0 s
+[n2] pairwise/layers-fixed  dt=0.4   err_A 1.428e-01 err 1.428e-01 leak 1.2e-14  0 s
+[n2] pairwise/layers-fixed  dt=0.2   err_A 3.427e-02 err 3.427e-02 leak 2.4e-14  0 s
+[n2] pairwise/layers-fixed  dt=0.1   err_A 8.480e-03 err 8.480e-03 leak 4.7e-14  0 s
+[n2] pairwise/layers-fixed  dt=0.05  err_A 2.114e-03 err 2.114e-03 leak 9.5e-14  0 s
+[n3] N=3, M=11, sector (4, 0) dim 243, L=28; exact 0 s
+[n3] pairwise/layers-fixed  dt=0.4   err_A 2.942e-01 err 2.970e-01 leak 4.1e-02  1 s
+[n3] pairwise/layers-fixed  dt=0.2   err_A 7.145e-02 err 7.206e-02 leak 9.3e-03  2 s
+[n3] pairwise/layers-fixed  dt=0.1   err_A 1.772e-02 err 1.787e-02 leak 2.3e-03  4 s
+[n3] pairwise/layers-fixed  dt=0.05  err_A 4.421e-03 err 4.457e-03 leak 5.7e-04  9 s
+[n4s] N=4, M=5, sector (6, 0) dim 126, L=8; exact 0 s
+[n4s] pairwise/layers-fixed  dt=0.4   err_A 4.186e-03 err 5.690e-03 leak 3.9e-03  0 s
+[n4s] pairwise/layers-fixed  dt=0.2   err_A 1.047e-03 err 1.422e-03 leak 9.6e-04  0 s
+[n4s] pairwise/layers-fixed  dt=0.1   err_A 2.618e-04 err 3.555e-04 leak 2.4e-04  1 s
+[n4s] pairwise/layers-fixed  dt=0.05  err_A 6.545e-05 err 8.887e-05 leak 6.0e-05  2 s
+[n4] N=4, M=11, sector (6, 0) dim 1776, L=28; exact 6 s
+[n4] collective/kg     dt=0.4   err 2.255e-01 leak 1.0e-14  160 s
+[n4] collective/kg     dt=0.2   err 5.394e-02 leak 1.5e-14  362 s
+[n4] collective/kg     dt=0.1   err 1.334e-02 leak 2.1e-14  566 s
+[n4] collective/gk     dt=0.4   err 1.394e-01 leak 1.6e-14  156 s
+[n4] collective/gk     dt=0.2   err 3.236e-02 leak 2.3e-14  294 s
+[n4] collective/gk     dt=0.1   err 7.948e-03 leak 3.3e-14  608 s
+[n4] pairwise/none     dt=0.4   err_A 3.283e-01 err 3.356e-01 leak 7.0e-02  27 s
+[n4] pairwise/none     dt=0.2   err_A 8.203e-02 err 8.378e-02 leak 1.7e-02  51 s
+[n4] pairwise/none     dt=0.1   err_A 2.047e-02 err 2.090e-02 leak 4.2e-03  103 s
+[n4] pairwise/layers-fixed  dt=0.4   err_A 2.849e-01 err 2.915e-01 leak 6.2e-02  25 s
+[n4] pairwise/layers-fixed  dt=0.2   err_A 6.938e-02 err 7.109e-02 leak 1.5e-02  50 s
+[n4] pairwise/layers-fixed  dt=0.1   err_A 1.720e-02 err 1.764e-02 leak 3.9e-03  100 s
+done

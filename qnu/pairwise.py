@@ -17,6 +17,15 @@ order (notes, Fermi-statistics section).  Two zero-gate mitigations:
 Neither makes the step leak-free; the leak is measured, not assumed
 (analysis/l1f).
 
+Other schedules (analysis/l1h) via ``cycle=`` in :meth:`PairwiseProduct.run`:
+:func:`pair_order_cycle` lists them.  The recommended one for N = 4 is
+``cycle="layers"``: each step orders the pairs as the N - 1 perfect matchings
+("layers") of a 1-factorization of K_N, and the layer order is rotated from
+step to step (palindromic cycle of length 2(N - 1); for N = 3 it is the C3
+twirl).  At N = 4 the layered step's leading leak lies only in the (2,2)
+irrep, which the layer rotation averages to zero, so a 6-step cycle cancels
+the dt^3 leak exactly (the A_4 cycle needs 24 steps).
+
 Usage::
 
     pw = PairwiseProduct(modes, params, N, dE_tol=0.3)
@@ -74,6 +83,72 @@ def step_sequence(pairs: Sequence[tuple], order: int, kinetic: bool = True) -> l
 
 def relabel(seq: list, sigma: Sequence[int]) -> list:
     return [it if it[0] == "K" else ("P", (sigma[it[1][0]], sigma[it[1][1]]), it[2]) for it in seq]
+
+
+def one_factorization(N: int) -> list[list[tuple]]:
+    """Round-robin (circle-method) 1-factorization of K_N: N - 1 perfect
+    matchings for even N (N matchings with one register idle for odd N).
+    Pairs inside a matching act on disjoint registers, so they commute."""
+    if N < 2:
+        raise ValueError("N >= 2")
+    m = N if N % 2 == 0 else N + 1           # add a dummy register for odd N
+    fixed, ring = m - 1, list(range(m - 1))
+    rounds = []
+    for r in range(m - 1):
+        rot = ring[r:] + ring[:r]
+        rnd = [(rot[0], fixed)] + [(rot[k], rot[-k]) for k in range(1, (m - 1) // 2 + 1)]
+        rnd = [tuple(sorted(p)) for p in rnd if max(p) < N]
+        rounds.append(sorted(rnd))
+    return sorted(rounds)
+
+
+def pair_order_cycle(N: int, cycle="alt") -> list[list[tuple]]:
+    """Cycle of per-step pair orders (each a list of register pairs) for the
+    relabeling schedules of analysis/l1h.
+
+    cycle:
+      "alt"            G + reversed(G) relabelings of the lexicographic pair order,
+                       G = A_N (C3 for N = 3): the default twirl (relabel_cycle).
+      "layers"         layered order (1-factorization, :func:`one_factorization`),
+                       layer order rotated by r = 0..R-1, then reversed (2R steps).
+      "layers-cyclic"  the same rotations without the palindrome (R steps).
+      "layers-fixed"   the layered order in every step (1 step; no averaging).
+      "none"           the lexicographic order in every step (= twirl=False).
+      list of permutations (tuples of range(N)): relabelings of the
+                       lexicographic order, used in the given sequence.
+      list of pair orders (lists of N(N-1)/2 pairs): used as given."""
+    pairs = [(i, j) for i in range(N) for j in range(i + 1, N)]
+
+    def rel(sig):
+        return [(sig[i], sig[j]) for (i, j) in pairs]
+    if isinstance(cycle, str):
+        if cycle == "alt":
+            return [rel(s) for s in relabel_cycle(N)]
+        if cycle == "none":
+            return [pairs]
+        if cycle.startswith("layers"):
+            lay = one_factorization(N)
+            R = len(lay)
+            rots = [[p for L in lay[r:] + lay[:r] for p in L] for r in range(R)]
+            if cycle == "layers":
+                return rots + rots[::-1]
+            if cycle == "layers-cyclic":
+                return rots
+            if cycle == "layers-fixed":
+                return rots[:1]
+        raise ValueError(f"unknown cycle {cycle!r}")
+    cycle = list(cycle)
+    if not cycle:
+        raise ValueError("empty cycle")
+    if all(len(c) == N and sorted(c) == list(range(N)) and not isinstance(c[0], tuple) for c in cycle):
+        return [rel(tuple(s)) for s in cycle]
+    out = []
+    for c in cycle:
+        c = [tuple(p) for p in c]
+        if sorted(tuple(sorted(p)) for p in c) != pairs:
+            raise ValueError("each pair order must contain every register pair once")
+        out.append(c)
+    return out
 
 
 class PairwiseProduct:
@@ -161,19 +236,28 @@ class PairwiseProduct:
                 v = self._app2(self._U("P", w * dt), v, i, j)
         return v
 
-    def schedule(self, n_steps: int, order: int, twirl: bool):
+    def schedule(self, n_steps: int, order: int, twirl: bool, cycle=None):
+        """Per-step factor sequences.  cycle=None: the default (relabel_cycle if
+        twirl, else the fixed lexicographic order); otherwise the pair orders of
+        :func:`pair_order_cycle` (``twirl`` is then ignored)."""
+        if cycle is not None:
+            seqs = [step_sequence(o, order, self.kinetic) for o in pair_order_cycle(self.N, cycle)]
+            for k in range(n_steps):
+                yield seqs[k % len(seqs)]
+            return
         base = step_sequence(self.pairs, order, self.kinetic)
         cyc = relabel_cycle(self.N)
         for k in range(n_steps):
             yield relabel(base, cyc[k % len(cyc)]) if twirl else base
 
     def run(self, psi, t: float, n_steps: int, order: int = 2, twirl: bool = True,
-            callback: Callable | None = None, tensor: bool = False):
+            callback: Callable | None = None, tensor: bool = False, cycle=None):
         """Evolve psi (vector(s) of length n**N, or a tensor if tensor=True) to t.
-        callback(k, t_k, v) is called after every step with the tensor."""
+        callback(k, t_k, v) is called after every step with the tensor.
+        cycle: see :meth:`schedule` / :func:`pair_order_cycle` (None = default)."""
         v = psi if tensor else self.to_tensor(psi)
         dt = t / n_steps
-        for k, seq in enumerate(self.schedule(n_steps, order, twirl)):
+        for k, seq in enumerate(self.schedule(n_steps, order, twirl, cycle)):
             v = self.apply_seq(seq, dt, v)
             if callback is not None:
                 callback(k + 1, (k + 1) * dt, v)

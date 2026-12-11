@@ -1,0 +1,18 @@
+N3 mu 0.001 2s
+N3 mu 0.002 4s
+N3 mu 0.005 6s
+N3 mu 0.01 8s
+N3 mu 0.02 9s
+N3 mu 0.05 11s
+N3 mu 0.1 13s
+N3 mu 0.3 15s
+wrote N3
+N3b mu 0.001 2s
+N3b mu 0.002 3s
+N3b mu 0.005 5s
+N3b mu 0.01 7s
+N3b mu 0.02 9s
+N3b mu 0.05 11s
+N3b mu 0.1 13s
+N3b mu 0.3 15s
+wrote N3b

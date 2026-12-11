@@ -1,0 +1,24 @@
+00:45:28 [b3/fcoll-gk] N=3 Z=(4, 0) dim=243 dE=0; setup 0 s
+00:45:28 [b3/fcoll-gk] L=92, 276 groups; state dim 5456
+00:46:43 [b3/fcoll-gk] dt=0.2   err 1.041e-03 err_A 1.041e-03 leak 0.0e+00  75 s (2.51 s/step)
+00:49:14 [b3/fcoll-gk] dt=0.1   err 2.605e-04 err_A 2.605e-04 leak 0.0e+00  150 s (2.51 s/step)
+00:55:16 [b3/fcoll-gk] dt=0.05  err 6.514e-05 err_A 6.514e-05 leak 0.0e+00  362 s (3.02 s/step)
+00:55:16 [b3/fcoll-gk] done
+00:55:16 [b3/fcoll-kg] N=3 Z=(4, 0) dim=243 dE=0; setup 0 s
+00:55:17 [b3/fcoll-kg] L=92, 276 groups; state dim 5456
+00:55:53 [b3/fcoll-kg] dt=0.2   err 2.688e-03 err_A 2.688e-03 leak 0.0e+00  37 s (1.22 s/step)
+00:56:48 [b3/fcoll-kg] dt=0.1   err 6.721e-04 err_A 6.721e-04 leak 0.0e+00  55 s (0.91 s/step)
+00:58:41 [b3/fcoll-kg] dt=0.05  err 1.680e-04 err_A 1.680e-04 leak 0.0e+00  113 s (0.94 s/step)
+00:58:41 [b3/fcoll-kg] done
+00:58:41 [b3/spw-none] N=3 Z=(4, 0) dim=243 dE=0; setup 0 s
+00:58:51 [b3/spw-none] product-space sector dim 1539
+00:58:51 [b3/spw-none] dt=0.2   err 3.351e-03 err_A 2.533e-03 leak 2.2e-03  0 s (0.00 s/step)
+00:58:51 [b3/spw-none] dt=0.1   err 8.385e-04 err_A 6.340e-04 leak 5.5e-04  0 s (0.00 s/step)
+00:58:51 [b3/spw-none] dt=0.05  err 2.097e-04 err_A 1.585e-04 leak 1.4e-04  0 s (0.00 s/step)
+00:58:51 [b3/spw-none] done
+00:58:51 [b3/spw-layers-cyclic] N=3 Z=(4, 0) dim=243 dE=0; setup 0 s
+00:59:00 [b3/spw-layers-cyclic] product-space sector dim 1539
+00:59:00 [b3/spw-layers-cyclic] dt=0.2   err 2.541e-03 err_A 2.537e-03 leak 1.3e-04  0 s (0.00 s/step)
+00:59:00 [b3/spw-layers-cyclic] dt=0.1   err 6.345e-04 err_A 6.343e-04 leak 1.7e-05  0 s (0.00 s/step)
+00:59:00 [b3/spw-layers-cyclic] dt=0.05  err 1.586e-04 err_A 1.586e-04 leak 2.1e-06  0 s (0.00 s/step)
+00:59:00 [b3/spw-layers-cyclic] done

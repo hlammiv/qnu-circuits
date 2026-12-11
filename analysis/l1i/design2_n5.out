@@ -1,0 +1,13 @@
+720 A_4 solutions in 4 classes (S_5 relabeling + commuting swaps) [108s]
+[B0.3] lex     : |P_A E3 psi0| = 4.913e-01   |leak E3 psi0| = 1.060e+00
+[B0.3] layered : |P_A E3 psi0| = 8.985e-01   |leak E3 psi0| = 3.083e+00
+[B0.3] class rep [0, 1, 6, 9, 5, 2, 3, 4, 8, 7] (288 orders): |P_A E3 psi0| = 7.456e-01   |leak E3 psi0| = 2.623e+00 chosen  [632s]
+[B0.3] class rep [0, 1, 8, 9, 7, 2, 3, 4, 6, 5] (72 orders): |P_A E3 psi0| = 7.456e-01   |leak E3 psi0| = 2.896e+00   [774s]
+[B0.3] class rep [0, 3, 1, 9, 5, 2, 4, 6, 8, 7] (288 orders): |P_A E3 psi0| = 7.456e-01   |leak E3 psi0| = 2.348e+00   [966s]
+[B0.3] class rep [0, 3, 1, 9, 5, 4, 6, 8, 7, 2] (72 orders): |P_A E3 psi0| = 7.456e-01   |leak E3 psi0| = 2.421e+00   [1152s]
+[A] lex     : |P_A E3 psi0| = 7.068e-01   |leak E3 psi0| = 1.530e+00
+[A] layered : |P_A E3 psi0| = 8.967e-01   |leak E3 psi0| = 2.974e+00
+[A] class rep [0, 1, 6, 9, 5, 2, 3, 4, 8, 7] (288 orders): |P_A E3 psi0| = 8.241e-01   |leak E3 psi0| = 2.630e+00 chosen  [1551s]
+[A] class rep [0, 1, 8, 9, 7, 2, 3, 4, 6, 5] (72 orders): |P_A E3 psi0| = 8.241e-01   |leak E3 psi0| = 2.883e+00   [1680s]
+[A] class rep [0, 3, 1, 9, 5, 2, 4, 6, 8, 7] (288 orders): |P_A E3 psi0| = 8.241e-01   |leak E3 psi0| = 2.440e+00   [1811s]
+[A] class rep [0, 3, 1, 9, 5, 4, 6, 8, 7, 2] (72 orders): |P_A E3 psi0| = 8.241e-01   |leak E3 psi0| = 2.486e+00   [1941s]

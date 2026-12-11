@@ -1,0 +1,6 @@
+C4             |H|=  4: dim s_H =  30, distinct =   112106;  J=1 False (0 orders), J=2 False, J=3 None   [456s]
+S3             |H|=  6: dim s_H =  22, distinct =    33129;  J=1 False (0 orders), J=2 False, J=3 True   [717s]
+C6             |H|=  6: dim s_H =  18, distinct =    42965;  J=1 False (0 orders), J=2 False, J=3 None   [771s]
+D4             |H|=  8: dim s_H =  18, distinct =    20643;  J=1 False (0 orders), J=2 False, J=3 True   [1641s]
+D5             |H|= 10: dim s_H =  13, distinct =    20535;  J=1 False (0 orders), J=2 False, J=3 True   [821s]
+V4 <(01)(23)>  |H|=  4: dim s_H =  35, distinct =    61852;  J=1 False (0 orders), J=2 False, J=3 None   [395s]

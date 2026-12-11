@@ -1,0 +1,16 @@
+23:20:36 exact: expm_multiply, |U(6) - U(0.63*6)U(0.37*6)| on psi0 = 4.0e-15
+23:20:36 [a5/fcoll-stride] N=5 Z=(8, 0) dim=9120 dE=None; setup 4 s
+23:20:44 [a5/fcoll-stride] L=28, 84 groups; state dim 237336
+23:23:02 [a5/fcoll-stride] dt=0.4   err 2.511e-01 err_A 2.511e-01 leak 0.0e+00  138 s (9.18 s/step)
+23:26:10 [a5/fcoll-stride] dt=0.2   err 6.037e-02 err_A 6.037e-02 leak 0.0e+00  188 s (6.28 s/step)
+23:40:30 [a5/fcoll-stride] dt=0.1   err 1.495e-02 err_A 1.495e-02 leak 0.0e+00  860 s (14.33 s/step)
+00:08:19 [a5/fcoll-stride] dt=0.05  err 3.729e-03 err_A 3.729e-03 leak 0.0e+00  1669 s (13.91 s/step)
+00:08:19 [a5/fcoll-stride] done
+00:08:26 exact: expm_multiply, |U(6) - U(0.63*6)U(0.37*6)| on psi0 = 4.0e-15
+00:08:26 [a5/fcoll-random] N=5 Z=(8, 0) dim=9120 dE=None; setup 7 s
+00:08:47 [a5/fcoll-random] L=28, 84 groups; state dim 237336
+00:15:13 [a5/fcoll-random] dt=0.4   err 1.450e-01 err_A 1.450e-01 leak 0.0e+00  386 s (25.75 s/step)
+00:29:23 [a5/fcoll-random] dt=0.2   err 3.382e-02 err_A 3.382e-02 leak 0.0e+00  850 s (28.32 s/step)
+00:43:40 [a5/fcoll-random] dt=0.1   err 8.321e-03 err_A 8.321e-03 leak 0.0e+00  857 s (14.29 s/step)
+01:15:44 [a5/fcoll-random] dt=0.05  err 2.072e-03 err_A 2.072e-03 leak 0.0e+00  1923 s (16.03 s/step)
+01:15:44 [a5/fcoll-random] done

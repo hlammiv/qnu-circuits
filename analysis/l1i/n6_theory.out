@@ -1,0 +1,56 @@
+N=6: F = 840 features; visible rank 319 (model 1, kA=2), 319 (model 2, kA=3); same visible space: True  [772s]
+   C2 (01)(23)(45)                      |H|=  2: image dim  165
+   C3 (012)(345)                        |H|=  3: image dim  103
+   C5 (01234)                           |H|=  5: image dim   63
+   C6 (012345)                          |H|=  6: image dim   53
+   S3 regular                           |H|=  6: image dim   57
+   V4 x C2 (01)(23),(02)(13),(45)       |H|=  8: image dim   52
+   C2^3 regular-ish                     |H|=  8: image dim   44
+   C3xC3                                |H|=  9: image dim   31
+   D5 on 0..4                           |H|= 10: image dim   35
+   D6 on hexagon                        |H|= 12: image dim   31
+   A4 on 0..3                           |H|= 12: image dim   25
+   A4 transitive (tetrahedron edges)    |H|= 12: image dim   25
+   A4 x C2(45)                          |H|= 24: image dim   14
+   S4 on 0..3                           |H|= 24: image dim   23
+   F20 on 0..4                          |H|= 20: image dim   17
+   A5 on 0..4                           |H|= 60: image dim    5
+   PSL(2,5) transitive                  |H|= 60: image dim    5
+   anneal C2 (01)(23)(45)                J=1 K=  2: |sum X|/|X(lex)| = 1.284e+00  [12s]
+   anneal C2 (01)(23)(45)                J=2 K=  4: |sum X|/|X(lex)| = 1.453e+00  [12s]
+   anneal C3 (012)(345)                  J=1 K=  3: |sum X|/|X(lex)| = 1.146e+00  [16s]
+   anneal C3 (012)(345)                  J=2 K=  6: |sum X|/|X(lex)| = 1.445e+00  [17s]
+   anneal C5 (01234)                     J=1 K=  5: |sum X|/|X(lex)| = 1.333e+00  [25s]
+   anneal C5 (01234)                     J=2 K= 10: |sum X|/|X(lex)| = 1.332e+00  [25s]
+   anneal C6 (012345)                    J=1 K=  6: |sum X|/|X(lex)| = 1.319e+00  [30s]
+   anneal C6 (012345)                    J=2 K= 12: |sum X|/|X(lex)| = 1.503e+00  [44s]
+   anneal S3 regular                     J=1 K=  6: |sum X|/|X(lex)| = 1.474e+00  [35s]
+   anneal S3 regular                     J=2 K= 12: |sum X|/|X(lex)| = 1.613e+00  [34s]
+   anneal V4 x C2 (01)(23),(02)(13),(45) J=1 K=  8: |sum X|/|X(lex)| = 2.223e+00  [41s]
+   anneal V4 x C2 (01)(23),(02)(13),(45) J=2 K= 16: |sum X|/|X(lex)| = 2.126e+00  [38s]
+   anneal C2^3 regular-ish               J=1 K=  8: |sum X|/|X(lex)| = 1.302e+00  [38s]
+   anneal C2^3 regular-ish               J=2 K= 16: |sum X|/|X(lex)| = 1.960e+00  [39s]
+   anneal C3xC3                          J=1 K=  9: |sum X|/|X(lex)| = 1.042e+00  [44s]
+   anneal C3xC3                          J=2 K= 18: |sum X|/|X(lex)| = 1.241e+00  [43s]
+   anneal D5 on 0..4                     J=1 K= 10: |sum X|/|X(lex)| = 1.594e+00  [47s]
+   anneal D5 on 0..4                     J=2 K= 20: |sum X|/|X(lex)| = 1.745e+00  [64s]
+   anneal D6 on hexagon                  J=1 K= 12: |sum X|/|X(lex)| = 1.622e+00  [70s]
+   anneal D6 on hexagon                  J=2 K= 24: |sum X|/|X(lex)| = 1.619e+00  [54s]
+   anneal A4 on 0..3                     J=1 K= 12: |sum X|/|X(lex)| = 1.408e+00  [51s]
+   anneal A4 on 0..3                     J=2 K= 24: |sum X|/|X(lex)| = 1.290e+00  [56s]
+   anneal A4 transitive (tetrahedron edges) J=1 K= 12: |sum X|/|X(lex)| = 1.268e+00  [56s]
+   anneal A4 transitive (tetrahedron edges) J=2 K= 24: |sum X|/|X(lex)| = 1.395e+00  [49s]
+   anneal F20 on 0..4                    J=1 K= 20: |sum X|/|X(lex)| = 9.069e-01  [49s]
+   anneal F20 on 0..4                    J=2 K= 40: |sum X|/|X(lex)| = 1.116e+00  [48s]
+   anneal A4 x C2(45)                    J=1 K= 24: |sum X|/|X(lex)| = 1.749e+00  [47s]
+   anneal A4 x C2(45)                    J=2 K= 48: |sum X|/|X(lex)| = 1.499e+00  [46s]
+   anneal S4 on 0..3                     J=1 K= 24: |sum X|/|X(lex)| = 2.705e+00  [45s]
+   anneal S4 on 0..3                     J=2 K= 48: |sum X|/|X(lex)| = 3.209e+00  [58s]
+   anneal A5 on 0..4                     J=1 K= 60: |sum X|/|X(lex)| = 6.771e-01  [57s]
+   anneal PSL(2,5) transitive            J=1 K= 60: |sum X|/|X(lex)| = 2.538e-14 (model 2: 2.4e-14)  [3s]
+   layered orders: |X|/|X(lex)| = 2.184..2.184
+   layered, best multiset of K=1: r = 2.184
+   layered, best multiset of K=2: r = 0.975
+   layered, best multiset of K=3: r = 0.692
+   layers-cyclic (5 rotations): r = 0.660
+done [2096s]

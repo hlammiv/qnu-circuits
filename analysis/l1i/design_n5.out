@@ -1,0 +1,14 @@
+A4 base orders with exact cancellation: 720 of 10! (verified exactly: 720), 205s
+|X(w)|/|X(lex)| over solutions: min 1.774 median 1.849 max 1.953  (model 2: min 1.644)
+  x 1.774 (m2 1.644)  transient 2.022 (m2 1.902)  cycle sum 3.5e-14/3.0e-14  order [1, 2, 8, 6, 4, 0, 3, 7, 9, 5]
+  x 1.774 (m2 1.644)  transient 2.022 (m2 1.902)  cycle sum 3.5e-14/2.9e-14  order [5, 6, 3, 0, 7, 4, 2, 9, 8, 1]
+  x 1.774 (m2 1.644)  transient 2.022 (m2 1.900)  cycle sum 3.5e-14/2.9e-14  order [2, 0, 9, 8, 7, 1, 5, 3, 6, 4]
+  x 1.774 (m2 1.644)  transient 2.022 (m2 1.902)  cycle sum 3.5e-14/2.9e-14  order [0, 6, 8, 2, 4, 1, 5, 3, 9, 7]
+  x 1.774 (m2 1.644)  transient 2.022 (m2 1.902)  cycle sum 3.6e-14/2.9e-14  order [5, 0, 9, 8, 7, 2, 4, 6, 3, 1]
+  x 1.774 (m2 1.644)  transient 2.022 (m2 1.902)  cycle sum 3.6e-14/2.9e-14  order [5, 0, 9, 8, 7, 4, 2, 6, 3, 1]
+  x 1.774 (m2 1.644)  transient 2.022 (m2 1.900)  cycle sum 3.5e-14/3.0e-14  order [4, 0, 8, 9, 7, 1, 5, 6, 3, 2]
+  x 1.774 (m2 1.644)  transient 2.022 (m2 1.902)  cycle sum 3.5e-14/2.9e-14  order [5, 6, 3, 0, 7, 2, 4, 9, 8, 1]
+  x 1.774 (m2 1.644)  transient 2.022 (m2 1.900)  cycle sum 3.5e-14/2.9e-14  order [7, 8, 3, 5, 1, 2, 9, 4, 6, 0]
+  x 1.774 (m2 1.644)  transient 2.022 (m2 1.902)  cycle sum 3.5e-14/2.9e-14  order [4, 8, 0, 9, 7, 5, 6, 1, 3, 2]
+chosen base order (pair indices): [1, 2, 8, 6, 4, 0, 3, 7, 9, 5] 
+cycle relabelings: [(0, 1, 2, 3, 4), (3, 0, 2, 1, 4), (1, 3, 2, 0, 4), (2, 1, 3, 0, 4), (1, 0, 3, 2, 4), (0, 2, 3, 1, 4), (2, 0, 1, 3, 4), (3, 2, 1, 0, 4), (0, 3, 1, 2, 4), (3, 1, 0, 2, 4), (1, 2, 0, 3, 4), (2, 3, 0, 1, 4)]

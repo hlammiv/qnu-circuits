@@ -1,0 +1,7 @@
+[g5 A] {'sector': [7, 1], 'dim': 360, 'D': 63180, 'H_check': 3.7022922196398985e-15, 'block_check': 0.0, 'norm0': 0.9999999999999991}
+[g5 A] none          dt=0.025 n= 240: leak max 1.07e-04 (t=T 7.51e-05), err_A 3.83e-04, err 3.90e-04, 18 s
+[g5 A] layers-cyclic dt=0.025 n= 240: leak max 2.86e-05 (t=T 2.86e-05), err_A 2.15e-04, err 2.17e-04, 18 s
+[g5 A] a4            dt=0.025 n= 240: leak max 4.28e-06 (t=T 2.54e-06), err_A 2.78e-04, err 2.78e-04, 18 s
+[g5 A] a4-pal        dt=0.025 n= 240: leak max 4.60e-06 (t=T 7.63e-07), err_A 2.78e-04, err 2.78e-04, 19 s
+[g5 A] alt           dt=0.025 n= 240: leak max 1.10e-04 (t=T 1.10e-04), err_A 3.83e-04, err 3.98e-04, 19 s
+done

@@ -1,0 +1,6 @@
+23:13:42 exact: expm_multiply, |U(6) - U(0.63*6)U(0.37*6)| on psi0 = 1.1e-14
+23:13:42 [a5/fcoll-gk] N=5 Z=(8, 0) dim=9120 dE=None; setup 1 s
+23:13:47 [a5/fcoll-gk] L=28, 84 groups; state dim 237336
+23:16:40 [a5/fcoll-gk] dt=0.2   err 2.912e-02 err_A 2.912e-02 leak 0.0e+00  173 s (5.78 s/step)
+23:38:59 [a5/fcoll-gk] dt=0.1   err 7.139e-03 err_A 7.139e-03 leak 0.0e+00  1338 s (22.31 s/step)
+23:38:59 [a5/fcoll-gk] done

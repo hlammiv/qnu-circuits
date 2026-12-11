@@ -1,0 +1,14 @@
+23:14:20 [a4/spw-none] N=4 Z=(6, 0) dim=1776 dE=None; setup 40 s
+23:14:25 [a4/spw-none] product-space sector dim 47466
+23:14:25 [a4/spw-none] dt=0.4   err 3.356e-01 err_A 3.283e-01 leak 7.0e-02  1 s (0.04 s/step)
+23:14:26 [a4/spw-none] dt=0.2   err 8.378e-02 err_A 8.203e-02 leak 1.7e-02  1 s (0.03 s/step)
+23:14:28 [a4/spw-none] dt=0.1   err 2.090e-02 err_A 2.047e-02 leak 4.2e-03  1 s (0.02 s/step)
+23:14:30 [a4/spw-none] dt=0.05  err 5.221e-03 err_A 5.113e-03 leak 1.1e-03  3 s (0.02 s/step)
+23:14:30 [a4/spw-none] done
+23:14:54 [a4/spw-layers-cyclic] N=4 Z=(6, 0) dim=1776 dE=None; setup 24 s
+23:14:58 [a4/spw-layers-cyclic] product-space sector dim 47466
+23:14:58 [a4/spw-layers-cyclic] dt=0.4   err 3.130e-01 err_A 2.881e-01 leak 1.2e-01  1 s (0.04 s/step)
+23:14:59 [a4/spw-layers-cyclic] dt=0.2   err 7.055e-02 err_A 7.033e-02 leak 5.5e-03  1 s (0.02 s/step)
+23:15:00 [a4/spw-layers-cyclic] dt=0.1   err 1.726e-02 err_A 1.725e-02 leak 5.2e-04  1 s (0.02 s/step)
+23:15:02 [a4/spw-layers-cyclic] dt=0.05  err 4.295e-03 err_A 4.295e-03 leak 6.2e-05  2 s (0.02 s/step)
+23:15:02 [a4/spw-layers-cyclic] done

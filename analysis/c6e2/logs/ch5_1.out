@@ -1,0 +1,10 @@
+00:46:10 exact: expm_multiply, |U(6) - U(0.63*6)U(0.37*6)| on psi0 = 9.7e-15
+00:46:10 [z5/spw-none] N=5 Z=(8, 0) dim=9120 dE=0; setup 1 s
+00:46:32 [z5/spw-none] product-space sector dim 1338930
+00:50:15 [z5/spw-none] dt=0.2   err 1.795e-02 err_A 1.767e-02 leak 3.1e-03  222 s (7.42 s/step)
+00:50:15 [z5/spw-none] done
+00:50:15 exact: expm_multiply, |U(6) - U(0.63*6)U(0.37*6)| on psi0 = 9.7e-15
+00:50:15 [z5/spw-layers-cyclic] N=5 Z=(8, 0) dim=9120 dE=0; setup 1 s
+00:50:25 [z5/spw-layers-cyclic] product-space sector dim 1338930
+00:53:33 [z5/spw-layers-cyclic] dt=0.2   err 5.701e-03 err_A 5.678e-03 leak 5.1e-04  188 s (6.27 s/step)
+00:53:33 [z5/spw-layers-cyclic] done

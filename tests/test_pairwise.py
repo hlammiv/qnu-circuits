@@ -132,3 +132,46 @@ def test_layers_cyclic_N4():
     lk = {cyc: pw.leak(pw.to_tensor(pw.run(psi, 0.6, 30, order=2, cycle=cyc)))[0]
           for cyc in ("none", "layers-cyclic")}
     assert lk["layers-cyclic"] < lk["none"] / 5
+
+
+# -- L1i: N = 5 schedule "a4" -----------------------------------------------
+
+def test_a4_cycle_structure():
+    c = PW.pair_order_cycle(5, "a4")
+    assert len(c) == 12
+    allp = [(i, j) for i in range(5) for j in range(i + 1, 5)]
+    for o in c:
+        assert sorted(tuple(sorted(p)) for p in o) == allp
+    seq = PW.N5_A4_SEQ
+    assert len(set(seq)) == 12
+    assert all(PW.perm_sign(s) == 1 and s[4] == 4 for s in seq)
+    cp = PW.pair_order_cycle(5, "a4-pal")
+    assert len(cp) == 24 and cp == cp[::-1]
+    with pytest.raises(ValueError):
+        PW.pair_order_cycle(4, "a4")
+
+
+def test_a4_N5_cancels_dt3_leak():
+    """N = 5: after one cycle the leak scales as dt^3 for plain Strang, dt^4 for
+    "a4" (dt^3 term cancelled) and dt^5 for the palindrome "a4-pal"."""
+    pw = PW.PairwiseProduct(M4, P, 5, dE_tol=None)
+    psi = _antisym_state(pw, 7)
+    ratio = {}
+    for cyc, K in (("none", 12), ("a4", 12), ("a4-pal", 24)):
+        lk = [pw.leak(pw.to_tensor(pw.run(psi, K * dt, K, order=2, cycle=cyc)))[0] for dt in (0.02, 0.01)]
+        ratio[cyc] = lk[0] / lk[1]
+    assert 7 < ratio["none"] < 9
+    assert 14 < ratio["a4"] < 18
+    assert ratio["a4-pal"] > 28
+
+
+def test_psl25_N6_cancels_dt3_leak():
+    """N = 6: the 60-step PSL(2,5) cycle; one-cycle leak ~ dt^4 (about 30 s)."""
+    c = PW.pair_order_cycle(6, "psl25")
+    assert len(c) == 60 and len({tuple(o) for o in c}) == 60
+    with pytest.raises(ValueError):
+        PW.pair_order_cycle(5, "psl25")
+    pw = PW.PairwiseProduct([(1, -1), (1, 0), (1, 1)], P, 6, dE_tol=None)
+    psi = _antisym_state(pw, 7)
+    lk = [pw.leak(pw.to_tensor(pw.run(psi, 60 * dt, 60, order=2, cycle="psl25")))[0] for dt in (0.01, 0.005)]
+    assert 14 < lk[0] / lk[1] < 18

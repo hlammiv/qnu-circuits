@@ -1,0 +1,11 @@
+[m11 B0.3] {'sector': [6, 0], 'dim': 2745, 'D': 462915, 'H_check': 4.647139194972059e-15, 'block_check': 0.0, 'norm0': 0.9999999999999991}
+[m11 B0.3] layers-cyclic dt=0.05  n= 120: leak max 5.11e-04 (t=T 3.30e-04), err_A 1.44e-02, err 1.44e-02, 504 s
+[m11 B0.3] a4-pal        dt=0.4   n=  15: leak max 5.54e-01 (t=T 5.29e-01), err_A 8.68e-01, err 1.02e+00, 72 s
+[m11 B0.3] a4-pal        dt=0.2   n=  30: leak max 6.11e-02 (t=T 6.11e-02), err_A 2.03e-01, err 2.12e-01, 121 s
+[m11 B0.3] a4-pal        dt=0.1   n=  60: leak max 1.00e-02 (t=T 9.99e-03), err_A 4.87e-02, err 4.97e-02, 182 s
+[m11 B0.3] a4-pal        dt=0.05  n= 120: leak max 1.30e-03 (t=T 1.28e-03), err_A 1.20e-02, err 1.21e-02, 352 s
+[m11 B0.3] alt           dt=0.4   n=  15: leak max 1.71e-01 (t=T 1.65e-01), err_A 5.19e-01, err 5.45e-01, 52 s
+[m11 B0.3] alt           dt=0.2   n=  30: leak max 4.40e-02 (t=T 4.40e-02), err_A 1.30e-01, err 1.38e-01, 122 s
+[m11 B0.3] alt           dt=0.1   n=  60: leak max 8.18e-03 (t=T 8.18e-03), err_A 3.25e-02, err 3.35e-02, 176 s
+[m11 B0.3] alt           dt=0.05  n= 120: leak max 1.62e-03 (t=T 1.58e-03), err_A 8.11e-03, err 8.26e-03, 403 s
+done

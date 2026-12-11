@@ -1,0 +1,6 @@
+A4             |H|= 12: dim s_H =   6, distinct =     3468;  J=1 True (720 orders), J=2 True, J=3 True   [2310s]
+C3             |H|=  3: dim s_H =  35, distinct =   142388;  J=1 False (0 orders), J=2 False, J=3 None   [650s]
+C2 (01)(23)    |H|=  2: dim s_H =  61, distinct =   229952;  J=1 False (0 orders), J=2 False, J=3 None   [337s]
+V4 normal      |H|=  4: dim s_H =  32, distinct =    79512;  J=1 False (0 orders), J=2 False, J=3 None   [401s]
+C5             |H|=  5: dim s_H =  23, distinct =   106062;  J=1 False (0 orders), J=2 False, J=3 None   [331s]
+S3 twisted     |H|=  6: dim s_H =  19, distinct =    44161;  J=1 False (0 orders), J=2 False, J=3 None   [661s]

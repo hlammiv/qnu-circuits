@@ -1,0 +1,5 @@
+[m11 B0.3] {'sector': [6, 0], 'dim': 2745, 'D': 462915, 'H_check': 4.647139194972059e-15, 'block_check': 0.0, 'norm0': 0.9999999999999991}
+[m11 B0.3] none          dt=0.025 n= 240: leak max 2.64e-04 (t=T 1.87e-04), err_A 2.02e-03, err 2.03e-03, 819 s
+[m11 B0.3] a4            dt=0.025 n= 240: leak max 3.62e-05 (t=T 1.34e-05), err_A 3.00e-03, err 3.00e-03, 554 s
+[m11 B0.3] layers-cyclic dt=0.025 n= 240: leak max 7.99e-05 (t=T 5.79e-05), err_A 3.59e-03, err 3.59e-03, 487 s
+done

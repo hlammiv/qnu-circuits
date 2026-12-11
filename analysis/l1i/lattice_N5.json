@@ -1,0 +1,10 @@
+{
+ "N": 5,
+ "rank": 119,
+ "pivots_agree": true,
+ "rref_dev": 1.5765166949677223e-13,
+ "den": 4,
+ "lattice_rank": 119,
+ "in_span": true,
+ "K_min": 3
+}

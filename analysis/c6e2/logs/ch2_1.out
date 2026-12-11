@@ -1,0 +1,24 @@
+23:17:38 exact: expm_multiply, |U(6) - U(0.63*6)U(0.37*6)| on psi0 = 1.1e-14
+23:17:38 [a5/spw-none] N=5 Z=(8, 0) dim=9120 dE=None; setup 6 s
+23:17:57 [a5/spw-none] product-space sector dim 1338930
+23:21:05 [a5/spw-none] dt=0.4   err 4.326e-01 err_A 4.208e-01 leak 1.0e-01  188 s (12.55 s/step)
+23:24:38 [a5/spw-none] dt=0.2   err 1.098e-01 err_A 1.071e-01 leak 2.4e-02  213 s (7.11 s/step)
+23:32:51 [a5/spw-none] dt=0.1   err 2.742e-02 err_A 2.674e-02 leak 6.1e-03  493 s (8.21 s/step)
+23:48:37 [a5/spw-none] dt=0.05  err 6.851e-03 err_A 6.682e-03 leak 1.5e-03  946 s (7.88 s/step)
+23:48:37 [a5/spw-none] done
+23:48:39 exact: expm_multiply, |U(6) - U(0.63*6)U(0.37*6)| on psi0 = 4.0e-15
+23:48:39 [a5/spw-layers-cyclic] N=5 Z=(8, 0) dim=9120 dE=None; setup 2 s
+23:48:53 [a5/spw-layers-cyclic] product-space sector dim 1338930
+23:52:58 [a5/spw-layers-cyclic] dt=0.4   err 4.054e-01 err_A 3.742e-01 leak 1.6e-01  245 s (16.36 s/step)
+23:57:00 [a5/spw-layers-cyclic] dt=0.2   err 9.984e-02 err_A 9.247e-02 leak 3.8e-02  242 s (8.07 s/step)
+00:04:50 [a5/spw-layers-cyclic] dt=0.1   err 2.297e-02 err_A 2.286e-02 leak 2.3e-03  470 s (7.83 s/step)
+00:19:54 [a5/spw-layers-cyclic] dt=0.05  err 5.700e-03 err_A 5.678e-03 leak 5.0e-04  904 s (7.53 s/step)
+00:19:54 [a5/spw-layers-cyclic] done
+00:20:00 exact: expm_multiply, |U(6) - U(0.63*6)U(0.37*6)| on psi0 = 4.0e-15
+00:20:00 [a5/spw-alt] N=5 Z=(8, 0) dim=9120 dE=None; setup 6 s
+00:20:23 [a5/spw-alt] product-space sector dim 1338930
+00:26:57 [a5/spw-alt] dt=0.4   err 4.417e-01 err_A 4.222e-01 leak 1.3e-01  394 s (26.28 s/step)
+00:31:21 [a5/spw-alt] dt=0.2   err 1.120e-01 err_A 1.077e-01 leak 3.1e-02  264 s (8.82 s/step)
+00:37:24 [a5/spw-alt] dt=0.1   err 2.758e-02 err_A 2.680e-02 leak 6.5e-03  363 s (6.05 s/step)
+00:48:56 [a5/spw-alt] dt=0.05  err 6.859e-03 err_A 6.686e-03 leak 1.5e-03  692 s (5.77 s/step)
+00:48:56 [a5/spw-alt] done

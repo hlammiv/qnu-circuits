@@ -1,0 +1,4 @@
+N=4: rank 31, same pivots True, max |RREF1 - RREF2| = 7.5e-14
+rationalised (denominators | 4), max dev 2.1e-14
+lattice rank 31 from 108 swap generators
+target in Q-span: True;  K_min (integrality) = 3

@@ -1,0 +1,18 @@
+N=4: visible rank 31; S_4 multiplicities (relabeling action incl. sign): (4) x-0, (31) x4, (22) x5, (211) x3, (1111) x0
+N=5: visible rank 119; S_5 multiplicities (relabeling action incl. sign): (5) x0, (41) x5, (32) x7, (311) x5, (221) x6, (2111) x1, (11111) x-0
+   C2 (01)        |H|=  2: dim of the H-average image =  64  (41) 15, (32) 21, (311) 15, (221) 12, (2111) 1
+   C2 (01)(23)    |H|=  2: dim of the H-average image =  61  (41) 10, (32) 21, (311) 10, (221) 18, (2111) 2
+   C3             |H|=  3: dim of the H-average image =  35  (41) 10, (32) 7, (311) 10, (221) 6, (2111) 2
+   V4 <(01)(23)>  |H|=  4: dim of the H-average image =  35  (41) 10, (32) 14, (311) 5, (221) 6
+   V4 normal      |H|=  4: dim of the H-average image =  32  (41) 5, (32) 14, (221) 12, (2111) 1
+   C4             |H|=  4: dim of the H-average image =  30  (41) 5, (32) 7, (311) 5, (221) 12, (2111) 1
+   C5             |H|=  5: dim of the H-average image =  23  (32) 7, (311) 10, (221) 6
+   S3             |H|=  6: dim of the H-average image =  22  (41) 10, (32) 7, (311) 5
+   S3 twisted     |H|=  6: dim of the H-average image =  19  (41) 5, (32) 7, (221) 6, (2111) 1
+   C6             |H|=  6: dim of the H-average image =  18  (41) 5, (32) 7, (311) 5, (2111) 1
+   D4             |H|=  8: dim of the H-average image =  18  (41) 5, (32) 7, (221) 6
+   D5             |H|= 10: dim of the H-average image =  13  (32) 7, (221) 6
+   A4             |H|= 12: dim of the H-average image =   6  (41) 5, (2111) 1
+   S3xS2          |H|= 12: dim of the H-average image =  12  (41) 5, (32) 7
+   F20            |H|= 20: dim of the H-average image =   6  (221) 6
+   S4             |H|= 24: dim of the H-average image =   5  (41) 5

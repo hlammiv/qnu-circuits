@@ -1,0 +1,2 @@
+C2 (01)        |H|=  2: dim s_H =  64, distinct =   196548;  J=1 False (0 orders), J=2 False, J=3 None   [378s]
+S3xS2          |H|= 12: dim s_H =  12, distinct =     7101;  J=1 False (0 orders), J=2 True, J=3 True   [1379s]

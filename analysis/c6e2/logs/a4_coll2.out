@@ -1,0 +1,14 @@
+23:14:17 [a4/fcoll-stride] N=4 Z=(6, 0) dim=1776 dE=None; setup 37 s
+23:14:17 [a4/fcoll-stride] L=28, 84 groups; state dim 40920
+23:14:24 [a4/fcoll-stride] dt=0.4   err 2.476e-01 err_A 2.476e-01 leak 0.0e+00  6 s (0.42 s/step)
+23:14:35 [a4/fcoll-stride] dt=0.2   err 5.929e-02 err_A 5.929e-02 leak 0.0e+00  12 s (0.38 s/step)
+23:14:57 [a4/fcoll-stride] dt=0.1   err 1.466e-02 err_A 1.466e-02 leak 0.0e+00  22 s (0.36 s/step)
+23:15:38 [a4/fcoll-stride] dt=0.05  err 3.656e-03 err_A 3.656e-03 leak 0.0e+00  41 s (0.34 s/step)
+23:15:38 [a4/fcoll-stride] done
+23:15:55 [a4/fcoll-random] N=4 Z=(6, 0) dim=1776 dE=None; setup 17 s
+23:15:55 [a4/fcoll-random] L=28, 84 groups; state dim 40920
+23:16:07 [a4/fcoll-random] dt=0.4   err 1.557e-01 err_A 1.557e-01 leak 0.0e+00  12 s (0.82 s/step)
+23:16:33 [a4/fcoll-random] dt=0.2   err 3.650e-02 err_A 3.650e-02 leak 0.0e+00  26 s (0.86 s/step)
+23:17:44 [a4/fcoll-random] dt=0.1   err 8.985e-03 err_A 8.985e-03 leak 0.0e+00  72 s (1.19 s/step)
+23:20:13 [a4/fcoll-random] dt=0.05  err 2.238e-03 err_A 2.238e-03 leak 0.0e+00  149 s (1.24 s/step)
+23:20:13 [a4/fcoll-random] done

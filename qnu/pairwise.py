@@ -26,6 +26,14 @@ twirl).  At N = 4 the layered step's leading leak lies only in the (2,2)
 irrep, which the layer rotation averages to zero, so a 6-step cycle cancels
 the dt^3 leak exactly (the A_4 cycle needs 24 steps).
 
+For N = 5 the layer trick fails (A_5 is simple; analysis/l1i).  There
+``cycle="a4"`` relabels one special pair order (:data:`N5_A4_BASE`) by the 12
+even permutations fixing register 4 (A_4): the A_4 average of the leak
+generator keeps only a 6-dimensional part of it (S_5 isotypic content), and
+this base order (one of 720 of the 10! orders with that property, chosen for
+the smallest within-cycle transient) has that part equal to zero, so a 12-step cycle cancels the dt^3 leak exactly (the
+A_5 cycle needs 60; ``"a4-pal"`` is its 24-step palindrome).
+
 Usage::
 
     pw = PairwiseProduct(modes, params, N, dE_tol=0.3)
@@ -102,6 +110,39 @@ def one_factorization(N: int) -> list[list[tuple]]:
     return sorted(rounds)
 
 
+# analysis/l1i: N = 5 base order whose A_4-relabeling average of the dt^3 leak
+# generator vanishes, and the order of the 12 relabelings (smallest transient).
+N5_A4_BASE = [(0, 2), (0, 3), (2, 4), (1, 4), (1, 2), (0, 1), (0, 4), (2, 3), (3, 4), (1, 3)]
+N5_A4_SEQ = [(0, 1, 2, 3, 4), (3, 0, 2, 1, 4), (1, 3, 2, 0, 4), (2, 1, 3, 0, 4),
+             (1, 0, 3, 2, 4), (0, 2, 3, 1, 4), (2, 0, 1, 3, 4), (3, 2, 1, 0, 4),
+             (0, 3, 1, 2, 4), (3, 1, 0, 2, 4), (1, 2, 0, 3, 4), (2, 3, 0, 1, 4)]
+
+
+# analysis/l1i: N = 6 base order whose average over the 60 relabelings by
+# PSL(2,5) (acting transitively on the 6 registers as on the projective line
+# over F_5) cancels the dt^3 leak; generators x -> x + 1 and x -> -1/x.
+N6_PSL25_BASE = [(4, 5), (3, 4), (0, 4), (1, 3), (0, 1), (1, 4), (1, 2), (2, 3), (2, 4), (2, 5),
+                 (1, 5), (0, 5), (0, 2), (3, 5), (0, 3)]
+N6_PSL25_GENS = [(1, 2, 3, 4, 0, 5), (5, 4, 2, 3, 1, 0)]
+
+
+def generated_group(gens: Sequence[Sequence[int]]) -> list[tuple]:
+    """All products of the generator permutations (sorted; identity first)."""
+    n = len(gens[0])
+    G = {tuple(range(n))}
+    frontier = list(G)
+    while frontier:
+        new = []
+        for g in frontier:
+            for h in gens:
+                x = tuple(h[i] for i in g)
+                if x not in G:
+                    G.add(x)
+                    new.append(x)
+        frontier = new
+    return sorted(G)
+
+
 def pair_order_cycle(N: int, cycle="alt") -> list[list[tuple]]:
     """Cycle of per-step pair orders (each a list of register pairs) for the
     relabeling schedules of analysis/l1h.
@@ -114,6 +155,13 @@ def pair_order_cycle(N: int, cycle="alt") -> list[list[tuple]]:
       "layers-cyclic"  the same rotations without the palindrome (R steps).
       "layers-fixed"   the layered order in every step (1 step; no averaging).
       "none"           the lexicographic order in every step (= twirl=False).
+      "a4"             N = 5 only: N5_A4_BASE relabeled by the 12 elements of
+                       A_4 (even permutations fixing register 4) in the order
+                       N5_A4_SEQ (12 steps; cancels the dt^3 leak, analysis/l1i).
+      "a4-pal"         the same followed by its reverse (24 steps).
+      "psl25"          N = 6 only: N6_PSL25_BASE relabeled by the 60 elements of
+                       PSL(2,5) (60 steps; cancels the dt^3 leak, analysis/l1i;
+                       too long to help at practical steps, see there).
       list of permutations (tuples of range(N)): relabelings of the
                        lexicographic order, used in the given sequence.
       list of pair orders (lists of N(N-1)/2 pairs): used as given."""
@@ -126,6 +174,15 @@ def pair_order_cycle(N: int, cycle="alt") -> list[list[tuple]]:
             return [rel(s) for s in relabel_cycle(N)]
         if cycle == "none":
             return [pairs]
+        if cycle in ("a4", "a4-pal"):
+            if N != 5:
+                raise ValueError(f"cycle {cycle!r} is defined for N = 5 only")
+            rots = [[(s[i], s[j]) for (i, j) in N5_A4_BASE] for s in N5_A4_SEQ]
+            return rots if cycle == "a4" else rots + rots[::-1]
+        if cycle == "psl25":
+            if N != 6:
+                raise ValueError(f"cycle {cycle!r} is defined for N = 6 only")
+            return [[(s[i], s[j]) for (i, j) in N6_PSL25_BASE] for s in generated_group(N6_PSL25_GENS)]
         if cycle.startswith("layers"):
             lay = one_factorization(N)
             R = len(lay)

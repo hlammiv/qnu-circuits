@@ -1,0 +1,14 @@
+23:14:18 [a4/fcoll-gk] N=4 Z=(6, 0) dim=1776 dE=None; setup 37 s
+23:14:18 [a4/fcoll-gk] L=28, 84 groups; state dim 40920
+23:14:32 [a4/fcoll-gk] dt=0.4   err 1.394e-01 err_A 1.394e-01 leak 0.0e+00  14 s (0.92 s/step)
+23:14:58 [a4/fcoll-gk] dt=0.2   err 3.236e-02 err_A 3.236e-02 leak 0.0e+00  27 s (0.89 s/step)
+23:15:52 [a4/fcoll-gk] dt=0.1   err 7.948e-03 err_A 7.948e-03 leak 0.0e+00  53 s (0.89 s/step)
+23:17:58 [a4/fcoll-gk] dt=0.05  err 1.978e-03 err_A 1.978e-03 leak 0.0e+00  126 s (1.05 s/step)
+23:17:58 [a4/fcoll-gk] done
+23:18:40 [a4/fcoll-kg] N=4 Z=(6, 0) dim=1776 dE=None; setup 42 s
+23:18:40 [a4/fcoll-kg] L=28, 84 groups; state dim 40920
+23:18:47 [a4/fcoll-kg] dt=0.4   err 2.255e-01 err_A 2.255e-01 leak 0.0e+00  6 s (0.42 s/step)
+23:18:59 [a4/fcoll-kg] dt=0.2   err 5.394e-02 err_A 5.394e-02 leak 0.0e+00  12 s (0.40 s/step)
+23:19:23 [a4/fcoll-kg] dt=0.1   err 1.334e-02 err_A 1.334e-02 leak 0.0e+00  24 s (0.41 s/step)
+23:20:27 [a4/fcoll-kg] dt=0.05  err 3.324e-03 err_A 3.324e-03 leak 0.0e+00  63 s (0.53 s/step)
+23:20:27 [a4/fcoll-kg] done

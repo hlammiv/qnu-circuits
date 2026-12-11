@@ -1,0 +1,133 @@
+{
+ "A4": {
+  "order": 12,
+  "dim": 6,
+  "n_distinct": 3468,
+  "J1": true,
+  "J1_count": 720,
+  "J1_example": [
+   0,
+   1,
+   6,
+   9,
+   5,
+   2,
+   3,
+   4,
+   8,
+   7
+  ],
+  "J2_example": [
+   [
+    0,
+    1,
+    2,
+    4,
+    6,
+    5,
+    9,
+    3,
+    7,
+    8
+   ],
+   [
+    3,
+    0,
+    2,
+    8,
+    9,
+    6,
+    4,
+    1,
+    5,
+    7
+   ]
+  ],
+  "J2": true,
+  "J2_n_values": 995,
+  "J3": true,
+  "J3_example": [
+   [
+    0,
+    1,
+    2,
+    4,
+    5,
+    8,
+    3,
+    6,
+    7,
+    9
+   ],
+   [
+    0,
+    3,
+    1,
+    2,
+    6,
+    4,
+    5,
+    8,
+    9,
+    7
+   ],
+   [
+    3,
+    0,
+    8,
+    1,
+    9,
+    6,
+    5,
+    2,
+    4,
+    7
+   ]
+  ]
+ },
+ "C3": {
+  "order": 3,
+  "dim": 35,
+  "n_distinct": 142388,
+  "J1": false,
+  "J2": false,
+  "J2_n_values": 0,
+  "J3": null
+ },
+ "C2 (01)(23)": {
+  "order": 2,
+  "dim": 61,
+  "n_distinct": 229952,
+  "J1": false,
+  "J2": false,
+  "J2_n_values": 0,
+  "J3": null
+ },
+ "V4 normal": {
+  "order": 4,
+  "dim": 32,
+  "n_distinct": 79512,
+  "J1": false,
+  "J2": false,
+  "J2_n_values": 0,
+  "J3": null
+ },
+ "C5": {
+  "order": 5,
+  "dim": 23,
+  "n_distinct": 106062,
+  "J1": false,
+  "J2": false,
+  "J2_n_values": 0,
+  "J3": null
+ },
+ "S3 twisted": {
+  "order": 6,
+  "dim": 19,
+  "n_distinct": 44161,
+  "J1": false,
+  "J2": false,
+  "J2_n_values": 0,
+  "J3": null
+ }
+}

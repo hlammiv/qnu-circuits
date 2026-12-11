@@ -1,0 +1,3356 @@
+{
+ "pair": {
+  "0.0/nt/c5w": {
+   "total": {
+    "sum": 681,
+    "depth2": 520,
+    "T": 174,
+    "t_depth": 120,
+    "single": 32,
+    "general": 208,
+    "nondiag": 83,
+    "zeta9": 134,
+    "rot": 276,
+    "fix": 181,
+    "units_ii": 614
+   },
+   "err": 5.769115071112362e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 33,
+     "T": 0,
+     "rot": 29
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 98,
+     "T": 0,
+     "rot": 68
+    },
+    "flavor": {
+     "sum": 237,
+     "T": 168,
+     "rot": 65
+    },
+    "T": {
+     "sum": 98,
+     "T": 0,
+     "rot": 68
+    },
+    "flavor_tail": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 51,
+     "T": 0,
+     "rot": 46
+    },
+    "adder^dag": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    }
+   },
+   "flags": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "junctions_merged": 0,
+   "n_layers": 4
+  },
+  "0.0/nt/support": {
+   "total": {
+    "sum": 599,
+    "depth2": 456,
+    "T": 78,
+    "t_depth": 72,
+    "single": 32,
+    "general": 208,
+    "nondiag": 75,
+    "zeta9": 134,
+    "rot": 276,
+    "fix": 173,
+    "units_ii": 598
+   },
+   "err": 5.261206816165786e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 33,
+     "T": 0,
+     "rot": 29
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 98,
+     "T": 0,
+     "rot": 68
+    },
+    "flavor": {
+     "sum": 155,
+     "T": 72,
+     "rot": 65
+    },
+    "T": {
+     "sum": 98,
+     "T": 0,
+     "rot": 68
+    },
+    "flavor_tail": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 51,
+     "T": 0,
+     "rot": 46
+    },
+    "adder^dag": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    }
+   },
+   "flags": [
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 17
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 15
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 13
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 7,
+     "n_support": 11
+    }
+   ],
+   "junctions_merged": 0,
+   "n_layers": 4
+  },
+  "0.0/nt/junction": {
+   "total": {
+    "sum": 679,
+    "depth2": 518,
+    "T": 174,
+    "t_depth": 120,
+    "single": 32,
+    "general": 208,
+    "nondiag": 83,
+    "zeta9": 134,
+    "rot": 276,
+    "fix": 181,
+    "units_ii": 614
+   },
+   "err": 5.684276833578217e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 33,
+     "T": 0,
+     "rot": 29
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 96,
+     "T": 0,
+     "rot": 67
+    },
+    "flavor": {
+     "sum": 237,
+     "T": 168,
+     "rot": 65
+    },
+    "T": {
+     "sum": 98,
+     "T": 0,
+     "rot": 69
+    },
+    "flavor_tail": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 51,
+     "T": 0,
+     "rot": 46
+    },
+    "adder^dag": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    }
+   },
+   "flags": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "junctions_merged": 1,
+   "n_layers": 4
+  },
+  "0.0/nt/support+junction": {
+   "total": {
+    "sum": 597,
+    "depth2": 454,
+    "T": 78,
+    "t_depth": 72,
+    "single": 32,
+    "general": 208,
+    "nondiag": 75,
+    "zeta9": 134,
+    "rot": 276,
+    "fix": 173,
+    "units_ii": 598
+   },
+   "err": 5.26826269618401e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 33,
+     "T": 0,
+     "rot": 29
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 96,
+     "T": 0,
+     "rot": 67
+    },
+    "flavor": {
+     "sum": 155,
+     "T": 72,
+     "rot": 65
+    },
+    "T": {
+     "sum": 98,
+     "T": 0,
+     "rot": 69
+    },
+    "flavor_tail": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 51,
+     "T": 0,
+     "rot": 46
+    },
+    "adder^dag": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    }
+   },
+   "flags": [
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 17
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 15
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 13
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 7,
+     "n_support": 11
+    }
+   ],
+   "junctions_merged": 1,
+   "n_layers": 4
+  },
+  "0.0/ft/c5w": {
+   "total": {
+    "sum": 695,
+    "depth2": 581,
+    "T": 192,
+    "t_depth": 146,
+    "single": 44,
+    "general": 212,
+    "nondiag": 146,
+    "zeta9": 54,
+    "rot": 276,
+    "fix": 180,
+    "units_ii": 760
+   },
+   "err": 3.826334406814351e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 120,
+     "T": 60,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 33,
+     "T": 0,
+     "rot": 29
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 98,
+     "T": 0,
+     "rot": 68
+    },
+    "flavor": {
+     "sum": 165,
+     "T": 96,
+     "rot": 65
+    },
+    "T": {
+     "sum": 98,
+     "T": 0,
+     "rot": 68
+    },
+    "flavor_tail": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 51,
+     "T": 0,
+     "rot": 46
+    },
+    "adder^dag": {
+     "sum": 92,
+     "T": 36,
+     "rot": 0
+    }
+   },
+   "flags": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "junctions_merged": 0,
+   "n_layers": 4
+  },
+  "0.0/ft/support": {
+   "total": {
+    "sum": 661,
+    "depth2": 549,
+    "T": 144,
+    "t_depth": 122,
+    "single": 44,
+    "general": 212,
+    "nondiag": 146,
+    "zeta9": 54,
+    "rot": 276,
+    "fix": 180,
+    "units_ii": 760
+   },
+   "err": 3.30192856199763e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 120,
+     "T": 60,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 33,
+     "T": 0,
+     "rot": 29
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 98,
+     "T": 0,
+     "rot": 68
+    },
+    "flavor": {
+     "sum": 131,
+     "T": 48,
+     "rot": 65
+    },
+    "T": {
+     "sum": 98,
+     "T": 0,
+     "rot": 68
+    },
+    "flavor_tail": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 51,
+     "T": 0,
+     "rot": 46
+    },
+    "adder^dag": {
+     "sum": 92,
+     "T": 36,
+     "rot": 0
+    }
+   },
+   "flags": [
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 17
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 15
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 13
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 7,
+     "n_support": 11
+    }
+   ],
+   "junctions_merged": 0,
+   "n_layers": 4
+  },
+  "0.0/ft/junction": {
+   "total": {
+    "sum": 693,
+    "depth2": 579,
+    "T": 192,
+    "t_depth": 146,
+    "single": 44,
+    "general": 212,
+    "nondiag": 140,
+    "zeta9": 54,
+    "rot": 276,
+    "fix": 174,
+    "units_ii": 748
+   },
+   "err": 3.846818442707868e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 120,
+     "T": 60,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 33,
+     "T": 0,
+     "rot": 29
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 96,
+     "T": 0,
+     "rot": 67
+    },
+    "flavor": {
+     "sum": 165,
+     "T": 96,
+     "rot": 65
+    },
+    "T": {
+     "sum": 98,
+     "T": 0,
+     "rot": 69
+    },
+    "flavor_tail": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 51,
+     "T": 0,
+     "rot": 46
+    },
+    "adder^dag": {
+     "sum": 92,
+     "T": 36,
+     "rot": 0
+    }
+   },
+   "flags": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "junctions_merged": 1,
+   "n_layers": 4
+  },
+  "0.0/ft/support+junction": {
+   "total": {
+    "sum": 659,
+    "depth2": 547,
+    "T": 144,
+    "t_depth": 122,
+    "single": 44,
+    "general": 212,
+    "nondiag": 140,
+    "zeta9": 54,
+    "rot": 276,
+    "fix": 174,
+    "units_ii": 748
+   },
+   "err": 3.2885030023039886e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 120,
+     "T": 60,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 33,
+     "T": 0,
+     "rot": 29
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 96,
+     "T": 0,
+     "rot": 67
+    },
+    "flavor": {
+     "sum": 131,
+     "T": 48,
+     "rot": 65
+    },
+    "T": {
+     "sum": 98,
+     "T": 0,
+     "rot": 69
+    },
+    "flavor_tail": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 51,
+     "T": 0,
+     "rot": 46
+    },
+    "adder^dag": {
+     "sum": 92,
+     "T": 36,
+     "rot": 0
+    }
+   },
+   "flags": [
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 17
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 15
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 13
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 7,
+     "n_support": 11
+    }
+   ],
+   "junctions_merged": 1,
+   "n_layers": 4
+  },
+  "0.3/nt/c5w": {
+   "total": {
+    "sum": 548,
+    "depth2": 409,
+    "T": 92,
+    "t_depth": 62,
+    "single": 25,
+    "general": 184,
+    "nondiag": 55,
+    "zeta9": 114,
+    "rot": 213,
+    "fix": 165,
+    "units_ii": 503
+   },
+   "err": 4.10743509423043e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 38,
+     "T": 1,
+     "rot": 31
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 82,
+     "T": 0,
+     "rot": 48
+    },
+    "flavor": {
+     "sum": 126,
+     "T": 84,
+     "rot": 38
+    },
+    "T": {
+     "sum": 82,
+     "T": 0,
+     "rot": 48
+    },
+    "flavor_tail": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 56,
+     "T": 1,
+     "rot": 48
+    },
+    "adder^dag": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    }
+   },
+   "flags": [
+    null,
+    null
+   ],
+   "junctions_merged": 0,
+   "n_layers": 2
+  },
+  "0.3/nt/support": {
+   "total": {
+    "sum": 508,
+    "depth2": 377,
+    "T": 44,
+    "t_depth": 38,
+    "single": 25,
+    "general": 184,
+    "nondiag": 51,
+    "zeta9": 114,
+    "rot": 213,
+    "fix": 161,
+    "units_ii": 495
+   },
+   "err": 4.018271222264224e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 38,
+     "T": 1,
+     "rot": 31
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 82,
+     "T": 0,
+     "rot": 48
+    },
+    "flavor": {
+     "sum": 86,
+     "T": 36,
+     "rot": 38
+    },
+    "T": {
+     "sum": 82,
+     "T": 0,
+     "rot": 48
+    },
+    "flavor_tail": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 56,
+     "T": 1,
+     "rot": 48
+    },
+    "adder^dag": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    }
+   },
+   "flags": [
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        2
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        1
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 17
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 13
+    }
+   ],
+   "junctions_merged": 0,
+   "n_layers": 2
+  },
+  "0.3/nt/junction": {
+   "total": {
+    "sum": 548,
+    "depth2": 409,
+    "T": 92,
+    "t_depth": 62,
+    "single": 25,
+    "general": 184,
+    "nondiag": 55,
+    "zeta9": 114,
+    "rot": 213,
+    "fix": 165,
+    "units_ii": 503
+   },
+   "err": 4.10743509423043e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 38,
+     "T": 1,
+     "rot": 31
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 82,
+     "T": 0,
+     "rot": 48
+    },
+    "flavor": {
+     "sum": 126,
+     "T": 84,
+     "rot": 38
+    },
+    "T": {
+     "sum": 82,
+     "T": 0,
+     "rot": 48
+    },
+    "flavor_tail": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 56,
+     "T": 1,
+     "rot": 48
+    },
+    "adder^dag": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    }
+   },
+   "flags": [
+    null,
+    null
+   ],
+   "junctions_merged": 0,
+   "n_layers": 2
+  },
+  "0.3/nt/support+junction": {
+   "total": {
+    "sum": 508,
+    "depth2": 377,
+    "T": 44,
+    "t_depth": 38,
+    "single": 25,
+    "general": 184,
+    "nondiag": 51,
+    "zeta9": 114,
+    "rot": 213,
+    "fix": 161,
+    "units_ii": 495
+   },
+   "err": 4.018271222264224e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 38,
+     "T": 1,
+     "rot": 31
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 82,
+     "T": 0,
+     "rot": 48
+    },
+    "flavor": {
+     "sum": 86,
+     "T": 36,
+     "rot": 38
+    },
+    "T": {
+     "sum": 82,
+     "T": 0,
+     "rot": 48
+    },
+    "flavor_tail": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 56,
+     "T": 1,
+     "rot": 48
+    },
+    "adder^dag": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    }
+   },
+   "flags": [
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        2
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        1
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 17
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 13
+    }
+   ],
+   "junctions_merged": 0,
+   "n_layers": 2
+  },
+  "0.3/ft/c5w": {
+   "total": {
+    "sum": 598,
+    "depth2": 507,
+    "T": 146,
+    "t_depth": 118,
+    "single": 25,
+    "general": 188,
+    "nondiag": 82,
+    "zeta9": 34,
+    "rot": 213,
+    "fix": 116,
+    "units_ii": 565
+   },
+   "err": 2.9303439040975485e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 120,
+     "T": 60,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 38,
+     "T": 1,
+     "rot": 31
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 82,
+     "T": 0,
+     "rot": 48
+    },
+    "flavor": {
+     "sum": 90,
+     "T": 48,
+     "rot": 38
+    },
+    "T": {
+     "sum": 82,
+     "T": 0,
+     "rot": 48
+    },
+    "flavor_tail": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 56,
+     "T": 1,
+     "rot": 48
+    },
+    "adder^dag": {
+     "sum": 92,
+     "T": 36,
+     "rot": 0
+    }
+   },
+   "flags": [
+    null,
+    null
+   ],
+   "junctions_merged": 0,
+   "n_layers": 2
+  },
+  "0.3/ft/support": {
+   "total": {
+    "sum": 582,
+    "depth2": 491,
+    "T": 122,
+    "t_depth": 106,
+    "single": 25,
+    "general": 188,
+    "nondiag": 82,
+    "zeta9": 34,
+    "rot": 213,
+    "fix": 116,
+    "units_ii": 565
+   },
+   "err": 2.600956612543919e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 120,
+     "T": 60,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 38,
+     "T": 1,
+     "rot": 31
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 82,
+     "T": 0,
+     "rot": 48
+    },
+    "flavor": {
+     "sum": 74,
+     "T": 24,
+     "rot": 38
+    },
+    "T": {
+     "sum": 82,
+     "T": 0,
+     "rot": 48
+    },
+    "flavor_tail": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 56,
+     "T": 1,
+     "rot": 48
+    },
+    "adder^dag": {
+     "sum": 92,
+     "T": 36,
+     "rot": 0
+    }
+   },
+   "flags": [
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        2
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        1
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 17
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 13
+    }
+   ],
+   "junctions_merged": 0,
+   "n_layers": 2
+  },
+  "0.3/ft/junction": {
+   "total": {
+    "sum": 598,
+    "depth2": 507,
+    "T": 146,
+    "t_depth": 118,
+    "single": 25,
+    "general": 188,
+    "nondiag": 82,
+    "zeta9": 34,
+    "rot": 213,
+    "fix": 116,
+    "units_ii": 565
+   },
+   "err": 2.9303439040975485e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 120,
+     "T": 60,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 38,
+     "T": 1,
+     "rot": 31
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 82,
+     "T": 0,
+     "rot": 48
+    },
+    "flavor": {
+     "sum": 90,
+     "T": 48,
+     "rot": 38
+    },
+    "T": {
+     "sum": 82,
+     "T": 0,
+     "rot": 48
+    },
+    "flavor_tail": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 56,
+     "T": 1,
+     "rot": 48
+    },
+    "adder^dag": {
+     "sum": 92,
+     "T": 36,
+     "rot": 0
+    }
+   },
+   "flags": [
+    null,
+    null
+   ],
+   "junctions_merged": 0,
+   "n_layers": 2
+  },
+  "0.3/ft/support+junction": {
+   "total": {
+    "sum": 582,
+    "depth2": 491,
+    "T": 122,
+    "t_depth": 106,
+    "single": 25,
+    "general": 188,
+    "nondiag": 82,
+    "zeta9": 34,
+    "rot": 213,
+    "fix": 116,
+    "units_ii": 565
+   },
+   "err": 2.600956612543919e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 120,
+     "T": 60,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 38,
+     "T": 1,
+     "rot": 31
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 82,
+     "T": 0,
+     "rot": 48
+    },
+    "flavor": {
+     "sum": 74,
+     "T": 24,
+     "rot": 38
+    },
+    "T": {
+     "sum": 82,
+     "T": 0,
+     "rot": 48
+    },
+    "flavor_tail": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 56,
+     "T": 1,
+     "rot": 48
+    },
+    "adder^dag": {
+     "sum": 92,
+     "T": 36,
+     "rot": 0
+    }
+   },
+   "flags": [
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        2
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        1
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 17
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 13
+    }
+   ],
+   "junctions_merged": 0,
+   "n_layers": 2
+  },
+  "1.0/nt/c5w": {
+   "total": {
+    "sum": 543,
+    "depth2": 411,
+    "T": 92,
+    "t_depth": 62,
+    "single": 25,
+    "general": 206,
+    "nondiag": 55,
+    "zeta9": 108,
+    "rot": 231,
+    "fix": 163,
+    "units_ii": 547
+   },
+   "err": 2.213247267624988e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 43,
+     "T": 1,
+     "rot": 35
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 75,
+     "T": 0,
+     "rot": 54
+    },
+    "flavor": {
+     "sum": 125,
+     "T": 84,
+     "rot": 36
+    },
+    "T": {
+     "sum": 75,
+     "T": 0,
+     "rot": 54
+    },
+    "flavor_tail": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 61,
+     "T": 1,
+     "rot": 52
+    },
+    "adder^dag": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    }
+   },
+   "flags": [
+    null,
+    null
+   ],
+   "junctions_merged": 0,
+   "n_layers": 2
+  },
+  "1.0/nt/support": {
+   "total": {
+    "sum": 509,
+    "depth2": 383,
+    "T": 56,
+    "t_depth": 44,
+    "single": 25,
+    "general": 206,
+    "nondiag": 51,
+    "zeta9": 108,
+    "rot": 231,
+    "fix": 159,
+    "units_ii": 539
+   },
+   "err": 1.8173983908751612e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 43,
+     "T": 1,
+     "rot": 35
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 75,
+     "T": 0,
+     "rot": 54
+    },
+    "flavor": {
+     "sum": 91,
+     "T": 48,
+     "rot": 36
+    },
+    "T": {
+     "sum": 75,
+     "T": 0,
+     "rot": 54
+    },
+    "flavor_tail": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 61,
+     "T": 1,
+     "rot": 52
+    },
+    "adder^dag": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    }
+   },
+   "flags": [
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": 12,
+     "n_support": 21
+    },
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        1,
+        0
+       ]
+      ]
+     ],
+     "cost": 7,
+     "n_support": 11
+    }
+   ],
+   "junctions_merged": 0,
+   "n_layers": 2
+  },
+  "1.0/nt/junction": {
+   "total": {
+    "sum": 543,
+    "depth2": 411,
+    "T": 92,
+    "t_depth": 62,
+    "single": 25,
+    "general": 206,
+    "nondiag": 55,
+    "zeta9": 108,
+    "rot": 231,
+    "fix": 163,
+    "units_ii": 547
+   },
+   "err": 2.213247267624988e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 43,
+     "T": 1,
+     "rot": 35
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 73,
+     "T": 0,
+     "rot": 53
+    },
+    "flavor": {
+     "sum": 125,
+     "T": 84,
+     "rot": 36
+    },
+    "T": {
+     "sum": 77,
+     "T": 0,
+     "rot": 55
+    },
+    "flavor_tail": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 61,
+     "T": 1,
+     "rot": 52
+    },
+    "adder^dag": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    }
+   },
+   "flags": [
+    null,
+    null
+   ],
+   "junctions_merged": 1,
+   "n_layers": 2
+  },
+  "1.0/nt/support+junction": {
+   "total": {
+    "sum": 509,
+    "depth2": 383,
+    "T": 56,
+    "t_depth": 44,
+    "single": 25,
+    "general": 206,
+    "nondiag": 51,
+    "zeta9": 108,
+    "rot": 231,
+    "fix": 159,
+    "units_ii": 539
+   },
+   "err": 1.8173983908751612e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 43,
+     "T": 1,
+     "rot": 35
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 73,
+     "T": 0,
+     "rot": 53
+    },
+    "flavor": {
+     "sum": 91,
+     "T": 48,
+     "rot": 36
+    },
+    "T": {
+     "sum": 77,
+     "T": 0,
+     "rot": 55
+    },
+    "flavor_tail": {
+     "sum": 5,
+     "T": 3,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 61,
+     "T": 1,
+     "rot": 52
+    },
+    "adder^dag": {
+     "sum": 60,
+     "T": 0,
+     "rot": 0
+    }
+   },
+   "flags": [
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": 12,
+     "n_support": 21
+    },
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        1,
+        0
+       ]
+      ]
+     ],
+     "cost": 7,
+     "n_support": 11
+    }
+   ],
+   "junctions_merged": 1,
+   "n_layers": 2
+  },
+  "1.0/ft/c5w": {
+   "total": {
+    "sum": 593,
+    "depth2": 509,
+    "T": 146,
+    "t_depth": 118,
+    "single": 27,
+    "general": 210,
+    "nondiag": 82,
+    "zeta9": 28,
+    "rot": 231,
+    "fix": 116,
+    "units_ii": 611
+   },
+   "err": 2.7168727600487025e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 120,
+     "T": 60,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 43,
+     "T": 1,
+     "rot": 35
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 75,
+     "T": 0,
+     "rot": 54
+    },
+    "flavor": {
+     "sum": 89,
+     "T": 48,
+     "rot": 36
+    },
+    "T": {
+     "sum": 75,
+     "T": 0,
+     "rot": 54
+    },
+    "flavor_tail": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 61,
+     "T": 1,
+     "rot": 52
+    },
+    "adder^dag": {
+     "sum": 92,
+     "T": 36,
+     "rot": 0
+    }
+   },
+   "flags": [
+    null,
+    null
+   ],
+   "junctions_merged": 0,
+   "n_layers": 2
+  },
+  "1.0/ft/support": {
+   "total": {
+    "sum": 577,
+    "depth2": 495,
+    "T": 128,
+    "t_depth": 109,
+    "single": 27,
+    "general": 210,
+    "nondiag": 82,
+    "zeta9": 28,
+    "rot": 231,
+    "fix": 116,
+    "units_ii": 611
+   },
+   "err": 2.4602050650562823e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 120,
+     "T": 60,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 43,
+     "T": 1,
+     "rot": 35
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 75,
+     "T": 0,
+     "rot": 54
+    },
+    "flavor": {
+     "sum": 73,
+     "T": 30,
+     "rot": 36
+    },
+    "T": {
+     "sum": 75,
+     "T": 0,
+     "rot": 54
+    },
+    "flavor_tail": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 61,
+     "T": 1,
+     "rot": 52
+    },
+    "adder^dag": {
+     "sum": 92,
+     "T": 36,
+     "rot": 0
+    }
+   },
+   "flags": [
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": 12,
+     "n_support": 21
+    },
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        1,
+        0
+       ]
+      ]
+     ],
+     "cost": 7,
+     "n_support": 11
+    }
+   ],
+   "junctions_merged": 0,
+   "n_layers": 2
+  },
+  "1.0/ft/junction": {
+   "total": {
+    "sum": 593,
+    "depth2": 509,
+    "T": 146,
+    "t_depth": 118,
+    "single": 27,
+    "general": 210,
+    "nondiag": 80,
+    "zeta9": 28,
+    "rot": 231,
+    "fix": 114,
+    "units_ii": 607
+   },
+   "err": 2.7168727600487025e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 120,
+     "T": 60,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 43,
+     "T": 1,
+     "rot": 35
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 73,
+     "T": 0,
+     "rot": 53
+    },
+    "flavor": {
+     "sum": 89,
+     "T": 48,
+     "rot": 36
+    },
+    "T": {
+     "sum": 77,
+     "T": 0,
+     "rot": 55
+    },
+    "flavor_tail": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 61,
+     "T": 1,
+     "rot": 52
+    },
+    "adder^dag": {
+     "sum": 92,
+     "T": 36,
+     "rot": 0
+    }
+   },
+   "flags": [
+    null,
+    null
+   ],
+   "junctions_merged": 1,
+   "n_layers": 2
+  },
+  "1.0/ft/support+junction": {
+   "total": {
+    "sum": 577,
+    "depth2": 495,
+    "T": 128,
+    "t_depth": 109,
+    "single": 27,
+    "general": 210,
+    "nondiag": 80,
+    "zeta9": 28,
+    "rot": 231,
+    "fix": 114,
+    "units_ii": 607
+   },
+   "err": 2.4602050650562823e-14,
+   "leak": 0.0,
+   "pieces": {
+    "adder": {
+     "sum": 120,
+     "T": 60,
+     "rot": 0
+    },
+    "Phi^dag": {
+     "sum": 43,
+     "T": 1,
+     "rot": 35
+    },
+    "S": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "flavor_head": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "T^dag": {
+     "sum": 73,
+     "T": 0,
+     "rot": 53
+    },
+    "flavor": {
+     "sum": 73,
+     "T": 30,
+     "rot": 36
+    },
+    "T": {
+     "sum": 77,
+     "T": 0,
+     "rot": 55
+    },
+    "flavor_tail": {
+     "sum": 2,
+     "T": 0,
+     "rot": 0
+    },
+    "S^dag": {
+     "sum": 17,
+     "T": 0,
+     "rot": 0
+    },
+    "Phi": {
+     "sum": 61,
+     "T": 1,
+     "rot": 52
+    },
+    "adder^dag": {
+     "sum": 92,
+     "T": 36,
+     "rot": 0
+    }
+   },
+   "flags": [
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": 12,
+     "n_support": 21
+    },
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        1,
+        0
+       ]
+      ]
+     ],
+     "cost": 7,
+     "n_support": 11
+    }
+   ],
+   "junctions_merged": 1,
+   "n_layers": 2
+  }
+ },
+ "ideas": {
+  "merged_top_node": {
+   "lookup_sum": 9,
+   "node_plus_square_sum": 9
+  },
+  "kappa/0.0": {
+   "n_layers": 4,
+   "n_leaves": 58,
+   "w3": {
+    "walk_sum": 47,
+    "lines": 28
+   },
+   "w4": {
+    "walk_sum": 80,
+    "lines": 30
+   }
+  },
+  "kappa/0.3": {
+   "n_layers": 2,
+   "n_leaves": 58,
+   "w3": {
+    "walk_sum": 83,
+    "lines": 44
+   },
+   "w4": {
+    "walk_sum": 73,
+    "lines": 35
+   }
+  },
+  "kappa/1.0": {
+   "n_layers": 2,
+   "n_leaves": 58,
+   "w3": {
+    "walk_sum": 52,
+    "lines": 26
+   },
+   "w4": {
+    "walk_sum": 71,
+    "lines": 31
+   }
+  }
+ },
+ "step": {
+  "N3/0.0/c5w nt": {
+   "per_step": {
+    "sum": 3444.0,
+    "depth2": 2609.0,
+    "T": 870.0,
+    "t_depth": 600.0,
+    "single": 160.0,
+    "general": 1091.0,
+    "nondiag": 415.0,
+    "zeta9": 670.0,
+    "rot": 1380.0,
+    "fix": 956.0,
+    "units_ii": 3172.0
+   },
+   "offset": {
+    "sum": 447.0,
+    "T": 0.0
+   },
+   "qutrits": 23,
+   "ancillas": 8,
+   "compiled_vs_classical": 1.6153987271641105e-13,
+   "piece_leak": 0.0,
+   "direct_vs_classical_1step": 4.871871285219796e-14,
+   "direct_leak": 0.0,
+   "s": 38.45803904533386
+  },
+  "N3/0.0/c5h nt": {
+   "per_step": {
+    "sum": 3024.0,
+    "depth2": 2279.0,
+    "T": 390.0,
+    "t_depth": 360.0,
+    "single": 160.0,
+    "general": 1091.0,
+    "nondiag": 375.0,
+    "zeta9": 670.0,
+    "rot": 1380.0,
+    "fix": 916.0,
+    "units_ii": 3092.0
+   },
+   "offset": {
+    "sum": 447.0,
+    "T": 0.0
+   },
+   "qutrits": 23,
+   "ancillas": 8,
+   "compiled_vs_classical": 9.730096580469803e-14,
+   "piece_leak": 0.0,
+   "direct_vs_classical_1step": 2.4988220022115022e-14,
+   "direct_leak": 0.0,
+   "s": 35.74814248085022
+  },
+  "N3/0.0/l1c2 mbu": {
+   "per_step": {
+    "sum": 3514.0,
+    "depth2": 2914.0,
+    "T": 960.0,
+    "t_depth": 730.0,
+    "single": 160.0,
+    "general": 1091.0,
+    "nondiag": 415.0,
+    "zeta9": 270.0,
+    "rot": 1380.0,
+    "fix": 556.0,
+    "units_ii": 3172.0
+   },
+   "offset": {
+    "sum": 1752.0,
+    "T": 1125.0
+   },
+   "qutrits": 23,
+   "ancillas": 8,
+   "compiled_vs_classical": 2.550919887723178e-13,
+   "piece_leak": 0.0,
+   "direct_vs_classical_1step": 1.1868929322491708e-13,
+   "direct_leak": 0.0,
+   "s": 52.849517822265625
+  },
+  "N3/0.0/c5h mbu": {
+   "per_step": {
+    "sum": 3334.0,
+    "depth2": 2744.0,
+    "T": 720.0,
+    "t_depth": 610.0,
+    "single": 160.0,
+    "general": 1091.0,
+    "nondiag": 375.0,
+    "zeta9": 270.0,
+    "rot": 1380.0,
+    "fix": 516.0,
+    "units_ii": 3092.0
+   },
+   "offset": {
+    "sum": 1752.0,
+    "T": 1125.0
+   },
+   "qutrits": 23,
+   "ancillas": 8,
+   "compiled_vs_classical": 2.158962074589482e-13,
+   "piece_leak": 0.0,
+   "direct_vs_classical_1step": 1.0471700137119137e-13,
+   "direct_leak": 0.0,
+   "s": 64.23114490509033
+  },
+  "N3/0.3/c5w nt": {
+   "per_step": {
+    "sum": 2779.0,
+    "depth2": 2054.0,
+    "T": 460.0,
+    "t_depth": 310.0,
+    "single": 125.0,
+    "general": 971.0,
+    "nondiag": 275.0,
+    "zeta9": 570.0,
+    "rot": 1065.0,
+    "fix": 876.0,
+    "units_ii": 2617.0
+   },
+   "offset": {
+    "sum": 447.0,
+    "T": 0.0
+   },
+   "qutrits": 23,
+   "ancillas": 8,
+   "compiled_vs_classical": 9.064364619286136e-14,
+   "piece_leak": 0.0,
+   "direct_vs_classical_1step": 2.3114312784516985e-14,
+   "direct_leak": 0.0,
+   "s": 36.383485317230225
+  },
+  "N3/0.3/c5h nt": {
+   "per_step": {
+    "sum": 2579.0,
+    "depth2": 1894.0,
+    "T": 220.0,
+    "t_depth": 190.0,
+    "single": 125.0,
+    "general": 971.0,
+    "nondiag": 255.0,
+    "zeta9": 570.0,
+    "rot": 1065.0,
+    "fix": 856.0,
+    "units_ii": 2577.0
+   },
+   "offset": {
+    "sum": 447.0,
+    "T": 0.0
+   },
+   "qutrits": 23,
+   "ancillas": 8,
+   "compiled_vs_classical": 5.511715735494876e-14,
+   "piece_leak": 0.0,
+   "direct_vs_classical_1step": 1.3780300886286243e-14,
+   "direct_leak": 0.0,
+   "s": 31.443910837173462
+  },
+  "N3/0.3/l1c2 mbu": {
+   "per_step": {
+    "sum": 3029.0,
+    "depth2": 2544.0,
+    "T": 730.0,
+    "t_depth": 590.0,
+    "single": 125.0,
+    "general": 971.0,
+    "nondiag": 275.0,
+    "zeta9": 170.0,
+    "rot": 1065.0,
+    "fix": 476.0,
+    "units_ii": 2617.0
+   },
+   "offset": {
+    "sum": 1752.0,
+    "T": 1125.0
+   },
+   "qutrits": 23,
+   "ancillas": 8,
+   "compiled_vs_classical": 2.0522371445115347e-13,
+   "piece_leak": 0.0,
+   "direct_vs_classical_1step": 1.001960133691401e-13,
+   "direct_leak": 0.0,
+   "s": 51.38126873970032
+  },
+  "N3/0.3/c5h mbu": {
+   "per_step": {
+    "sum": 2949.0,
+    "depth2": 2464.0,
+    "T": 610.0,
+    "t_depth": 530.0,
+    "single": 125.0,
+    "general": 971.0,
+    "nondiag": 255.0,
+    "zeta9": 170.0,
+    "rot": 1065.0,
+    "fix": 456.0,
+    "units_ii": 2577.0
+   },
+   "offset": {
+    "sum": 1752.0,
+    "T": 1125.0
+   },
+   "qutrits": 23,
+   "ancillas": 8,
+   "compiled_vs_classical": 1.828572879356742e-13,
+   "piece_leak": 0.0,
+   "direct_vs_classical_1step": 9.33440269386428e-14,
+   "direct_leak": 0.0,
+   "s": 44.626455545425415
+  },
+  "N3/1.0/c5w nt": {
+   "per_step": {
+    "sum": 2754.0,
+    "depth2": 2064.0,
+    "T": 460.0,
+    "t_depth": 310.0,
+    "single": 125.0,
+    "general": 1081.0,
+    "nondiag": 275.0,
+    "zeta9": 540.0,
+    "rot": 1155.0,
+    "fix": 866.0,
+    "units_ii": 2837.0
+   },
+   "offset": {
+    "sum": 447.0,
+    "T": 0.0
+   },
+   "qutrits": 23,
+   "ancillas": 8,
+   "compiled_vs_classical": 8.662959796598486e-14,
+   "piece_leak": 0.0,
+   "direct_vs_classical_1step": 9.984361555280543e-14,
+   "direct_leak": 0.0,
+   "s": 35.169743061065674
+  },
+  "N3/1.0/c5h nt": {
+   "per_step": {
+    "sum": 2584.0,
+    "depth2": 1924.0,
+    "T": 280.0,
+    "t_depth": 220.0,
+    "single": 125.0,
+    "general": 1081.0,
+    "nondiag": 255.0,
+    "zeta9": 540.0,
+    "rot": 1155.0,
+    "fix": 846.0,
+    "units_ii": 2797.0
+   },
+   "offset": {
+    "sum": 447.0,
+    "T": 0.0
+   },
+   "qutrits": 23,
+   "ancillas": 8,
+   "compiled_vs_classical": 5.960668026133941e-14,
+   "piece_leak": 0.0,
+   "direct_vs_classical_1step": 9.984361555280543e-14,
+   "direct_leak": 0.0,
+   "s": 31.99307942390442
+  },
+  "N3/1.0/l1c2 mbu": {
+   "per_step": {
+    "sum": 3004.0,
+    "depth2": 2554.0,
+    "T": 730.0,
+    "t_depth": 590.0,
+    "single": 125.0,
+    "general": 1081.0,
+    "nondiag": 275.0,
+    "zeta9": 140.0,
+    "rot": 1155.0,
+    "fix": 466.0,
+    "units_ii": 2837.0
+   },
+   "offset": {
+    "sum": 1752.0,
+    "T": 1125.0
+   },
+   "qutrits": 23,
+   "ancillas": 8,
+   "compiled_vs_classical": 1.9369019783234942e-13,
+   "piece_leak": 0.0,
+   "direct_vs_classical_1step": 9.984361555280543e-14,
+   "direct_leak": 0.0,
+   "s": 48.75581622123718
+  },
+  "N3/1.0/c5h mbu": {
+   "per_step": {
+    "sum": 2924.0,
+    "depth2": 2484.0,
+    "T": 640.0,
+    "t_depth": 545.0,
+    "single": 125.0,
+    "general": 1081.0,
+    "nondiag": 255.0,
+    "zeta9": 140.0,
+    "rot": 1155.0,
+    "fix": 446.0,
+    "units_ii": 2797.0
+   },
+   "offset": {
+    "sum": 1752.0,
+    "T": 1125.0
+   },
+   "qutrits": 23,
+   "ancillas": 8,
+   "compiled_vs_classical": 1.7620750633204276e-13,
+   "piece_leak": 0.0,
+   "direct_vs_classical_1step": 9.984361555280543e-14,
+   "direct_leak": 0.0,
+   "s": 44.1244432926178
+  },
+  "N4/0.0/c5w nt": {
+   "per_step": {
+    "sum": 6862.0,
+    "depth2": 5210.0,
+    "T": 1740.0,
+    "t_depth": 1200.0,
+    "single": 320.0,
+    "general": 2148.0,
+    "nondiag": 830.0,
+    "zeta9": 1340.0,
+    "rot": 2760.0,
+    "fix": 1878.0,
+    "units_ii": 6276.0
+   },
+   "offset": {
+    "sum": 871.0,
+    "T": 0.0
+   },
+   "qutrits": 28,
+   "ancillas": 8,
+   "compiled_vs_classical": 1.637750495908386e-13,
+   "piece_leak": 0.0,
+   "s": 57.88084435462952
+  },
+  "N4/0.0/c5h nt": {
+   "per_step": {
+    "sum": 6022.0,
+    "depth2": 4550.0,
+    "T": 780.0,
+    "t_depth": 720.0,
+    "single": 320.0,
+    "general": 2148.0,
+    "nondiag": 750.0,
+    "zeta9": 1340.0,
+    "rot": 2760.0,
+    "fix": 1798.0,
+    "units_ii": 6116.0
+   },
+   "offset": {
+    "sum": 871.0,
+    "T": 0.0
+   },
+   "qutrits": 28,
+   "ancillas": 8,
+   "compiled_vs_classical": 9.172364904961851e-14,
+   "piece_leak": 0.0,
+   "s": 64.22971773147583
+  },
+  "N4/0.0/l1c2 mbu": {
+   "per_step": {
+    "sum": 7002.0,
+    "depth2": 5809.0,
+    "T": 1920.0,
+    "t_depth": 1460.0,
+    "single": 320.0,
+    "general": 2148.0,
+    "nondiag": 830.0,
+    "zeta9": 540.0,
+    "rot": 2760.0,
+    "fix": 1078.0,
+    "units_ii": 6276.0
+   },
+   "offset": {
+    "sum": 3481.0,
+    "T": 2250.0
+   },
+   "qutrits": 28,
+   "ancillas": 8,
+   "compiled_vs_classical": 2.5073726457625447e-13,
+   "piece_leak": 0.0,
+   "s": 99.9089720249176
+  },
+  "N4/0.0/c5h mbu": {
+   "per_step": {
+    "sum": 6642.0,
+    "depth2": 5469.0,
+    "T": 1440.0,
+    "t_depth": 1220.0,
+    "single": 320.0,
+    "general": 2148.0,
+    "nondiag": 750.0,
+    "zeta9": 540.0,
+    "rot": 2760.0,
+    "fix": 998.0,
+    "units_ii": 6116.0
+   },
+   "offset": {
+    "sum": 3481.0,
+    "T": 2250.0
+   },
+   "qutrits": 28,
+   "ancillas": 8,
+   "compiled_vs_classical": 2.0772303387119655e-13,
+   "piece_leak": 0.0,
+   "s": 91.70155119895935
+  },
+  "N4/0.3/c5w nt": {
+   "per_step": {
+    "sum": 5532.0,
+    "depth2": 4100.0,
+    "T": 920.0,
+    "t_depth": 620.0,
+    "single": 250.0,
+    "general": 1908.0,
+    "nondiag": 550.0,
+    "zeta9": 1140.0,
+    "rot": 2130.0,
+    "fix": 1718.0,
+    "units_ii": 5166.0
+   },
+   "offset": {
+    "sum": 871.0,
+    "T": 0.0
+   },
+   "qutrits": 28,
+   "ancillas": 8,
+   "compiled_vs_classical": 8.142851362439512e-14,
+   "piece_leak": 0.0,
+   "s": 106.13940048217773
+  },
+  "N4/0.3/c5h nt": {
+   "per_step": {
+    "sum": 5132.0,
+    "depth2": 3780.0,
+    "T": 440.0,
+    "t_depth": 380.0,
+    "single": 250.0,
+    "general": 1908.0,
+    "nondiag": 510.0,
+    "zeta9": 1140.0,
+    "rot": 2130.0,
+    "fix": 1678.0,
+    "units_ii": 5086.0
+   },
+   "offset": {
+    "sum": 871.0,
+    "T": 0.0
+   },
+   "qutrits": 28,
+   "ancillas": 8,
+   "compiled_vs_classical": 4.613112405866807e-14,
+   "piece_leak": 0.0,
+   "s": 420.6177644729614
+  },
+  "N4/0.3/l1c2 mbu": {
+   "per_step": {
+    "sum": 6032.0,
+    "depth2": 5069.0,
+    "T": 1460.0,
+    "t_depth": 1180.0,
+    "single": 250.0,
+    "general": 1908.0,
+    "nondiag": 550.0,
+    "zeta9": 340.0,
+    "rot": 2130.0,
+    "fix": 918.0,
+    "units_ii": 5166.0
+   },
+   "offset": {
+    "sum": 3481.0,
+    "T": 2250.0
+   },
+   "qutrits": 28,
+   "ancillas": 8,
+   "compiled_vs_classical": 1.8782500151303053e-13,
+   "piece_leak": 0.0,
+   "s": 126.40069651603699
+  },
+  "N4/0.3/c5h mbu": {
+   "per_step": {
+    "sum": 5872.0,
+    "depth2": 4909.0,
+    "T": 1220.0,
+    "t_depth": 1060.0,
+    "single": 250.0,
+    "general": 1908.0,
+    "nondiag": 510.0,
+    "zeta9": 340.0,
+    "rot": 2130.0,
+    "fix": 878.0,
+    "units_ii": 5086.0
+   },
+   "offset": {
+    "sum": 3481.0,
+    "T": 2250.0
+   },
+   "qutrits": 28,
+   "ancillas": 8,
+   "compiled_vs_classical": 1.6756705853147142e-13,
+   "piece_leak": 0.0,
+   "s": 69.79833149909973
+  },
+  "N4/1.0/c5w nt": {
+   "per_step": {
+    "sum": 5482.0,
+    "depth2": 4120.0,
+    "T": 920.0,
+    "t_depth": 620.0,
+    "single": 250.0,
+    "general": 2128.0,
+    "nondiag": 550.0,
+    "zeta9": 1080.0,
+    "rot": 2310.0,
+    "fix": 1698.0,
+    "units_ii": 5606.0
+   },
+   "offset": {
+    "sum": 871.0,
+    "T": 0.0
+   },
+   "qutrits": 28,
+   "ancillas": 8,
+   "compiled_vs_classical": 7.79179544100927e-14,
+   "piece_leak": 0.0,
+   "s": 51.60604548454285
+  },
+  "N4/1.0/c5h nt": {
+   "per_step": {
+    "sum": 5142.0,
+    "depth2": 3840.0,
+    "T": 560.0,
+    "t_depth": 440.0,
+    "single": 250.0,
+    "general": 2128.0,
+    "nondiag": 510.0,
+    "zeta9": 1080.0,
+    "rot": 2310.0,
+    "fix": 1658.0,
+    "units_ii": 5526.0
+   },
+   "offset": {
+    "sum": 871.0,
+    "T": 0.0
+   },
+   "qutrits": 28,
+   "ancillas": 8,
+   "compiled_vs_classical": 5.0798352762927193e-14,
+   "piece_leak": 0.0,
+   "s": 43.8170223236084
+  },
+  "N4/1.0/l1c2 mbu": {
+   "per_step": {
+    "sum": 5982.0,
+    "depth2": 5089.0,
+    "T": 1460.0,
+    "t_depth": 1180.0,
+    "single": 250.0,
+    "general": 2128.0,
+    "nondiag": 550.0,
+    "zeta9": 280.0,
+    "rot": 2310.0,
+    "fix": 898.0,
+    "units_ii": 5606.0
+   },
+   "offset": {
+    "sum": 3481.0,
+    "T": 2250.0
+   },
+   "qutrits": 28,
+   "ancillas": 8,
+   "compiled_vs_classical": 1.8300971911288123e-13,
+   "piece_leak": 0.0,
+   "s": 61.55611562728882
+  },
+  "N4/1.0/c5h mbu": {
+   "per_step": {
+    "sum": 5822.0,
+    "depth2": 4949.0,
+    "T": 1280.0,
+    "t_depth": 1090.0,
+    "single": 250.0,
+    "general": 2128.0,
+    "nondiag": 510.0,
+    "zeta9": 280.0,
+    "rot": 2310.0,
+    "fix": 858.0,
+    "units_ii": 5526.0
+   },
+   "offset": {
+    "sum": 3481.0,
+    "T": 2250.0
+   },
+   "qutrits": 28,
+   "ancillas": 8,
+   "compiled_vs_classical": 1.6606611585184017e-13,
+   "piece_leak": 0.0,
+   "s": 60.632105588912964
+  }
+ }
+}

@@ -195,3 +195,110 @@ def test_pair_term_mux2_ft_options(m11, dE, opts):
 def test_ft_opt_needs_ft_adder():
     with pytest.raises(ValueError):
         MW.pair_term_mux2(M4, P, 0.3, dE_tol=0.0, ft_opt="mbu")
+
+
+# ---------------------------------------------------------------------------
+# C5h: support-restricted zero flag, junction merges
+# ---------------------------------------------------------------------------
+def test_flag_forms_and_support_flag():
+    """The chosen forms vanish together only at c = 0 on the given codes, the
+    pivots satisfy the in-place condition, and the flag circuit computes
+    exactly [all forms = 0] on every z1 input with clean ancillas (exact
+    uncompute) on all 81 codes x random flavour-free rows."""
+    rng = np.random.default_rng(5)
+    allc = [c for c in itertools.product(range(3), repeat=4) if any(c)]
+    for trial in range(6):
+        nz = [allc[i] for i in rng.choice(len(allc), size=12, replace=False)]
+        pf, cost = MW.flag_forms(nz, 4)
+        assert cost <= 18
+        assert cost == sum(sum(1 for v in f if v) - 1 for _, f in pf) + 6 * (len(pf) - 1)
+        for c in nz:
+            assert any(np.dot(f, c) % 3 for _, f in pf)
+        for i, (p, f) in enumerate(pf):
+            assert f[p] == 1
+            assert all(g[p] == 0 for j, (_, g) in enumerate(pf) if j != i)
+        z1, anc, k = [0, 1, 2, 3], [4, 5, 6], 7
+        comp, (yw, yv), un = MW.support_flag(pf, z1, anc, k)
+        rows = np.zeros((81, k), dtype=np.int8)
+        rows[:, :4] = np.array(list(itertools.product(range(3), repeat=4)))
+        r, a, t = SP.sim_sparse(comp, rows, np.ones(81), np.arange(81))
+        for rr, tt in zip(r, t):
+            c = rows[tt, :4]
+            zero = all(np.dot(f, c) % 3 == 0 for _, f in pf)
+            assert (rr[yw] == yv) == zero
+        r2, a2, t2 = SP.sim_sparse(qs.Circuit(k).extend(comp).extend(un), rows, np.ones(81),
+                                   np.arange(81))
+        assert np.array_equal(r2[np.argsort(t2)], rows)
+        assert np.allclose(a2, 1.0)
+
+
+@pytest.mark.parametrize("dE,kw", [
+    (0.0, dict(sym="y", flag="support")),
+    (0.0, dict(sym="y", junction=True)),
+    (0.0, dict(sym="y", flag="support", junction=True)),
+    (1.0, dict(sym="y", flag="support", junction=True)),
+    (0.3, dict(sym="y", fit="best", flag="support", junction=True)),
+    (0.0, dict(flag="support", junction=True)),
+    (None, dict(sym="y", flag="support", junction=True, line_gate="single")),
+])
+def test_pair_term_c5h_sampled(m11, dE, kw):
+    t = 0.37
+    PT = MW.pair_term_mux2(m11, P, t, dE_tol=dE, W_cache=_CACHE, **kw)
+    r = PTm.verify_pair_term(PT, m11, P, t, dE_tol=dE, cols=_cols())
+    assert r["max_err"] < 1e-11 and r["max_leak"] < 1e-24
+    if kw.get("flag") == "support" and dE is not None:
+        base = {k_: v for k_, v in kw.items() if k_ not in ("flag", "junction")}
+        PT0 = MW.pair_term_mux2(m11, P, t, dE_tol=dE, W_cache=_CACHE, **base)
+        assert rs.nearterm_counts(PT.circuit)["n2"] < rs.nearterm_counts(PT0.circuit)["n2"]
+
+
+def test_c5h_defaults_unchanged(m11):
+    """flag='tree', junction=False is the C5w circuit, op for op (805 SUM for
+    sym='y' rank fits at dE_tol = 0)."""
+    A = MW.pair_term_mux2(m11, P, 0.37, dE_tol=0.0, sym="y", W_cache=_CACHE)
+    B = MW.pair_term_mux2(m11, P, 0.37, dE_tol=0.0, sym="y", W_cache=_CACHE, flag="tree",
+                          junction=False)
+    assert len(A.circuit.ops) == len(B.circuit.ops)
+    for o1, o2 in zip(A.circuit.ops, B.circuit.ops):
+        assert o1.targets == o2.targets and o1.controls == o2.controls and o1.label == o2.label
+        assert np.array_equal(o1.U, o2.U)
+    assert rs.nearterm_counts(A.circuit)["n2"] == 805
+
+
+@pytest.mark.parametrize("dE", [0.0, 1.0])
+def test_pair_term_c5h_ft_mbu(m11, dE):
+    from qnu import ftmbu as FM
+    from qnu import twirl as TW
+    kw = dict(adder="ours_ft", sym="y", ft_opt="mbu", W_cache=_CACHE)
+    PT = MW.pair_term_mux2(m11, P, 0.37, dE_tol=dE, flag="support", junction=True, **kw)
+    r = PTm.verify_pair_term(PT, m11, P, 0.37, dE_tol=dE, cols=_cols(150))
+    assert r["max_err"] < 1e-12 and r["max_leak"] < 1e-24
+    T = [TW.census(FM.realize(PT.circuit, m))["T"] for m in (1, 2)]
+    assert T[0] == T[1]
+    assert T[0] < {0.0: 192, 1.0: 144}[dE]          # L1c2 MBU, same trees
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("dE", [0.0, 0.3, 1.0])
+def test_pair_term_c5h_all_columns(m11, dE):
+    for t in (0.37, 2.1):
+        PT = MW.pair_term_mux2(m11, P, t, dE_tol=dE, sym="y", fit="best", order="search",
+                               flag="support", junction=True, W_cache=_CACHE)
+        r = PTm.verify_pair_term(PT, m11, P, t, dE_tol=dE)
+        assert r["max_err"] < 1e-11 and r["max_leak"] < 1e-24
+
+
+def test_assembly_b_c5h_small_grid():
+    _check_asm(M4, 3, 0.0, [(0, 1, 2), (0, 5, 10)], 3, 1,
+               dict(sym="y", fit="best", flag="support", junction=True))
+
+
+@pytest.mark.slow
+def test_assembly_b_c5h_11_modes():
+    m = grid.modes(3, True)
+    zi = {z: i for i, z in enumerate(m)}
+    lo = sorted([zi[(1, -1)], zi[(1, 1)], zi[(2, 0)]])
+    orbs = [tuple(lo), (lo[0], lo[1], 11 + lo[2])]
+    opts = dict(sym="y", fit="best", flag="support", junction=True)
+    _check_asm(m, 3, 0.0, orbs, 2, 1, opts)
+    _check_asm(m, 3, 0.3, orbs, 2, 0, dict(opts, ft_opt="mbu"), mode="ft")

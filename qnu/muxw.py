@@ -106,7 +106,8 @@ from .qutrit_sim import Circuit, SUM, SUM_DAG
 
 __all__ = ["fit_lines", "line_walk", "build_tree", "search_tree", "leaf_amplitudes", "fit_phase",
            "reflection_circuit",
-           "build_W_mux2", "TreeInfo", "pair_term_mux2"]
+           "build_W_mux2", "TreeInfo", "pair_term_mux2",
+           "flag_support", "flag_forms", "support_flag", "junction_merge"]
 
 TOL = 1e-12
 
@@ -523,6 +524,7 @@ def build_tree(terms, layout: SP.Layout, order=None, *, lines: str = "half",
             V = SP.rotation_eig(j, kk)
             D = np.diag(np.exp(1j * np.array([pi2 * (l == kk) for l in range(3)])))
             Vt = D @ V
+            start = len(C.ops)
             C.gate(Vt.conj().T, [tw], label="fix:V^dag")
             if lines == "full":
                 th, sup = SP.fit_sparse_fourier(pts, vals, m, max_weight=max_weight)
@@ -535,6 +537,10 @@ def build_tree(terms, layout: SP.Layout, order=None, *, lines: str = "half",
                               method=fit)
                 info.lines.append((f"L{lev}R{j}{kk}", len(pts), len(L)))
                 C.extend(line_walk(L, Zw + pre, tw, layout.k, n_pivots=n_pivots, anc=anc))
+                # C5h: record the block (for junction merges)
+                info.extra.setdefault("blocks", []).append(
+                    {"start": start, "tw": tw, "rot": (j, kk), "ctrl": list(Zw + pre),
+                     "lines": L, "Vt": Vt})
             C.gate(Vt, [tw], label="fix:V")
     return C, info
 
@@ -782,6 +788,145 @@ def reflection_circuit(L, phys_z: Sequence[tuple], axes: str, zc, flag_wires: Se
 
 
 # ----------------------------------------------------------------------------
+# C5h: support-restricted zero flag, junction merges
+# ----------------------------------------------------------------------------
+def flag_support(T: Circuit, rows: np.ndarray, z1: Sequence[int], tol: float = 1e-12) -> list:
+    """Nonzero z1 codes reached by T^dag from the basis rows ``rows`` (the
+    physical (Z, z1) inputs of the Z that have a class in this layer)."""
+    rr, aa, _ = SP.sim_sparse(T.inverse(), rows, np.ones(len(rows)), np.arange(len(rows)))
+    sup = {tuple(int(x) for x in r[list(z1)]) for r, a in zip(rr, aa) if abs(a) > tol}
+    return sorted(c for c in sup if any(c))
+
+
+def _form_pivots(forms):
+    """Pivot choice for in-place linear forms: pivot p_i with l_i[p_i] != 0,
+    distinct, and l_i[p_j] = 0 for i != j (so the forms coexist in place and
+    commute).  Returns [(pivot, form scaled to l[p] = 1)] or None."""
+    opts = [[p for p, v in enumerate(f) if v] for f in forms]
+    for piv in itertools.product(*opts):
+        if len(set(piv)) < len(piv):
+            continue
+        if any(forms[i][piv[j]] for i in range(len(forms)) for j in range(len(forms)) if i != j):
+            continue
+        out = []
+        for f, p in zip(forms, piv):
+            s = 1 if f[p] == 1 else 2          # 2 * 2 = 1 mod 3
+            out.append((p, tuple((s * v) % 3 for v in f)))
+        return out
+    return None
+
+
+def flag_forms(nz_codes, m: int, max_k: int | None = None) -> tuple:
+    """Cheapest set of linear forms l_1..l_k on the m z1 trits with
+    [all l_i . c = 0] = [c = 0] on the codes ``nz_codes`` (all nonzero):
+    each form is computed in place on its pivot trit (w_i - 1 SUM), and a
+    zero-flag tree joins the k pivots (k - 1 nodes, 6 SUM each).  Cost per
+    side: sum_i (w_i - 1) + 6 (k - 1).  k = m unit forms (the plain tree) is
+    always valid.  Returns ([(pivot, form)], cost)."""
+    nz = np.array(nz_codes, dtype=np.int64).reshape(-1, m)
+    forms = [q for q in itertools.product(range(3), repeat=m)
+             if any(q) and next(v for v in q if v) == 1]
+    F = np.array(forms, dtype=np.int64)
+    hit = (nz @ F.T) % 3 != 0                                    # (n_codes, n_forms)
+    wt = np.array([sum(1 for v in q if v) for q in forms])
+    best = ([(p, tuple(int(p == i) for i in range(m))) for p in range(m)], 6 * (m - 1))
+    kmax = m if max_k is None else max_k
+    for k in range(1, kmax + 1):
+        if 6 * (k - 1) >= best[1]:
+            break
+        for idx in itertools.combinations(range(len(forms)), k):
+            cost = int(wt[list(idx)].sum()) - k + 6 * (k - 1)
+            if cost >= best[1]:
+                continue
+            if len(nz) and not hit[:, list(idx)].any(axis=1).all():
+                continue
+            pv = _form_pivots([forms[i] for i in idx])
+            if pv is not None:
+                best = (pv, cost)
+    return best
+
+
+def _inplace_forms(pf, z1: Sequence[int], k: int) -> Circuit:
+    """z1[p] <- l . z1 for every (p, l) in ``pf`` (pivot coefficient 1)."""
+    C = Circuit(k)
+    for p, f in pf:
+        for i, v in enumerate(f):
+            if i != p and v:
+                g = SUM if v == 1 else SUM_DAG
+                C.gate(g, [z1[i], z1[p]], label="SUM" if v == 1 else "SUM^dag")
+    return C
+
+
+def support_flag(pf, z1: Sequence[int], anc: Sequence[int], k: int, *, mbu: bool = False):
+    """The zero flag from the forms ``pf`` (:func:`flag_forms`): in-place
+    forms, then a zero-flag tree over the pivots.  Returns (compute circuit,
+    (flag wire, flag value), uncompute circuit); ``mbu``: the uncompute
+    clears the nodes by Fourier measurement (0 T, 0 SUM) and undoes the forms."""
+    from . import ftmbu as FM
+    T_in = _inplace_forms(pf, z1, k)
+    piv = [z1[p] for p, _ in pf]
+    tree, ((yw, yv),) = fl.zero_flag_tree(piv, [0] * len(piv), anc, k, n_out=1)
+    comp = Circuit(k).extend(T_in).extend(tree)
+    if mbu:
+        un = Circuit(k).extend(FM.tree_uncompute_mbu(piv, [0] * len(piv), anc, k))
+    else:
+        un = Circuit(k).extend(tree.inverse())
+    un.extend(T_in.inverse())
+    return comp, (yw, yv), un
+
+
+def _merge_lines(b1, b2):
+    """Lines of block b1 followed by block b2^dag on b1's control order, or
+    None if the blocks are not the same rotation on the same trit."""
+    if b1["tw"] != b2["tw"] or b1["rot"] != b2["rot"] or set(b1["ctrl"]) != set(b2["ctrl"]):
+        return None
+    pos = [list(b2["ctrl"]).index(c) for c in b1["ctrl"]]
+    lines: dict = {}
+    for q, v in b1["lines"].items():
+        lines[tuple(q)] = np.asarray(v, dtype=float).copy()
+    for q, v in b2["lines"].items():
+        qq = tuple(q[p] for p in pos)
+        lines[qq] = lines.get(qq, np.zeros(3)) - np.asarray(v, dtype=float)
+    return {q: v for q, v in lines.items() if np.max(np.abs(v)) > 1e-14}
+
+
+def junction_merge(T1: Circuit, i1: TreeInfo, T2: Circuit, i2: TreeInfo, k: int):
+    """T1 followed by T2^dag with the trailing rotation blocks merged: while
+    the last block of T1 and the first block of T2^dag are the same rotation
+    on the same trit with the same controls, Vt Vt^dag cancel and the two
+    line walks become one walk over the union of lines (v = v1 - v2); if
+    that walk is empty the next pair of blocks is tried.  Trees built with
+    lines='half' only (blocks recorded in TreeInfo.extra).  Returns (T1 head,
+    merged block, T2^dag tail) or None."""
+    B1, B2 = i1.extra.get("blocks") or [], i2.extra.get("blocks") or []
+    n1, n2 = len(B1), len(B2)
+    if not n1 or not n2:
+        return None
+    lines = None
+    while n1 and n2:
+        L_ = _merge_lines(B1[n1 - 1], B2[n2 - 1])
+        if L_ is None:
+            break
+        n1, n2 = n1 - 1, n2 - 1
+        lines = L_
+        if L_:
+            break
+    if lines is None:
+        return None
+    b1, b2 = B1[n1], B2[n2]
+    blk = Circuit(k)
+    if lines:
+        blk.gate(b1["Vt"].conj().T, [b1["tw"]], label="fix:V^dag")
+        blk.extend(line_walk(lines, list(b1["ctrl"]), b1["tw"], k))
+        blk.gate(b1["Vt"], [b1["tw"]], label="fix:V")
+    head = Circuit(k)
+    head.ops = list(T1.ops[:b1["start"]])
+    t2 = Circuit(k)
+    t2.ops = list(T2.ops[:b2["start"]])
+    return head, blk, t2.inverse()
+
+
+# ----------------------------------------------------------------------------
 # pair term
 # ----------------------------------------------------------------------------
 def _label_diag(th_p: dict, lw: Sequence[int], h: int, k: int, offsets: bool,
@@ -815,7 +960,7 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
                    flavor_share: bool = True, label_offsets: bool = True,
                    line_gate: str = "general", n_pivots: int = 1, order=None, sym: str = "",
                    fit: str = "rank", W_cache=None, ft_opt: str | None = None,
-                   ft_negate: bool = False):
+                   ft_negate: bool = False, flag: str = "tree", junction: bool = False):
     """A^dag Phi [prod_j T_j M_j T_j^dag] Phi^dag A (time order: A, Phi^dag,
     flavor head, per layer T_j^dag, flag, D_j, flag^dag, T_j, flavor tail,
     Phi (+ label-offset compensation), A^dag).  ``phase='layer'``: one Phi_j
@@ -837,7 +982,18 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
     computed per layer: h = (y - v)^2 - (b + 1)^2, cleared by measurement).
     ``ft_negate=True``: the controlled negations of S by
     :func:`qnu.ftmbu.ctrl_negate_ft` (Clifford+T) instead of the fixed
-    non-Clifford V gates."""
+    non-Clifford V gates.
+
+    C5h options (defaults = the C5w / L1c2 circuit):
+    ``flag='support'``: the z1 = 0 flag of layer j only has to be right on the
+    z1 codes that T_j^dag reaches from the physical inputs of the Z with a
+    class in layer j (other Z see a D_j that does not depend on h); those
+    codes are found by simulation and the cheapest set of in-place linear
+    forms + zero-flag nodes is used (:func:`flag_forms`, :func:`support_flag`).
+    ``junction=True``: T_j T_{j+1}^dag with the last rotation blocks merged
+    when they act on the same trit (:func:`junction_merge`)."""
+    if flag not in ("tree", "support"):
+        raise ValueError(flag)
     if ft_opt not in (None, "exact", "mbu"):
         raise ValueError(ft_opt)
     if (ft_opt or ft_negate) and adder != "ours_ft":
@@ -918,9 +1074,35 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
         hy = Circuit(k).extend(hb).extend(hy)
         h_clear = FM.mbu_clear(h, lambda m: FM._qp([(b, 2, m), (yw, yv, -m)], k), k)
         tree_clear = FM.tree_uncompute_mbu(ctrl_wires, [0] * len(ctrl_wires), ranc, k)
+    if flag == "support":   # C5h: physical (Z, z1) rows of the canonical frame, by Z
+        prow: dict = {}
+        for p_ in modes:
+            for q_ in modes:
+                Zs = (p_[0] + q_[0], p_[1] + q_[1])
+                if canon_ok(Zs):
+                    r_ = np.zeros(k, dtype=np.int8)
+                    r_[list(L.Z)] = zc(Zs)
+                    r_[list(L.z1)] = SP.z1_code(p_, n)
+                    prow.setdefault(tuple(zc(Zs)), {})[tuple(r_)] = r_
     comp = {zcode: 0.0 for zcode in phys_c}
     cores, finfo = [], []
-    for grp in groups:
+    for jl, grp in enumerate(groups):
+        fdesc = None
+        if flag == "support":
+            zs = {tuple(tm.zcode) for tm in grp if canon_ok(tm.Z)}
+            rws = np.array([r_ for zz in sorted(zs) for r_ in prow[zz].values()])
+            nzc = flag_support(trees[jl], rws, L.z1)
+            pf, fcost = flag_forms(nzc, len(L.z1))
+            tree_y, (yw, yv), un_y = support_flag(pf, L.z1, ranc, k, mbu=mbu)
+            hy = Circuit(k)
+            SP._sq_into(hy, yw, yv, h, k)
+            if mbu:
+                hy = Circuit(k).extend(hb).extend(hy)
+                h_clear = FM.mbu_clear(h, lambda m, yw=yw, yv=yv: FM._qp(
+                    [(b, 2, m), (yw, yv, -m)], k), k)
+                tree_clear = un_y
+            fdesc = {"forms": [(int(p_), list(f_)) for p_, f_ in pf], "cost": fcost,
+                     "n_support": len(nzc)}
         theta = {tuple(zcode): 0.0 for zcode in phys_c}
         for tm in grp:
             if canon_ok(tm.Z):
@@ -943,12 +1125,15 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
             core = Circuit(k).extend(tree_y).extend(hy).extend(D).extend(h_clear) \
                 .extend(tree_clear)
         else:
+            un_t = tree_y.inverse() if flag == "tree" else un_y
             core = Circuit(k).extend(tree_y).extend(hy).extend(D).extend(hy.inverse()) \
-                .extend(tree_y.inverse())
+                .extend(un_t)
         if not flavor_share:
             core = Circuit(k).extend(head).extend(core).extend(tail)
         cores.append(core)
         finfo.append({"label_pruned": len(lw), "lines": nl})
+        if fdesc is not None:
+            finfo[-1]["flag"] = fdesc
     # compensation of the label offsets, as a grid function of Z (exact on phys Z)
     nZ, nz1 = len(L.Z), len(L.z1)
     extra = None
@@ -980,11 +1165,22 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
         if flavor_share:
             C.extend(head)
             pieces["flavor_head"] = head
+        jm = [None] * len(trees)
+        if junction:   # C5h: merge T_j's last block with T_{j+1}^dag's first
+            for j in range(len(trees) - 1):
+                jm[j] = junction_merge(trees[j], tinfo[j], trees[j + 1], tinfo[j + 1], k)
+        info["junctions_merged"] = sum(x is not None for x in jm)
         for j, (T, core) in enumerate(zip(trees, cores)):
-            C.extend(T.inverse()).extend(core).extend(T)
-            pieces[f"T^dag[{j}]"] = T.inverse()
+            Tl = T.inverse()
+            if j > 0 and jm[j - 1] is not None:
+                Tl = jm[j - 1][2]
+            Tr = T
+            if jm[j] is not None:
+                Tr = Circuit(k).extend(jm[j][0]).extend(jm[j][1])
+            C.extend(Tl).extend(core).extend(Tr)
+            pieces[f"T^dag[{j}]"] = Tl
             pieces[f"flavor[{j}]"] = core
-            pieces[f"T[{j}]"] = T
+            pieces[f"T[{j}]"] = Tr
         if flavor_share:
             C.extend(tail)
             pieces["flavor_tail"] = tail

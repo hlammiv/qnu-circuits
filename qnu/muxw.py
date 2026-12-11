@@ -1,0 +1,969 @@
+"""C5w: a cheaper multiplexed-tree W and the (B) pair term built from it.
+
+Additive to :mod:`qnu.stateprep` (design (i), ``build_W_mux``) and
+:mod:`qnu.pairterm` (``pair_term_circuit(design='mux')``); the defaults there
+are unchanged.  Everything here is exact (no approximation), checked by
+simulation in ``tests/test_muxw.py`` and ``analysis/c5w``.
+
+1. Half-line rotations (``lines='half'``)
+-----------------------------------------
+A uniformly controlled rotation of the tree is V^dag D V on the target with
+D = exp(i F(c, t)) diagonal on (controls c, target t).  The old construction
+uses F = theta(c) g(t), g = (-1/2, 1/2, 0): its Fourier lines (k, 1) and
+(-k, 1) both carry the SAME real pair (Re, Im theta^(k)), so every line gate
+(a general diagonal with two free phases) carries one real parameter.
+
+Only F(c, 1) - F(c, 0) = theta(c) matters for the magnitudes the tree
+prepares: the mean (F(c,0) + F(c,1))/2 is a phase on the branch c, and F(c, 2)
+acts on the third eigenvector (level 2 for R01, which is empty; level 0 for
+R12, a relative phase between level 0 and levels {1,2}).  Both are diagonal
+in the computational basis of trits that are already set, so they only
+multiply the leaf amplitudes by phases, which the final phase diagonal Phi
+absorbs (it is fitted to arg fhat - arg(actual leaf amplitude), obtained by
+simulating the tree).  With the constraint relaxed to one real number per
+point, a line F_q(c, t) = v_q(t + q.c) (any real 3-vector v_q) contributes
+u_q(q.c) with u_q(s) = v_q(s+1) - v_q(s), an arbitrary zero-mean function:
+two real parameters per line.  The fit (:func:`fit_lines`, greedy in Hamming
+order, as :func:`qnu.stateprep.fit_sparse_fourier`) therefore needs half the
+lines of the old one.
+
+2. One shared Phi for all layers (``phase='union'``)
+---------------------------------------------------
+Phi is diagonal in (Z, z1) and so commutes with every flavor stage M_j (which
+is controlled on (Z, z1 = 0)).  If ONE Phi is fitted on the leaves of every
+layer (different classes of a Z have disjoint leaves), then W_j = Phi T_j for
+every layer j and
+
+    prod_j W_j M_j W_j^dag = Phi [prod_j T_j M_j T_j^dag] Phi^dag:
+
+Phi appears twice per pair term instead of twice per layer.
+
+3. Shared flavor frame (``flavor_share=True``)
+----------------------------------------------
+The fitted flavor stage of :func:`qnu.pairterm.flavor_stage` is
+relmap, B12, [z1 = 0 flag tree], h += (y - v)^2 - (b + 1)^2, D(label, h),
+inverses.  relmap, B12 and the b-part of h act on the flavor wires and h only,
+so they commute with the trees T_j and are applied once around all layers.
+
+4. Free label offsets (``label_offsets=True``)
+----------------------------------------------
+Each layer's D only needs D(l, 1) - D(l, 0) = 0 and D(l, 2) - D(l, 0) = -theta
+per physical label l: the offset alpha_j(l) = D(l, 0) is a Z-only phase, which
+commutes with everything in the pair term.  The sum c(Z) = -sum_j alpha_j is
+removed once, merged into the closing Phi (its Z-only lines are mostly
+already in Phi's support).
+
+5. Depth (``n_pivots``)
+-----------------------
+A line walk adds q.c into one pivot, so its SUMs are serial.  With
+``n_pivots = r`` the target is copied into r - 1 clean ancillas (one SUM
+each), the lines are split over the r pivots and the r closed walks run
+interleaved (a control feeds one pivot per layer), then the copies are
+uncomputed.  Costs 2(r - 1) SUM plus the extra closing steps, and lowers the
+two-qutrit depth.
+
+6. Grid reflections (``sym='y'`` or ``'xy'``)
+--------------------------------------------
+|fhat_Z| is invariant under z_a -> -z_a (f(Rp, Rq) = conj f(p, q) for the
+y reflection, -conj f for x), and the class structure and lambda are too.
+S computes f_a = [Z_a < 0] into a clean ancilla (a fitted shift lookup on
+the Z_a trits, 4-6 SUM) and negates the Z_a and z1_a trits controlled on f_a
+(2 SUM per trit); in that frame only Z with Z_a >= 0 occur, so the trees and
+the flavor labels serve about half (y) or a quarter (xy) of the blocks.  Phi
+(the conjugated phases) stays outside S, in the original frame.  S and
+S^dag sit once per pair term, around all layers.
+
+7. Value-aware fits (``fit='best'``) and order search (``order='search'``)
+-------------------------------------------------------------------------
+The angles of one multiplexed rotation take only 2-3 distinct values on the
+11-mode grid (few |fhat| patterns).  The rank-greedy fit ignores the values;
+OMP (:func:`omp_blocks`) picks lines by residual reduction and is much
+sparser but may pick high-weight lines; 'best' keeps the cheapest SUM walk
+among the rank fit and OMP capped at weight 1, 2, ....  'search' builds the
+tree for every z1-trit order and keeps the cheapest.
+
+8. Single-level line gates (``line_gate='single'``)
+--------------------------------------------------
+For the fault-tolerant count: v_q restricted to one nonzero level (a
+single-level phase diag(1, 1, e^{ix}) up to level order).  One real parameter
+per line, so twice the lines of ``'half'``, but every walk phase is a
+single-level phase (C5g).
+"""
+from __future__ import annotations
+
+import itertools
+import math
+from dataclasses import dataclass, field
+from typing import Sequence
+
+import numpy as np
+
+from . import grid
+from . import qutrit_sim as qs
+from . import stateprep as SP
+from . import flavor as fl
+from .qutrit_sim import Circuit, SUM, SUM_DAG
+
+__all__ = ["fit_lines", "line_walk", "build_tree", "search_tree", "leaf_amplitudes", "fit_phase",
+           "reflection_circuit",
+           "build_W_mux2", "TreeInfo", "pair_term_mux2"]
+
+TOL = 1e-12
+
+
+# ----------------------------------------------------------------------------
+# line fits
+# ----------------------------------------------------------------------------
+def _all_chars(m: int, max_weight: int | None = None):
+    """0, then every nonzero q in Z_3^m by Hamming weight, then lexicographic."""
+    yield (0,) * m
+    mw = m if max_weight is None else max_weight
+    for w in range(1, mw + 1):
+        for pos in itertools.combinations(range(m), w):
+            for vals in itertools.product((1, 2), repeat=w):
+                q = [0] * m
+                for p_, v_ in zip(pos, vals):
+                    q[p_] = v_
+                yield tuple(q)
+
+
+def fit_lines(points, cons, m: int, *, line_gate: str = "general", tol: float = 1e-9,
+              max_weight: int | None = None, method: str = "rank") -> dict:
+    """Lines {q: v_q (3-vector, v_q[0] = 0)} with
+
+        F(c, t) = sum_q v_q[(t + q.c) mod 3],
+        F(c_i, t1) - F(c_i, t0) = val   for every (i, t1, t0, val) in ``cons``,
+
+    c_i = points[i] in Z_3^m.  Lines are added greedily (q = 0 first, then by
+    Hamming weight) while they raise the rank; ``line_gate='single'``: each
+    line carries one nonzero level of v_q (the level with the largest rank
+    gain), i.e. a single-level phase gate.  ``method='omp'``: value-aware
+    greedy (:func:`omp_blocks`) over all lines up to ``max_weight``; it
+    exploits repeated angle values (few distinct |fhat| patterns) and is
+    usually much sparser.  Exact (raises if not)."""
+    P = np.asarray(points, dtype=np.int64).reshape(-1, m)
+    nC = len(cons)
+    y = np.array([c[3] for c in cons], dtype=float)
+    ci = np.array([c[0] for c in cons], dtype=np.int64)
+    t1 = np.array([c[1] for c in cons], dtype=np.int64)
+    t0 = np.array([c[2] for c in cons], dtype=np.int64)
+    if method == "omp":
+        return _fit_lines_omp(P, ci, t1, t0, y, m, line_gate, max_weight)
+    if method == "best":
+        return _fit_lines_best(points, cons, m, line_gate, max_weight)
+    Q = np.zeros((nC, 0))
+
+    def gain(col):
+        r = col - Q @ (Q.T @ col)
+        r = r - Q @ (Q.T @ r)
+        return r, np.linalg.norm(r)
+
+    sel, cols = [], []
+    for q in _all_chars(m, max_weight):
+        if Q.shape[1] >= nC:
+            break
+        s = (P[ci] @ np.array(q)) % 3
+        cand = []
+        for r in (1, 2):
+            col = ((t1 + s) % 3 == r).astype(float) - ((t0 + s) % 3 == r).astype(float)
+            cand.append((r, col))
+        if line_gate == "single":
+            best = None
+            for r, col in cand:
+                rr, nr = gain(col)
+                if nr > tol * max(1.0, np.linalg.norm(col)) and (best is None or nr > best[2]):
+                    best = (r, rr, nr, col)
+            if best is not None:
+                Q = np.hstack([Q, (best[1] / best[2])[:, None]])
+                sel.append((q, (best[0],)))
+                cols.append(best[3])
+            continue
+        used = []
+        for r, col in cand:
+            rr, nr = gain(col)
+            if nr > tol * max(1.0, np.linalg.norm(col)):
+                Q = np.hstack([Q, (rr / nr)[:, None]])
+                used.append(r)
+        if used:
+            sel.append((q, (1, 2)))
+            cols += [cand[0][1], cand[1][1]]
+    if line_gate == "single" and Q.shape[1] < nC:
+        # one level per line is not always enough: add the other level of a
+        # line where it raises the rank (that line becomes a general phase,
+        # 2 units in model (ii), the same as two single-level gates)
+        lev = {q: lv[0] for q, lv in sel}
+        for q, r0 in list(lev.items()):
+            if Q.shape[1] >= nC:
+                break
+            r = 3 - r0
+            s = (P[ci] @ np.array(q)) % 3
+            col = ((t1 + s) % 3 == r).astype(float) - ((t0 + s) % 3 == r).astype(float)
+            rr, nr = gain(col)
+            if nr > tol * max(1.0, np.linalg.norm(col)):
+                Q = np.hstack([Q, (rr / nr)[:, None]])
+                sel.append((q, (r,)))
+                cols.append(col)
+    if Q.shape[1] < nC:
+        raise RuntimeError("line fit did not reach full rank")
+    A = np.array(cols).T if cols else np.zeros((nC, 0))
+    x, *_ = np.linalg.lstsq(A, y, rcond=None)
+    if nC and np.max(np.abs(A @ x - y)) > 1e-8 * max(1.0, np.max(np.abs(y))):
+        raise RuntimeError("line fit is not exact")
+    out = {}
+    i = 0
+    for q, lv in sel:
+        v = out.get(q, np.zeros(3)).copy()
+        for r in lv:
+            v[r] = x[i]
+            i += 1
+        if np.max(np.abs(v)) > 1e-14:
+            out[q] = v
+    return out
+
+
+def _block_reduction(G, b):
+    """b^T G^+ b for a stack of 1x1 or 2x2 Gram matrices (vectorized)."""
+    w = G.shape[-1]
+    eps = 1e-12
+    if w == 1:
+        g = G[:, 0, 0]
+        return np.where(g > eps, b[:, 0] ** 2 / np.maximum(g, eps), 0.0)
+    g00, g01, g11 = G[:, 0, 0], G[:, 0, 1], G[:, 1, 1]
+    det = g00 * g11 - g01 ** 2
+    tr = g00 + g11
+    full = det > 1e-9 * np.maximum(tr, eps) ** 2
+    r_full = (g11 * b[:, 0] ** 2 - 2 * g01 * b[:, 0] * b[:, 1] + g00 * b[:, 1] ** 2) \
+        / np.where(full, det, 1.0)
+    # rank one: the span is the larger column
+    use0 = g00 >= g11
+    gd = np.where(use0, g00, g11)
+    bd = np.where(use0, b[:, 0], b[:, 1])
+    r_one = np.where(gd > eps, bd ** 2 / np.maximum(gd, eps), 0.0)
+    return np.where(full, r_full, r_one)
+
+
+def omp_blocks(blocks, y, *, weights=None, tol: float = 1e-9, fixed=None, exclusive=None) -> list:
+    """Greedy exact sparse solve of y = sum_b A_b x_b over column blocks
+    (orthogonal matching pursuit with block columns): ``blocks`` is an array
+    (K, N, w) of K candidate blocks; at each step add the block that removes
+    the most residual norm (ties within ``tol``: the smallest ``weights``,
+    then the lowest index), until the residual vanishes.  ``fixed``: (N, f)
+    columns that are always in the model (e.g. free offsets); ``exclusive``:
+    (K,) ids, at most one block per id is chosen.  Returns the
+    list of chosen block indices (raises if no exact solution)."""
+    B = np.array(blocks, dtype=float)          # projected in place
+    K, N, w = B.shape
+    y = np.asarray(y, dtype=float)
+    scale = max(1.0, float(np.linalg.norm(y)))
+    res = y.copy()
+    nQ = 0
+
+    def add(u):
+        nonlocal res, nQ
+        res = res - u * (u @ res)
+        B[...] -= np.einsum("n,kw->knw", u, np.einsum("n,knw->kw", u, B))
+        nQ += 1
+    basis = []
+
+    def orth(cols):
+        for c in np.asarray(cols, dtype=float).T:
+            r = c.copy()
+            for _ in range(2):
+                for u in basis:
+                    r = r - u * (u @ r)
+            nr = np.linalg.norm(r)
+            if nr > 1e-10 * max(1.0, np.linalg.norm(c)):
+                u = r / nr
+                basis.append(u)
+                add(u)
+    if fixed is not None and np.size(fixed):
+        orth(np.asarray(fixed, dtype=float).reshape(N, -1))
+    wts = np.zeros(K) if weights is None else np.asarray(weights, dtype=float)
+    sel = []
+    taken = np.zeros(K, dtype=bool)
+    orig = np.asarray(blocks, dtype=float)
+    while True:
+        rn = np.linalg.norm(res)
+        if rn <= tol * scale:
+            return sel
+        if nQ >= N:
+            raise RuntimeError("omp: full rank without an exact fit")
+        G = np.einsum("knw,knv->kwv", B, B)
+        bvec = np.einsum("knw,n->kw", B, res)
+        red = _block_reduction(G, bvec)
+        red[taken] = 0.0
+        best = red.max()
+        if best <= (tol * scale) ** 2:
+            raise RuntimeError("omp: no candidate reduces the residual")
+        ok = np.where(red >= best * (1 - 1e-9) - 1e-18)[0]
+        pick = int(ok[np.lexsort((ok, wts[ok]))][0])
+        sel.append(pick)
+        taken[pick] = True
+        if exclusive is not None:
+            taken[np.asarray(exclusive) == exclusive[pick]] = True
+        orth(orig[pick])
+
+def walk_cost(lines: dict, m: int) -> int:
+    """SUM count of the closed walk through the lines (as :func:`line_walk`)."""
+    pts = [q for q in lines if any(q)]
+    if not pts:
+        return 0
+    return len(SP.tsp_walk(pts, m)) - 1
+
+
+def _fit_lines_best(points, cons, m, line_gate, max_weight):
+    """The cheapest walk among the rank fit and OMP fits capped at weight
+    1, 2, ... (each exact)."""
+    mw = m if max_weight is None else max_weight
+    cands = [fit_lines(points, cons, m, line_gate=line_gate, max_weight=max_weight)]
+    for w in range(1, mw + 1):
+        try:
+            cands.append(fit_lines(points, cons, m, line_gate=line_gate, max_weight=w,
+                                   method="omp"))
+        except RuntimeError:
+            continue
+    return min(cands, key=lambda L: (walk_cost(L, m), len(L)))
+
+
+def _fit_lines_omp(P, ci, t1, t0, y, m, line_gate, max_weight):
+    nC = len(y)
+    if nC == 0 or np.max(np.abs(y)) < 1e-14:
+        return {}
+    cands = list(_all_chars(m, max_weight))
+    Qs = np.array(cands, dtype=np.int64)
+    S = (P[ci] @ Qs.T) % 3                                   # (nC, K)
+    cols = []
+    for r in (1, 2):
+        cols.append((((t1[:, None] + S) % 3 == r).astype(float)
+                     - ((t0[:, None] + S) % 3 == r).astype(float)))
+    if line_gate == "single":
+        blocks = np.concatenate([cols[0].T[:, :, None], cols[1].T[:, :, None]], 0)
+        keys = [(q, 1) for q in cands] + [(q, 2) for q in cands]
+    else:
+        blocks = np.stack([cols[0].T, cols[1].T], -1)           # (K, nC, 2)
+        keys = [(q, None) for q in cands]
+    wts = np.array([sum(1 for v in q if v) for q, _ in keys], dtype=float)
+    excl = np.array([hash(q) for q, _ in keys]) if line_gate == "single" else None
+    sel = omp_blocks(blocks, y, weights=wts, exclusive=excl)
+    A = np.concatenate([blocks[i] for i in sel], 1)
+    x, *_ = np.linalg.lstsq(A, y, rcond=None)
+    if np.max(np.abs(A @ x - y)) > 1e-8 * max(1.0, np.max(np.abs(y))):
+        raise RuntimeError("omp line fit is not exact")
+    out: dict = {}
+    i = 0
+    for b_ in sel:
+        q, lv = keys[b_]
+        v = out.setdefault(q, np.zeros(3))
+        if lv is None:
+            v[1] += x[i]
+            v[2] += x[i + 1]
+            i += 2
+        else:
+            v[lv] += x[i]
+            i += 1
+    return {q: v for q, v in out.items() if np.max(np.abs(v)) > 1e-14}
+
+
+def _lines_to_F(lines: dict, m: int) -> np.ndarray:
+    """F(c, t) on the full grid (3,)*(m+1) (for checks)."""
+    grid_c = np.array(list(itertools.product(range(3), repeat=m)), dtype=np.int64).reshape(-1, m)
+    F = np.zeros((len(grid_c), 3))
+    for q, v in lines.items():
+        s = (grid_c @ np.array(q)) % 3
+        for t in range(3):
+            F[:, t] += v[(t + s) % 3]
+    return F.reshape((3,) * m + (3,))
+
+
+# ----------------------------------------------------------------------------
+# line walks (with optional pivot copies for depth)
+# ----------------------------------------------------------------------------
+def _tour(points: list, m: int) -> list:
+    return SP.tsp_walk(points, m) if points else [(0,) * m]
+
+
+def _walk_ops(path, ctrl, piv, th, label):
+    """[(kind, payload)] of one closed walk: ('sum', (ctrl_wire, piv, gate)) or
+    ('ph', (piv, vec))."""
+    ops = []
+    done = set()
+    for i, q in enumerate(path):
+        if i > 0:
+            prv = path[i - 1]
+            j = next(jj for jj in range(len(q)) if prv[jj] != q[jj])
+            g = SUM if (q[j] - prv[j]) % 3 == 1 else SUM_DAG
+            ops.append(("sum", (ctrl[j], piv, g)))
+        if q in th and q not in done:
+            ops.append(("ph", (piv, th[q])))
+            done.add(q)
+    return ops
+
+
+def line_walk(lines: dict, ctrl: Sequence[int], target: int, k: int, *, label: str = "rot:Ph",
+              n_pivots: int = 1, anc: Sequence[int] = ()) -> Circuit:
+    """exp(i sum_q v_q[(t + q.c) mod 3]) on (ctrl, target) as SUM walk(s).
+
+    ``n_pivots`` > 1: the target is copied (SUM) into n_pivots - 1 clean
+    ancillas from ``anc``; the lines are split into contiguous chunks of the
+    tour and walked on the copies in parallel (interleaved op order, so the
+    ASAP depth sees the parallelism), then the copies are uncomputed."""
+    ctrl = [int(c) for c in ctrl]
+    m = len(ctrl)
+    C = Circuit(k)
+    th = {tuple(int(x) for x in q): np.asarray(v, dtype=float) for q, v in lines.items()}
+    zero = (0,) * m
+    if zero in th:
+        C.gate(qs.phase(list(th[zero])), [target], label=label)
+        th.pop(zero)
+    if not th:
+        return C
+    r = max(1, min(int(n_pivots), len(th), 1 + len(anc)))
+    pts = sorted(th)
+    if r == 1:
+        path = _tour(pts, m)
+        for kind, pl in _walk_ops(path, ctrl, target, th, label):
+            if kind == "sum":
+                c_, p_, g = pl
+                C.gate(g, [c_, p_], label="SUM" if g is SUM else "SUM^dag")
+            else:
+                C.gate(qs.phase(list(pl[1])), [pl[0]], label=label)
+        return C
+    # split the single tour into r chunks of consecutive points
+    full = _tour(pts, m)
+    order = []
+    for q in full:
+        if q in th and q not in order:
+            order.append(q)
+    sz = math.ceil(len(order) / r)
+    chunks = [order[i * sz:(i + 1) * sz] for i in range(r)]
+    chunks = [c for c in chunks if c]
+    pivs = [target] + [int(a) for a in anc[:len(chunks) - 1]]
+    for p_ in pivs[1:]:
+        C.gate(SUM, [target, p_], label="SUM")
+    seqs = []
+    for ch, p_ in zip(chunks, pivs):
+        path = _tour(ch, m)
+        seqs.append(_walk_ops(path, ctrl, p_, {q: th[q] for q in ch}, label))
+    # interleave: round robin, one op per walk per round
+    idx = [0] * len(seqs)
+    while any(idx[i] < len(seqs[i]) for i in range(len(seqs))):
+        for i, s in enumerate(seqs):
+            if idx[i] < len(s):
+                kind, pl = s[idx[i]]
+                idx[i] += 1
+                if kind == "sum":
+                    c_, p_, g = pl
+                    C.gate(g, [c_, p_], label="SUM" if g is SUM else "SUM^dag")
+                else:
+                    C.gate(qs.phase(list(pl[1])), [pl[0]], label=label)
+    for p_ in pivs[1:]:
+        C.gate(SUM_DAG, [target, p_], label="SUM^dag")
+    return C
+
+
+# ----------------------------------------------------------------------------
+# the tree
+# ----------------------------------------------------------------------------
+@dataclass
+class TreeInfo:
+    order: list
+    lines: list = field(default_factory=list)       # (name, n_points, n_lines)
+    extra: dict = field(default_factory=dict)
+
+
+def _tree_points(terms, order, lev):
+    pts01, v01, pts12, v12 = [], [], [], []
+    for t in terms:
+        P = np.abs(t.amps) ** 2
+        groups: dict = {}
+        for c, p in zip(t.codes, P):
+            key = tuple(c[o] for o in order[:lev])
+            groups.setdefault(key, np.zeros(3))[c[order[lev]]] += p
+        for key, p3 in groups.items():
+            if p3.sum() <= SP.TOL:
+                continue
+            t1, t2 = SP._split_angles(p3)
+            pts01.append(t.zcode + key)
+            v01.append(t1)
+            if (p3[1] + p3[2]) / p3.sum() > SP.TOL:
+                pts12.append(t.zcode + key)
+                v12.append(t2)
+    return pts01, v01, pts12, v12
+
+
+def build_tree(terms, layout: SP.Layout, order=None, *, lines: str = "half",
+               line_gate: str = "general", n_pivots: int = 1, anc: Sequence[int] = (),
+               max_weight: int | None = None, fit: str = "rank") -> tuple:
+    """The magnitude tree T of design (i): T|Z, 0> = sum |fhat_Z(z1)| e^{i junk} |Z, z1>.
+    ``lines='full'``: the old rotations (F = theta g, no junk; then T|Z,0> is
+    real and nonnegative); ``'half'``: :func:`fit_lines` with one constraint
+    per point.  Returns (Circuit, TreeInfo)."""
+    if any(any(t.ref) for t in terms):
+        raise ValueError("the tree needs the all-zero reference")
+    nz1 = len(layout.z1)
+    if isinstance(order, str):
+        if order != "search":
+            raise ValueError(order)
+        return search_tree(terms, layout, lines=lines, line_gate=line_gate, n_pivots=n_pivots,
+                           anc=anc, max_weight=max_weight, fit=fit)
+    order = SP.best_tree_order(terms, nz1) if order is None else list(order)
+    Zw = list(layout.Z)
+    info = TreeInfo(list(order))
+    C = Circuit(layout.k)
+    pi2 = math.pi / 2
+    g = np.array([-0.5, 0.5, 0.0])
+    for lev in range(nz1):
+        tw = layout.z1[order[lev]]
+        pre = [layout.z1[o] for o in order[:lev]]
+        m = len(Zw) + lev
+        pts01, v01, pts12, v12 = _tree_points(terms, order, lev)
+        for (j, kk), pts, vals in (((0, 1), pts01, v01), ((1, 2), pts12, v12)):
+            if not pts:
+                continue
+            V = SP.rotation_eig(j, kk)
+            D = np.diag(np.exp(1j * np.array([pi2 * (l == kk) for l in range(3)])))
+            Vt = D @ V
+            C.gate(Vt.conj().T, [tw], label="fix:V^dag")
+            if lines == "full":
+                th, sup = SP.fit_sparse_fourier(pts, vals, m, max_weight=max_weight)
+                info.lines.append((f"L{lev}R{j}{kk}", len(pts), len(sup)))
+                C.extend(SP.diagonal_walk(th[..., None] * g, Zw + pre + [tw], layout.k,
+                                          label="rot:Ph"))
+            else:
+                cons = [(i, 1, 0, float(v)) for i, v in enumerate(vals)]
+                L = fit_lines(pts, cons, m, line_gate=line_gate, max_weight=max_weight,
+                              method=fit)
+                info.lines.append((f"L{lev}R{j}{kk}", len(pts), len(L)))
+                C.extend(line_walk(L, Zw + pre, tw, layout.k, n_pivots=n_pivots, anc=anc))
+            C.gate(Vt, [tw], label="fix:V")
+    return C, info
+
+
+def search_tree(terms, layout: SP.Layout, *, max_orders: int = 24, prefilter: int = 6,
+                **kw) -> tuple:
+    """Build the tree for the ``max_orders`` z1-trit orders with the fewest
+    specified points (all 24 for n = 2) and keep the one with the fewest SUM
+    (ties: two-qutrit depth, then order).  The fit and walk are greedy, so
+    the point count is only a proxy for the cost."""
+    from . import resources as rs
+    nz1 = len(layout.z1)
+    orders = sorted(itertools.permutations(range(nz1)),
+                    key=lambda o: (SP.tree_points(terms, nz1, o), o))[:max_orders]
+    if kw.get("fit", "rank") != "rank" and prefilter and len(orders) > prefilter:
+        # rank the orders with the fast fit, keep the best few for the slow one
+        kr = dict(kw, fit="rank")
+        sc = []
+        for o in orders:
+            T, _ = build_tree(terms, layout, list(o), **kr)
+            sc.append((rs.nearterm_counts(T)["n2"], o))
+        orders = [o for _, o in sorted(sc)[:prefilter]]
+    best = None
+    for o in orders:
+        T, ti = build_tree(terms, layout, list(o), **kw)
+        nt = rs.nearterm_counts(T)
+        key = (nt["n2"], nt["depth2"], o)
+        if best is None or key < best[0]:
+            best = (key, T, ti)
+    return best[1], best[2]
+
+
+def leaf_amplitudes(T: Circuit, terms, layout: SP.Layout, tol: float = 1e-10) -> list:
+    """Simulate T on every |Z, 0>; returns per term the complex amplitudes on
+    t.codes (checks magnitudes = |fhat|, no weight elsewhere, ancillas clean)."""
+    k = layout.k
+    rows0 = np.zeros((len(terms), k), dtype=np.int8)
+    for i, t in enumerate(terms):
+        rows0[i, layout.Z] = t.zcode
+    rows, amps, tags = SP.sim_sparse(T, rows0, np.ones(len(terms)), np.arange(len(terms)))
+    other = [w for w in range(k) if w not in layout.z1 and w not in layout.Z]
+    out = []
+    for i, t in enumerate(terms):
+        sel = tags == i
+        got = {}
+        for rr, aa in zip(rows[sel], amps[sel]):
+            ok = tuple(int(x) for x in rr[layout.Z]) == tuple(t.zcode) and not np.any(rr[other])
+            code = tuple(int(x) for x in rr[layout.z1])
+            if not ok:
+                raise RuntimeError("tree leaks off the register")
+            got[code] = got.get(code, 0) + aa
+        a = np.array([got.pop(tuple(c), 0) for c in t.codes])
+        rest = sum(abs(x) ** 2 for x in got.values())
+        if rest > tol or np.max(np.abs(np.abs(a) - np.abs(t.amps))) > 1e-9:
+            raise RuntimeError(f"tree magnitudes wrong for term {i}: rest {rest}")
+        out.append(a)
+    return out
+
+
+def phase_targets(groups) -> tuple:
+    """Points, values, group ids for Phi from [(terms, leaf amplitudes)]."""
+    pts, vals, grp = [], [], []
+    gi = 0
+    for terms, acts in groups:
+        for t, a in zip(terms, acts):
+            for c, ft, at in zip(t.codes, t.amps, a):
+                pts.append(tuple(t.zcode) + tuple(c))
+                vals.append(float(np.angle(ft) - np.angle(at)))
+                grp.append(gi)
+            gi += 1
+    return pts, vals, grp
+
+
+def fit_fourier_omp(points, values, m: int, *, groups=None, max_weight=None) -> tuple:
+    """As :func:`qnu.stateprep.fit_sparse_fourier` (theta on Z_3^m, exact on
+    the points up to one free offset per group), but characters chosen by
+    value-aware OMP (:func:`omp_blocks`).  Returns (theta grid, support)."""
+    P = np.asarray(points, dtype=np.int64).reshape(-1, m)
+    y = np.asarray(values, dtype=float)
+    fixed = []
+    if groups is not None:
+        g = np.asarray(groups)
+        fixed = [(g == gv).astype(float) for gv in np.unique(g)]
+    else:
+        fixed = [np.ones(len(y))]
+    fixed = np.array(fixed).T
+    cands = [q for q in SP._canon_pairs(m, max_weight)]
+    if not cands:
+        cands = []
+    Qs = np.array(cands, dtype=np.int64).reshape(-1, m)
+    ph = 2 * np.pi * ((P @ Qs.T) % 3) / 3.0                   # (N, K)
+    blocks = np.stack([np.cos(ph).T, np.sin(ph).T], -1)       # (K, N, 2)
+    wts = np.array([sum(1 for v in q if v) for q in cands], dtype=float)
+    sel = omp_blocks(blocks, y, weights=wts, fixed=fixed)
+    A = np.concatenate([fixed] + [blocks[i] for i in sel], 1)
+    x, *_ = np.linalg.lstsq(A, y, rcond=None)
+    if np.max(np.abs(A @ x - y)) > 1e-8 * max(1.0, np.max(np.abs(y))):
+        raise RuntimeError("omp Fourier fit is not exact")
+    xs = x[fixed.shape[1]:]
+    grid_pts = np.array(list(itertools.product(range(3), repeat=m)), dtype=np.int64)
+    theta = np.zeros(len(grid_pts))
+    sup = []
+    for i, b_ in enumerate(sel):
+        q = cands[b_]
+        phg = 2 * np.pi * ((grid_pts @ np.array(q)) % 3) / 3.0
+        theta += xs[2 * i] * np.cos(phg) + xs[2 * i + 1] * np.sin(phg)
+        sup += [q, tuple((-v) % 3 for v in q)]
+    return theta.reshape((3,) * m), sup
+
+
+def fit_phase(groups, layout: SP.Layout, *, extra=None, max_weight=None,
+              method: str = "rank") -> tuple:
+    """Phi(Z, z1) with Phi = arg fhat - arg actual on every leaf (one free
+    offset per term); ``extra``: optional grid function on (Z, z1) added
+    exactly.  ``method``: 'rank' (fit_sparse_fourier), 'best' (cheapest of
+    rank and OMP fits at several weight caps).  Returns (Circuit, grid
+    function, n_points, n_support)."""
+    pts, vals, grp = phase_targets(groups)
+    m = len(layout.Z) + len(layout.z1)
+    wires = list(layout.Z) + list(layout.z1)
+    vals = np.angle(np.exp(1j * np.array(vals)))
+    cands = [SP.fit_sparse_fourier(pts, vals, m, groups=grp, max_weight=max_weight)]
+    if method == "best":
+        mw = m if max_weight is None else max_weight
+        for w in range(1, min(mw, 6) + 1):
+            try:
+                cands.append(fit_fourier_omp(pts, vals, m, groups=grp, max_weight=w))
+            except RuntimeError:
+                continue
+    elif method != "rank":
+        raise ValueError(method)
+    best = None
+    for th, sup in cands:
+        thx = th if extra is None else th + extra
+        C = SP.diagonal_walk(thx, wires, layout.k, label="rot:Ph")
+        from . import resources as rs
+        c = rs.nearterm_counts(C)["n2"]
+        if best is None or c < best[0]:
+            best = (c, C, thx, sup)
+    return best[1], best[2], len(pts), len(best[3])
+
+
+def build_W_mux2(terms, layout: SP.Layout, order=None, **kw) -> tuple:
+    """Standalone W = Phi T (treatment (A) or one layer): W|Z,0> = e^{ia}|Z, fhat_Z>.
+    Returns (Circuit, TreeInfo)."""
+    T, info = build_tree(terms, layout, order, **kw)
+    acts = leaf_amplitudes(T, terms, layout)
+    Ph, _, npt, nsup = fit_phase([(terms, acts)], layout)
+    info.lines.append(("phase", npt, nsup))
+    return Circuit(layout.k).extend(T).extend(Ph), info
+
+
+# ----------------------------------------------------------------------------
+# grid reflections (canonical Z)
+# ----------------------------------------------------------------------------
+_DFT = np.array([[np.exp(2j * np.pi * x * s_ / 3) for x in range(3)] for s_ in range(3)]) / math.sqrt(3)
+_VNEG = np.array([[1, 0, 0], [0, 1 / math.sqrt(2), 1 / math.sqrt(2)],
+                  [0, 1 / math.sqrt(2), -1 / math.sqrt(2)]], dtype=complex)   # X12 = V diag(1,1,-1) V^dag
+
+
+def shift_lookup(ctrl: Sequence[int], table: dict, f: int, k: int) -> Circuit:
+    """f += g(c) for every control code c in ``table`` ({code: g}), up to a
+    phase that depends on c only: X^g = F^dag Z^g F on f, Z^g a diagonal on
+    (c, f) fitted with :func:`fit_lines` (only differences over f are
+    constrained).  Codes outside ``table`` are don't-cares.  The c-only phases
+    cancel against the exact inverse."""
+    codes = sorted(table)
+    cons = []
+    for i, c in enumerate(codes):
+        g = table[c] % 3
+        cons.append((i, 1, 0, 2 * np.pi * g / 3))
+        cons.append((i, 2, 0, -2 * np.pi * g / 3))
+    Lns = fit_lines(codes, cons, len(ctrl))
+    C = Circuit(k).gate(_DFT, [f], label="F")
+    C.extend(line_walk(Lns, ctrl, f, k, label="fix:Ph"))
+    return C.gate(_DFT.conj().T, [f], label="F^dag")
+
+
+def ctrl_negate(fw: int, tw: int, k: int) -> Circuit:
+    """t -> -t (levels 1 <-> 2) iff f = 1 (f in {0, 1}; f = 2 is a don't-care),
+    up to a phase that depends on f only: V^dag, a fitted diagonal on (f, t'),
+    V (2 SUM)."""
+    cons = [(0, 1, 0, 0.0), (0, 2, 0, 0.0), (1, 1, 0, 0.0), (1, 2, 0, np.pi)]
+    Lns = fit_lines([(0,), (1,)], cons, 1)
+    C = Circuit(k).gate(_VNEG.conj().T, [tw], label="V^dag")
+    C.extend(line_walk(Lns, [fw], tw, k, label="fix:Ph"))
+    return C.gate(_VNEG, [tw], label="V")
+
+
+def reflection_circuit(L, phys_z: Sequence[tuple], axes: str, zc, flag_wires: Sequence[int]):
+    """S: for each axis a in ``axes`` ('x', 'y'), flag f_a = [Z_a < 0] (from
+    the Z_a trits, exact on the physical Z), then Z_a -> -Z_a and z1_a -> -z1_a
+    controlled on f_a.  On physical inputs S maps (Z, z1) to the canonical
+    quadrant (Z_a >= 0) and keeps the flags; S^dag (the exact inverse)
+    restores them and clears the flags.  Returns (Circuit, canon(Z) map)."""
+    k = L.k
+    n = L.n
+    C = Circuit(k)
+    for ai, ax in enumerate(axes):
+        comp = {"x": 0, "y": 1}[ax]
+        Zw = L.Zx if comp == 0 else L.Zy
+        z1w = L.z1[:n] if comp == 0 else L.z1[n:]
+        off = 0 if comp == 0 else len(L.Zx)
+        codes = {}
+        for Z in phys_z:
+            code = tuple(zc(Z))[off:off + len(Zw)]
+            codes[code] = 1 if Z[comp] < 0 else 0
+        vary = [i for i in range(len(Zw)) if len({c[i] for c in codes}) > 1]
+        table = {}
+        for c, g in codes.items():
+            key = tuple(c[i] for i in vary)
+            if table.get(key, g) != g:
+                raise RuntimeError("sign not a function of the varying trits")
+            table[key] = g
+        fw = flag_wires[ai]
+        C.extend(shift_lookup([Zw[i] for i in vary], table, fw, k))
+        nonzero = [i for i in range(len(Zw)) if any(c[i] for c in codes)]
+        for i in nonzero:
+            C.extend(ctrl_negate(fw, Zw[i], k))
+        for w in z1w:
+            C.extend(ctrl_negate(fw, w, k))
+
+    def canon(Z):
+        Z = list(Z)
+        for ax in axes:
+            comp = {"x": 0, "y": 1}[ax]
+            Z[comp] = abs(Z[comp])
+        return tuple(Z)
+    return C, canon
+
+
+# ----------------------------------------------------------------------------
+# pair term
+# ----------------------------------------------------------------------------
+def _label_diag(th_p: dict, lw: Sequence[int], h: int, k: int, offsets: bool,
+                line_gate: str = "general", fit: str = "rank"):
+    """D(label, h): -theta(l) on h = 2, 0 on h = 0, 1, plus (offsets) a free
+    alpha(l).  Returns (Circuit, alpha dict, n_lines)."""
+    labs = sorted(th_p)
+    m = len(lw)
+    if not offsets:
+        pts, vals = [], []
+        for lab in labs:
+            for hv in range(3):
+                pts.append(tuple(lab) + (hv,))
+                vals.append(-th_p[lab] if hv == 2 else 0.0)
+        phi, sup = SP.fit_sparse_fourier(pts, vals, m + 1)
+        return SP.diagonal_walk(phi, list(lw) + [h], k, label="rot:Ph"), \
+            {lab: 0.0 for lab in labs}, len(sup)
+    cons = []
+    for i, lab in enumerate(labs):
+        cons.append((i, 1, 0, 0.0))
+        cons.append((i, 2, 0, -float(th_p[lab])))
+    L = fit_lines(labs, cons, m, line_gate=line_gate, method=fit)
+    F = {}
+    for lab in labs:
+        F[lab] = sum(v[(0 + int(np.dot(q, lab))) % 3] for q, v in L.items())
+    return line_walk(L, lw, h, k, label="rot:Ph"), F, len(L)
+
+
+def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
+                   n_pool: int = 4, lines: str = "half", phase: str = "union",
+                   flavor_share: bool = True, label_offsets: bool = True,
+                   line_gate: str = "general", n_pivots: int = 1, order=None, sym: str = "",
+                   fit: str = "rank", W_cache=None):
+    """A^dag Phi [prod_j T_j M_j T_j^dag] Phi^dag A (time order: A, Phi^dag,
+    flavor head, per layer T_j^dag, flag, D_j, flag^dag, T_j, flavor tail,
+    Phi (+ label-offset compensation), A^dag).  ``phase='layer'``: one Phi_j
+    per layer (W_j = Phi_j T_j) instead of the shared one.  ``order``: tree
+    order (None: fewest points; 'search': fewest SUM, :func:`search_tree`).
+    ``sym`` ('', 'y', 'xy'): canonicalize Z by grid reflections
+    (:func:`reflection_circuit`, flags on the adder ancillas) right after
+    Phi^dag and undo it before Phi; the trees and flavor stages then only
+    serve the canonical Z (|fhat| is reflection invariant; the phases, which
+    are conjugated, stay in Phi, which acts in the original frame).  Returns a
+    :class:`qnu.pairterm.PairTerm` with the same layout conventions as
+    ``pair_term_circuit``."""
+    from . import pairterm as PTm
+    n = grid.n_trits_needed(modes)
+    L = PTm.make_layout(n, n_pool)
+    zc = PTm.zcode_fn(adder, n)
+    terms = SP.prep_terms(modes, dE_tol, n=n, zcode=zc)
+    cnt: dict = {}
+    layers: dict = {}
+    for tm in terms:
+        j = cnt.get(tm.Z, 0)
+        cnt[tm.Z] = j + 1
+        tm.ref = (0,) * (2 * n)
+        layers.setdefault(j, []).append(tm)
+    groups = [layers[j] for j in sorted(layers)]
+    blocks = SP.Wt.z_blocks(modes)
+    phys_z = sorted({tuple(zc(b_.Z)) for b_ in blocks})
+    k = L.k
+    lay = SP.Layout(list(L.z1), list(L.Z), list(L.pool), k)
+    a, b = L.a1, L.a2
+    if sym:
+        flag_w = list(L.add_anc[:len(sym)])
+        Sc, canon = reflection_circuit(L, [b_.Z for b_ in blocks], sym, zc, flag_w)
+        canon_ok = lambda Z: canon(Z) == tuple(Z)
+        phys_c = sorted({tuple(zc(b_.Z)) for b_ in blocks if canon_ok(b_.Z)})
+    else:
+        flag_w, Sc = [], None
+        canon_ok = lambda Z: True
+        phys_c = phys_z
+    # ancillas: flag tree (len(z1) - 1) and h from the pool; depth copies from
+    # the adder ancillas and the rest of the pool (all clean during T)
+    ctrl_wires = list(L.z1)
+    nca = len(ctrl_wires) - 1
+    ranc, h = list(L.pool[:nca]), L.pool[nca]
+    copy_anc = list(L.add_anc) + list(L.pool[nca + 1:]) + (list(ranc) if flavor_share else [])
+    copy_anc = [w for w in copy_anc if w != h and w not in flag_w]
+    key = (len(modes), tuple(map(tuple, modes)), "mux2", adder, dE_tol, n_pool, lines,
+           line_gate, n_pivots, str(order), sym, fit)
+    if W_cache is not None and key in W_cache:
+        trees, acts, tinfo = W_cache[key]
+    else:
+        trees, acts, tinfo = [], [], []
+        for grp in groups:
+            cg = [tm for tm in grp if canon_ok(tm.Z)]
+            T, ti = build_tree(cg, lay, order, lines=lines, line_gate=line_gate,
+                               n_pivots=n_pivots, anc=copy_anc, fit=fit)
+            trees.append(T)
+            Tf = T if Sc is None else Circuit(k).extend(Sc).extend(T).extend(Sc.inverse())
+            acts.append(leaf_amplitudes(Tf, grp, lay))
+            tinfo.append(ti)
+        if W_cache is not None:
+            W_cache[key] = (trees, acts, tinfo)
+    # flavor cores and label offsets
+    head = Circuit(k).extend(fl.relmap(a, b, k))
+    head.gate(fl.B12, [b], label="fix:B12^dag")
+    hb = Circuit(k)
+    SP._sq_into(hb, b, 2, h, k, sign=-1)
+    head.extend(hb)
+    tail = Circuit(k).extend(hb.inverse())
+    tail.gate(fl.B12, [b], label="fix:B12")
+    tail.extend(fl.relmap(a, b, k).inverse())
+    tree_y, ((yw, yv),) = fl.zero_flag_tree(ctrl_wires, [0] * len(ctrl_wires), ranc, k, n_out=1)
+    hy = Circuit(k)
+    SP._sq_into(hy, yw, yv, h, k)
+    comp = {zcode: 0.0 for zcode in phys_c}
+    cores, finfo = [], []
+    for grp in groups:
+        theta = {tuple(zcode): 0.0 for zcode in phys_c}
+        for tm in grp:
+            if canon_ok(tm.Z):
+                theta[tuple(tm.zcode)] = 2.0 * params.mu * tm.lam * t
+        if sym:   # the reflected terms must carry the same angle as their image
+            for tm in grp:
+                if not canon_ok(tm.Z):
+                    ref = tuple(zc(canon(tm.Z)))
+                    if abs(theta[ref] - 2.0 * params.mu * tm.lam * t) > 1e-12:
+                        raise RuntimeError("layer angles not reflection invariant")
+        S = PTm.prune_label(list(L.Z), theta)
+        lw = [L.Z[s] for s in S]
+        th_p = {}
+        for lab, v in theta.items():
+            th_p[tuple(lab[s] for s in S)] = v
+        D, alpha, nl = _label_diag(th_p, lw, h, k, label_offsets, line_gate, fit)
+        for zcode in phys_c:
+            comp[zcode] -= alpha[tuple(zcode[s] for s in S)]
+        core = Circuit(k).extend(tree_y).extend(hy).extend(D).extend(hy.inverse()) \
+            .extend(tree_y.inverse())
+        if not flavor_share:
+            core = Circuit(k).extend(head).extend(core).extend(tail)
+        cores.append(core)
+        finfo.append({"label_pruned": len(lw), "lines": nl})
+    # compensation of the label offsets, as a grid function of Z (exact on phys Z)
+    nZ, nz1 = len(L.Z), len(L.z1)
+    extra = None
+    if sym:   # Phi acts in the original frame: c(Z) = c(canon Z)
+        cmap = {tuple(zc(b_.Z)): tuple(zc(canon(b_.Z))) for b_ in blocks}
+        comp = {zcode: comp[cmap[zcode]] for zcode in phys_z}
+    if label_offsets and any(abs(v) > 1e-14 for v in comp.values()):
+        cz, _ = SP.fit_sparse_fourier(list(comp), [comp[z] for z in comp], nZ)
+        extra = np.broadcast_to(cz.reshape((3,) * nZ + (1,) * nz1), (3,) * (nZ + nz1)).copy()
+    A = PTm.adder_circuit(L, adder)
+    C = Circuit(k).extend(A)
+    pieces = {"adder": A}
+    info = {"n_terms": len(terms), "n_groups": len(groups), "tree": tinfo, "flavor": finfo}
+    if phase == "union":
+        pm = "best" if fit == "best" else "rank"
+        Ph, th, npt, nsup = fit_phase(list(zip(groups, acts)), lay, method=pm)
+        Ph_end = Ph if extra is None else SP.diagonal_walk(th + extra, list(L.Z) + list(L.z1), k,
+                                                         label="rot:Ph")
+        info["phase"] = (npt, nsup)
+        C.extend(Ph.inverse())
+        pieces["Phi^dag"] = Ph.inverse()
+        if Sc is not None:
+            C.extend(Sc)
+            pieces["S"] = Sc
+        if flavor_share:
+            C.extend(head)
+            pieces["flavor_head"] = head
+        for j, (T, core) in enumerate(zip(trees, cores)):
+            C.extend(T.inverse()).extend(core).extend(T)
+            pieces[f"T^dag[{j}]"] = T.inverse()
+            pieces[f"flavor[{j}]"] = core
+            pieces[f"T[{j}]"] = T
+        if flavor_share:
+            C.extend(tail)
+            pieces["flavor_tail"] = tail
+        if Sc is not None:
+            C.extend(Sc.inverse())
+            pieces["S^dag"] = Sc.inverse()
+        C.extend(Ph_end)
+        pieces["Phi"] = Ph_end
+    elif phase == "layer":
+        if Sc is not None:
+            raise ValueError("sym needs phase='union'")
+        if flavor_share:
+            C.extend(head)
+            pieces["flavor_head"] = head
+        info["phase"] = []
+        for j, (grp, T, act, core) in enumerate(zip(groups, trees, acts, cores)):
+            last = j == len(groups) - 1
+            Ph, th, npt, nsup = fit_phase([(grp, act)], lay)
+            info["phase"].append((npt, nsup))
+            Phe = Ph if (extra is None or not last) else SP.diagonal_walk(
+                th + extra, list(L.Z) + list(L.z1), k, label="rot:Ph")
+            W = Circuit(k).extend(T).extend(Ph)
+            C.extend(W.inverse()).extend(core).extend(T).extend(Phe)
+            pieces[f"W^dag[{j}]"] = W.inverse()
+            pieces[f"flavor[{j}]"] = core
+            pieces[f"W[{j}]"] = Circuit(k).extend(T).extend(Phe)
+        if flavor_share:
+            C.extend(tail)
+            pieces["flavor_tail"] = tail
+    else:
+        raise ValueError(phase)
+    C.extend(A.inverse())
+    pieces["adder^dag"] = A.inverse()
+    return PTm.PairTerm(C, L, pieces, info)

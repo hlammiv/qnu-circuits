@@ -187,12 +187,15 @@ class AssemblyB:
 def build_assembly_b(modes, params: HM.Params, N: int, dt: float, dE_tol, *, order: int = 2,
                      mode: str = "nt", cycle="layers-cyclic", n_pool: int = 4,
                      flavor_gate: np.ndarray | None = None, W_cache: dict | None = None,
-                     kinetic_design: str = "walk") -> AssemblyB:
+                     kinetic_design: str = "walk", pair_design: str = "mux",
+                     pair_opts: dict | None = None) -> AssemblyB:
     """Build the (B) circuit for N >= 2 neutrinos, step dt, window dE_tol
     (None = treatment (A) with the pairwise product), order 1 or 2, mode 'nt'
     (native adder, NT flavor fit, native antisymmetrizer) or 'ft' (Clifford+T
     adder, Clifford+P9 antisymmetrizer).  ``cycle``: relabeling schedule of
-    :func:`qnu.pairwise.pair_order_cycle`."""
+    :func:`qnu.pairwise.pair_order_cycle`.  ``pair_design``: 'mux' (default,
+    the C5 mux-layered pair term) or 'mux2' (the C5w pair term,
+    :func:`qnu.muxw.pair_term_mux2`, options ``pair_opts``)."""
     if kinetic_design != "walk":
         raise NotImplementedError("only the ancilla-free walk kinetic design is assembled")
     if order not in (1, 2):
@@ -207,9 +210,16 @@ def build_assembly_b(modes, params: HM.Params, N: int, dt: float, dE_tol, *, ord
     cache = {} if W_cache is None else W_cache
     pts = {}
     for fr in fracs:
-        pts[fr] = PTm.pair_term_circuit(modes, params, fr * dt, dE_tol=dE_tol, design="mux",
-                                        mode=mode, adder=adder, flavor="fit", n_pool=n_pool,
-                                        W_cache=cache)
+        if pair_design == "mux":
+            pts[fr] = PTm.pair_term_circuit(modes, params, fr * dt, dE_tol=dE_tol, design="mux",
+                                            mode=mode, adder=adder, flavor="fit", n_pool=n_pool,
+                                            W_cache=cache)
+        elif pair_design == "mux2":
+            from . import muxw as MW
+            pts[fr] = MW.pair_term_mux2(modes, params, fr * dt, dE_tol=dE_tol, adder=adder,
+                                        n_pool=n_pool, W_cache=cache, **(pair_opts or {}))
+        else:
+            raise ValueError(pair_design)
     L0 = next(iter(pts.values())).layout
     n_sh = max(L0.k - 2 * w, AS.antisym_n_ancillas(N))
     shared = list(range(N * w, N * w + n_sh))

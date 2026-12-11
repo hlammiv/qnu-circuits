@@ -1,0 +1,168 @@
+"""C5w: the cheaper mux-tree W and pair term (qnu.muxw), checked exactly:
+line fits and walks against dense targets, W against check_W, the pair term
+column by column against evolution.U_pair_rank1 (global phase included, zero
+leak), and the assembled (B) step against the classical pairwise product."""
+import itertools
+
+import numpy as np
+import pytest
+
+from qnu import assembly as AY
+from qnu import assembly_b as AB
+from qnu import grid
+from qnu import hamiltonians as HM
+from qnu import muxw as MW
+from qnu import pairterm as PTm
+from qnu import qutrit_sim as qs
+from qnu import resources as rs
+from qnu import stateprep as SP
+
+P = HM.Params(mu=0.3, dm21=0.3, dm31=1.0)
+M4 = [(1, -1), (1, 0), (1, 1), (2, 0)]
+_CACHE: dict = {}
+
+
+def _cols(n=120, seed=1):
+    rng = np.random.default_rng(seed)
+    return np.sort(rng.choice(1089, size=n, replace=False))
+
+
+def _dense_diag(C, k):
+    U = qs.circuit_unitary(C, k)
+    assert np.allclose(U, np.diag(np.diag(U)), atol=1e-12)
+    return np.angle(np.diag(U))
+
+
+@pytest.mark.parametrize("method,gate", [("rank", "general"), ("omp", "general"),
+                                         ("best", "general"), ("rank", "single"),
+                                         ("omp", "single")])
+def test_fit_lines_and_walk_exact(method, gate):
+    """F(c,1) - F(c,0) = theta on random points (structured values), and the
+    SUM walk realises F exactly (dense check, 4 qutrits)."""
+    rng = np.random.default_rng(3)
+    m = 3
+    pts = [tuple(p) for p in itertools.product(range(3), repeat=m) if rng.random() < 0.6]
+    vals = rng.choice([0.0, 0.7, 1.9], size=len(pts))
+    cons = [(i, 1, 0, float(v)) for i, v in enumerate(vals)]
+    L = MW.fit_lines(pts, cons, m, line_gate=gate, method=method)
+    if gate == "single":
+        assert all(np.count_nonzero(np.abs(v) > 1e-14) == 1 for v in L.values())
+    F = MW._lines_to_F(L, m)
+    for c, v in zip(pts, vals):
+        assert abs(F[c + (1,)] - F[c + (0,)] - v) < 1e-10
+    for r in (1, 3):
+        C = MW.line_walk(L, [0, 1, 2], 3, 4 + (r - 1), n_pivots=r, anc=[4, 5][:r - 1])
+        ph = _dense_diag(C, 4 + (r - 1)).reshape((3,) * (4 + r - 1))
+        ph = ph[(Ellipsis,) + (0,) * (r - 1)]           # copies start and end in |0>
+        d = ph - F
+        assert np.max(np.abs(np.angle(np.exp(1j * (d - d.flat[0]))))) < 1e-10
+
+
+def test_shift_lookup_and_ctrl_negate():
+    tab = {(a, b): int((a, b) != (0, 0)) for a in range(3) for b in range(3)}
+    C = MW.shift_lookup([0, 1], tab, 2, 3)
+    U = qs.circuit_unitary(C, 3)
+    for (a, b), g in tab.items():
+        col = U[:, (a * 3 + b) * 3]
+        assert abs(abs(col[(a * 3 + b) * 3 + g]) - 1) < 1e-12
+    N = qs.circuit_unitary(MW.ctrl_negate(0, 1, 2), 2)
+    for f in (0, 1):
+        for t in range(3):
+            assert abs(abs(N[f * 3 + ((-t) % 3 if f else t), f * 3 + t]) - 1) < 1e-12
+    # the f-only phases: identical on every t
+    for f in (0, 1):
+        ph = [N[f * 3 + ((-t) % 3 if f else t), f * 3 + t] for t in range(3)]
+        assert np.allclose(ph, ph[0], atol=1e-12)
+
+
+@pytest.mark.parametrize("kw", [dict(), dict(fit="best"), dict(line_gate="single"),
+                                dict(n_pivots=3)])
+def test_W_mux2_A_11(m11, kw):
+    lay = SP.Layout.standalone(2)
+    terms = SP.prep_terms(m11, None, n=2)
+    if "n_pivots" in kw:
+        kw = dict(kw, anc=lay.anc[:2])
+    W, info = MW.build_W_mux2(terms, lay, **kw)
+    r = SP.check_W(W, terms, lay)
+    assert r["max_err"] < 1e-12 and r["max_leak"] < 1e-24
+    if not kw:
+        assert rs.nearterm_counts(W)["n2"] < 346               # old mux W: 346 SUM
+
+
+def test_W_mux2_free_on_other_inputs_still_clean(m11):
+    """Ancillas (depth copies) return to |0> on every input, not only on |Z,0>."""
+    lay = SP.Layout.standalone(2)
+    terms = SP.prep_terms(m11, None, n=2)
+    T, _ = MW.build_tree(terms, lay, n_pivots=3, anc=lay.anc[:2])
+    rng = np.random.default_rng(0)
+    rows = np.zeros((40, lay.k), dtype=np.int8)
+    rows[:, lay.z1] = rng.integers(0, 3, (40, len(lay.z1)))
+    rows[:, lay.Z] = rng.integers(0, 3, (40, len(lay.Z)))
+    r, a, t = SP.sim_sparse(T, rows, np.ones(40), np.arange(40))
+    assert not np.any(r[:, lay.anc[:2]][np.abs(a) > 1e-12])
+
+
+@pytest.mark.parametrize("dE,kw", [
+    (0.0, dict()),
+    (0.0, dict(lines="full", phase="layer", flavor_share=False, label_offsets=False)),
+    (0.3, dict(phase="layer")),
+    (1.0, dict(sym="y")),
+    (0.0, dict(sym="y", fit="best")),
+    (0.3, dict(sym="y", n_pivots=3)),
+    (None, dict(sym="y", line_gate="single")),
+    (0.0, dict(sym="y", fit="best", line_gate="single")),
+])
+def test_pair_term_mux2_sampled(m11, dE, kw):
+    t = 0.37
+    PT = MW.pair_term_mux2(m11, P, t, dE_tol=dE, W_cache=_CACHE, **kw)
+    r = PTm.verify_pair_term(PT, m11, P, t, dE_tol=dE, cols=_cols())
+    assert r["max_err"] < 1e-11 and r["max_leak"] < 1e-24
+
+
+def test_pair_term_mux2_reproduces_old_counts(m11):
+    """All options off = the committed C5 mux-layered pair term (1424 SUM)."""
+    PT = MW.pair_term_mux2(m11, P, 0.37, dE_tol=0.0, lines="full", phase="layer",
+                           flavor_share=False, label_offsets=False, W_cache=_CACHE)
+    assert rs.nearterm_counts(PT.circuit)["n2"] == 1424
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("dE", [0.0, 0.3, 1.0])
+def test_pair_term_mux2_all_columns(m11, dE):
+    for t in (0.37, 2.1):
+        PT = MW.pair_term_mux2(m11, P, t, dE_tol=dE, sym="y", fit="best", order="search",
+                               W_cache=_CACHE)
+        r = PTm.verify_pair_term(PT, m11, P, t, dE_tol=dE)
+        assert r["max_err"] < 1e-11 and r["max_leak"] < 1e-24
+
+
+def _check_asm(modes, N, dE, orbs, n_steps, n_direct, opts, order=2, mode="nt"):
+    asm = AB.build_assembly_b(modes, P, N, 0.2, dE, order=order, mode=mode,
+                              pair_design="mux2", pair_opts=opts)
+    n_sp = 3 * len(modes)
+    rows0 = AB.sorted_rows_b(asm, orbs)
+    psi0 = np.stack([AY.slater_state(o, n_sp) for o in orbs], 1)
+    r = AB.run_compiled(asm, n_steps, rows0=rows0)
+    assert r["piece_leak"] < 1e-24
+    cl = AB.classical_states(asm, psi0, n_steps)
+    for j in range(n_steps + 1):
+        assert np.abs(r["states"][j] - cl[j]).max() < 1e-11, j
+    if n_direct:
+        v, lk = AB.run_direct(asm, n_direct, rows0)
+        assert np.abs(v - r["states"][n_direct]).max() < 1e-11 and lk.max() < 1e-24
+    return asm
+
+
+def test_assembly_b_mux2_small_grid():
+    _check_asm(M4, 3, 0.0, [(0, 1, 2), (0, 5, 10)], 3, 1, dict(sym="y", fit="best"))
+    asm = _check_asm(M4, 4, 0.3, [(0, 1, 2, 3)], 2, 1, dict(sym="y"))
+    assert asm.k == 4 * 5 + 8
+
+
+def test_assembly_b_mux2_11_modes():
+    m = grid.modes(3, True)
+    zi = {z: i for i, z in enumerate(m)}
+    lo = sorted([zi[(1, -1)], zi[(1, 1)], zi[(2, 0)]])
+    asm = _check_asm(m, 3, 0.3, [tuple(lo), (lo[0], lo[1], 11 + lo[2])], 2, 1,
+                     dict(sym="y", fit="best"))
+    assert asm.k == 23

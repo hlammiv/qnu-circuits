@@ -1,0 +1,113 @@
+== stage pair
+{'treatment': 'A', 'variant': 'NT: C5 mux-layered + fit', 't': 0.37, 'n_cols': 1089, 'max_err': '1.4e-14', 'max_leak': '0.0e+00', 'seconds': '1.7'}
+{'treatment': 'A', 'variant': 'NT: C5 mux-layered + fit', 't': 0.9, 'n_cols': 1089, 'max_err': '1.4e-14', 'max_leak': '0.0e+00', 'seconds': '1.0'}
+    {'treatment': 'A', 'variant': 'NT: C5 mux-layered + fit', 'piece': 'total', 'sum': 920, 'depth2': 800, 't_count': 48, 't_depth': 36, 'n_rot': 664, 'n_fixed': 114, 'layers': 1, 'label_trits': 0, 'qutrits': 18}
+{'treatment': 'A', 'variant': 'NT: C5 mux-layered + fit', 't': 2.1, 'n_cols': 1089, 'max_err': '1.6e-14', 'max_leak': '0.0e+00', 'seconds': '0.9'}
+{'treatment': 'A', 'variant': 'FT: C5 mux-layered + fit', 't': 0.37, 'n_cols': 1089, 'max_err': '4.7e-14', 'max_leak': '0.0e+00', 'seconds': '2.4'}
+{'treatment': 'A', 'variant': 'FT: C5 mux-layered + fit', 't': 0.9, 'n_cols': 1089, 'max_err': '4.7e-14', 'max_leak': '0.0e+00', 'seconds': '1.7'}
+    {'treatment': 'A', 'variant': 'FT: C5 mux-layered + fit', 'piece': 'total', 'sum': 1100, 'depth2': 852, 't_count': 336, 't_depth': 124, 'n_rot': 664, 'n_fixed': 34, 'layers': 1, 'label_trits': 0, 'qutrits': 18}
+{'treatment': 'A', 'variant': 'FT: C5 mux-layered + fit', 't': 2.1, 'n_cols': 1089, 'max_err': '4.8e-14', 'max_leak': '0.0e+00', 'seconds': '1.6'}
+{'treatment': 'A', 'variant': 'FT: C5 givens W + C3', 't': 0.37, 'n_cols': 1089, 'max_err': '9.2e-13', 'max_leak': '0.0e+00', 'seconds': '32.8'}
+{'treatment': 'A', 'variant': 'FT: C5 givens W + C3', 't': 0.9, 'n_cols': 1089, 'max_err': '9.2e-13', 'max_leak': '0.0e+00', 'seconds': '34.3'}
+    {'treatment': 'A', 'variant': 'FT: C5 givens W + C3', 'piece': 'total', 'sum': 7280, 'depth2': 5320, 't_count': 6888, 't_depth': 5206, 'n_rot': 151, 'n_fixed': 302, 'layers': 1, 'label_trits': 0, 'qutrits': 23}
+{'treatment': 'A', 'variant': 'FT: C5 givens W + C3', 't': 2.1, 'n_cols': 1089, 'max_err': '9.2e-13', 'max_leak': '0.0e+00', 'seconds': '33.5'}
+{'treatment': 'A', 'variant': 'FT: C5 givens, interleaved', 't': 0.37, 'n_cols': 1089, 'max_err': '7.4e-13', 'max_leak': '0.0e+00', 'seconds': '19.1'}
+{'treatment': 'A', 'variant': 'FT: C5 givens, interleaved', 't': 0.9, 'n_cols': 1089, 'max_err': '7.4e-13', 'max_leak': '0.0e+00', 'seconds': '19.2'}
+    {'treatment': 'A', 'variant': 'FT: C5 givens, interleaved', 'piece': 'total', 'sum': 5846, 'depth2': 4391, 't_count': 5454, 't_depth': 4312, 'n_rot': 165, 'n_fixed': 302, 'layers': 1, 'label_trits': 0, 'qutrits': 25}
+{'treatment': 'A', 'variant': 'FT: C5 givens, interleaved', 't': 2.1, 'n_cols': 1089, 'max_err': '7.4e-13', 'max_leak': '0.0e+00', 'seconds': '19.0'}
+{'treatment': 'B0', 'variant': 'NT: C5 mux-layered + fit', 't': 0.37, 'n_cols': 1089, 'max_err': '3.8e-14', 'max_leak': '0.0e+00', 'seconds': '4.6'}
+{'treatment': 'B0', 'variant': 'NT: C5 mux-layered + fit', 't': 0.9, 'n_cols': 1089, 'max_err': '3.8e-14', 'max_leak': '0.0e+00', 'seconds': '3.4'}
+    {'treatment': 'B0', 'variant': 'NT: C5 mux-layered + fit', 'piece': 'total', 'sum': 1424, 'depth2': 1183, 't_count': 196, 't_depth': 146, 'n_rot': 980, 'n_fixed': 216, 'layers': 4, 'label_trits': 0, 'qutrits': 18}
+{'treatment': 'B0', 'variant': 'NT: C5 mux-layered + fit', 't': 2.1, 'n_cols': 1089, 'max_err': '3.9e-14', 'max_leak': '0.0e+00', 'seconds': '3.7'}
+{'treatment': 'B0', 'variant': 'FT: C5 mux-layered + fit', 't': 0.37, 'n_cols': 1089, 'max_err': '7.4e-14', 'max_leak': '0.0e+00', 'seconds': '4.9'}
+{'treatment': 'B0', 'variant': 'FT: C5 mux-layered + fit', 't': 0.9, 'n_cols': 1089, 'max_err': '7.2e-14', 'max_leak': '0.0e+00', 'seconds': '4.2'}
+    {'treatment': 'B0', 'variant': 'FT: C5 mux-layered + fit', 'piece': 'total', 'sum': 1604, 'depth2': 1235, 't_count': 484, 't_depth': 234, 'n_rot': 980, 'n_fixed': 136, 'layers': 4, 'label_trits': 0, 'qutrits': 18}
+{'treatment': 'B0', 'variant': 'FT: C5 mux-layered + fit', 't': 2.1, 'n_cols': 1089, 'max_err': '7.4e-14', 'max_leak': '0.0e+00', 'seconds': '4.3'}
+{'treatment': 'B0', 'variant': 'FT: C5 givens W + C3', 't': 0.37, 'n_cols': 1089, 'max_err': '1.5e-12', 'max_leak': '0.0e+00', 'seconds': '31.0'}
+{'treatment': 'B0', 'variant': 'FT: C5 givens W + C3', 't': 0.9, 'n_cols': 1089, 'max_err': '1.5e-12', 'max_leak': '0.0e+00', 'seconds': '31.3'}
+    {'treatment': 'B0', 'variant': 'FT: C5 givens W + C3', 'piece': 'total', 'sum': 11682, 'depth2': 7378, 't_count': 11142, 't_depth': 7172, 'n_rot': 24, 'n_fixed': 356, 'layers': 1, 'label_trits': 0, 'qutrits': 23}
+{'treatment': 'B0', 'variant': 'FT: C5 givens W + C3', 't': 2.1, 'n_cols': 1089, 'max_err': '1.5e-12', 'max_leak': '0.0e+00', 'seconds': '31.4'}
+{'treatment': 'B0', 'variant': 'FT: C5 givens, interleaved', 't': 0.37, 'n_cols': 1089, 'max_err': '9.7e-13', 'max_leak': '0.0e+00', 'seconds': '16.8'}
+{'treatment': 'B0', 'variant': 'FT: C5 givens, interleaved', 't': 0.9, 'n_cols': 1089, 'max_err': '9.7e-13', 'max_leak': '0.0e+00', 'seconds': '15.5'}
+    {'treatment': 'B0', 'variant': 'FT: C5 givens, interleaved', 'piece': 'total', 'sum': 7614, 'depth2': 5491, 't_count': 7074, 't_depth': 5384, 'n_rot': 60, 'n_fixed': 356, 'layers': 1, 'label_trits': 0, 'qutrits': 24}
+{'treatment': 'B0', 'variant': 'FT: C5 givens, interleaved', 't': 2.1, 'n_cols': 1089, 'max_err': '9.7e-13', 'max_leak': '0.0e+00', 'seconds': '16.2'}
+{'treatment': 'B0', 'variant': 'NT: classreg, mux W + fit', 't': 0.37, 'n_cols': 1089, 'max_err': '1.3e-13', 'max_leak': '0.0e+00', 'seconds': '5.0'}
+{'treatment': 'B0', 'variant': 'NT: classreg, mux W + fit', 't': 0.9, 'n_cols': 1089, 'max_err': '1.3e-13', 'max_leak': '0.0e+00', 'seconds': '2.6'}
+    {'treatment': 'B0', 'variant': 'NT: classreg, mux W + fit', 'piece': 'total', 'sum': 2393, 'depth2': 1774, 't_count': 912, 't_depth': 492, 'n_rot': 887, 'n_fixed': 456, 'layers': 1, 'label_trits': 2, 'qutrits': 20}
+{'treatment': 'B0', 'variant': 'NT: classreg, mux W + fit', 't': 2.1, 'n_cols': 1089, 'max_err': '1.3e-13', 'max_leak': '0.0e+00', 'seconds': '2.6'}
+{'treatment': 'B0', 'variant': 'NT: classreg, mux W + fit (lookup on z1,Z)', 't': 0.37, 'n_cols': 1089, 'max_err': '1.4e-13', 'max_leak': '0.0e+00', 'seconds': '2.9'}
+{'treatment': 'B0', 'variant': 'NT: classreg, mux W + fit (lookup on z1,Z)', 't': 0.9, 'n_cols': 1089, 'max_err': '1.4e-13', 'max_leak': '0.0e+00', 'seconds': '3.0'}
+    {'treatment': 'B0', 'variant': 'NT: classreg, mux W + fit (lookup on z1,Z)', 'piece': 'total', 'sum': 2525, 'depth2': 1908, 't_count': 1008, 't_depth': 588, 'n_rot': 886, 'n_fixed': 492, 'layers': 1, 'label_trits': 2, 'qutrits': 20}
+{'treatment': 'B0', 'variant': 'NT: classreg, mux W + fit (lookup on z1,Z)', 't': 2.1, 'n_cols': 1089, 'max_err': '1.4e-13', 'max_leak': '0.0e+00', 'seconds': '3.0'}
+{'treatment': 'B0', 'variant': 'FT: classreg, mux W + fit', 't': 0.37, 'n_cols': 1089, 'max_err': '2.4e-13', 'max_leak': '0.0e+00', 'seconds': '6.2'}
+{'treatment': 'B0', 'variant': 'FT: classreg, mux W + fit', 't': 0.9, 'n_cols': 1089, 'max_err': '2.4e-13', 'max_leak': '0.0e+00', 'seconds': '3.8'}
+    {'treatment': 'B0', 'variant': 'FT: classreg, mux W + fit', 'piece': 'total', 'sum': 2801, 'depth2': 2054, 't_count': 1770, 't_depth': 1040, 'n_rot': 887, 'n_fixed': 34, 'layers': 1, 'label_trits': 2, 'qutrits': 20}
+{'treatment': 'B0', 'variant': 'FT: classreg, mux W + fit', 't': 2.1, 'n_cols': 1089, 'max_err': '2.4e-13', 'max_leak': '0.0e+00', 'seconds': '3.8'}
+{'treatment': 'B0', 'variant': 'FT: classreg, givens W + C3', 't': 0.37, 'n_cols': 1089, 'max_err': '1.7e-12', 'max_leak': '0.0e+00', 'seconds': '30.7'}
+{'treatment': 'B0', 'variant': 'FT: classreg, givens W + C3', 't': 0.9, 'n_cols': 1089, 'max_err': '1.7e-12', 'max_leak': '0.0e+00', 'seconds': '31.6'}
+    {'treatment': 'B0', 'variant': 'FT: classreg, givens W + C3', 'piece': 'total', 'sum': 12942, 'depth2': 7746, 't_count': 12438, 't_depth': 7476, 'n_rot': 24, 'n_fixed': 302, 'layers': 1, 'label_trits': 2, 'qutrits': 27}
+{'treatment': 'B0', 'variant': 'FT: classreg, givens W + C3', 't': 2.1, 'n_cols': 1089, 'max_err': '1.7e-12', 'max_leak': '0.0e+00', 'seconds': '31.3'}
+{'treatment': 'B0.3', 'variant': 'NT: C5 mux-layered + fit', 't': 0.37, 'n_cols': 1089, 'max_err': '2.0e-14', 'max_leak': '0.0e+00', 'seconds': '1.9'}
+{'treatment': 'B0.3', 'variant': 'NT: C5 mux-layered + fit', 't': 0.9, 'n_cols': 1089, 'max_err': '1.8e-14', 'max_leak': '0.0e+00', 'seconds': '1.2'}
+    {'treatment': 'B0.3', 'variant': 'NT: C5 mux-layered + fit', 'piece': 'total', 'sum': 1088, 'depth2': 933, 't_count': 98, 't_depth': 74, 'n_rot': 750, 'n_fixed': 148, 'layers': 2, 'label_trits': 0, 'qutrits': 18}
+{'treatment': 'B0.3', 'variant': 'NT: C5 mux-layered + fit', 't': 2.1, 'n_cols': 1089, 'max_err': '2.2e-14', 'max_leak': '0.0e+00', 'seconds': '1.2'}
+{'treatment': 'B0.3', 'variant': 'FT: C5 mux-layered + fit', 't': 0.37, 'n_cols': 1089, 'max_err': '5.6e-14', 'max_leak': '0.0e+00', 'seconds': '2.4'}
+{'treatment': 'B0.3', 'variant': 'FT: C5 mux-layered + fit', 't': 0.9, 'n_cols': 1089, 'max_err': '5.3e-14', 'max_leak': '0.0e+00', 'seconds': '1.7'}
+    {'treatment': 'B0.3', 'variant': 'FT: C5 mux-layered + fit', 'piece': 'total', 'sum': 1268, 'depth2': 985, 't_count': 386, 't_depth': 162, 'n_rot': 750, 'n_fixed': 68, 'layers': 2, 'label_trits': 0, 'qutrits': 18}
+{'treatment': 'B0.3', 'variant': 'FT: C5 mux-layered + fit', 't': 2.1, 'n_cols': 1089, 'max_err': '5.4e-14', 'max_leak': '0.0e+00', 'seconds': '1.7'}
+{'treatment': 'B0.3', 'variant': 'FT: C5 givens W + C3', 't': 0.37, 'n_cols': 1089, 'max_err': '1.3e-12', 'max_leak': '0.0e+00', 'seconds': '29.1'}
+{'treatment': 'B0.3', 'variant': 'FT: C5 givens W + C3', 't': 0.9, 'n_cols': 1089, 'max_err': '1.3e-12', 'max_leak': '0.0e+00', 'seconds': '28.8'}
+    {'treatment': 'B0.3', 'variant': 'FT: C5 givens W + C3', 'piece': 'total', 'sum': 9830, 'depth2': 6490, 't_count': 9354, 't_depth': 6338, 'n_rot': 75, 'n_fixed': 332, 'layers': 1, 'label_trits': 0, 'qutrits': 23}
+{'treatment': 'B0.3', 'variant': 'FT: C5 givens W + C3', 't': 2.1, 'n_cols': 1089, 'max_err': '1.3e-12', 'max_leak': '0.0e+00', 'seconds': '29.4'}
+{'treatment': 'B0.3', 'variant': 'FT: C5 givens, interleaved', 't': 0.37, 'n_cols': 1089, 'max_err': '9.2e-13', 'max_leak': '0.0e+00', 'seconds': '16.0'}
+{'treatment': 'B0.3', 'variant': 'FT: C5 givens, interleaved', 't': 0.9, 'n_cols': 1089, 'max_err': '9.2e-13', 'max_leak': '0.0e+00', 'seconds': '17.2'}
+    {'treatment': 'B0.3', 'variant': 'FT: C5 givens, interleaved', 'piece': 'total', 'sum': 7166, 'depth2': 5323, 't_count': 6690, 't_depth': 5224, 'n_rot': 100, 'n_fixed': 332, 'layers': 1, 'label_trits': 0, 'qutrits': 24}
+{'treatment': 'B0.3', 'variant': 'FT: C5 givens, interleaved', 't': 2.1, 'n_cols': 1089, 'max_err': '9.2e-13', 'max_leak': '0.0e+00', 'seconds': '16.9'}
+{'treatment': 'B0.3', 'variant': 'NT: classreg, mux W + fit', 't': 0.37, 'n_cols': 1089, 'max_err': '3.9e-14', 'max_leak': '0.0e+00', 'seconds': '2.4'}
+{'treatment': 'B0.3', 'variant': 'NT: classreg, mux W + fit', 't': 0.9, 'n_cols': 1089, 'max_err': '3.9e-14', 'max_leak': '0.0e+00', 'seconds': '1.4'}
+    {'treatment': 'B0.3', 'variant': 'NT: classreg, mux W + fit', 'piece': 'total', 'sum': 1458, 'depth2': 1276, 't_count': 240, 't_depth': 228, 'n_rot': 814, 'n_fixed': 294, 'layers': 1, 'label_trits': 1, 'qutrits': 19}
+{'treatment': 'B0.3', 'variant': 'NT: classreg, mux W + fit', 't': 2.1, 'n_cols': 1089, 'max_err': '4.8e-14', 'max_leak': '0.0e+00', 'seconds': '1.4'}
+{'treatment': 'B0.3', 'variant': 'NT: classreg, mux W + fit (lookup on z1,Z)', 't': 0.37, 'n_cols': 1089, 'max_err': '5.7e-14', 'max_leak': '0.0e+00', 'seconds': '1.8'}
+{'treatment': 'B0.3', 'variant': 'NT: classreg, mux W + fit (lookup on z1,Z)', 't': 0.9, 'n_cols': 1089, 'max_err': '5.7e-14', 'max_leak': '0.0e+00', 'seconds': '1.8'}
+    {'treatment': 'B0.3', 'variant': 'NT: classreg, mux W + fit (lookup on z1,Z)', 'piece': 'total', 'sum': 1602, 'depth2': 1272, 't_count': 384, 't_depth': 228, 'n_rot': 814, 'n_fixed': 294, 'layers': 1, 'label_trits': 1, 'qutrits': 19}
+{'treatment': 'B0.3', 'variant': 'NT: classreg, mux W + fit (lookup on z1,Z)', 't': 2.1, 'n_cols': 1089, 'max_err': '5.9e-14', 'max_leak': '0.0e+00', 'seconds': '1.8'}
+{'treatment': 'B0.3', 'variant': 'FT: classreg, mux W + fit', 't': 0.37, 'n_cols': 1089, 'max_err': '1.2e-13', 'max_leak': '0.0e+00', 'seconds': '3.2'}
+{'treatment': 'B0.3', 'variant': 'FT: classreg, mux W + fit', 't': 0.9, 'n_cols': 1089, 'max_err': '1.2e-13', 'max_leak': '0.0e+00', 'seconds': '2.3'}
+    {'treatment': 'B0.3', 'variant': 'FT: classreg, mux W + fit', 'piece': 'total', 'sum': 1758, 'depth2': 1390, 't_count': 828, 't_depth': 494, 'n_rot': 814, 'n_fixed': 34, 'layers': 1, 'label_trits': 1, 'qutrits': 19}
+{'treatment': 'B0.3', 'variant': 'FT: classreg, mux W + fit', 't': 2.1, 'n_cols': 1089, 'max_err': '1.2e-13', 'max_leak': '0.0e+00', 'seconds': '2.3'}
+{'treatment': 'B0.3', 'variant': 'FT: classreg, givens W + C3', 't': 0.37, 'n_cols': 1089, 'max_err': '1.3e-12', 'max_leak': '0.0e+00', 'seconds': '28.9'}
+{'treatment': 'B0.3', 'variant': 'FT: classreg, givens W + C3', 't': 0.9, 'n_cols': 1089, 'max_err': '1.3e-12', 'max_leak': '0.0e+00', 'seconds': '29.8'}
+    {'treatment': 'B0.3', 'variant': 'FT: classreg, givens W + C3', 'piece': 'total', 'sum': 10112, 'depth2': 6338, 't_count': 9648, 't_depth': 6152, 'n_rot': 75, 'n_fixed': 302, 'layers': 1, 'label_trits': 1, 'qutrits': 25}
+{'treatment': 'B0.3', 'variant': 'FT: classreg, givens W + C3', 't': 2.1, 'n_cols': 1089, 'max_err': '1.3e-12', 'max_leak': '0.0e+00', 'seconds': '27.4'}
+{'treatment': 'B1', 'variant': 'NT: C5 mux-layered + fit', 't': 0.37, 'n_cols': 1089, 'max_err': '2.1e-14', 'max_leak': '0.0e+00', 'seconds': '2.2'}
+{'treatment': 'B1', 'variant': 'NT: C5 mux-layered + fit', 't': 0.9, 'n_cols': 1089, 'max_err': '2.0e-14', 'max_leak': '0.0e+00', 'seconds': '1.5'}
+    {'treatment': 'B1', 'variant': 'NT: C5 mux-layered + fit', 'piece': 'total', 'sum': 1142, 'depth2': 980, 't_count': 98, 't_depth': 72, 'n_rot': 814, 'n_fixed': 148, 'layers': 2, 'label_trits': 0, 'qutrits': 18}
+{'treatment': 'B1', 'variant': 'NT: C5 mux-layered + fit', 't': 2.1, 'n_cols': 1089, 'max_err': '2.2e-14', 'max_leak': '0.0e+00', 'seconds': '1.5'}
+{'treatment': 'B1', 'variant': 'FT: C5 mux-layered + fit', 't': 0.37, 'n_cols': 1089, 'max_err': '5.6e-14', 'max_leak': '0.0e+00', 'seconds': '2.7'}
+{'treatment': 'B1', 'variant': 'FT: C5 mux-layered + fit', 't': 0.9, 'n_cols': 1089, 'max_err': '5.4e-14', 'max_leak': '0.0e+00', 'seconds': '2.0'}
+    {'treatment': 'B1', 'variant': 'FT: C5 mux-layered + fit', 'piece': 'total', 'sum': 1322, 'depth2': 1032, 't_count': 386, 't_depth': 160, 'n_rot': 814, 'n_fixed': 68, 'layers': 2, 'label_trits': 0, 'qutrits': 18}
+{'treatment': 'B1', 'variant': 'FT: C5 mux-layered + fit', 't': 2.1, 'n_cols': 1089, 'max_err': '5.5e-14', 'max_leak': '0.0e+00', 'seconds': '2.0'}
+{'treatment': 'B1', 'variant': 'FT: C5 givens W + C3', 't': 0.37, 'n_cols': 1089, 'max_err': '1.1e-12', 'max_leak': '0.0e+00', 'seconds': '29.3'}
+{'treatment': 'B1', 'variant': 'FT: C5 givens W + C3', 't': 0.9, 'n_cols': 1089, 'max_err': '1.1e-12', 'max_leak': '0.0e+00', 'seconds': '24.7'}
+    {'treatment': 'B1', 'variant': 'FT: C5 givens W + C3', 'piece': 'total', 'sum': 8578, 'depth2': 5674, 't_count': 8154, 't_depth': 5546, 'n_rot': 123, 'n_fixed': 308, 'layers': 1, 'label_trits': 0, 'qutrits': 23}
+{'treatment': 'B1', 'variant': 'FT: C5 givens W + C3', 't': 2.1, 'n_cols': 1089, 'max_err': '1.1e-12', 'max_leak': '0.0e+00', 'seconds': '22.0'}
+{'treatment': 'B1', 'variant': 'FT: C5 givens, interleaved', 't': 0.37, 'n_cols': 1089, 'max_err': '8.0e-13', 'max_leak': '0.0e+00', 'seconds': '11.9'}
+{'treatment': 'B1', 'variant': 'FT: C5 givens, interleaved', 't': 0.9, 'n_cols': 1089, 'max_err': '8.0e-13', 'max_leak': '0.0e+00', 'seconds': '15.6'}
+    {'treatment': 'B1', 'variant': 'FT: C5 givens, interleaved', 'piece': 'total', 'sum': 6250, 'depth2': 4651, 't_count': 5826, 't_depth': 4568, 'n_rot': 140, 'n_fixed': 308, 'layers': 1, 'label_trits': 0, 'qutrits': 24}
+{'treatment': 'B1', 'variant': 'FT: C5 givens, interleaved', 't': 2.1, 'n_cols': 1089, 'max_err': '7.9e-13', 'max_leak': '0.0e+00', 'seconds': '17.4'}
+{'treatment': 'B1', 'variant': 'NT: classreg, mux W + fit', 't': 0.37, 'n_cols': 1089, 'max_err': '2.7e-14', 'max_leak': '0.0e+00', 'seconds': '2.3'}
+{'treatment': 'B1', 'variant': 'NT: classreg, mux W + fit', 't': 0.9, 'n_cols': 1089, 'max_err': '2.7e-14', 'max_leak': '0.0e+00', 'seconds': '1.4'}
+    {'treatment': 'B1', 'variant': 'NT: classreg, mux W + fit', 'piece': 'total', 'sum': 1254, 'depth2': 1028, 't_count': 146, 't_depth': 86, 'n_rot': 781, 'n_fixed': 186, 'layers': 1, 'label_trits': 1, 'qutrits': 19}
+{'treatment': 'B1', 'variant': 'NT: classreg, mux W + fit', 't': 2.1, 'n_cols': 1089, 'max_err': '3.2e-14', 'max_leak': '0.0e+00', 'seconds': '1.4'}
+{'treatment': 'B1', 'variant': 'NT: classreg, mux W + fit (lookup on z1,Z)', 't': 0.37, 'n_cols': 1089, 'max_err': '2.7e-14', 'max_leak': '0.0e+00', 'seconds': '1.3'}
+{'treatment': 'B1', 'variant': 'NT: classreg, mux W + fit (lookup on z1,Z)', 't': 0.9, 'n_cols': 1089, 'max_err': '2.6e-14', 'max_leak': '0.0e+00', 'seconds': '1.3'}
+    {'treatment': 'B1', 'variant': 'NT: classreg, mux W + fit (lookup on z1,Z)', 'piece': 'total', 'sum': 1254, 'depth2': 1082, 't_count': 146, 't_depth': 134, 'n_rot': 781, 'n_fixed': 186, 'layers': 1, 'label_trits': 1, 'qutrits': 19}
+{'treatment': 'B1', 'variant': 'NT: classreg, mux W + fit (lookup on z1,Z)', 't': 2.1, 'n_cols': 1089, 'max_err': '3.1e-14', 'max_leak': '0.0e+00', 'seconds': '1.3'}
+{'treatment': 'B1', 'variant': 'FT: classreg, mux W + fit', 't': 0.37, 'n_cols': 1089, 'max_err': '7.8e-14', 'max_leak': '0.0e+00', 'seconds': '3.0'}
+{'treatment': 'B1', 'variant': 'FT: classreg, mux W + fit', 't': 0.9, 'n_cols': 1089, 'max_err': '7.7e-14', 'max_leak': '0.0e+00', 'seconds': '2.2'}
+    {'treatment': 'B1', 'variant': 'FT: classreg, mux W + fit', 'piece': 'total', 'sum': 1482, 'depth2': 1146, 't_count': 554, 't_depth': 280, 'n_rot': 781, 'n_fixed': 34, 'layers': 1, 'label_trits': 1, 'qutrits': 19}
+{'treatment': 'B1', 'variant': 'FT: classreg, mux W + fit', 't': 2.1, 'n_cols': 1089, 'max_err': '7.7e-14', 'max_leak': '0.0e+00', 'seconds': '2.2'}
+{'treatment': 'B1', 'variant': 'FT: classreg, givens W + C3', 't': 0.37, 'n_cols': 1089, 'max_err': '1.1e-12', 'max_leak': '0.0e+00', 'seconds': '34.9'}
+{'treatment': 'B1', 'variant': 'FT: classreg, givens W + C3', 't': 0.9, 'n_cols': 1089, 'max_err': '1.1e-12', 'max_leak': '0.0e+00', 'seconds': '35.9'}
+    {'treatment': 'B1', 'variant': 'FT: classreg, givens W + C3', 'piece': 'total', 'sum': 8748, 'depth2': 5672, 't_count': 8316, 't_depth': 5536, 'n_rot': 123, 'n_fixed': 302, 'layers': 1, 'label_trits': 1, 'qutrits': 25}
+{'treatment': 'B1', 'variant': 'FT: classreg, givens W + C3', 't': 2.1, 'n_cols': 1089, 'max_err': '1.1e-12', 'max_leak': '0.0e+00', 'seconds': '37.4'}

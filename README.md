@@ -38,6 +38,7 @@ All conventions (units, the CSY mapping, phase conventions, register encoding, b
 | general-N antisymmetrizer (C9d) | `qnu.antisym` | insertion sorting network run backwards with a Lehmer-code record; exact for N = 4 on all 40920 sorted quadruples (11 modes); SUM = C(N,2)(27L+1) + 3 floor((N-2)^2/4), ceil((N-1)/2)+1 ancillas; `analysis/c9d/RESULTS.md` |
 | doubly controlled qutrit gate (C0a.1) | `qnu.ccu` | CC_{v1 v2}(U) for any U in U(3) without ancilla: 9 SUM-type gates if det U = 1, 12 otherwise; `analysis/c0a/RESULTS.md` |
 | second-order H_eff (C7c) | `qnu.heff2` | Schrieffer-Wolff second-order term of notes eq:Heff per sector (bare or dressed denominators, pair or total-energy model space), linked-cluster check, closed-form two-body term, three-body flavor-cycle circuit; `analysis/c7c/RESULTS.md` |
+| class-register (B) pair term (C7b) | `qnu.classreg` | (B) pair term with an energy-class label register: class table, label optimisation, cube-cover lookup (NT / exact Clifford+T), W and flavor stage controlled on (Z, label), `pairwise_step` for one N-register Strang step; exact with zero leakage, but costlier than C5 mux-layering (11 modes: 1458 vs 1088 SUM at dE_tol = 0.3; 4x on 28 modes); `analysis/c7b/RESULTS.md` |
 | memory guard | `qnu._guard` | `MAX_DENSE_DIM = 4096`, `check_dense`, `DenseTooLargeError` |
 
 `legacy/` holds verbatim copies of the exploratory scripts that `grid`/`weights` port (see `legacy/README.md`). The tests import only the function definitions from `legacy/t6_dictionary.py`; do not run the script itself.
@@ -76,6 +77,7 @@ bash -c 'ulimit -v 3500000; OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 timeout 120
 | `tests/test_pairwise.py` | pairwise product == sparse Trotter; N = 2 leak-free; twirl reduces the N = 3 leak; 1-factorization; schedule equivalences; layered N = 4 cycle cancels the dt^3 leak |
 | `tests/test_antisym_n.py`, `tests/test_ccu.py` | general-N antisymmetrizer (N = 2-4 on all sorted tuples of 11 modes, N = 5, 6 sampled, vs `nbody` sector, cost formula); CC(U) on all 27 control/target inputs, any wire order, C1c special case |
 | `tests/test_heff2.py` | second-order H_eff: linked-cluster cancellation (N = 3), two-body closed form, model spaces, generators and mass term, N = 2 error scaling, three-body flavor circuit |
+| `tests/test_classreg.py` | class table and labels; lookup exact on all inputs; class-register pair term vs `U_pair(dE_tol)` on all columns, zero leakage; N = 3 Strang step vs `PairwiseProduct` (slow set) |
 | `tests/test_csy_regression.py` | CSY `|c20|^2` and KL numbers on the 11-mode grid (see CONVENTIONS.md section 1) |
 | `tests/test_qutrit_sim.py`, `tests/test_embedding.py` | gates, circuits vs dense unitary, controlled ops, isometries, negation circuit, two-neutrino register comparisons, zero leakage |
 

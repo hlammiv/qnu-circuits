@@ -1,0 +1,27 @@
+{'dE_tol': 0.0, 'variant': 'NT', 'input': 'Slater e,mu,tau', 'max_err': '2.0e-13', 'leak': '0.0e+00', 'step_change': '0.991', 'antisym_leak': '7.34e-03', 'seconds': '4.4'}
+{'dE_tol': 0.0, 'variant': 'NT', 'input': 'Slater e,e,mu', 'max_err': '2.3e-13', 'leak': '0.0e+00', 'step_change': '0.508', 'antisym_leak': '1.04e-02', 'seconds': '5.9'}
+{'dE_tol': 0.0, 'variant': 'NT', 'input': 'Slater e,e,e rotated', 'max_err': '6.4e-14', 'leak': '0.0e+00', 'step_change': '0.148', 'antisym_leak': '1.01e-02', 'seconds': '7.3'}
+{'dE_tol': 0.0, 'variant': 'NT', 'piece': 'step', 'count': 7, 'sum': 12043, 'depth2': 8892, 't_count': 4560, 't_depth': 2460, 'n_rot': 4435, 'n_fixed': 2382} (build 3 s, k=31)
+{'dE_tol': 0.0, 'variant': 'FT', 'input': 'Slater e,mu,tau', 'max_err': '3.8e-13', 'leak': '0.0e+00', 'step_change': '0.991', 'antisym_leak': '7.34e-03', 'seconds': '4.8'}
+{'dE_tol': 0.0, 'variant': 'FT', 'input': 'Slater e,e,mu', 'max_err': '4.5e-13', 'leak': '0.0e+00', 'step_change': '0.508', 'antisym_leak': '1.04e-02', 'seconds': '6.9'}
+{'dE_tol': 0.0, 'variant': 'FT', 'input': 'Slater e,e,e rotated', 'max_err': '1.2e-13', 'leak': '0.0e+00', 'step_change': '0.148', 'antisym_leak': '1.01e-02', 'seconds': '9.0'}
+{'dE_tol': 0.0, 'variant': 'FT', 'piece': 'step', 'count': 7, 'sum': 14083, 'depth2': 10292, 't_count': 8850, 't_depth': 5200, 'n_rot': 4435, 'n_fixed': 272} (build 3 s, k=31)
+{'dE_tol': 0.3, 'variant': 'NT', 'input': 'Slater e,mu,tau', 'max_err': '5.9e-14', 'leak': '0.0e+00', 'step_change': '1.000', 'antisym_leak': '1.01e-02', 'seconds': '2.4'}
+{'dE_tol': 0.3, 'variant': 'NT', 'input': 'Slater e,e,mu', 'max_err': '6.9e-14', 'leak': '0.0e+00', 'step_change': '0.538', 'antisym_leak': '1.43e-02', 'seconds': '3.3'}
+{'dE_tol': 0.3, 'variant': 'NT', 'input': 'Slater e,e,e rotated', 'max_err': '1.8e-14', 'leak': '0.0e+00', 'step_change': '0.304', 'antisym_leak': '1.88e-02', 'seconds': '4.2'}
+{'dE_tol': 0.3, 'variant': 'NT', 'piece': 'step', 'count': 7, 'sum': 7368, 'depth2': 6404, 't_count': 1200, 't_depth': 1140, 'n_rot': 4070, 'n_fixed': 1572} (build 1 s, k=31)
+{'dE_tol': 0.3, 'variant': 'FT', 'input': 'Slater e,mu,tau', 'max_err': '1.8e-13', 'leak': '0.0e+00', 'step_change': '1.000', 'antisym_leak': '1.01e-02', 'seconds': '2.8'}
+{'dE_tol': 0.3, 'variant': 'FT', 'input': 'Slater e,e,mu', 'max_err': '2.1e-13', 'leak': '0.0e+00', 'step_change': '0.538', 'antisym_leak': '1.43e-02', 'seconds': '4.5'}
+{'dE_tol': 0.3, 'variant': 'FT', 'input': 'Slater e,e,e rotated', 'max_err': '5.5e-14', 'leak': '0.0e+00', 'step_change': '0.304', 'antisym_leak': '1.88e-02', 'seconds': '6.3'}
+{'dE_tol': 0.3, 'variant': 'FT', 'piece': 'step', 'count': 7, 'sum': 8868, 'depth2': 6974, 't_count': 4140, 't_depth': 2470, 'n_rot': 4070, 'n_fixed': 272} (build 1 s, k=31)
+{'dE_tol': 1.0, 'variant': 'NT', 'input': 'Slater e,mu,tau', 'max_err': '3.0e-14', 'leak': '0.0e+00', 'step_change': '1.205', 'antisym_leak': '6.22e-02', 'seconds': '2.9'}
+{'dE_tol': 1.0, 'variant': 'NT', 'input': 'Slater e,e,mu', 'max_err': '3.6e-14', 'leak': '0.0e+00', 'step_change': '0.825', 'antisym_leak': '7.60e-02', 'seconds': '4.2'}
+{'dE_tol': 1.0, 'variant': 'NT', 'input': 'Slater e,e,e rotated', 'max_err': '8.3e-15', 'leak': '0.0e+00', 'step_change': '0.771', 'antisym_leak': '1.09e-01', 'seconds': '5.6'}
+{'dE_tol': 1.0, 'variant': 'NT', 'piece': 'step', 'count': 7, 'sum': 6348, 'depth2': 5162, 't_count': 730, 't_depth': 430, 'n_rot': 3905, 'n_fixed': 1032} (build 1 s, k=31)
+{'dE_tol': 1.0, 'variant': 'FT', 'input': 'Slater e,mu,tau', 'max_err': '9.4e-14', 'leak': '0.0e+00', 'step_change': '1.205', 'antisym_leak': '6.22e-02', 'seconds': '3.7'}
+{'dE_tol': 1.0, 'variant': 'FT', 'input': 'Slater e,e,mu', 'max_err': '1.1e-13', 'leak': '0.0e+00', 'step_change': '0.825', 'antisym_leak': '7.60e-02', 'seconds': '6.3'}
+{'dE_tol': 1.0, 'variant': 'FT', 'input': 'Slater e,e,e rotated', 'max_err': '2.6e-14', 'leak': '0.0e+00', 'step_change': '0.771', 'antisym_leak': '1.09e-01', 'seconds': '8.9'}
+{'dE_tol': 1.0, 'variant': 'FT', 'piece': 'step', 'count': 7, 'sum': 7488, 'depth2': 5752, 't_count': 2770, 't_depth': 1400, 'n_rot': 3905, 'n_fixed': 272} (build 1 s, k=31)
+Slater e,mu,tau: |U(0)-U(0.3)| psi = 1.866e-01, |U(0.3)-U(1)| psi = 6.458e-01
+Slater e,e,mu: |U(0)-U(0.3)| psi = 1.850e-01, |U(0.3)-U(1)| psi = 6.045e-01
+Slater e,e,e rotated: |U(0)-U(0.3)| psi = 2.669e-01, |U(0.3)-U(1)| psi = 7.292e-01

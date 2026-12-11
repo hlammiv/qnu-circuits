@@ -1,0 +1,5 @@
+dE_tol,variant,layers,label_trits,cubes,adder_sum,W_sum,flavor_sum,total_sum,total_t,n_1q_nonexact,n_cols,max_err,max_leak,build_s,lookup_sum
+0.0,C5 mux-layered,7,0,0,120,7956,1323,9399,340,8289,300,7.5e-14,0.0e+00,6,
+0.0,classreg,1,2,330,120,8452,547,40691,25680,14238,300,3.4e-12,0.0e+00,43,31572
+0.3,C5 mux-layered,6,0,0,120,6774,1128,8022,288,7194,300,8.6e-14,0.0e+00,6,
+0.3,classreg,1,2,255,120,7262,450,31646,19272,11686,300,2.6e-12,0.0e+00,34,23814

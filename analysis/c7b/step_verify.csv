@@ -1,0 +1,19 @@
+dE_tol,variant,input,max_err,leak,step_change,antisym_leak,seconds
+0.0,NT,"Slater e,mu,tau",2.0e-13,0.0e+00,0.991,7.34e-03,4.4
+0.0,NT,"Slater e,e,mu",2.3e-13,0.0e+00,0.508,1.04e-02,5.9
+0.0,NT,"Slater e,e,e rotated",6.4e-14,0.0e+00,0.148,1.01e-02,7.3
+0.0,FT,"Slater e,mu,tau",3.8e-13,0.0e+00,0.991,7.34e-03,4.8
+0.0,FT,"Slater e,e,mu",4.5e-13,0.0e+00,0.508,1.04e-02,6.9
+0.0,FT,"Slater e,e,e rotated",1.2e-13,0.0e+00,0.148,1.01e-02,9.0
+0.3,NT,"Slater e,mu,tau",5.9e-14,0.0e+00,1.000,1.01e-02,2.4
+0.3,NT,"Slater e,e,mu",6.9e-14,0.0e+00,0.538,1.43e-02,3.3
+0.3,NT,"Slater e,e,e rotated",1.8e-14,0.0e+00,0.304,1.88e-02,4.2
+0.3,FT,"Slater e,mu,tau",1.8e-13,0.0e+00,1.000,1.01e-02,2.8
+0.3,FT,"Slater e,e,mu",2.1e-13,0.0e+00,0.538,1.43e-02,4.5
+0.3,FT,"Slater e,e,e rotated",5.5e-14,0.0e+00,0.304,1.88e-02,6.3
+1.0,NT,"Slater e,mu,tau",3.0e-14,0.0e+00,1.205,6.22e-02,2.9
+1.0,NT,"Slater e,e,mu",3.6e-14,0.0e+00,0.825,7.60e-02,4.2
+1.0,NT,"Slater e,e,e rotated",8.3e-15,0.0e+00,0.771,1.09e-01,5.6
+1.0,FT,"Slater e,mu,tau",9.4e-14,0.0e+00,1.205,6.22e-02,3.7
+1.0,FT,"Slater e,e,mu",1.1e-13,0.0e+00,0.825,7.60e-02,6.3
+1.0,FT,"Slater e,e,e rotated",2.6e-14,0.0e+00,0.771,1.09e-01,8.9

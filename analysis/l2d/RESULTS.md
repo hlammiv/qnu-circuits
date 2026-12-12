@@ -37,7 +37,7 @@ Scripts (from the `qnu-circuits` root):
 - 0.73–0.76× the C10f rank fits on 20 modes, 0.78–0.85× on 28 modes.
 - The flag-aware search wins at ΔE_tol 0 and 0.3 (−15 to −52 SUM against the C5w search). At ΔE_tol 1 the C5w search is 4–8 SUM cheaper and is used.
 
-**Assembled order-2 step, δt = 0.1, walk kinetic** (NT SUM / FT T (MBU) / rotations; compiled circuit, prep included, vs `PairwiseProduct` over 3 steps: ≤ 3.3e-13, piece leak 0):
+**Assembled order-2 step, δt = 0.1, walk kinetic** (NT SUM / FT T (MBU) / rotations; compiled circuit, prep included, vs `PairwiseProduct` over 3 steps: ≤ 3.3e-13, piece leak 0, every N = 3 and N = 4 step on both grids):
 
 | grid | N | ΔE_tol = 0 | 0.3 | 1 |
 |---|---|---|---|---|
@@ -45,12 +45,12 @@ Scripts (from the `qnu-circuits` root):
 | **20 flux** | 3 | 8876 / 1150 / 4745 | **7391 / 910 / 4565** | 6466 / 750 / 4455 |
 | **20 flux** | 4 | 17698 / 2300 / 9490 | **14728 / 1820 / 9130** | 12878 / 1500 / 8910 |
 | 28 full | 3 | 11819 / 1090 / 6680 | 10754 / 1030 / 6890 | 10059 / 750 / 7100 |
-| 28 full | 4 | 23562 / 2180 / 13360 | 21432 / 2060 / 13780 | 20042 / 1500 / 15208 † |
+| 28 full | 4 | 23562 / 2180 / 13360 | 21432 / 2060 / 13780 | 20042 / 1500 / 14200 |
 
 - 20 modes vs 11 at ΔE_tol 0.3: **2.9× NT SUM, 1.5× T, 4.5× rotations** (N = 3). C10f's rank-fit forecast was 3.0×.
 - The walk kinetic grows from 13 to 108 SUM per register (20 modes) and 152 (28 modes); it is about 6% of the step.
 - **The flagsq kinetic (L1c2) does not exist on these grids:** `kinetic.class_indicators` finds no rank ≤ 1 indicator for the |z| = 1 or √2 classes. Only the walk kinetic is costed.
-- † 28 full, N = 4, ΔE_tol 1, FT: census 20622 SUM / 1500 T / 15208 rotations, taken from the run log. Its 3-step check against `PairwiseProduct` was still running at commit time; the NT step of the same window is checked (1.2e-13).
+- 28 full, N = 4, ΔE_tol 1, FT step: 20622 SUM / 1500 T, checked to 2.0e-13 (the last check to finish).
 
 **Gate budget per unit time** (δt = 0.1, 10 steps; ΔE_tol 0.3):
 

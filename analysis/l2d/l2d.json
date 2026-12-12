@@ -119642,6 +119642,70 @@
     "n_verify_states": 1,
     "verify_steps": 3,
     "s": 8933.5
+   },
+   "1.0/ft": {
+    "variant": "flag",
+    "kinetic": "walk",
+    "per_step": {
+     "sum": 20622.0,
+     "depth2": 18843.0,
+     "T": 1500.0,
+     "t_depth": 1220.0,
+     "single": 886.0,
+     "general": 13342.0,
+     "nondiag": 980.0,
+     "zeta9": 620.0,
+     "rot": 14200.0,
+     "fix": 1628.0,
+     "units_ii": 29530.0,
+     "nrot": 15208.0
+    },
+    "offset": {
+     "sum": 3581.0,
+     "T": 2250.0
+    },
+    "qutrits": 28,
+    "ancillas": 8,
+    "pairs_per_step": [
+     10,
+     10,
+     10
+    ],
+    "pair_term": {
+     "sum": 2047,
+     "depth2": 1882,
+     "T": 150,
+     "t_depth": 122,
+     "single": 83,
+     "general": 1323,
+     "nondiag": 98,
+     "zeta9": 62,
+     "rot": 1420,
+     "fix": 146,
+     "units_ii": 2925,
+     "nrot": 1504
+    },
+    "kinetic_register": {
+     "sum": 152,
+     "depth2": 38,
+     "T": 0,
+     "t_depth": 0,
+     "single": 56,
+     "general": 112,
+     "nondiag": 0,
+     "zeta9": 0,
+     "rot": 0,
+     "fix": 168,
+     "units_ii": 280,
+     "nrot": 168
+    },
+    "compiled_vs_classical": 2.032696255848157e-13,
+    "piece_leak": 0.0,
+    "prep_err": 4.918888437900108e-14,
+    "prep_leak": 0.0,
+    "n_verify_states": 1,
+    "verify_steps": 3,
+    "s": 6163.6
    }
   },
   "z4-flux_N3_0.0": {
@@ -205420,6 +205484,17 @@
       "rot": 14340.0,
       "units_ii": 29740.0,
       "verify": 1.2085287750068223e-13,
+      "kin": 152,
+      "kin_T": 0,
+      "qutrits": 28
+     },
+     "N4_ft": {
+      "sum": 20622.0,
+      "depth2": 18843.0,
+      "T": 1500.0,
+      "rot": 14200.0,
+      "units_ii": 29530.0,
+      "verify": 2.032696255848157e-13,
       "kin": 152,
       "kin_T": 0,
       "qutrits": 28

@@ -1,0 +1,96 @@
+
+### leak(t=6)/eps and dev(t=6)/eps (rms over seeds), comps=all, eps=1e-5
+| N | order | dt | model | sharing | seeds | leak/eps | dev/eps | trotter err | slope | eps* leak=1e-3 | eps* dev=trotter |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2 | 1 | 0.2 | angle | det | 3 | 7.99e-10 | 150 | 0.444 | nan | inf | 0.003 |
+| 2 | 1 | 0.2 | angle | reg | 3 | 543 | 556 | 0.444 | 0.66 | 1.8e-06 | 0.0008 |
+| 2 | 1 | 0.2 | angle | fresh | 3 | 183 | 210 | 0.444 | 0.43 | 5.5e-06 | 0.0021 |
+| 2 | 1 | 0.2 | unitary | det | 3 | 2.42 | 269 | 0.444 | 0.19 | 0.00041 | 0.0017 |
+| 2 | 1 | 0.2 | unitary | reg | 3 | 192 | 233 | 0.444 | -0.08 | 5.2e-06 | 0.0019 |
+| 2 | 1 | 0.2 | unitary | fresh | 3 | 181 | 168 | 0.444 | 0.48 | 5.5e-06 | 0.0027 |
+| 2 | 1 | 0.1 | angle | det | 3 | 1.19e-09 | 157 | 0.221 | nan | inf | 0.0014 |
+| 2 | 1 | 0.1 | angle | reg | 3 | 1.09e+03 | 1.13e+03 | 0.221 | 0.74 | 9.2e-07 | 0.0002 |
+| 2 | 1 | 0.1 | angle | fresh | 3 | 275 | 301 | 0.221 | 0.47 | 3.6e-06 | 0.00074 |
+| 2 | 1 | 0.1 | unitary | det | 3 | 2.39 | 476 | 0.221 | 0.14 | 0.00042 | 0.00047 |
+| 2 | 1 | 0.1 | unitary | reg | 3 | 383 | 556 | 0.221 | 0.25 | 2.6e-06 | 0.0004 |
+| 2 | 1 | 0.1 | unitary | fresh | 3 | 265 | 239 | 0.221 | 0.51 | 3.8e-06 | 0.00093 |
+| 2 | 2 | 0.2 | angle | det | 3 | 1.48e-09 | 103 | 0.0334 | nan | inf | 0.00032 |
+| 2 | 2 | 0.2 | angle | reg | 3 | 27.3 | 422 | 0.0334 | 0.54 | 3.7e-05 | 7.9e-05 |
+| 2 | 2 | 0.2 | angle | fresh | 3 | 284 | 318 | 0.0334 | 0.52 | 3.5e-06 | 0.00011 |
+| 2 | 2 | 0.2 | unitary | det | 3 | 2.36 | 102 | 0.0334 | 0.23 | 0.00042 | 0.00033 |
+| 2 | 2 | 0.2 | unitary | reg | 3 | 14.3 | 435 | 0.0334 | 0.35 | 7e-05 | 7.7e-05 |
+| 2 | 2 | 0.2 | unitary | fresh | 3 | 251 | 218 | 0.0334 | 0.50 | 4e-06 | 0.00015 |
+| 2 | 2 | 0.1 | angle | det | 3 | 2.58e-09 | 168 | 0.00829 | nan | inf | 4.9e-05 |
+| 2 | 2 | 0.1 | angle | reg | 3 | 27.2 | 246 | 0.00829 | 0.38 | 3.7e-05 | 3.4e-05 |
+| 2 | 2 | 0.1 | angle | fresh | 3 | 387 | 429 | 0.00829 | 0.50 | 2.6e-06 | 1.9e-05 |
+| 2 | 2 | 0.1 | unitary | det | 3 | 2.36 | 157 | 0.00829 | 0.16 | 0.00042 | 5.3e-05 |
+| 2 | 2 | 0.1 | unitary | reg | 3 | 14.1 | 268 | 0.00829 | 0.19 | 7.1e-05 | 3.1e-05 |
+| 2 | 2 | 0.1 | unitary | fresh | 3 | 379 | 321 | 0.00829 | 0.52 | 2.6e-06 | 2.6e-05 |
+| 3 | 1 | 0.2 | angle | reg | 1 | 158 | 171 | 0.405 | -0.21 | 6.3e-06 | 0.0024 |
+| 3 | 1 | 0.2 | angle | fresh | 1 | 288 | 297 | 0.405 | 0.58 | 3.5e-06 | 0.0014 |
+| 3 | 2 | 0.2 | angle | det | 1 | 2.13e-09 | 80 | 0.0289 | nan | inf | 0.00036 |
+| 3 | 2 | 0.2 | angle | reg | 1 | 145 | 282 | 0.0289 | 0.44 | 6.9e-06 | 0.0001 |
+| 3 | 2 | 0.2 | angle | fresh | 1 | 346 | 374 | 0.0289 | 0.43 | 2.9e-06 | 7.7e-05 |
+| 3 | 2 | 0.2 | unitary | reg | 1 | 147 | 258 | 0.0289 | 0.46 | 6.8e-06 | 0.00011 |
+| 3 | 2 | 0.2 | unitary | fresh | 1 | 352 | 320 | 0.0289 | 0.53 | 2.8e-06 | 9e-05 |
+| 3 | 2 | 0.1 | angle | reg | 1 | 513 | 564 | 0.00711 | 0.49 | 1.9e-06 | 1.3e-05 |
+
+### unphysical-code part of the leak at t = 6 (N = 2, eps 1e-5, rms): leak_unphys/eps
+order 1 angle det: 6.74e-10 (max over t 6.99e-10)
+order 1 angle reg: 6.31e-10 (max over t 6.44e-10)
+order 1 angle fresh: 107 (max over t 113)
+order 1 unitary det: 2.42 (max over t 2.94)
+order 1 unitary reg: 2.44 (max over t 2.52)
+order 1 unitary fresh: 138 (max over t 142)
+order 2 angle det: 1.36e-09 (max over t 1.44e-09)
+order 2 angle reg: 1.39e-09 (max over t 1.44e-09)
+order 2 angle fresh: 146 (max over t 158)
+order 2 unitary det: 2.36 (max over t 2.98)
+order 2 unitary reg: 2.37 (max over t 2.53)
+order 2 unitary fresh: 193 (max over t 205)
+
+### components (reg, eps=1e-5, dt=0.2): leak(6)/eps, dev(6)/eps
+N=2 order=1 angle: W: 0.311 / 32 (n=3); T: 544 / 549 (n=3); U: 40.4 / 58.4 (n=3); D: 4.62 / 42 (n=3); all: 543 / 556 (n=3)
+N=2 order=1 unitary: W: 1.83 / 5.99 (n=3); T: 195 / 238 (n=3); U: 40.4 / 58.4 (n=3); D: 4.62 / 42 (n=3); all: 192 / 233 (n=3)
+N=2 order=2 angle: W: 0.024 / 33.9 (n=3); T: 26.7 / 37.4 (n=3); U: 4.09 / 9.36 (n=3); D: 0.474 / 427 (n=3); all: 27.3 / 422 (n=3)
+N=2 order=2 unitary: W: 1.81 / 5.61 (n=3); T: 12.5 / 14.5 (n=3); U: 4.09 / 9.36 (n=3); D: 0.474 / 427 (n=3); all: 14.3 / 435 (n=3)
+N=3 order=1 angle: all: 158 / 171 (n=1)
+N=3 order=2 angle: W: 10.2 / 33.6 (n=1); T: 39.1 / 41.5 (n=1); U: 6.98 / 8.6 (n=1); D: 142 / 250 (n=1); all: 145 / 282 (n=1)
+N=3 order=2 unitary: all: 147 / 258 (n=1)
+
+### linearity (N, order 2, dt 0.2, angle, seed 0): eps -> leak(6)/eps, dev(6)/eps
+2 reg [('1e-06', '26.8', '515'), ('1e-05', '26.7', '515'), ('1e-04', '26.5', '516'), ('1e-03', '23.8', '502'), ('1e-02', '41.1', '55.1')]
+2 fresh [('1e-06', '314', '323'), ('1e-05', '314', '323'), ('1e-04', '314', '323'), ('1e-03', '302', '314'), ('1e-02', '93.4', '111')]
+3 reg [('1e-05', '145', '282'), ('1e-04', '144', '280')]
+3 fresh [('1e-05', '346', '374')]
+
+### pairwise product leak at t = 6 (order 2, default cycle)
+N2_A_dt0.2 2.1e-14 max 2.1e-14
+N2_A_dt0.1 4.25e-14 max 4.25e-14
+N2_B0.3_dt0.2 1.05e-14 max 1.05e-14
+N2_B0.3_dt0.1 2.11e-14 max 2.11e-14
+N3_A_dt0.2 0.0108 max 0.0108
+N3_A_dt0.1 0.000108 max 0.000297
+N3_B0.3_dt0.2 2.21e-05 max 0.000127
+N3_B0.3_dt0.1 1.37e-06 max 1.52e-05
+
+### gate-level cross-check
+{'N': 2, 'order': 1, 'model': 'angle', 'sharing': 'reg', 'eps': 0.001, 'steps': 3, 'diff': 6.145689884362464e-13, 'leak_model': 0.06770566014170201, 'leak_gate': 0.06770566014163795, 'unphys_leak_gate': 0.0, 'gate_seconds': 0.22695326805114746}
+{'N': 2, 'order': 1, 'model': 'unitary', 'sharing': 'reg', 'eps': 0.001, 'steps': 3, 'diff': 5.285873077623015e-13, 'leak_model': 0.06947459471984556, 'leak_gate': 0.06947459471981163, 'unphys_leak_gate': 0.0016704943507429612, 'gate_seconds': 1.1590135097503662}
+{'N': 2, 'order': 1, 'model': 'angle', 'sharing': 'det', 'eps': 0.001, 'steps': 3, 'diff': 6.557653835275031e-13, 'leak_model': 2.564212435804915e-15, 'leak_gate': 1.7301106834269702e-15, 'unphys_leak_gate': 0.0, 'gate_seconds': 0.22115278244018555}
+{'N': 2, 'order': 2, 'model': 'angle', 'sharing': 'reg', 'eps': 0.001, 'steps': 3, 'diff': 1.2638454836219912e-12, 'leak_model': 0.014585242585152626, 'leak_gate': 0.014585242585115949, 'unphys_leak_gate': 0.0, 'gate_seconds': 0.3447751998901367}
+{'N': 2, 'order': 2, 'model': 'unitary', 'sharing': 'reg', 'eps': 0.001, 'steps': 3, 'diff': 1.1458894110283513e-12, 'leak_model': 0.018516203014729032, 'leak_gate': 0.01851620301473005, 'unphys_leak_gate': 0.001754302698139775, 'gate_seconds': 1.4681589603424072}
+{'N': 2, 'order': 2, 'model': 'angle', 'sharing': 'det', 'eps': 0.001, 'steps': 3, 'diff': 1.1994189742564684e-12, 'leak_model': 4.017644139516131e-15, 'leak_gate': 2.1538850775902296e-15, 'unphys_leak_gate': 0.0, 'gate_seconds': 0.33888959884643555}
+{'N': 3, 'order': 1, 'model': 'angle', 'sharing': 'reg', 'eps': 0.001, 'steps': 1, 'diff': 3.233622521770083e-13, 'leak_model': 0.014637424320692146, 'leak_gate': 0.014637424320683776, 'unphys_leak_gate': 0.0, 'gate_seconds': 0.8269026279449463}
+{'N': 3, 'order': 1, 'model': 'unitary', 'sharing': 'reg', 'eps': 0.001, 'steps': 1, 'diff': 2.848700175160552e-13, 'leak_model': 0.013910558588980075, 'leak_gate': 0.013910558588991975, 'unphys_leak_gate': 0.0008590245166258624, 'gate_seconds': 49.096497535705566}
+{'N': 3, 'order': 2, 'model': 'angle', 'sharing': 'reg', 'eps': 0.001, 'steps': 1, 'diff': 6.099122747488575e-13, 'leak_model': 0.008112464173605982, 'leak_gate': 0.008112464173589132, 'unphys_leak_gate': 0.0, 'gate_seconds': 1.0450167655944824}
+{'N': 3, 'order': 2, 'model': 'unitary', 'sharing': 'reg', 'eps': 0.001, 'steps': 1, 'diff': 5.572608291611642e-13, 'leak_model': 0.008652775107708463, 'leak_gate': 0.00865277510769499, 'unphys_leak_gate': 0.0009053361859828555, 'gate_seconds': 116.61080026626587}
+
+### synthesized gates per register per step (fresh runs)
+2 1 0.1 {'W': 1232.0, 'T': 112.0, 'U': 84.0, 'D': 112.0} total 1540.0
+2 1 0.2 {'W': 1232.0, 'T': 112.0, 'U': 84.0, 'D': 112.0} total 1540.0
+2 2 0.1 {'W': 2420.0, 'T': 216.0, 'U': 166.0, 'D': 223.0} total 3025.0
+2 2 0.2 {'W': 2420.0, 'T': 216.0, 'U': 166.0, 'D': 223.0} total 3025.0
+3 1 0.2 {'W': 1232.0, 'T': 112.0, 'U': 84.0, 'D': 196.0} total 1624.0
+3 2 0.2 {'W': 2420.0, 'T': 216.0, 'U': 166.0, 'D': 390.0} total 3192.0
+wrote c6e3.png/.pdf

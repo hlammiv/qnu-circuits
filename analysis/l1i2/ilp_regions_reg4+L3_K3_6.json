@@ -1,0 +1,16 @@
+{
+ "3": {
+  "regions": "reg4+L3",
+  "n_vars": 3780,
+  "n_rows": 634,
+  "status": "INFEASIBLE",
+  "time": 39.2
+ },
+ "6": {
+  "regions": "reg4+L3",
+  "n_vars": 3780,
+  "n_rows": 634,
+  "status": "feasible",
+  "time": 22.2
+ }
+}

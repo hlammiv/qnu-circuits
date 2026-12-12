@@ -1,0 +1,8 @@
+dim 4, scale 5, 3401 distinct values, coordinate ranges [(-264, 264), (-264, 264), (-264, 264), (-528, 528)]
+|S_2| = 102991 (0 s)
+|S_3| = 630721 (26 s)
+|S_4| = 2158161 (211 s)
+|S_5| = 5499561 (1246 s)
+K = 3: zero sum reachable in the 4-dim component: True
+K = 6: zero sum reachable in the 4-dim component: True
+K = 9: zero sum reachable in the 4-dim component: True

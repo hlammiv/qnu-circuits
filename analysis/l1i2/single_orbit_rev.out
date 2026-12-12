@@ -1,0 +1,9 @@
+# K = 3 (all 2275 orbit pairs, one process)
+26 of 4524 orbits are mapped to themselves by reversal
+3 {"n_pairs_of_orbits": 2275, "feasible": [], "n_feasible": 0, "time": 775.2}
+# K = 9, orbits 0-2261
+26 of 4524 orbits are mapped to themselves by reversal
+9 {"n_pairs_of_orbits": 1697, "feasible": [], "n_feasible": 0, "undecided": [], "time": 6654.9}
+# K = 9, orbits 2262-4523
+26 of 4524 orbits are mapped to themselves by reversal
+9 {"n_pairs_of_orbits": 1703, "feasible": [], "n_feasible": 0, "undecided": [], "time": 6692.3}

@@ -1,0 +1,8 @@
+{
+ "K": 3,
+ "n_vars": 10935,
+ "n_rows": 730,
+ "status": 2,
+ "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+ "time": 250.7
+}

@@ -1,0 +1,44 @@
+{
+ "3": {
+  "level": 3,
+  "n_vars": 720,
+  "n_rows": 869,
+  "status": "feasible",
+  "time": 0.1
+ },
+ "6": {
+  "level": 3,
+  "n_vars": 720,
+  "n_rows": 869,
+  "status": "feasible",
+  "time": 0.6
+ },
+ "9": {
+  "level": 3,
+  "n_vars": 720,
+  "n_rows": 869,
+  "status": "feasible",
+  "time": 1.5
+ },
+ "12": {
+  "level": 3,
+  "n_vars": 720,
+  "n_rows": 869,
+  "status": "feasible",
+  "time": 0.0
+ },
+ "1": {
+  "level": 3,
+  "n_vars": 720,
+  "n_rows": 869,
+  "status": "INFEASIBLE",
+  "time": 0.0
+ },
+ "2": {
+  "level": 3,
+  "n_vars": 720,
+  "n_rows": 869,
+  "status": "INFEASIBLE",
+  "time": 0.0
+ }
+}

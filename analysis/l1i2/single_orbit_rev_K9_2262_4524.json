@@ -1,0 +1,10 @@
+{
+ "orbits_fixed_by_reversal": 26,
+ "9": {
+  "n_pairs_of_orbits": 1703,
+  "feasible": [],
+  "n_feasible": 0,
+  "undecided": [],
+  "time": 6692.3
+ }
+}

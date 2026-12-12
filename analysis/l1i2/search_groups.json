@@ -1,0 +1,29 @@
+{
+ "C2 (01), J=3, K=6": {
+  "H_order": 2,
+  "N_order": 12,
+  "n_reps": 45240,
+  "n_distinct_s": 196548,
+  "hash_candidates": 0,
+  "solutions": [],
+  "n_solutions": 0
+ },
+ "C2 (01)(23), J=3, K=6": {
+  "H_order": 2,
+  "N_order": 8,
+  "n_reps": 67860,
+  "n_distinct_s": 229952,
+  "hash_candidates": 0,
+  "solutions": [],
+  "n_solutions": 0
+ },
+ "C3 (012), J=3, K=9": {
+  "H_order": 3,
+  "N_order": 12,
+  "n_reps": 45240,
+  "n_distinct_s": 142388,
+  "hash_candidates": 0,
+  "solutions": [],
+  "n_solutions": 0
+ }
+}

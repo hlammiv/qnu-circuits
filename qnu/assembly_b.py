@@ -248,7 +248,7 @@ def build_assembly_b(modes, params: HM.Params, N: int, dt: float, dE_tol, *, ord
     if kinetic_design == "flags":
         n_sh = max(n_sh, KN.flags_ancillas(n))
     if kinetic_design == "flagsq":
-        n_sh = max(n_sh, KN.flagsq_ancillas(n))
+        n_sh = max(n_sh, KN.flagsq_ancillas(n, modes, (kinetic_opts or {}).get("indicators", "auto")))
     shared = list(range(N * w, N * w + n_sh))
     k = N * w + n_sh
     spec = AS.RegSpec(n, 2)
@@ -269,7 +269,8 @@ def build_assembly_b(modes, params: HM.Params, N: int, dt: float, dE_tol, *, ord
             kin[f] = KN.kinetic_step(modes, params, f * dt, n, design="walk",
                                      wires=list(range(w)), k=w, mass_basis=True, walk=walk)
     else:   # 'flags' / 'flagsq' (exact Clifford+T + one angle per phase), ancillas from the block
-        na = KN.flags_ancillas(n) if kinetic_design == "flags" else KN.flagsq_ancillas(n)
+        na = (KN.flags_ancillas(n) if kinetic_design == "flags" else
+              KN.flagsq_ancillas(n, modes, (kinetic_opts or {}).get("indicators", "auto")))
         for f in ({1.0, 0.5} if order == 2 else {1.0}):
             kin[f] = KN.kinetic_step(modes, params, f * dt, n, design=kinetic_design,
                                      wires=list(range(w)), ancillas=list(range(w, w + na)),

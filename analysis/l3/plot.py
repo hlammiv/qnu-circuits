@@ -1,0 +1,142 @@
+"""Figure for L3: resource estimates.  Reads l3.json (``l3.py tables``);
+writes l3.png / .pdf.
+
+  python3 analysis/l3/plot.py
+"""
+import json
+import os
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+R = json.load(open(os.path.join(HERE, "l3.json")))
+T = R["tables"]
+INK, MUTED, GRIDC = "#1f1f1f", "#6b6b6b", "#e6e6e6"
+COL = {"A11": "#b91c1c", "A20": "#f87171", "B11": "#1d4ed8", "B11q": "#0e7490", "B20": "#7c3aed",
+       "B28": "#d97706", "turro": "#4b5563"}
+LAB = {"A11": "(A) 11 flux", "A20": "(A) 20 flux", "B11": "(B) 11 flux, walk", "B11q": "(B) 11 flux, flagsq",
+       "B20": "(B) 20 flux", "B28": "(B) 28 full"}
+plt.rcParams.update({"font.size": 10})
+
+
+def style(ax):
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    for s in ("left", "bottom"):
+        ax.spines[s].set_color(MUTED)
+    ax.tick_params(colors=MUTED, labelcolor=INK)
+    ax.grid(True, color=GRIDC, lw=0.6)
+    ax.set_axisbelow(True)
+
+
+rows = T["L3b"]["rows"]
+Ns = np.array([r["N"] for r in rows])
+C_PG = T["FT"]["c_unit_examples"]["PG"]["1e-10"]
+CZ9 = T["FT"]["c_z9"]
+
+
+def series(key, q, mode):
+    y = np.array([r[f"{key}_{mode}"][q] for r in rows], float)
+    meas = np.array([r[f"{key}_{mode}"].get("kind") == "measured" for r in rows])
+    return y, meas
+
+
+def teq(key):
+    yT, meas = series(key, "T", "ft")
+    yZ, _ = series(key, "zeta9", "ft") if "zeta9" in rows[0][f"{key}_ft"] else (np.zeros(len(rows)), None)
+    yU, _ = series(key, "units_ii", "ft")
+    return yT + CZ9 * yZ + C_PG * yU, meas
+
+
+fig, axs = plt.subplots(2, 2, figsize=(12, 9))
+
+# (a) NT SUM per step vs N
+ax = axs[0, 0]
+for key in ("A11", "A20", "B11", "B20", "B28"):
+    y, meas = series(key, "sum", "nt")
+    ax.plot(Ns, y, ":", color=COL[key], lw=1.5)
+    ax.plot(Ns[meas], y[meas], "o-", color=COL[key], lw=2, ms=5, label=LAB[key])
+tr = T["L3d"]["rows"]
+ax.plot(Ns, [r["qutrit_CX"] for r in tr], "--", color=COL["turro"], lw=1.5, label="Turro et al., qutrit CX")
+ax.plot(Ns, [r["qubit_CNOT_a2a"] for r in tr], "-.", color=COL["turro"], lw=1.5, label="Turro et al., qubit CNOT")
+ax.text(9, 12, "markers: built and censused\ndotted: formula / extrapolation", color=MUTED, fontsize=8)
+ax.set_xscale("log")
+ax.set_yscale("log")
+ax.set_xticks([2, 4, 8, 16, 32])
+ax.set_xticklabels(["2", "4", "8", "16", "32"])
+ax.set_xlabel("N")
+ax.set_ylabel("two-qudit gates (SUM / CX / CNOT) per order-2 step")
+ax.set_title("(a) near-term cost per Trotter step", loc="left")
+ax.legend(frameon=False, fontsize=7.5, loc="upper left")
+style(ax)
+
+# (b) FT T-equivalents per step
+ax = axs[0, 1]
+for key in ("A11", "A20", "B11", "B11q", "B20", "B28"):
+    y, meas = teq(key)
+    ax.plot(Ns, y, ":", color=COL[key], lw=1.5)
+    ax.plot(Ns[meas], y[meas], "o-", color=COL[key], lw=2, ms=5, label=LAB[key])
+ax.plot(Ns, [r["ft_units"] * C_PG for r in tr], "--", color=COL["turro"], lw=1.5,
+        label="Turro et al. (2 rotation units / pair, 0 T)")
+ax.set_xscale("log")
+ax.set_yscale("log")
+ax.set_xticks([2, 4, 8, 16, 32])
+ax.set_xticklabels(["2", "4", "8", "16", "32"])
+ax.set_xlabel("N")
+ax.set_ylabel(r"T-equivalents per step ($\delta = 10^{-10}$, PG model)")
+ax.set_title("(b) fault-tolerant cost per Trotter step", loc="left")
+ax.legend(frameon=False, fontsize=7.5, loc="upper left")
+style(ax)
+
+# (c) total to t = 6 vs target error
+ax = axs[1, 0]
+cur = T["curve"]
+for key, name in (("A11", "(A) 11"), ("B11", "(B) 11 walk"), ("B11q", "(B) 11 flagsq"), ("B20", "(B) 20")):
+    for N, ls in ((4, "-"), (16, "--")):
+        c = [d for d in cur if d["case"] == name and d["N"] == N]
+        e = [d["eps"] for d in c]
+        ax.plot(e, [d["Teq_PG"] for d in c], ls, color=COL[key], lw=2,
+                label=f"{LAB[key]}, N = {N}" + (" (extrap.)" if N == 16 else ""))
+        if N == 4 and key in ("A11", "B11q"):
+            ax.fill_between(e, [d["Teq_LB"] for d in c], [d["Teq_MP"] for d in c], color=COL[key], alpha=0.10, lw=0)
+ax.set_xscale("log")
+ax.set_yscale("log")
+ax.invert_xaxis()
+ax.set_xlabel(r"target Trotter error $\varepsilon$ at t = 6 (synthesis error $\leq \varepsilon$)")
+ax.set_ylabel("T-equivalents to t = 6")
+ax.set_title("(c) total FT cost to t = 6 (PG; band LB-MP at N = 4)", loc="left")
+ax.legend(frameon=False, fontsize=7, ncol=2, loc="upper left")
+style(ax)
+
+# (d) ratio to the forward baseline
+ax = axs[1, 1]
+ax.plot(Ns, [r["ratio_B11_over_qutrit"] for r in tr], "o-", color=COL["B11"], lw=2, ms=4,
+        label="(B) 11 SUM / Turro qutrit CX")
+ax.plot(Ns, [r["ratio_B20_over_qutrit"] for r in tr], "o-", color=COL["B20"], lw=2, ms=4,
+        label="(B) 20 SUM / Turro qutrit CX")
+ax.plot(Ns, [r["ratio_A11_over_qutrit"] for r in tr], "o-", color=COL["A11"], lw=2, ms=4,
+        label="(A) 11 SUM / Turro qutrit CX")
+ax.plot(Ns, [r["ratio_B11_over_qubitCNOT"] for r in tr], "s--", color=COL["B11"], lw=1.5, ms=4,
+        label="(B) 11 SUM / Turro qubit CNOT")
+ax.plot(Ns, [r["ratio_units_B11"] for r in tr], "^:", color=COL["B11q"], lw=1.5, ms=4,
+        label="(B) 11 FT rotation units / Turro")
+ax.axvspan(4.5, 33, color="#f3f4f6", zorder=0)
+ax.text(5, 25, "(B) extrapolated", color=MUTED, fontsize=8)
+ax.set_xscale("log")
+ax.set_yscale("log")
+ax.set_xticks([2, 4, 8, 16, 32])
+ax.set_xticklabels(["2", "4", "8", "16", "32"])
+ax.set_xlabel("N")
+ax.set_ylabel("ours / forward baseline, per order-2 step")
+ax.set_title("(d) price of momentum exchange vs Turro et al.", loc="left")
+ax.legend(frameon=False, fontsize=7.5)
+style(ax)
+
+fig.tight_layout()
+for ext in ("png", "pdf"):
+    fig.savefig(os.path.join(HERE, f"l3.{ext}"), dpi=150)
+print("wrote l3.png / l3.pdf")

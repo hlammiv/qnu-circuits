@@ -1,0 +1,19 @@
+[census] (A) 11 modes nt N=2: {'sum': 13507, 'depth2': 6454, 'T': 1320, 't_depth': 660, 'zeta9': 11000, 'single': 334, 'general': 466, 'nondiag': 4732, 'units_ii': 10730, 'rot': 446, 'fix': 16086} qutrits 16 (4 s)
+[census] (A) 11 modes nt N=3: {'sum': 21012, 'depth2': 7456, 'T': 1980, 't_depth': 660, 'zeta9': 16500, 'single': 1002, 'general': 699, 'nondiag': 7098, 'units_ii': 16596, 'rot': 1170, 'fix': 24129} qutrits 24 (6 s)
+[census] (A) 11 modes nt N=4: {'sum': 29018, 'depth2': 7963, 'T': 2640, 't_depth': 660, 'zeta9': 22000, 'single': 2004, 'general': 932, 'nondiag': 9464, 'units_ii': 22796, 'rot': 2228, 'fix': 32172} qutrits 32 (8 s)
+[census] (A) 11 modes nt N=5: {'sum': 37525, 'depth2': 8470, 'T': 3300, 't_depth': 660, 'zeta9': 27500, 'single': 3340, 'general': 1165, 'nondiag': 11830, 'units_ii': 29330, 'rot': 3620, 'fix': 40215} qutrits 40 (10 s)
+[census] (A) 11 modes nt N=6: {'sum': 46533, 'depth2': 8977, 'T': 3960, 't_depth': 660, 'zeta9': 33000, 'single': 5010, 'general': 1398, 'nondiag': 14196, 'units_ii': 36198, 'rot': 5346, 'fix': 48258} qutrits 48 (13 s)
+[census] (A) 11 modes nt N=7: {'sum': 56042, 'depth2': 9484, 'T': 4620, 't_depth': 660, 'zeta9': 38500, 'single': 7014, 'general': 1631, 'nondiag': 16562, 'units_ii': 43400, 'rot': 7406, 'fix': 56301} qutrits 56 (15 s)
+[census] (A) 11 modes nt N=8: {'sum': 66052, 'depth2': 9991, 'T': 5280, 't_depth': 660, 'zeta9': 44000, 'single': 9352, 'general': 1864, 'nondiag': 18928, 'units_ii': 50936, 'rot': 9800, 'fix': 64344} qutrits 64 (17 s)
+[census] (A) 11 modes nt N=16: {'sum': 164168, 'depth2': 14047, 'T': 10560, 't_depth': 660, 'zeta9': 88000, 'single': 40080, 'general': 3728, 'nondiag': 37856, 'units_ii': 123248, 'rot': 40976, 'fix': 128688} qutrits 128 (39 s)
+[census] (A) 11 modes ft N=2: {'sum': 31767, 'depth2': 15584, 'T': 25740, 't_depth': 12540, 'zeta9': 2420, 'single': 334, 'general': 466, 'nondiag': 4732, 'units_ii': 10730, 'rot': 446, 'fix': 7506} qutrits 16 (11 s)
+[census] (A) 11 modes ft N=3: {'sum': 48402, 'depth2': 16586, 'T': 38610, 't_depth': 12540, 'zeta9': 3630, 'single': 1002, 'general': 699, 'nondiag': 7098, 'units_ii': 16596, 'rot': 1170, 'fix': 11259} qutrits 24 (16 s)
+[census] (A) 11 modes ft N=4: {'sum': 65538, 'depth2': 17093, 'T': 51480, 't_depth': 12540, 'zeta9': 4840, 'single': 2004, 'general': 932, 'nondiag': 9464, 'units_ii': 22796, 'rot': 2228, 'fix': 15012} qutrits 32 (23 s)
+[census] (A) 11 modes ft N=5: {'sum': 83175, 'depth2': 17600, 'T': 64350, 't_depth': 12540, 'zeta9': 6050, 'single': 3340, 'general': 1165, 'nondiag': 11830, 'units_ii': 29330, 'rot': 3620, 'fix': 18765} qutrits 40 (31 s)
+[census] (A) 11 modes ft N=6: {'sum': 101313, 'depth2': 18107, 'T': 77220, 't_depth': 12540, 'zeta9': 7260, 'single': 5010, 'general': 1398, 'nondiag': 14196, 'units_ii': 36198, 'rot': 5346, 'fix': 22518} qutrits 48 (38 s)
+[census] (A) 11 modes ft N=7: {'sum': 119952, 'depth2': 18614, 'T': 90090, 't_depth': 12540, 'zeta9': 8470, 'single': 7014, 'general': 1631, 'nondiag': 16562, 'units_ii': 43400, 'rot': 7406, 'fix': 26271} qutrits 56 (44 s)
+[census] (A) 11 modes ft N=8: {'sum': 139092, 'depth2': 19121, 'T': 102960, 't_depth': 12540, 'zeta9': 9680, 'single': 9352, 'general': 1864, 'nondiag': 18928, 'units_ii': 50936, 'rot': 9800, 'fix': 30024} qutrits 64 (49 s)
+[census] (A) 11 modes ft N=16: {'sum': 310248, 'depth2': 23177, 'T': 205920, 't_depth': 12540, 'zeta9': 19360, 'single': 40080, 'general': 3728, 'nondiag': 37856, 'units_ii': 123248, 'rot': 40976, 'fix': 60048} qutrits 128 (99 s)
+[census] N = 2..4 reproduce c6c/costs.json exactly
+
+[exited with code 0]

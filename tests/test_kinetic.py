@@ -287,3 +287,52 @@ def test_class_indicators_11():
         assert np.all((v == 0) == inside)
         if kind.startswith("bin"):
             assert np.all(v[~inside] == 1)
+
+
+# ---------------------------------------------------------------------------
+# 'flagsq' with shared square features (K20: 20-mode flux, 28-mode full)
+# ---------------------------------------------------------------------------
+def test_flagsq_11_modes_auto_is_rank1():
+    """'auto' keeps the L1c2 indicators on 11 modes (no features, 5 ancillas)."""
+    ms, n = _grid(3, True)
+    feats, inds = KN.flagsq_plan(ms, n)
+    assert feats == () and inds == KN.class_indicators(ms, n)
+    assert KN.flagsq_ancillas(n, ms) == 5
+
+
+@pytest.mark.parametrize("zmax,flux,M", [(4, True, 20), (3, False, 28)])
+def test_flagsq_features_production_grids(zmax, flux, M):
+    from qnu import ftmbu as FM
+    ms, n = _grid(zmax, flux)
+    assert len(ms) == M
+    with pytest.raises(RuntimeError):
+        KN.class_indicators(ms, n)
+    feats, inds = KN.flagsq_plan(ms, n)
+    assert feats
+    # indicators: affine in (z, f), 0 exactly on the class, binary for 'bin0'
+    Z = KN.physical_levels(ms, n)[:M, 1:]
+    V = np.concatenate([Z] + [(((Z @ np.array(q)) % 3) ** 2 % 3)[:, None] for q in feats], 1)
+    for (e, idx), (kind, s, q, lin, c) in zip(KN.energy_classes(ms), inds):
+        assert kind in ("bin0", "u0") and s == 0
+        v = (V @ np.array(lin) + c) % 3
+        inside = np.isin(np.arange(M), idx)
+        assert np.all((v == 0) == inside)
+        if kind == "bin0":
+            assert np.all(v[~inside] == 1)
+    na = KN.flagsq_ancillas(n, ms)
+    assert na == 5 + len(feats)
+    k, p = 1 + 2 * n + na, HM.Params(mu=0.3, dm21=0.3, dm31=1.0)
+    for mbu in (False, True):
+        for t in (0.37, 1.7):          # full step (PMNS included) vs U_kin_1, ancillas clean
+            C = KN.kinetic_step(ms, p, t, n, design="flagsq", k=k, mbu=mbu)
+            r = KN.verify_sparse(C, ms, EV.U_kin_1(ms, p, t), n, k)
+            assert r["max_err"] < 1e-12 and r["leak"] < 1e-24 and r["n_inputs"] == 3 * M
+        D = KN.kinetic_diag(ms, p, 0.37, n, design="flagsq", k=k, mbu=mbu)
+        tgt = np.diag(np.exp(1j * KN.kinetic_phases(ms, p, 0.37).reshape(-1)))
+        r = KN.verify_sparse(D, ms, tgt, n, k)
+        assert r["max_err"] < 1e-12 and r["leak"] < 1e-24
+        ft = [R.ft_counts(FM.realize(D, m)) for m in (1, 2)]
+        assert ft[0]["t_count"] == ft[1]["t_count"]
+        assert ft[0]["n_approx"] == KN.distinct_phase_count(ms, p)
+        cost = 3 * len(feats) + 3 * sum(i[0] == "u0" for i in inds) + 6
+        assert ft[0]["t_count"] == (cost if mbu else 2 * cost)

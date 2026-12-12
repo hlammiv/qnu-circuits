@@ -525,6 +525,188 @@ def class_indicators(modes: Sequence, n: int | None = None) -> list:
     return out
 
 
+# --- K20: shared square features (fallback when class_indicators raises) ---
+def _null_f3(A: np.ndarray) -> np.ndarray:
+    """Rows spanning {x : A x = 0 (mod 3)}."""
+    A = np.array(A, dtype=np.int64) % 3
+    R, C = A.shape
+    piv, r = [], 0
+    for c in range(C):
+        p = next((i for i in range(r, R) if A[i, c]), None)
+        if p is None:
+            continue
+        A[[r, p]] = A[[p, r]]
+        A[r] = (A[r] * A[r, c]) % 3                       # 1^-1 = 1, 2^-1 = 2
+        for i in range(R):
+            if i != r and A[i, c]:
+                A[i] = (A[i] - A[i, c] * A[r]) % 3
+        piv.append(c)
+        r += 1
+    out = []
+    for f in (c for c in range(C) if c not in piv):
+        v = np.zeros(C, dtype=np.int64)
+        v[f] = 1
+        for i, pc in enumerate(piv):
+            v[pc] = (-A[i, f]) % 3
+        out.append(v)
+    return np.array(out, dtype=np.int64).reshape(len(out), C)
+
+
+@functools.lru_cache(maxsize=None)
+def _f3_points(d: int) -> np.ndarray:
+    return np.array(list(itertools.product(range(3), repeat=d)), dtype=np.int64).reshape(-1, d)
+
+
+def _affine_indicator(Xe: np.ndarray, mk: np.ndarray):
+    """Affine a . (x, 1) on the rows Xe = [X | 1] that is 0 exactly on the rows
+    ``mk``: ('bin0', coeffs) with values 0 / 1, else ('u0', coeffs) (any
+    nonzero value off the class), else None.  First solution in enumeration
+    order of the null-space coordinates (deterministic)."""
+    B = _null_f3(Xe[mk])
+    if not len(B):
+        return None
+    P = (_f3_points(len(B)) @ B) % 3                        # all solutions
+    V = (P @ Xe[~mk].T) % 3
+    ok = np.all(V != 0, axis=1)
+    if not ok.any():
+        return None
+    for val in (1, 2):
+        b = ok & np.all(V == val, axis=1)
+        if b.any():
+            return "bin0", (val * P[int(np.argmax(b))]) % 3     # scale to {0, 1}
+    return "u0", P[int(np.argmax(ok))]
+
+
+def _feature_rows(Z: np.ndarray, features) -> np.ndarray:
+    """[Z | L_1(Z)^2 .. L_r(Z)^2 | 1] (mod 3)."""
+    M = len(Z)
+    cols = [Z] + [((((Z @ np.array(q)) % 3) ** 2) % 3)[:, None] for q in features]
+    return np.concatenate(cols + [np.ones((M, 1), dtype=np.int64)], 1)
+
+
+def _feature_plan(Z: np.ndarray, masks, features, bound=None):
+    """(cost, indicators) for a fixed feature set, cost = 3 r + 3 #u0 (+100
+    per class without an affine indicator, indicator None); stops early once
+    cost >= ``bound``."""
+    Xe = _feature_rows(Z, features)
+    cost, inds = 3 * len(features), []
+    for mk in masks:
+        res = _affine_indicator(Xe, mk)
+        if res is None:
+            cost += 100
+            inds.append(None)
+        else:
+            cost += 0 if res[0] == "bin0" else 3
+            inds.append((res[0], 0, None, tuple(int(v) for v in res[1][:-1]), int(res[1][-1])))
+        if bound is not None and cost >= bound:
+            break
+    return cost, inds
+
+
+def _setup_features(modes, n):
+    grid.check_modes(modes)
+    n = grid.n_trits_needed(modes) if n is None else n
+    Z = physical_levels(modes, n)[:len(modes), 1:].astype(np.int64)
+    masks = [np.isin(np.arange(len(modes)), idx) for _, idx in energy_classes(modes)]
+    return Z, masks
+
+
+def search_features(modes: Sequence, n: int | None = None, *, starts: str = "singles") -> tuple:
+    """Local search for the K20 feature set (:func:`feature_indicators`):
+    from each start (the empty set and, for ``starts='singles'``, every single
+    square L^2, L in :func:`_forms` order) take the best add / swap / remove
+    move while 3 r + sum of class costs drops; keep the cheapest result (first
+    in start order on ties).  Deterministic; seconds to ~2 min (20 modes).
+    Returns (cost, features)."""
+    Z, masks = _setup_features(modes, n)
+    forms = list(_forms(Z.shape[1]))
+    memo: dict = {}
+
+    def cost(S, bound=None):
+        if S not in memo:
+            c, _ = _feature_plan(Z, masks, [forms[i] for i in S], bound)
+            if bound is not None and c >= bound:
+                return c
+            memo[S] = c
+        return memo[S]
+
+    best = None
+    seeds = [()] + ([(i,) for i in range(len(forms))] if starts == "singles" else [])
+    for S in seeds:
+        c = cost(S)
+        while True:
+            moves = []
+            for i in range(len(forms)):
+                if i not in S:
+                    moves.append(tuple(sorted(S + (i,))))
+                    moves += [tuple(sorted(tuple(x for x in S if x != j) + (i,))) for j in S]
+            moves += [tuple(x for x in S if x != j) for j in S]
+            nb = None
+            for mv in moves:
+                cm = cost(mv, c if nb is None else nb[0])
+                if cm < (c if nb is None else nb[0]):
+                    nb = (cm, mv)
+            if nb is None:
+                break
+            c, S = nb
+        if best is None or c < best[0]:
+            best = (c, tuple(forms[i] for i in S))
+    return best
+
+
+# Production grids: search_features(..., starts='singles') results (analysis/k20),
+# re-checked whenever used.
+_K20_FEATURES = {
+    (4, True): ((0, 0, 0, 1), (0, 1, 1, 2), (1, 0, 0, 1)),               # 20 modes
+    (3, False): ((0, 1, 0, 2), (1, 0, 1, 0), (1, 0, 2, 0), (1, 1, 1, 1)),  # 28 modes
+}
+
+
+def feature_indicators(modes: Sequence, n: int | None = None, *, features=None) -> tuple:
+    """K20 fallback for grids where :func:`class_indicators` raises (20-mode
+    flux, 28-mode full).  Shared features f_k = L_k(z)^2 (linear forms L_k on
+    the z trits; one C'(X) = 3 T each, computed once per diagonal) extend the
+    variables to v = (z trits, f_1 .. f_r); every class then gets an AFFINE
+    indicator in v: 'bin0' (values 0 / 1, 0 T) or 'u0' (0 exactly on the
+    class, a = u^2: 3 T).  ``features``: the forms L_k; default: the stored
+    search result for the 20- and 28-mode grids, else :func:`search_features`.
+    Returns (features, indicators), indicators in the
+    :func:`class_indicators` tuple format with s = 0 and ``lin`` over v.
+    Unphysical codes are don't-cares."""
+    Z, masks = _setup_features(modes, n)
+    if features is None:
+        ml = [tuple(z) for z in modes]
+        features = next((f for (zm, fl), f in _K20_FEATURES.items()
+                         if Z.shape[1] == 4 and ml == grid.modes(zm, fl)), None)
+        if features is None:
+            features = search_features(modes, n)[1]
+    features = tuple(tuple(int(v) for v in q) for q in features)
+    _, inds = _feature_plan(Z, masks, features)
+    if any(i is None for i in inds):
+        raise RuntimeError("some class has no affine indicator in (z, features)")
+    return features, inds
+
+
+INDICATOR_MODES = ("auto", "rank1", "features")
+
+
+def flagsq_plan(modes: Sequence, n: int | None = None, indicators: str = "auto") -> tuple:
+    """(features, indicators) of :func:`diag_flagsq`.  'rank1': L1c2's
+    :func:`class_indicators`, no features (raises on 20 / 28 modes);
+    'features': :func:`feature_indicators`; 'auto' (default): 'rank1' if it
+    exists, else 'features' (so 11-mode circuits are unchanged)."""
+    if indicators not in INDICATOR_MODES:
+        raise ValueError(f"indicators must be one of {INDICATOR_MODES}")
+    n = grid.n_trits_needed(modes) if n is None else n
+    if indicators != "features":
+        try:
+            return (), class_indicators(modes, n)
+        except RuntimeError:
+            if indicators == "rank1":
+                raise
+    return feature_indicators(modes, n)
+
+
 def _ind_value_circuit(C: Circuit, ind: tuple, zw: Sequence[int], tgt: int, k, sign: int = 1):
     """tgt += sign (s form(z)^2 + lin . z + c) (s != 0: one C'(X), the form
     prepared in place on a z trit and undone)."""
@@ -568,14 +750,18 @@ def _ind_phase(ind: tuple, zw: Sequence[int], cm: int, k) -> Circuit:
     return C
 
 
-def flagsq_ancillas(n: int) -> int:
-    """q1, q2, u, a, h."""
-    return 5
+def flagsq_ancillas(n: int, modes: Sequence | None = None, indicators: str = "auto") -> int:
+    """q1, q2, u, a, h, plus one per shared feature (:func:`flagsq_plan`;
+    none without ``modes``, the L1c2 count)."""
+    if modes is None:
+        return 5
+    return 5 + len(flagsq_plan(modes, n, indicators)[0])
 
 
 def diag_flagsq(modes: Sequence, params: Params, t: float, n: int, *,
                 wires: Sequence[int] | None = None, ancillas: Sequence[int] | None = None,
-                k: int | None = None, mbu: bool = False, tol: float = 1e-12) -> Circuit:
+                k: int | None = None, mbu: bool = False, tol: float = 1e-12,
+                indicators: str = "auto") -> Circuit:
     """D with one quadratic class indicator per energy class
     (:func:`class_indicators`, don't-cares on unphysical codes) and
     q_c = (i - c)^2 computed once (L1c2).  Per class j: a_j in {0, 1} (0 iff
@@ -584,17 +770,26 @@ def diag_flagsq(modes: Sequence, params: Params, t: float, n: int, *,
     on h, undo.  Same 3K single-level angles as 'flags'.  ``mbu``: every
     ancilla is cleared by Fourier measurement with Clifford corrections
     (:mod:`qnu.ftmbu`; deferred form, cost on ``ftmbu.realize``); otherwise
-    by exact inverses.  T (11 modes): 36 with mbu, 72 without (flags: 1002)."""
+    by exact inverses.  T (11 modes): 36 with mbu, 72 without (flags: 1002).
+
+    ``indicators`` (K20, :func:`flagsq_plan`): where some class has no rank
+    <= 1 indicator (20-mode flux, 28-mode full) 'auto' first computes shared
+    features f_k = L_k(z)^2 on extra ancillas (one C'(X) each; cleared at the
+    end by inverse or MBU with a Clifford quadratic-phase correction) and
+    uses indicators affine in (z, f).  11 modes: unchanged."""
     from . import ftmbu as FM
     W = 1 + 2 * n
+    feats, inds = flagsq_plan(modes, n, indicators)
+    na = 5 + len(feats)
     wires = list(range(W)) if wires is None else list(wires)
-    anc = list(range(W, W + 5)) if ancillas is None else list(ancillas)
-    if len(anc) < 5:
-        raise ValueError("need 5 ancillas")
+    anc = list(range(W, W + na)) if ancillas is None else list(ancillas)
+    if len(anc) < na:
+        raise ValueError(f"need {na} ancillas")
     q_w, u, a, h = anc[:2], anc[2], anc[3], anc[4]
     fw, zw = wires[0], wires[1:]
+    f_w = anc[5:na]
+    feat_inds = [("bin1", 1, q, (0,) * len(zw), 0) for q in feats]   # f_k += L_k(z)^2
     m2 = mass_spectrum(params)
-    inds = class_indicators(modes, n)
     classes = energy_classes(modes)
     betas = [[-t * (m2[c] - m2[0]) / (2 * e) for c in (1, 2)] for e, _ in classes]
     used_c = [c for c in (1, 2) if any(abs(np.angle(np.exp(1j * b[c - 1]))) > tol for b in betas)]
@@ -604,13 +799,16 @@ def diag_flagsq(modes: Sequence, params: Params, t: float, n: int, *,
         w_ = q_w[c - 1]
         qc[c] = w_
         FL._sq_into(C, fw, c, w_, k)                               # q_c = (i - c)^2
+    for fi, wf in zip(feat_inds, f_w):
+        _ind_value_circuit(C, fi, zw, wf, k)                      # f_k = L_k(z)^2
+    vw = list(zw) + list(f_w)                                       # indicator variables
     for (e, idx), ind in zip(classes, inds):
         comp = Circuit(k)
-        if ind[0] == "u1":
-            _ind_value_circuit(comp, ind, zw, u, k)               # u (0 iff class)
+        if ind[0] in ("u0", "u1"):
+            _ind_value_circuit(comp, ind, vw, u, k)               # u (0 iff class)
             comp.extend(bc.cprime_x_p9(u, a, k))                  # a = u^2
         else:
-            _ind_value_circuit(comp, ind, zw, a, k)
+            _ind_value_circuit(comp, ind, vw, a, k)
         C.extend(comp)
         al = -t * (e + m2[0] / (2 * e))
         if abs(np.angle(np.exp(1j * al))) > tol:
@@ -626,12 +824,17 @@ def diag_flagsq(modes: Sequence, params: Params, t: float, n: int, *,
         if not mbu:
             C.extend(comp.inverse())
             continue
-        if ind[0] == "u1":
+        if ind[0] in ("u0", "u1"):
             C.extend(FM.mbu_clear(a, lambda mm: Circuit(k).gate(
                 FM._wdiag(lambda x, mm=mm: -mm * x * x), [u], label="fix:mbu"), k))
-            C.extend(FM.mbu_clear(u, lambda mm, ind=ind: _ind_phase(ind, zw, -mm, k), k))
+            C.extend(FM.mbu_clear(u, lambda mm, ind=ind: _ind_phase(ind, vw, -mm, k), k))
         else:
-            C.extend(FM.mbu_clear(a, lambda mm, ind=ind: _ind_phase(ind, zw, -mm, k), k))
+            C.extend(FM.mbu_clear(a, lambda mm, ind=ind: _ind_phase(ind, vw, -mm, k), k))
+    for fi, wf in reversed(list(zip(feat_inds, f_w))):
+        if mbu:
+            C.extend(FM.mbu_clear(wf, lambda mm, fi=fi: _ind_phase(fi, zw, -mm, k), k))
+        else:
+            _ind_value_circuit(C, fi, zw, wf, k, sign=-1)
     for c in reversed(used_c):
         if mbu:
             C.extend(FM.mbu_clear(qc[c], lambda mm, c=c: FM._qp([(fw, c, -mm)], k), k))
@@ -649,9 +852,10 @@ DESIGNS = ("identity", "walk", "flags", "flagsq")
 def kinetic_diag(modes: Sequence, params: Params, t: float, n: int | None = None, *,
                  design: str = "walk", wires: Sequence[int] | None = None,
                  ancillas: Sequence[int] | None = None, k: int | None = None,
-                 walk: KineticWalk | None = None, mbu: bool = False) -> Circuit:
+                 walk: KineticWalk | None = None, mbu: bool = False,
+                 indicators: str = "auto") -> Circuit:
     """The mass-basis diagonal D(t) on (mass index, z) by ``design``
-    (``mbu``: design 'flagsq' only)."""
+    (``mbu``, ``indicators``: design 'flagsq' only)."""
     n = grid.n_trits_needed(modes) if n is None else n
     if design == "identity":
         return diag_identity(modes, params, t, n, wires=wires, k=k)
@@ -660,7 +864,8 @@ def kinetic_diag(modes: Sequence, params: Params, t: float, n: int | None = None
     if design == "flags":
         return diag_flags(modes, params, t, n, wires=wires, ancillas=ancillas, k=k)
     if design == "flagsq":
-        return diag_flagsq(modes, params, t, n, wires=wires, ancillas=ancillas, k=k, mbu=mbu)
+        return diag_flagsq(modes, params, t, n, wires=wires, ancillas=ancillas, k=k, mbu=mbu,
+                           indicators=indicators)
     raise ValueError(f"design must be one of {DESIGNS}")
 
 
@@ -668,7 +873,7 @@ def kinetic_step(modes: Sequence, params: Params, t: float, n: int | None = None
                  design: str = "walk", wires: Sequence[int] | None = None,
                  ancillas: Sequence[int] | None = None, k: int | None = None,
                  walk: KineticWalk | None = None, mass_basis: bool = False,
-                 mbu: bool = False) -> Circuit:
+                 mbu: bool = False, indicators: str = "auto") -> Circuit:
     """U_kin(t) = U_PMNS D(t) U_PMNS^dag on one neutrino register
     (``wires`` = [flavor, zx..., zy...], default 0..2n).  ``mass_basis=True``
     returns D alone (the per-Trotter-step cost when the whole simulation runs
@@ -676,7 +881,7 @@ def kinetic_step(modes: Sequence, params: Params, t: float, n: int | None = None
     n = grid.n_trits_needed(modes) if n is None else n
     wires = list(range(1 + 2 * n)) if wires is None else list(wires)
     D = kinetic_diag(modes, params, t, n, design=design, wires=wires,
-                     ancillas=ancillas, k=k, walk=walk, mbu=mbu)
+                     ancillas=ancillas, k=k, walk=walk, mbu=mbu, indicators=indicators)
     if mass_basis:
         return D
     C = pmns_circuit(params, wires[0], k, dagger=True)
@@ -726,6 +931,7 @@ __all__ = [
     "pmns_factors", "pmns_circuit", "mass_spectrum", "kinetic_phases", "physical_levels",
     "energy_classes", "distinct_phase_count", "diag_identity", "KineticWalk", "find_walk", "walk_for_rows",
     "walk_lower_bound", "rows_lower_bound", "walk_angles", "diag_walk", "flags_ancillas", "diag_flags",
-    "class_indicators", "flagsq_ancillas", "diag_flagsq",
+    "class_indicators", "search_features", "feature_indicators", "INDICATOR_MODES", "flagsq_plan",
+    "flagsq_ancillas", "diag_flagsq",
     "DESIGNS", "kinetic_diag", "kinetic_step", "verify_sparse",
 ]

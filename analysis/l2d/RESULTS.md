@@ -48,8 +48,8 @@ Scripts (from the `qnu-circuits` root):
 | 28 full | 4 | 23562 / 2180 / 13360 | 21432 / 2060 / 13780 | 20042 / 1500 / 14200 |
 
 - 20 modes vs 11 at ΔE_tol 0.3: **2.9× NT SUM, 1.5× T, 4.5× rotations** (N = 3). C10f's rank-fit forecast was 3.0×.
-- The walk kinetic grows from 13 to 108 SUM per register (20 modes) and 152 (28 modes); it is about 6% of the step.
-- **The flagsq kinetic (L1c2) does not exist on these grids:** `kinetic.class_indicators` finds no rank ≤ 1 indicator for the |z| = 1 or √2 classes. Only the walk kinetic is costed.
+- The walk kinetic grows from 13 SUM per register (11 modes) to 27 (20 modes) and 38 (28 modes); it is under 1% of the step.
+- **The rank-1 flagsq kinetic (L1c2) does not exist on these grids:** `kinetic.class_indicators` finds no rank ≤ 1 indicator for the |z| = 1 or √2 classes. Only the walk kinetic is costed here; K20 (`analysis/k20`) adds a flagsq layer with shared square features (42 T per register on 20 modes, 36 on 28).
 - 28 full, N = 4, ΔE_tol 1, FT step: 20622 SUM / 1500 T, checked to 2.0e-13 (the last check to finish).
 
 **Gate budget per unit time** (δt = 0.1, 10 steps; ΔE_tol 0.3):
@@ -117,5 +117,4 @@ Scripts (from the `qnu-circuits` root):
 ## Open items
 
 - The C5j global z1 frame was not scanned on 20 / 28 modes (about 1 day per grid on the shared machine).
-- The flagsq kinetic needs new class indicators on 20 and 28 modes (`kinetic.class_indicators` fails for |z| = 1, √2).
 - Smaller μ, where H_eff should approach (A), was not run here (C7c covers the second-order terms).

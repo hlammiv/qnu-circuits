@@ -1,0 +1,207 @@
+
+== L3a: per order-2 step (NT: SUM, depth2; FT: T, T-depth, zeta9, single, general, nondiag, units_ii) ==
+(A) 11 flux, C6c                       N= 2 | NT   13507   6454 | FT T   25740 Td  12540 z9   2420 s   334 g   466 nd   4732 U  10730 rot   446 | q 16 [c6c/costs.json B]
+(A) 11 flux, C6c                       N= 3 | NT   21012   7456 | FT T   38610 Td  12540 z9   3630 s  1002 g   699 nd   7098 U  16596 rot  1170 | q 24 [c6c/costs.json B]
+(A) 11 flux, C6c                       N= 4 | NT   29018   7963 | FT T   51480 Td  12540 z9   4840 s  2004 g   932 nd   9464 U  22796 rot  2228 | q 32 [c6c/costs.json B]
+(A) 11 flux, C6c                       N= 5 | NT   37525   8470 | FT T   64350 Td  12540 z9   6050 s  3340 g  1165 nd  11830 U  29330 rot  3620 | q 40 [l3 census (this task)]
+(A) 11 flux, C6c                       N= 6 | NT   46533   8977 | FT T   77220 Td  12540 z9   7260 s  5010 g  1398 nd  14196 U  36198 rot  5346 | q 48 [l3 census (this task)]
+(A) 11 flux, C6c                       N= 7 | NT   56042   9484 | FT T   90090 Td  12540 z9   8470 s  7014 g  1631 nd  16562 U  43400 rot  7406 | q 56 [l3 census (this task)]
+(A) 11 flux, C6c                       N= 8 | NT   66052   9991 | FT T  102960 Td  12540 z9   9680 s  9352 g  1864 nd  18928 U  50936 rot  9800 | q 64 [l3 census (this task)]
+(A) 11 flux, C6c                       N=16 | NT  164168  14047 | FT T  205920 Td  12540 z9  19360 s 40080 g  3728 nd  37856 U 123248 rot 40976 | q 128 [l3 census (this task)]
+(A) 20 flux, C10f                      N= 2 | NT   68311      - | FT T  152484 Td      - z9  10480 s     - g     - nd      - U  43612 rot     - | q 16 [formula (C10f point fit + N=3 step)]
+(A) 20 flux, C10f                      N= 3 | NT  104244  34760 | FT T  228726 Td  74932 z9  15720 s  2373 g  1257 nd  30660 U  66207 rot  2766 | q 24 [c10f/c10f.json stepa]
+(A) 20 flux, C10f                      N= 4 | NT  141362      - | FT T  304968 Td      - z9  20960 s     - g     - nd      - U  89328 rot     - | q 32 [formula (C10f point fit + N=3 step)]
+(B) 11 flux, C5j, dE 0.3, walk         N= 3 | NT    2519   1854 | FT T     620 Td    540 z9    170 s    95 g   951 nd    270 U   2537 rot  1025 | q 23 [c5j/c5j.json]
+(B) 11 flux, C5j, dE 0.3, walk         N= 4 | NT    5012   3700 | FT T    1240 Td   1080 z9    340 s   190 g  1868 nd    540 U   5006 rot  2050 | q 28 [c5j/c5j.json]
+(B) 11 flux, C5j, dE 0.3, flagsq       N= 3 | NT       -      - | FT T     728 Td      - z9    170 s   149 g   900 nd    270 U   2489 rot  1025 | q 23 [c5j + l1c2 kin (substitution)]
+(B) 11 flux, C5j, dE 0.3, flagsq       N= 4 | NT       -      - | FT T    1384 Td      - z9    340 s   262 g  1800 nd    540 U   4942 rot  2050 | q 28 [c5j + l1c2 kin (substitution)]
+(B) 20 flux, L2d, dE 0.3, walk         N= 3 | NT    7391   6485 | FT T     910 Td    720 z9    395 s   153 g  4192 nd    560 U   9657 rot  4565 | q 23 [l2d/l2d.json]
+(B) 20 flux, L2d, dE 0.3, walk         N= 4 | NT   14728  12946 | FT T    1820 Td   1440 z9    790 s   304 g  8326 nd   1120 U  19196 rot  9130 | q 28 [l2d/l2d.json]
+(B) 28 full, L2d, dE 0.3, walk         N= 3 | NT   10754 9.37e+03 | FT T    1030 Td    800 z9    545 s   637 g  6004 nd    735 U  14115 rot  6890 | q 23 [l2d/l2d.json]
+(B) 28 full, L2d, dE 0.3, walk         N= 4 | NT   21432  18702 | FT T    2060 Td   1600 z9   1090 s  1246 g 11952 nd   1470 U  28090 rot 13780 | q 28 [l2d/l2d.json]
+
+== L3b: (A) 11 modes fits metric = a N + b C(N,2) + c over N = 2..8 ==
+  nt sum       a=6503.00 b=501.00 c=-0.00 max resid 5.82e-11
+  nt depth2    a=825.21 b=-58.93 c=4980.36 max resid 177
+  nt T         a=660.00 b=0.00 c=0.00 max resid 2.73e-12
+  nt t_depth   a=0.00 b=-0.00 c=660.00 max resid 1.14e-12
+  nt zeta9     a=5500.00 b=0.00 c=-0.00 max resid 1.46e-11
+  nt single    a=0.00 b=334.00 c=-0.00 max resid 5.46e-12
+  nt general   a=233.00 b=-0.00 c=-0.00 max resid 1.14e-12
+  nt nondiag   a=2366.00 b=-0.00 c=-0.00 max resid 1.82e-11
+  nt units_ii  a=5198.00 b=334.00 c=-0.00 max resid 5.09e-11
+  nt rot       a=56.00 b=334.00 c=-0.00 max resid 7.28e-12
+  ft sum       a=15633.00 b=501.00 c=-0.00 max resid 8.73e-11
+  ft depth2    a=825.21 b=-58.93 c=14110.36 max resid 177
+  ft T         a=12870.00 b=-0.00 c=-0.00 max resid 5.82e-11
+  ft t_depth   a=0.00 b=-0.00 c=12540.00 max resid 2.55e-11
+  ft zeta9     a=1210.00 b=-0.00 c=-0.00 max resid 7.28e-12
+  ft single    a=0.00 b=334.00 c=-0.00 max resid 5.46e-12
+  ft general   a=233.00 b=-0.00 c=-0.00 max resid 1.14e-12
+  ft nondiag   a=2366.00 b=-0.00 c=-0.00 max resid 1.82e-11
+  ft units_ii  a=5198.00 b=334.00 c=-0.00 max resid 5.09e-11
+  ft rot       a=56.00 b=334.00 c=-0.00 max resid 7.28e-12
+  N = 16 check: {'nt': {'sum': {'measured': 164168, 'law': 164167.99999999974}, 'T': {'measured': 10560, 'law': 10559.999999999993}, 'units_ii': {'measured': 123248, 'law': 123247.99999999978}, 'zeta9': {'measured': 88000, 'law': 88000.00000000001}, 'depth2': {'measured': 14047, 'law': 11112.357142857045}, 't_depth': {'measured': 660, 'law': 659.9999999999886}}, 'ft': {'sum': {'measured': 310248, 'law': 310247.99999999977}, 'T': {'measured': 205920, 'law': 205919.99999999985}, 'units_ii': {'measured': 123248, 'law': 123247.99999999978}, 'zeta9': {'measured': 19360, 'law': 19359.999999999978}, 'depth2': {'measured': 23177, 'law': 20242.357142856756}, 't_depth': {'measured': 12540, 'law': 12539.999999999782}}}
+  (A) 11 depth2 linear law (N >= 3): {'nt': {'slope': 506.99999999999955, 'intercept': 5935.000000000003, 'max_resid_3to8': 1.8189894035458565e-12, 'N16_measured': 14047, 'N16_law': 14046.999999999996}, 'ft': {'slope': 507.0000000000003, 'intercept': 15064.999999999996, 'max_resid_3to8': 3.637978807091713e-12, 'N16_measured': 23177, 'N16_law': 23177.0}}
+  (A) 20 modes alpha/beta: {'nt': {'sum': {'alpha': 33563.0, 'beta': 1185.0, 'a_point': 256.0, 'beta_points': 1179.0}, 'T': {'alpha': 3144.0, 'beta': 0.0, 'a_point': 24.0, 'beta_points': 0.0}, 'units_ii': {'alpha': 23639.0, 'beta': 526.0, 'a_point': 180.0, 'beta_points': 786.0}, 'zeta9': {'alpha': 27510.0, 'beta': 0.0, 'a_point': 210.0, 'beta_points': 0.0}}, 'ft': {'sum': {'alpha': 84653.0, 'beta': 1185.0, 'a_point': 646.0, 'beta_points': 1179.0}, 'T': {'alpha': 76242.0, 'beta': 0.0, 'a_point': 582.0, 'beta_points': 0.0}, 'units_ii': {'alpha': 21543.0, 'beta': 526.0, 'a_point': 164.0, 'beta_points': 786.0}, 'zeta9': {'alpha': 5240.0, 'beta': 0.0, 'a_point': 40.0, 'beta_points': 0.0}}}
+  (B) per pair term / per register (from N = 3, 4):
+   11 0.0: nt sum (569.0, 13.0), depth2 (431.4, 4.0); ft T (144.0, 0.0), units (554.0, 34.0), z9 (64.0, 0.0)
+   11 0.3: nt sum (496.0, 13.0), depth2 (368.4, 4.0); ft T (124.0, 0.0), units (487.0, 34.0), z9 (34.0, 0.0)
+   11 1.0: nt sum (487.0, 13.0), depth2 (374.4, 4.0); ft T (124.0, 0.0), units (481.0, 34.0), z9 (44.0, 0.0)
+   11q 0.3: nt sum (496.0, 13.0), depth2 (368.4, 4.0); ft T (124.0, 36.0), units (487.0, 18.0), z9 (34.0, 0.0)
+   20 0.0: nt sum (1759.0, 27.0), depth2 (1560.8, 12.0); ft T (230.0, 0.0), units (1809.0, 59.0), z9 (182.0, 0.0)
+   20 0.3: nt sum (1462.0, 27.0), depth2 (1289.8, 12.0); ft T (182.0, 0.0), units (1896.0, 59.0), z9 (79.0, 0.0)
+   20 1.0: nt sum (1277.0, 27.0), depth2 (1135.7, 12.5); ft T (150.0, 0.0), units (1850.0, 59.0), z9 (43.0, 0.0)
+   28 0.0: nt sum (2341.0, 38.0), depth2 (2072.1, 15.5); ft T (218.0, 0.0), units (2640.0, 70.0), z9 (174.0, 0.0)
+   28 0.3: nt sum (2128.0, 38.0), depth2 (1864.3333333333335, 14.66666666666606); ft T (206.0, 0.0), units (2781.0, 70.0), z9 (109.0, 0.0)
+   28 1.0: nt sum (1989.0, 38.0), depth2 (1805.3333333333335, 14.66666666666606); ft T (150.0, 0.0), units (2925.0, 70.0), z9 (62.0, 0.0)
+
+  N  | A11 SUM  A11 T  A11 U | A20 SUM | B11 SUM  B11 T  B11 U | B20 SUM | qA  qB(ser) qB(par) | prep SUM/T
+   2 |    13507   25740  10730 |    68311 |     522    124    555 |     1516 |  16   18   18 | 136/375  [measured/extrapolated]
+   3 |    21012   38610  16596 |   104244 |    2519    620   2537 |     7391 |  24   23   23 | 408/1125  [measured/measured]
+   4 |    29018   51480  22796 |   141362 |    5012   1240   5006 |    14728 |  32   28   36 | 819/2250  [measured/measured]
+   5 |    37525   64350  29330 |   179665 |    8993   2232   8936 |    26451 |  40   33   41 | 1366/3750  [measured/extrapolated]
+   6 |    46533   77220  36198 |   219153 |   13470   3348  13353 |    39636 |  48   38   54 | 2052/5625  [measured/extrapolated]
+   8 |    66052  102960  50936 |   301684 |   25896   6448  25596 |    76240 |  64   48   72 | 3835/10500  [measured/extrapolated]
+  12 |   111102  154440  84420 |   480966 |   62652  15624  61770 |   184536 |  96   68  108 | 9051/24750  [extrapolated/extrapolated]
+  16 |   164168  205920 123248 |   679208 |  115280  28768 113528 |   339616 | 128   89  144 | 16467/45000  [measured/extrapolated]
+  24 |   294348  308880 216936 |  1132572 |  268152  66960 263796 |   790128 | 192  133  216 | 37899/103500  [extrapolated/extrapolated]
+  32 |   456592  411840 332000 |  1661776 |  484512 121024 476400 |  1427776 | 256  177  288 | 68131/186000  [extrapolated/extrapolated]
+
+== L3c: empirical constants K = err_A(6)/dt^2, C = K/6 ==
+  (A) coll kg 11     N=2 dt=0.1 err6=0.00829 K=0.829 C=0.138  [c6e3/c6e3.json (one state)]
+  (A) coll kg 11     N=3 dt=0.05 err6=0.00253 K=1.01 C=0.169  [m1/validate.json (max of 3 states)]
+  (A) coll kg 11     N=4 dt=0.05 err6=0.00332 K=1.33 C=0.222  [l2a/l2a.json (max of 3)]
+  (A) coll kg 11     N=5 dt=0.05 err6=0.0034 K=1.36 C=0.227  [c6e2/c6e2.json]
+  (A) pairwise 11    N=3 dt=0.05 err6=0.00298 K=1.19 C=0.199  [m1/validate.json]
+  (A) pairwise 11    N=4 dt=0.05 err6=0.00429 K=1.72 C=0.286  [c6e2/c6e2.json]
+  (A) pairwise 11    N=5 dt=0.05 err6=0.00568 K=2.27 C=0.379  [c6e2/c6e2.json]
+  (B) 0.3 11         N=3 dt=0.05 err6=0.000257 K=0.103 C=0.0171  [l2d/l2d.json summary.trotter]
+  (B) 0.3 11 mid     N=3 dt=0.05 err6=8.64e-05 K=0.0345 C=0.00576  [l2d/l2d.json summary.trotter]
+  (B) 0.3 11         N=4 dt=0.05 err6=0.000288 K=0.115 C=0.0192  [l2d/l2d.json summary.trotter]
+  (B) 0.3 11 mid     N=4 dt=0.05 err6=0.00144 K=0.577 C=0.0962  [l2d/l2d.json summary.trotter]
+  (B) 0.3 20         N=3 dt=0.05 err6=0.000257 K=0.103 C=0.0171  [l2d/l2d.json summary.trotter]
+  (B) 0.3 20 mid     N=3 dt=0.05 err6=0.000181 K=0.0725 C=0.0121  [l2d/l2d.json summary.trotter]
+  (B) 0.3 20         N=4 dt=0.05 err6=0.000334 K=0.134 C=0.0223  [l2d/l2d.json summary.trotter]
+  (B) 0.3 20 mid     N=4 dt=0.05 err6=0.00103 K=0.41 C=0.0683  [l2d/l2d.json summary.trotter]
+  (B) 0.3 28         N=3 dt=0.05 err6=0.000257 K=0.103 C=0.0171  [l2d/l2d.json summary.trotter]
+  (B) 0.3 28 mid     N=3 dt=0.05 err6=8.64e-05 K=0.0345 C=0.00576  [l2d/l2d.json summary.trotter]
+  (B) 0.3 28         N=4 dt=0.05 err6=0.000288 K=0.115 C=0.0192  [l2d/l2d.json summary.trotter]
+  (B) 0.3 28 mid     N=4 dt=0.05 err6=0.00152 K=0.609 C=0.102  [l2d/l2d.json summary.trotter]
+  (B) 0.3 11         N=5 dt=0.05 err6=0.000537 K=0.215 C=0.0358  [c6e2/c6e2.json]
+  linearity (l2a N=4): {'C_through_origin': 0.23643523146610781, 'affine_slope': 0.1953710482109193, 'affine_intercept': 0.17794479410581707, 'C_from_t6': 0.22163212973268162}
+  bound vs empirical:
+   11 B0.3  N= 3 alpha_count=5.381 alpha_exact3=2.943 C_emp=0.0171 ratio=314 / 172 steps(1e-3)=1079
+   11 B0.3  N= 4 alpha_count=65.68 alpha_exact3=- C_emp=0.0192 ratio=3.42e+03 / - steps(1e-3)=3767
+   11 B0.3  N= 5 alpha_count=263.2 alpha_exact3=- C_emp=0.0358 ratio=7.35e+03 / - steps(1e-3)=7541
+   11 B0.3  N= 8 alpha_count=3217 alpha_exact3=- C_emp=- ratio=- / - steps(1e-3)=26361
+   11 B0.3  N=16 alpha_count=7.818e+04 alpha_exact3=- C_emp=- ratio=- / - steps(1e-3)=129946
+   11 B0.3  N=32 alpha_count=1.507e+06 alpha_exact3=- C_emp=- ratio=- / - steps(1e-3)=570630
+   11 A     N= 3 alpha_count=20.56 alpha_exact3=8.517 C_emp=0.199 ratio=103 / 42.8 steps(1e-3)=2108
+   11 A     N= 4 alpha_count=202.6 alpha_exact3=- C_emp=0.286 ratio=708 / - steps(1e-3)=6617
+   11 A     N= 5 alpha_count=787.6 alpha_exact3=- C_emp=0.379 ratio=2.08e+03 / - steps(1e-3)=13044
+   11 A     N= 8 alpha_count=9437 alpha_exact3=- C_emp=- ratio=- / - steps(1e-3)=45150
+   11 A     N=16 alpha_count=2.278e+05 alpha_exact3=- C_emp=- ratio=- / - steps(1e-3)=221822
+   11 A     N=32 alpha_count=4.385e+06 alpha_exact3=- C_emp=- ratio=- / - steps(1e-3)=973170
+   20 B0.3  N= 3 alpha_count=9.537 alpha_exact3=6.178 C_emp=0.0171 ratio=557 / 361 steps(1e-3)=1436
+   20 B0.3  N= 4 alpha_count=118.1 alpha_exact3=- C_emp=0.0223 ratio=5.3e+03 / - steps(1e-3)=5052
+   20 B0.3  N= 5 alpha_count=474.8 alpha_exact3=- C_emp=- ratio=- / - steps(1e-3)=10128
+   20 B0.3  N= 8 alpha_count=5820 alpha_exact3=- C_emp=- ratio=- / - steps(1e-3)=35457
+   20 B0.3  N=16 alpha_count=1.416e+05 alpha_exact3=- C_emp=- ratio=- / - steps(1e-3)=174913
+   20 B0.3  N=32 alpha_count=2.733e+06 alpha_exact3=- C_emp=- ratio=- / - steps(1e-3)=768312
+
+== totals to t = 6 (PG model unless noted) ==
+  (A) 11         N= 3 eps=1e-02 K=1.01 n=  61 NT SUM 1.28e+06 FT T raw 2.36e+06 Teq LB 9.43e+07 PG 1.1e+09 MP 1.06e+10 (delta 9.9e-09, c_PG 1080) [measured; K measured]
+  (A) 11         N= 3 eps=1e-03 K=1.01 n= 191 NT SUM 4.01e+06 FT T raw 7.38e+06 Teq LB 3.44e+08 PG 4.14e+09 MP 3.94e+10 (delta 3.2e-10, c_PG 1296) [measured; K measured]
+  (A) 11         N= 4 eps=1e-02 K=1.33 n=  70 NT SUM 2.03e+06 FT T raw 3.61e+06 Teq LB 1.51e+08 PG 1.86e+09 MP 1.71e+10 (delta 6.3e-09, c_PG 1152) [measured; K measured]
+  (A) 11         N= 4 eps=1e-03 K=1.33 n= 219 NT SUM 6.36e+06 FT T raw 1.13e+07 Teq LB 5.5e+08 PG 6.88e+09 MP 6.34e+10 (delta 2.0e-10, c_PG 1368) [measured; K measured]
+  (A) 11         N= 8 eps=1e-02 K=1.36 n=  70 NT SUM 4.63e+06 FT T raw 7.22e+06 Teq LB 3.47e+08 PG 4.14e+09 MP 3.99e+10 (delta 2.8e-09, c_PG 1152) [measured; K flat from N=5 (assumption)]
+  (A) 11         N= 8 eps=1e-03 K=1.36 n= 222 NT SUM 1.47e+07 FT T raw 2.29e+07 Teq LB 1.28e+09 PG 1.64e+10 MP 1.49e+11 (delta 8.8e-11, c_PG 1440) [measured; K flat from N=5 (assumption)]
+  (A) 11         N=16 eps=1e-02 K=1.36 n=  70 NT SUM 1.15e+07 FT T raw 1.45e+07 Teq LB 8.6e+08 PG 1.06e+10 MP 1.01e+11 (delta 1.2e-09, c_PG 1224) [measured; K flat from N=5 (assumption)]
+  (A) 11         N=16 eps=1e-03 K=1.36 n= 222 NT SUM 3.65e+07 FT T raw 4.58e+07 Teq LB 3.15e+09 PG 3.96e+10 MP 3.74e+11 (delta 3.7e-11, c_PG 1440) [measured; K flat from N=5 (assumption)]
+  (A) 11         N=32 eps=1e-02 K=1.36 n=  70 NT SUM 3.2e+07 FT T raw 2.9e+07 Teq LB 2.37e+09 PG 3.03e+10 MP 2.85e+11 (delta 4.3e-10, c_PG 1296) [extrapolated; K flat from N=5 (assumption)]
+  (A) 11         N=32 eps=1e-03 K=1.36 n= 222 NT SUM 1.01e+08 FT T raw 9.16e+07 Teq LB 8.66e+09 PG 1.12e+11 MP 1.05e+12 (delta 1.4e-11, c_PG 1512) [extrapolated; K flat from N=5 (assumption)]
+  (A) 20         N= 3 eps=1e-02 K=1.01 n=  61 NT SUM 6.36e+06 FT T raw 1.4e+07 Teq LB 4.09e+08 PG 4.99e+09 MP 4.55e+10 (delta 2.5e-09, c_PG 1224) [measured; K K of (A) 11 modes (assumption)]
+  (A) 20         N= 3 eps=1e-03 K=1.01 n= 191 NT SUM 1.99e+07 FT T raw 4.37e+07 Teq LB 1.47e+09 PG 1.84e+10 MP 1.67e+11 (delta 7.9e-11, c_PG 1440) [measured; K K of (A) 11 modes (assumption)]
+  (A) 20         N= 4 eps=1e-02 K=1.33 n=  70 NT SUM 9.9e+06 FT T raw 2.14e+07 Teq LB 6.44e+08 PG 7.73e+09 MP 7.2e+10 (delta 1.6e-09, c_PG 1224) [extrapolated; K K of (A) 11 modes (assumption)]
+  (A) 20         N= 4 eps=1e-03 K=1.33 n= 219 NT SUM 3.1e+07 FT T raw 6.68e+07 Teq LB 2.32e+09 PG 2.84e+10 MP 2.64e+11 (delta 5.1e-11, c_PG 1440) [extrapolated; K K of (A) 11 modes (assumption)]
+  (A) 20         N= 8 eps=1e-02 K=1.36 n=  70 NT SUM 2.11e+07 FT T raw 4.27e+07 Teq LB 1.38e+09 PG 1.71e+10 MP 1.56e+11 (delta 7.6e-10, c_PG 1296) [extrapolated; K K of (A) 11 modes (assumption); flat from N=5 (assumption)]
+  (A) 20         N= 8 eps=1e-03 K=1.36 n= 222 NT SUM 6.7e+07 FT T raw 1.35e+08 Teq LB 5.03e+09 PG 6.33e+10 MP 5.77e+11 (delta 2.4e-11, c_PG 1512) [extrapolated; K K of (A) 11 modes (assumption); flat from N=5 (assumption)]
+  (A) 20         N=16 eps=1e-02 K=1.36 n=  70 NT SUM 4.76e+07 FT T raw 8.54e+07 Teq LB 3.09e+09 PG 3.73e+10 MP 3.53e+11 (delta 3.5e-10, c_PG 1296) [extrapolated; K K of (A) 11 modes (assumption); flat from N=5 (assumption)]
+  (A) 20         N=16 eps=1e-03 K=1.36 n= 222 NT SUM 1.51e+08 FT T raw 2.71e+08 Teq LB 1.12e+10 PG 1.38e+11 MP 1.3e+12 (delta 1.1e-11, c_PG 1512) [extrapolated; K K of (A) 11 modes (assumption); flat from N=5 (assumption)]
+  (A) 20         N=32 eps=1e-02 K=1.36 n=  70 NT SUM 1.16e+08 FT T raw 1.71e+08 Teq LB 7.35e+09 PG 9.16e+10 MP 8.55e+11 (delta 1.5e-10, c_PG 1368) [extrapolated; K K of (A) 11 modes (assumption); flat from N=5 (assumption)]
+  (A) 20         N=32 eps=1e-03 K=1.36 n= 222 NT SUM 3.69e+08 FT T raw 5.42e+08 Teq LB 2.66e+10 PG 3.36e+11 MP 3.13e+12 (delta 4.7e-12, c_PG 1584) [extrapolated; K K of (A) 11 modes (assumption); flat from N=5 (assumption)]
+  (B) 11 walk    N= 3 eps=1e-02 K=0.103 n=  20 NT SUM 5.08e+04 FT T raw 1.35e+04 Teq LB 3.64e+06 PG 4.76e+07 MP 4.45e+08 (delta 2.0e-07, c_PG 936) [measured; K measured]
+  (B) 11 walk    N= 3 eps=1e-03 K=0.103 n=  61 NT SUM 1.54e+05 FT T raw 3.89e+04 Teq LB 1.35e+07 PG 1.79e+08 MP 1.66e+09 (delta 6.5e-09, c_PG 1152) [measured; K measured]
+  (B) 11 walk    N= 4 eps=1e-02 K=0.115 n=  21 NT SUM 1.06e+05 FT T raw 2.83e+04 Teq LB 7.9e+06 PG 9.87e+07 MP 9.66e+08 (delta 9.5e-08, c_PG 936) [measured; K measured]
+  (B) 11 walk    N= 4 eps=1e-03 K=0.115 n=  65 NT SUM 3.27e+05 FT T raw 8.28e+04 Teq LB 2.94e+07 PG 3.76e+08 MP 3.62e+09 (delta 3.1e-09, c_PG 1152) [measured; K measured]
+  (B) 11 walk    N= 8 eps=1e-02 K=0.215 n=  28 NT SUM 7.29e+05 FT T raw 1.91e+05 Teq LB 6e+07 PG 7.76e+08 MP 7.37e+09 (delta 1.4e-08, c_PG 1080) [extrapolated; K flat from N=5 (assumption)]
+  (B) 11 walk    N= 8 eps=1e-03 K=0.215 n=  88 NT SUM 2.28e+06 FT T raw 5.78e+05 Teq LB 2.23e+08 PG 2.93e+09 MP 2.76e+10 (delta 4.4e-10, c_PG 1296) [extrapolated; K flat from N=5 (assumption)]
+  (B) 11 walk    N=16 eps=1e-02 K=0.215 n=  28 NT SUM 3.24e+06 FT T raw 8.51e+05 Teq LB 2.87e+08 PG 3.67e+09 MP 3.54e+10 (delta 3.1e-09, c_PG 1152) [extrapolated; K flat from N=5 (assumption)]
+  (B) 11 walk    N=16 eps=1e-03 K=0.215 n=  88 NT SUM 1.02e+07 FT T raw 2.58e+06 Teq LB 1.06e+09 PG 1.37e+10 MP 1.31e+11 (delta 1.0e-10, c_PG 1368) [extrapolated; K flat from N=5 (assumption)]
+  (B) 11 walk    N=32 eps=1e-02 K=0.215 n=  28 NT SUM 1.36e+07 FT T raw 3.57e+06 Teq LB 1.29e+09 PG 1.73e+10 MP 1.59e+11 (delta 7.5e-10, c_PG 1296) [extrapolated; K flat from N=5 (assumption)]
+  (B) 11 walk    N=32 eps=1e-03 K=0.215 n=  88 NT SUM 4.27e+07 FT T raw 1.08e+07 Teq LB 4.7e+09 PG 6.35e+10 MP 5.83e+11 (delta 2.4e-11, c_PG 1512) [extrapolated; K flat from N=5 (assumption)]
+  (B) 11 flagsq  N= 3 eps=1e-02 K=0.103 n=  20 NT SUM 5.08e+04 FT T raw 1.57e+04 Teq LB 3.58e+06 PG 4.67e+07 MP 4.36e+08 (delta 2.0e-07, c_PG 936) [measured; K measured]
+  (B) 11 flagsq  N= 3 eps=1e-03 K=0.103 n=  61 NT SUM 1.54e+05 FT T raw 4.55e+04 Teq LB 1.32e+07 PG 1.75e+08 MP 1.63e+09 (delta 6.6e-09, c_PG 1152) [measured; K measured]
+  (B) 11 flagsq  N= 4 eps=1e-02 K=0.115 n=  21 NT SUM 1.06e+05 FT T raw 3.13e+04 Teq LB 7.8e+06 PG 9.74e+07 MP 9.53e+08 (delta 9.6e-08, c_PG 936) [measured; K measured]
+  (B) 11 flagsq  N= 4 eps=1e-03 K=0.115 n=  65 NT SUM 3.27e+05 FT T raw 9.22e+04 Teq LB 2.9e+07 PG 3.71e+08 MP 3.57e+09 (delta 3.1e-09, c_PG 1152) [measured; K measured]
+  (B) 11 flagsq  N= 8 eps=1e-02 K=0.215 n=  28 NT SUM 7.29e+05 FT T raw 1.99e+05 Teq LB 5.97e+07 PG 7.72e+08 MP 7.33e+09 (delta 1.4e-08, c_PG 1080) [extrapolated; K flat from N=5 (assumption)]
+  (B) 11 flagsq  N= 8 eps=1e-03 K=0.215 n=  88 NT SUM 2.28e+06 FT T raw 6.03e+05 Teq LB 2.22e+08 PG 2.91e+09 MP 2.74e+10 (delta 4.5e-10, c_PG 1296) [extrapolated; K flat from N=5 (assumption)]
+  (B) 11 flagsq  N=16 eps=1e-02 K=0.215 n=  28 NT SUM 3.24e+06 FT T raw 8.67e+05 Teq LB 2.87e+08 PG 3.66e+09 MP 3.53e+10 (delta 3.2e-09, c_PG 1152) [extrapolated; K flat from N=5 (assumption)]
+  (B) 11 flagsq  N=16 eps=1e-03 K=0.215 n=  88 NT SUM 1.02e+07 FT T raw 2.63e+06 Teq LB 1.05e+09 PG 1.37e+10 MP 1.3e+11 (delta 1.0e-10, c_PG 1368) [extrapolated; K flat from N=5 (assumption)]
+  (B) 11 flagsq  N=32 eps=1e-02 K=0.215 n=  28 NT SUM 1.36e+07 FT T raw 3.61e+06 Teq LB 1.29e+09 PG 1.73e+10 MP 1.59e+11 (delta 7.5e-10, c_PG 1296) [extrapolated; K flat from N=5 (assumption)]
+  (B) 11 flagsq  N=32 eps=1e-03 K=0.215 n=  88 NT SUM 4.27e+07 FT T raw 1.09e+07 Teq LB 4.7e+09 PG 6.34e+10 MP 5.82e+11 (delta 2.4e-11, c_PG 1512) [extrapolated; K flat from N=5 (assumption)]
+  (B) 20         N= 3 eps=1e-02 K=0.103 n=  20 NT SUM 1.48e+05 FT T raw 1.93e+04 Teq LB 1.48e+07 PG 1.95e+08 MP 1.84e+09 (delta 5.2e-08, c_PG 1008) [measured; K measured]
+  (B) 20         N= 3 eps=1e-03 K=0.103 n=  61 NT SUM 4.51e+05 FT T raw 5.66e+04 Teq LB 5.41e+07 PG 7.22e+08 MP 6.76e+09 (delta 1.7e-09, c_PG 1224) [measured; K measured]
+  (B) 20         N= 4 eps=1e-02 K=0.134 n=  22 NT SUM 3.25e+05 FT T raw 4.23e+04 Teq LB 3.38e+07 PG 4.26e+08 MP 4.21e+09 (delta 2.4e-08, c_PG 1008) [measured; K measured]
+  (B) 20         N= 4 eps=1e-03 K=0.134 n=  70 NT SUM 1.03e+06 FT T raw 1.3e+05 Teq LB 1.28e+08 PG 1.74e+09 MP 1.6e+10 (delta 7.4e-10, c_PG 1296) [measured; K measured]
+  (B) 20         N= 8 eps=1e-02 K=0.134 n=  22 NT SUM 1.68e+06 FT T raw 2.19e+05 Teq LB 1.91e+08 PG 2.51e+09 MP 2.38e+10 (delta 4.6e-09, c_PG 1152) [extrapolated; K flat from N=4 (assumption)]
+  (B) 20         N= 8 eps=1e-03 K=0.134 n=  70 NT SUM 5.34e+06 FT T raw 6.73e+05 Teq LB 7.13e+08 PG 9.5e+09 MP 8.93e+10 (delta 1.4e-10, c_PG 1368) [extrapolated; K flat from N=4 (assumption)]
+  (B) 20         N=16 eps=1e-02 K=0.134 n=  22 NT SUM 7.49e+06 FT T raw 9.74e+05 Teq LB 9.13e+08 PG 1.19e+10 MP 1.14e+11 (delta 1.0e-09, c_PG 1224) [extrapolated; K flat from N=4 (assumption)]
+  (B) 20         N=16 eps=1e-03 K=0.134 n=  70 NT SUM 2.38e+07 FT T raw 3e+06 Teq LB 3.38e+09 PG 4.45e+10 MP 4.23e+11 (delta 3.2e-11, c_PG 1440) [extrapolated; K flat from N=4 (assumption)]
+  (B) 20         N=32 eps=1e-02 K=0.134 n=  22 NT SUM 3.15e+07 FT T raw 4.09e+06 Teq LB 4.1e+09 PG 5.58e+10 MP 5.12e+11 (delta 2.5e-10, c_PG 1368) [extrapolated; K flat from N=4 (assumption)]
+  (B) 20         N=32 eps=1e-03 K=0.134 n=  70 NT SUM 1e+08 FT T raw 1.26e+07 Teq LB 1.5e+10 PG 2.06e+11 MP 1.88e+12 (delta 7.7e-12, c_PG 1584) [extrapolated; K flat from N=4 (assumption)]
+  (B) 28         N= 3 eps=1e-02 K=0.103 n=  20 NT SUM 2.15e+05 FT T raw 2.17e+04 Teq LB 2.21e+07 PG 2.85e+08 MP 2.75e+09 (delta 3.5e-08, c_PG 1008) [measured; K measured]
+  (B) 28         N= 3 eps=1e-03 K=0.103 n=  61 NT SUM 6.56e+05 FT T raw 6.4e+04 Teq LB 8.05e+07 PG 1.06e+09 MP 1.01e+10 (delta 1.2e-09, c_PG 1224) [measured; K measured]
+  (B) 28         N= 4 eps=1e-02 K=0.115 n=  21 NT SUM 4.51e+05 FT T raw 4.55e+04 Teq LB 4.81e+07 PG 6.38e+08 MP 6e+09 (delta 1.7e-08, c_PG 1080) [measured; K measured]
+  (B) 28         N= 4 eps=1e-03 K=0.115 n=  65 NT SUM 1.39e+06 FT T raw 1.36e+05 Teq LB 1.77e+08 PG 2.37e+09 MP 2.21e+10 (delta 5.5e-10, c_PG 1296) [measured; K measured]
+  (B) 28         N= 8 eps=1e-02 K=0.115 n=  21 NT SUM 2.33e+06 FT T raw 2.35e+05 Teq LB 2.71e+08 PG 3.52e+09 MP 3.38e+10 (delta 3.3e-09, c_PG 1152) [extrapolated; K flat from N=4 (assumption)]
+  (B) 28         N= 8 eps=1e-03 K=0.115 n=  65 NT SUM 7.22e+06 FT T raw 7.07e+05 Teq LB 9.83e+08 PG 1.29e+10 MP 1.23e+11 (delta 1.1e-10, c_PG 1368) [extrapolated; K flat from N=4 (assumption)]
+  (B) 28         N=16 eps=1e-02 K=0.115 n=  21 NT SUM 1.04e+07 FT T raw 1.05e+06 Teq LB 1.3e+09 PG 1.76e+10 MP 1.62e+11 (delta 7.4e-10, c_PG 1296) [extrapolated; K flat from N=4 (assumption)]
+  (B) 28         N=16 eps=1e-03 K=0.115 n=  65 NT SUM 3.21e+07 FT T raw 3.15e+06 Teq LB 4.66e+09 PG 6.36e+10 MP 5.84e+11 (delta 2.4e-11, c_PG 1512) [extrapolated; K flat from N=4 (assumption)]
+  (B) 28         N=32 eps=1e-02 K=0.115 n=  21 NT SUM 4.37e+07 FT T raw 4.41e+06 Teq LB 5.81e+09 PG 7.81e+10 MP 7.28e+11 (delta 1.8e-10, c_PG 1368) [extrapolated; K flat from N=4 (assumption)]
+  (B) 28         N=32 eps=1e-03 K=0.115 n=  65 NT SUM 1.35e+08 FT T raw 1.33e+07 Teq LB 2.07e+10 PG 2.8e+11 MP 2.6e+12 (delta 5.7e-12, c_PG 1584) [extrapolated; K flat from N=4 (assumption)]
+
+== FT ==
+  crossover N where (A) 11 beats (B) 11: {'per_step LB': 19, 'to_t6_eps1e-3 LB': 187, 'per_step PG': 18, 'per_step MP': 18, 'per_step NT SUM': 29}
+  kinetic: 2.25 T per unit break-even (walk vs flagsq)
+  c_unit examples: {'LB': {'1e-06': 61.6846660290465, '1e-08': 82.24622137206201, '1e-10': 102.80777671507751, '1e-12': 123.369332058093}, 'PG': {'1e-06': 792, '1e-08': 1080, '1e-10': 1368, '1e-12': 1728}, 'MP': {'1e-06': 7847.061858939454, '1e-08': 10462.749145252608, '1e-10': 13078.436431565759, '1e-12': 15694.123717878909}}
+  sens {'a': 2, 'N': 4, '(A) 11': '2.56e+08', '(B) 11 walk': '1.26e+07', '(B) 11 flagsq': '1.24e+07', '(B) 20': '5.37e+07'}
+  sens {'a': 2, 'N': 16, '(A) 11': '1.41e+09', '(B) 11 walk': '4.48e+08', '(B) 11 flagsq': '4.47e+08', '(B) 20': '1.41e+09'}
+  sens {'a': 5, 'N': 4, '(A) 11': '5.6e+08', '(B) 11 walk': '3e+07', '(B) 11 flagsq': '2.96e+07', '(B) 20': '1.31e+08'}
+  sens {'a': 5, 'N': 16, '(A) 11': '3.21e+09', '(B) 11 walk': '1.08e+09', '(B) 11 flagsq': '1.07e+09', '(B) 20': '3.44e+09'}
+  sens {'a': 10, 'N': 4, '(A) 11': '1.07e+09', '(B) 11 walk': '5.9e+07', '(B) 11 flagsq': '5.82e+07', '(B) 20': '2.59e+08'}
+  sens {'a': 10, 'N': 16, '(A) 11': '6.2e+09', '(B) 11 walk': '2.12e+09', '(B) 11 flagsq': '2.12e+09', '(B) 20': '6.84e+09'}
+  sens {'a': 20, 'N': 4, '(A) 11': '2.08e+09', '(B) 11 walk': '1.17e+08', '(B) 11 flagsq': '1.16e+08', '(B) 20': '5.16e+08'}
+  sens {'a': 20, 'N': 16, '(A) 11': '1.22e+10', '(B) 11 walk': '4.22e+09', '(B) 11 flagsq': '4.21e+09', '(B) 20': '1.36e+10'}
+  sens {'a': 50, 'N': 4, '(A) 11': '5.13e+09', '(B) 11 walk': '2.91e+08', '(B) 11 flagsq': '2.87e+08', '(B) 20': '1.29e+09'}
+  sens {'a': 50, 'N': 16, '(A) 11': '3.01e+10', '(B) 11 walk': '1.05e+10', '(B) 11 flagsq': '1.05e+10', '(B) 20': '3.4e+10'}
+  sens {'a': 100, 'N': 4, '(A) 11': '1.02e+10', '(B) 11 walk': '5.81e+08', '(B) 11 flagsq': '5.74e+08', '(B) 20': '2.57e+09'}
+  sens {'a': 100, 'N': 16, '(A) 11': '6.01e+10', '(B) 11 walk': '2.1e+10', '(B) 11 flagsq': '2.09e+10', '(B) 20': '6.79e+10'}
+  sens {'a': 200, 'N': 4, '(A) 11': '2.03e+10', '(B) 11 walk': '1.16e+09', '(B) 11 flagsq': '1.15e+09', '(B) 20': '5.14e+09'}
+  sens {'a': 200, 'N': 16, '(A) 11': '1.2e+11', '(B) 11 walk': '4.19e+10', '(B) 11 flagsq': '4.18e+10', '(B) 20': '1.36e+11'}
+  sens {'a': 624, 'N': 4, '(A) 11': '6.34e+10', '(B) 11 walk': '3.62e+09', '(B) 11 flagsq': '3.57e+09', '(B) 20': '1.6e+10'}
+  sens {'a': 624, 'N': 16, '(A) 11': '3.74e+11', '(B) 11 walk': '1.31e+11', '(B) 11 flagsq': '1.3e+11', '(B) 20': '4.23e+11'}
+
+== L3d: Turro et al. per Strang step ==
+  pair gates: {'qutrit CX (all-to-all / linear)': 4, 'qubit CNOT circuit B, all-to-all': 18, 'qubit CNOT circuit B, linear chain': 30}  Eq.19 check N=4,k=3: 56
+  N= 2 qutrit CX      4 qubit CNOT      18 | ours B11      522 (130x qutrit, 29x CNOT) B20 379x A11 3377x | FT units 2 vs 555 (278x) + 124 T
+  N= 3 qutrit CX     12 qubit CNOT      54 | ours B11     2519 (210x qutrit, 47x CNOT) B20 616x A11 1751x | FT units 6 vs 2537 (423x) + 620 T
+  N= 4 qutrit CX     32 qubit CNOT     144 | ours B11     5012 (157x qutrit, 35x CNOT) B20 460x A11 907x | FT units 16 vs 5006 (313x) + 1240 T
+  N= 5 qutrit CX     60 qubit CNOT     270 | ours B11     8993 (150x qutrit, 33x CNOT) B20 441x A11 625x | FT units 30 vs 8936 (298x) + 2232 T
+  N= 6 qutrit CX     96 qubit CNOT     432 | ours B11    13470 (140x qutrit, 31x CNOT) B20 413x A11 485x | FT units 48 vs 13353 (278x) + 3348 T
+  N= 8 qutrit CX    192 qubit CNOT     864 | ours B11    25896 (135x qutrit, 30x CNOT) B20 397x A11 344x | FT units 96 vs 25596 (267x) + 6448 T
+  N=12 qutrit CX    480 qubit CNOT    2160 | ours B11    62652 (131x qutrit, 29x CNOT) B20 384x A11 231x | FT units 240 vs 61770 (257x) + 15624 T
+  N=16 qutrit CX    896 qubit CNOT    4032 | ours B11   115280 (129x qutrit, 29x CNOT) B20 379x A11 183x | FT units 448 vs 113528 (253x) + 28768 T
+  N=24 qutrit CX   2112 qubit CNOT    9504 | ours B11   268152 (127x qutrit, 28x CNOT) B20 374x A11 139x | FT units 1056 vs 263796 (250x) + 66960 T
+  N=32 qutrit CX   3840 qubit CNOT   17280 | ours B11   484512 (126x qutrit, 28x CNOT) B20 372x A11 119x | FT units 1920 vs 476400 (248x) + 121024 T

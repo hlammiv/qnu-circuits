@@ -62,6 +62,8 @@ Point cost fits a·N + b·C(N,2) exactly at N = 2–4, with b = 9 SUM and 0 T. T
 - **One twirl point** against the exact group exponentials, global phase included:
   - 11 modes, N = 2, all 1089 inputs: error ≤ 6.5e-14, leak 0 (NT and FT).
   - 11 modes, N = 3, all 1331 momentum triples: error 4.9e-15 (NT) and 9.7e-14 (FT), leak 0.
+  - 28 modes, N = 2, all 784 inputs: error 1.8e-14 (NT) and 1.9e-13 (FT), leak 0.
+  - 35 modes, N = 2, all 1225 inputs: error 1.9e-14 (NT) and 2.6e-13 (FT), leak 0.
 - **Whole assembled circuit, 4-mode grid, N = 3**, orders 1 and 2, NT and FT, against the classical collective product: error ≤ 3e-13, leak 0.
 - **M1 circuit, 11 modes, N = 3, 24 qutrits**, with the C6c W and fusion. Orders 1 and 2, three initial states: error ≤ 3.9e-12, register leak 0, output antisymmetric.
 

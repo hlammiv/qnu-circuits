@@ -1,0 +1,18 @@
+{
+ "qutrits": 32,
+ "prep_err": 1.1296799140271015e-14,
+ "prep_leak": 0.0,
+ "prep_ops": 1841,
+ "n_ops": 82935,
+ "reference": "classical",
+ "seconds_split": 46.47318458557129,
+ "split_vs_classical": 2.6525549973711194e-15,
+ "split_t0_vs_psi0": 3.046230348821077e-15,
+ "split_leak": 0.0,
+ "split_norm_err": 1.1102230246251565e-16,
+ "flavor_change": 0.0,
+ "fast_vs_classical": 3.1452483697783947e-15,
+ "seconds_fast": 327.1763436794281,
+ "stock_vs_classical": 2.6394443331564977e-15,
+ "seconds_stock": 221.59978652000427
+}

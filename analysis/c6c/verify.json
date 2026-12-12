@@ -125,14 +125,56 @@
    "max_leak": 0.0,
    "n_inputs": 1089,
    "k": 16,
-   "seconds": 6.8
+   "seconds": 7.9
   },
   "11 N2 ft": {
    "max_err": 6.461500313302773e-14,
    "max_leak": 0.0,
    "n_inputs": 1089,
    "k": 16,
-   "seconds": 54.9
+   "seconds": 59.4
+  },
+  "11 N3 nt": {
+   "max_err": 4.949216847612824e-15,
+   "max_leak": 0.0,
+   "n_inputs": 1331,
+   "k": 24,
+   "seconds": 743.9
+  },
+  "11 N3 ft": {
+   "max_err": 9.681239321058316e-14,
+   "max_leak": 0.0,
+   "n_inputs": 1331,
+   "k": 24,
+   "seconds": 7670.1
+  },
+  "28 N2 nt": {
+   "max_err": 1.7653942543254183e-14,
+   "max_leak": 0.0,
+   "n_inputs": 784,
+   "k": 16,
+   "seconds": 493.3
+  },
+  "28 N2 ft": {
+   "max_err": 1.880484553938788e-13,
+   "max_leak": 0.0,
+   "n_inputs": 784,
+   "k": 16,
+   "seconds": 2739.8
+  },
+  "35 N2 nt": {
+   "max_err": 1.9151125933410542e-14,
+   "max_leak": 0.0,
+   "n_inputs": 1225,
+   "k": 24,
+   "seconds": 1447.8
+  },
+  "35 N2 ft": {
+   "max_err": 2.5512279256688825e-13,
+   "max_leak": 0.0,
+   "n_inputs": 1225,
+   "k": 24,
+   "seconds": 5143.6
   }
  }
 }

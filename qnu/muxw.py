@@ -107,7 +107,9 @@ from .qutrit_sim import Circuit, SUM, SUM_DAG
 __all__ = ["fit_lines", "line_walk", "build_tree", "search_tree", "leaf_amplitudes", "fit_phase",
            "reflection_circuit",
            "build_W_mux2", "TreeInfo", "pair_term_mux2",
-           "flag_support", "flag_forms", "support_flag", "junction_merge"]
+           "flag_support", "flag_forms", "support_flag", "junction_merge",
+           "prune_label_free", "inert_terms", "frame_map", "frame_circuit", "framed_terms",
+           "flag_tree_search", "inactive_ok"]
 
 TOL = 1e-12
 
@@ -927,14 +929,121 @@ def junction_merge(T1: Circuit, i1: TreeInfo, T2: Circuit, i2: TreeInfo, k: int)
 
 
 # ----------------------------------------------------------------------------
+# C5j: free inactive labels, flag-aware tree search, a global z1 frame
+# ----------------------------------------------------------------------------
+def prune_label_free(wires: Sequence[int], labels: dict, active) -> list:
+    """As :func:`qnu.pairterm.prune_label`, but only the ``active`` labels
+    have to stay apart by value (inactive labels are wildcards)."""
+    act = {lab: v for lab, v in labels.items() if lab in active}
+    from . import pairterm as PTm
+    return PTm.prune_label(wires, act) if act else []
+
+
+def inert_terms(zcodes, nz1: int) -> list:
+    """Fake terms that pin a tree to |Z, 0> -> |Z, 0> (up to a phase) for the
+    Z in ``zcodes``: every R01 on the all-zero prefix gets angle 0."""
+    return [SP.PrepTerm(Z=("inert",) + tuple(z), key=("inert",), ref=(0,) * nz1,
+                        codes=[(0,) * nz1], amps=np.ones(1), partner=[0], lam=0.0,
+                        zcode=tuple(z)) for z in zcodes]
+
+
+def frame_map(ops, code) -> tuple:
+    """z1 code after the in-place frame ``ops`` = [(i, j, s)]: z1[i] += s z1[j]."""
+    c = list(code)
+    for i, j, s in ops:
+        c[i] = (c[i] + s * c[j]) % 3
+    return tuple(c)
+
+
+def frame_circuit(ops, z1: Sequence[int], k: int) -> Circuit:
+    """The in-place linear frame ``ops`` on the z1 wires (one SUM / SUM^dag each)."""
+    C = Circuit(k)
+    for i, j, s in ops:
+        if i == j or s % 3 == 0:
+            raise ValueError((i, j, s))
+        g = SUM if s % 3 == 1 else SUM_DAG
+        C.gate(g, [z1[j], z1[i]], label="SUM" if s % 3 == 1 else "SUM^dag")
+    return C
+
+
+def framed_terms(terms, ops) -> list:
+    """Copies of ``terms`` with every z1 code moved to the frame ``ops``."""
+    import copy
+    out = []
+    for t in terms:
+        u = copy.copy(t)
+        u.codes = [frame_map(ops, c) for c in t.codes]
+        u.ref = frame_map(ops, t.ref)
+        out.append(u)
+    return out
+
+
+def inactive_ok(T: Circuit, rows: np.ndarray, z1: Sequence[int], forms=None,
+                tol: float = 1e-12) -> bool:
+    """True if T^dag, from the basis ``rows`` (the physical inputs of one Z),
+    never reaches z1 = 0 and every code it reaches is nonzero on one of the
+    flag ``forms`` ([(pivot, form)]; None: the full zero test).  Then h = 2
+    never occurs for this Z, and its label value at h = 2 is a don't-care."""
+    rr, aa, _ = SP.sim_sparse(T.inverse(), rows, np.ones(len(rows)), np.arange(len(rows)))
+    for r, a in zip(rr, aa):
+        if abs(a) <= tol:
+            continue
+        c = np.array([int(x) for x in r[list(z1)]])
+        if not c.any():
+            return False
+        if forms is not None and not any(int(np.dot(f, c)) % 3 for _, f in forms):
+            return False
+    return True
+
+
+def flag_tree_search(terms, layout: SP.Layout, rows: np.ndarray, *, fits=("best", "rank"),
+                     orders=None, tree_weight: float = 2.0, flag_weight: float = 2.0,
+                     extra=None, **kw) -> tuple:
+    """Flag-aware tree choice (C5j): build the tree for every z1-trit order
+    (all 24 for 4 trits) and every fit in ``fits``, find its flag support on
+    ``rows`` (:func:`flag_support`) and its cheapest forms
+    (:func:`flag_forms`), and keep the minimum of
+    tree_weight * SUM(T) + flag_weight * (flag cost per side) (ties: fewer
+    flag nodes, tree depth, order).  The defaults count T and T^dag and both
+    sides of the flag (near-term SUM).  Returns (T, TreeInfo, (forms, cost,
+    n_support), table of every candidate).  ``extra(T, forms)``: an optional
+    further cost added to the objective (e.g. the label diagonal)."""
+    from . import resources as rs
+    nz1 = len(layout.z1)
+    orders = list(itertools.permutations(range(nz1))) if orders is None else orders
+    best, table = None, []
+    for o in orders:
+        for f in fits:
+            T, ti = build_tree(terms, layout, list(o), fit=f, **kw)
+            nt = rs.nearterm_counts(T)
+            nzc = flag_support(T, rows, layout.z1)
+            pf, fc = flag_forms(nzc, nz1)
+            ex = 0 if extra is None else extra(T, pf)
+            obj = tree_weight * nt["n2"] + flag_weight * fc + ex
+            table.append({"order": list(o), "fit": f, "tree_sum": nt["n2"], "flag_cost": fc,
+                          "nodes": len(pf) - 1, "n_support": len(nzc), "extra": ex,
+                          "obj": obj})
+            key = (obj, len(pf), nt["depth2"], tuple(o), f)
+            if best is None or key < best[0]:
+                ti.extra["spec"] = (list(o), f)
+                best = (key, T, ti, (pf, fc, len(nzc)))
+    return best[1], best[2], best[3], table
+
+
+# ----------------------------------------------------------------------------
 # pair term
 # ----------------------------------------------------------------------------
 def _label_diag(th_p: dict, lw: Sequence[int], h: int, k: int, offsets: bool,
-                line_gate: str = "general", fit: str = "rank"):
+                line_gate: str = "general", fit: str = "rank", free=()):
     """D(label, h): -theta(l) on h = 2, 0 on h = 0, 1, plus (offsets) a free
-    alpha(l).  Returns (Circuit, alpha dict, n_lines)."""
+    alpha(l).  ``free`` (C5j, offsets only): labels whose h = 2 value is a
+    don't-care (only D(l, 1) = D(l, 0) is imposed).  Returns (Circuit, alpha
+    dict, n_lines)."""
     labs = sorted(th_p)
     m = len(lw)
+    free = set(free)
+    if free and not offsets:
+        raise ValueError("free labels need label_offsets")
     if not offsets:
         pts, vals = [], []
         for lab in labs:
@@ -944,10 +1053,17 @@ def _label_diag(th_p: dict, lw: Sequence[int], h: int, k: int, offsets: bool,
         phi, sup = SP.fit_sparse_fourier(pts, vals, m + 1)
         return SP.diagonal_walk(phi, list(lw) + [h], k, label="rot:Ph"), \
             {lab: 0.0 for lab in labs}, len(sup)
+    if m == 0:   # one label: a single phase gate on h
+        v = np.zeros(3)
+        if () not in free:
+            v[2] = -float(th_p[()])
+        L = {(): v} if np.any(v) else {}
+        return line_walk(L, [], h, k, label="rot:Ph"), {(): 0.0}, len(L)
     cons = []
     for i, lab in enumerate(labs):
         cons.append((i, 1, 0, 0.0))
-        cons.append((i, 2, 0, -float(th_p[lab])))
+        if lab not in free:
+            cons.append((i, 2, 0, -float(th_p[lab])))
     L = fit_lines(labs, cons, m, line_gate=line_gate, method=fit)
     F = {}
     for lab in labs:
@@ -960,7 +1076,8 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
                    flavor_share: bool = True, label_offsets: bool = True,
                    line_gate: str = "general", n_pivots: int = 1, order=None, sym: str = "",
                    fit: str = "rank", W_cache=None, ft_opt: str | None = None,
-                   ft_negate: bool = False, flag: str = "tree", junction: bool = False):
+                   ft_negate: bool = False, flag: str = "tree", junction: bool = False,
+                   inactive: str = "fixed", z1_frame=None, tree_spec=None):
     """A^dag Phi [prod_j T_j M_j T_j^dag] Phi^dag A (time order: A, Phi^dag,
     flavor head, per layer T_j^dag, flag, D_j, flag^dag, T_j, flavor tail,
     Phi (+ label-offset compensation), A^dag).  ``phase='layer'``: one Phi_j
@@ -991,9 +1108,33 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
     codes are found by simulation and the cheapest set of in-place linear
     forms + zero-flag nodes is used (:func:`flag_forms`, :func:`support_flag`).
     ``junction=True``: T_j T_{j+1}^dag with the last rotation blocks merged
-    when they act on the same trit (:func:`junction_merge`)."""
+    when they act on the same trit (:func:`junction_merge`).
+
+    C5j options (defaults = the C5h circuit):
+    ``inactive='free'``: in layer j, the Z without a class in layer j
+    (inactive) keep D_j(l, 1) = D_j(l, 0) but their h = 2 value is a
+    don't-care (one constraint per label instead of two; inactive labels are
+    wildcards for the label pruning).  This is exact because T_j is pinned to
+    |Z, 0> -> |Z, 0> on inactive Z (:func:`inert_terms`), so T_j^dag never
+    reaches z1 = 0 from a physical input there, and the flag support then
+    covers every canonical Z (not only the active ones), so h = 2 never occurs
+    for inactive Z.  ``order='flag'`` (with ``flag='support'``): per layer,
+    the tree order and fit with the fewest 2 SUM(T) + 2 flag SUM
+    (:func:`flag_tree_search`); ``tree_spec``: explicit per-layer
+    [(order, fit)] (e.g. the result of that search, kept in
+    ``info['tree'][j].extra['spec']``).  ``z1_frame``: [(i, j, s)], an
+    in-place linear change of the z1 trits (z1[i] += s z1[j]) applied once
+    after S (and undone once before S^dag); the trees are built for the
+    framed leaf codes.  The z1 = 0 test is frame invariant."""
     if flag not in ("tree", "support"):
         raise ValueError(flag)
+    if inactive not in ("fixed", "free", "auto"):
+        raise ValueError(inactive)
+    if inactive != "fixed" and not label_offsets:
+        raise ValueError("inactive='free'/'auto' needs label_offsets")
+    if order == "flag" and flag != "support":
+        raise ValueError("order='flag' needs flag='support'")
+    fops = [tuple(int(x) for x in o) for o in (z1_frame or [])]
     if ft_opt not in (None, "exact", "mbu"):
         raise ValueError(ft_opt)
     if (ft_opt or ft_negate) and adder != "ours_ft":
@@ -1040,16 +1181,97 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
     copy_anc = [w for w in copy_anc if w != h and w not in flag_w]
     key = (len(modes), tuple(map(tuple, modes)), "mux2", adder, dE_tol, n_pool, lines,
            line_gate, n_pivots, str(order), sym, fit)
+    if inactive == "free" or order == "flag" or fops or tree_spec is not None:   # C5j
+        key = key + (inactive, str(fops), str(tree_spec))
+    if flag == "support" or inactive != "fixed":   # C5h: physical (Z, z1) rows, by Z
+        prow: dict = {}
+        for p_ in modes:
+            for q_ in modes:
+                Zs = (p_[0] + q_[0], p_[1] + q_[1])
+                if canon_ok(Zs):
+                    r_ = np.zeros(k, dtype=np.int8)
+                    r_[list(L.Z)] = zc(Zs)
+                    r_[list(L.z1)] = frame_map(fops, SP.z1_code(p_, n))
+                    prow.setdefault(tuple(zc(Zs)), {})[tuple(r_)] = r_
+
+    def _rows(grp):   # rows the flag of this layer must handle
+        if inactive == "free":
+            zs = set(prow)
+        else:
+            zs = {tuple(tm.zcode) for tm in grp if canon_ok(tm.Z)}
+        return np.array([r_ for zz in sorted(zs) for r_ in prow[zz].values()])
+
+    def _label_stage(grp, T_, pf, tt):   # D_j (and its labels) for tree T_, forms pf
+        theta = {tuple(zcode): 0.0 for zcode in phys_c}
+        for tm in grp:
+            if canon_ok(tm.Z):
+                theta[tuple(tm.zcode)] = 2.0 * params.mu * tm.lam * tt
+        if sym:   # the reflected terms must carry the same angle as their image
+            for tm in grp:
+                if not canon_ok(tm.Z):
+                    ref = tuple(zc(canon(tm.Z)))
+                    if abs(theta[ref] - 2.0 * params.mu * tm.lam * tt) > 1e-12:
+                        raise RuntimeError("layer angles not reflection invariant")
+        if inactive != "fixed":   # C5j: free inactive labels are wildcards
+            act_z = {tuple(tm.zcode) for tm in grp if canon_ok(tm.Z)}
+            ina = [z for z in phys_c if tuple(z) not in act_z]
+            if inactive == "auto":   # only the inactive Z the tree and flag already serve
+                good = {tuple(z) for z in ina
+                        if inactive_ok(T_, np.array(list(prow[tuple(z)].values())),
+                                       L.z1, pf)}
+            else:
+                good = {tuple(z) for z in ina}
+            act_z = {tuple(z) for z in phys_c} - good
+            S = prune_label_free(list(L.Z), theta, act_z)
+            th_p, free = {}, set()
+            for lab, v in theta.items():
+                kk = tuple(lab[s] for s in S)
+                if lab in act_z:
+                    th_p[kk] = v
+                else:
+                    th_p.setdefault(kk, 0.0)
+                    free.add(kk)
+            free -= {tuple(lab[s] for s in S) for lab in act_z}
+        else:
+            S = PTm.prune_label(list(L.Z), theta)
+            th_p, free = {}, set()
+            for lab, v in theta.items():
+                th_p[tuple(lab[s] for s in S)] = v
+        lw = [L.Z[s] for s in S]
+        D, alpha, nl = _label_diag(th_p, lw, h, k, label_offsets, line_gate, fit, free=free)
+        return D, alpha, nl, S, th_p, free
+
+    Gc = frame_circuit(fops, L.z1, k) if fops else None
     if W_cache is not None and key in W_cache:
         trees, acts, tinfo = W_cache[key]
     else:
         trees, acts, tinfo = [], [], []
-        for grp in groups:
+        for jl, grp in enumerate(groups):
             cg = [tm for tm in grp if canon_ok(tm.Z)]
-            T, ti = build_tree(cg, lay, order, lines=lines, line_gate=line_gate,
-                               n_pivots=n_pivots, anc=copy_anc, fit=fit)
+            if fops:
+                cg = framed_terms(cg, fops)
+            if inactive == "free":
+                act_z = {tuple(tm.zcode) for tm in cg}
+                cg = cg + inert_terms([z for z in phys_c if tuple(z) not in act_z], len(L.z1))
+            tkw = dict(lines=lines, line_gate=line_gate, n_pivots=n_pivots, anc=copy_anc)
+            if tree_spec is not None:
+                o_, f_ = tree_spec[jl]
+                T, ti = build_tree(cg, lay, list(o_), fit=f_, **tkw)
+                ti.extra["spec"] = (list(o_), f_)
+            elif order == "flag":
+                from . import resources as rs_
+                dcost = None
+                if inactive == "auto":   # the label diagonal depends on the tree
+                    dcost = lambda T_, pf_, grp=grp: rs_.nearterm_counts(
+                        _label_stage(grp, T_, pf_, 1.0)[0])["n2"]
+                T, ti, _, tab = flag_tree_search(cg, lay, _rows(grp), extra=dcost, **tkw)
+                ti.extra["search"] = tab
+            else:
+                T, ti = build_tree(cg, lay, order, fit=fit, **tkw)
             trees.append(T)
-            Tf = T if Sc is None else Circuit(k).extend(Sc).extend(T).extend(Sc.inverse())
+            Tf = T if Gc is None else Circuit(k).extend(Gc).extend(T).extend(Gc.inverse())
+            if Sc is not None:
+                Tf = Circuit(k).extend(Sc).extend(Tf).extend(Sc.inverse())
             acts.append(leaf_amplitudes(Tf, grp, lay))
             tinfo.append(ti)
         if W_cache is not None:
@@ -1074,24 +1296,13 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
         hy = Circuit(k).extend(hb).extend(hy)
         h_clear = FM.mbu_clear(h, lambda m: FM._qp([(b, 2, m), (yw, yv, -m)], k), k)
         tree_clear = FM.tree_uncompute_mbu(ctrl_wires, [0] * len(ctrl_wires), ranc, k)
-    if flag == "support":   # C5h: physical (Z, z1) rows of the canonical frame, by Z
-        prow: dict = {}
-        for p_ in modes:
-            for q_ in modes:
-                Zs = (p_[0] + q_[0], p_[1] + q_[1])
-                if canon_ok(Zs):
-                    r_ = np.zeros(k, dtype=np.int8)
-                    r_[list(L.Z)] = zc(Zs)
-                    r_[list(L.z1)] = SP.z1_code(p_, n)
-                    prow.setdefault(tuple(zc(Zs)), {})[tuple(r_)] = r_
     comp = {zcode: 0.0 for zcode in phys_c}
     cores, finfo = [], []
     for jl, grp in enumerate(groups):
         fdesc = None
+        pf = None
         if flag == "support":
-            zs = {tuple(tm.zcode) for tm in grp if canon_ok(tm.Z)}
-            rws = np.array([r_ for zz in sorted(zs) for r_ in prow[zz].values()])
-            nzc = flag_support(trees[jl], rws, L.z1)
+            nzc = flag_support(trees[jl], _rows(grp), L.z1)
             pf, fcost = flag_forms(nzc, len(L.z1))
             tree_y, (yw, yv), un_y = support_flag(pf, L.z1, ranc, k, mbu=mbu)
             hy = Circuit(k)
@@ -1103,22 +1314,8 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
                 tree_clear = un_y
             fdesc = {"forms": [(int(p_), list(f_)) for p_, f_ in pf], "cost": fcost,
                      "n_support": len(nzc)}
-        theta = {tuple(zcode): 0.0 for zcode in phys_c}
-        for tm in grp:
-            if canon_ok(tm.Z):
-                theta[tuple(tm.zcode)] = 2.0 * params.mu * tm.lam * t
-        if sym:   # the reflected terms must carry the same angle as their image
-            for tm in grp:
-                if not canon_ok(tm.Z):
-                    ref = tuple(zc(canon(tm.Z)))
-                    if abs(theta[ref] - 2.0 * params.mu * tm.lam * t) > 1e-12:
-                        raise RuntimeError("layer angles not reflection invariant")
-        S = PTm.prune_label(list(L.Z), theta)
+        D, alpha, nl, S, th_p, free = _label_stage(grp, trees[jl], pf, t)
         lw = [L.Z[s] for s in S]
-        th_p = {}
-        for lab, v in theta.items():
-            th_p[tuple(lab[s] for s in S)] = v
-        D, alpha, nl = _label_diag(th_p, lw, h, k, label_offsets, line_gate, fit)
         for zcode in phys_c:
             comp[zcode] -= alpha[tuple(zcode[s] for s in S)]
         if mbu:
@@ -1131,7 +1328,10 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
         if not flavor_share:
             core = Circuit(k).extend(head).extend(core).extend(tail)
         cores.append(core)
-        finfo.append({"label_pruned": len(lw), "lines": nl})
+        finfo.append({"label_pruned": len(lw), "lines": nl,
+                      "d_sum": sum(1 for o in D.ops if len(o.targets) + len(o.controls) == 2)})
+        if inactive != "fixed":
+            finfo[-1]["labels"], finfo[-1]["free_labels"] = len(th_p), len(free)
         if fdesc is not None:
             finfo[-1]["flag"] = fdesc
     # compensation of the label offsets, as a grid function of Z (exact on phys Z)
@@ -1162,6 +1362,9 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
         if Sc is not None:
             C.extend(Sc)
             pieces["S"] = Sc
+        if Gc is not None:
+            C.extend(Gc)
+            pieces["frame"] = Gc
         if flavor_share:
             C.extend(head)
             pieces["flavor_head"] = head
@@ -1184,6 +1387,9 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
         if flavor_share:
             C.extend(tail)
             pieces["flavor_tail"] = tail
+        if Gc is not None:
+            C.extend(Gc.inverse())
+            pieces["frame^dag"] = Gc.inverse()
         if Sc is not None:
             C.extend(Sc_dag)
             pieces["S^dag"] = Sc_dag
@@ -1192,6 +1398,8 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
     elif phase == "layer":
         if Sc is not None:
             raise ValueError("sym needs phase='union'")
+        if Gc is not None:
+            raise ValueError("z1_frame needs phase='union'")
         if flavor_share:
             C.extend(head)
             pieces["flavor_head"] = head

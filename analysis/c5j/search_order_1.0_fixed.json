@@ -1,0 +1,1429 @@
+{
+ "frame": null,
+ "sum": 505,
+ "s": 251.94659852981567,
+ "spec": [
+  [
+   [
+    2,
+    1,
+    0,
+    3
+   ],
+   "best"
+  ],
+  [
+   [
+    2,
+    0,
+    1,
+    3
+   ],
+   "best"
+  ]
+ ],
+ "flags": [
+  {
+   "forms": [
+    [
+     2,
+     [
+      0,
+      0,
+      1,
+      1
+     ]
+    ],
+    [
+     0,
+     [
+      1,
+      1,
+      0,
+      1
+     ]
+    ]
+   ],
+   "cost": 9,
+   "n_support": 18
+  },
+  {
+   "forms": [
+    [
+     3,
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    [
+     0,
+     [
+      1,
+      0,
+      1,
+      0
+     ]
+    ]
+   ],
+   "cost": 7,
+   "n_support": 11
+  }
+ ],
+ "label_lines": [
+  19,
+  17
+ ],
+ "search": [
+  [
+   {
+    "order": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fit": "best",
+    "tree_sum": 63,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 21,
+    "obj": 150.0
+   },
+   {
+    "order": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fit": "rank",
+    "tree_sum": 101,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 25,
+    "obj": 226.0
+   },
+   {
+    "order": [
+     0,
+     1,
+     3,
+     2
+    ],
+    "fit": "best",
+    "tree_sum": 86,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 23,
+    "obj": 196.0
+   },
+   {
+    "order": [
+     0,
+     1,
+     3,
+     2
+    ],
+    "fit": "rank",
+    "tree_sum": 101,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 27,
+    "obj": 226.0
+   },
+   {
+    "order": [
+     0,
+     2,
+     1,
+     3
+    ],
+    "fit": "best",
+    "tree_sum": 63,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 21,
+    "obj": 150.0
+   },
+   {
+    "order": [
+     0,
+     2,
+     1,
+     3
+    ],
+    "fit": "rank",
+    "tree_sum": 121,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 37,
+    "obj": 266.0
+   },
+   {
+    "order": [
+     0,
+     2,
+     3,
+     1
+    ],
+    "fit": "best",
+    "tree_sum": 63,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 21,
+    "obj": 150.0
+   },
+   {
+    "order": [
+     0,
+     2,
+     3,
+     1
+    ],
+    "fit": "rank",
+    "tree_sum": 126,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 41,
+    "obj": 276.0
+   },
+   {
+    "order": [
+     0,
+     3,
+     1,
+     2
+    ],
+    "fit": "best",
+    "tree_sum": 86,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 23,
+    "obj": 196.0
+   },
+   {
+    "order": [
+     0,
+     3,
+     1,
+     2
+    ],
+    "fit": "rank",
+    "tree_sum": 116,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 41,
+    "obj": 256.0
+   },
+   {
+    "order": [
+     0,
+     3,
+     2,
+     1
+    ],
+    "fit": "best",
+    "tree_sum": 86,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 23,
+    "obj": 196.0
+   },
+   {
+    "order": [
+     0,
+     3,
+     2,
+     1
+    ],
+    "fit": "rank",
+    "tree_sum": 128,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 43,
+    "obj": 280.0
+   },
+   {
+    "order": [
+     1,
+     0,
+     2,
+     3
+    ],
+    "fit": "best",
+    "tree_sum": 73,
+    "flag_cost": 13,
+    "nodes": 2,
+    "n_support": 27,
+    "obj": 172.0
+   },
+   {
+    "order": [
+     1,
+     0,
+     2,
+     3
+    ],
+    "fit": "rank",
+    "tree_sum": 119,
+    "flag_cost": 13,
+    "nodes": 2,
+    "n_support": 31,
+    "obj": 264.0
+   },
+   {
+    "order": [
+     1,
+     0,
+     3,
+     2
+    ],
+    "fit": "best",
+    "tree_sum": 100,
+    "flag_cost": 13,
+    "nodes": 2,
+    "n_support": 29,
+    "obj": 226.0
+   },
+   {
+    "order": [
+     1,
+     0,
+     3,
+     2
+    ],
+    "fit": "rank",
+    "tree_sum": 121,
+    "flag_cost": 13,
+    "nodes": 2,
+    "n_support": 33,
+    "obj": 268.0
+   },
+   {
+    "order": [
+     1,
+     2,
+     0,
+     3
+    ],
+    "fit": "best",
+    "tree_sum": 68,
+    "flag_cost": 9,
+    "nodes": 1,
+    "n_support": 19,
+    "obj": 154.0
+   },
+   {
+    "order": [
+     1,
+     2,
+     0,
+     3
+    ],
+    "fit": "rank",
+    "tree_sum": 140,
+    "flag_cost": 13,
+    "nodes": 2,
+    "n_support": 36,
+    "obj": 306.0
+   },
+   {
+    "order": [
+     1,
+     2,
+     3,
+     0
+    ],
+    "fit": "best",
+    "tree_sum": 73,
+    "flag_cost": 9,
+    "nodes": 1,
+    "n_support": 23,
+    "obj": 164.0
+   },
+   {
+    "order": [
+     1,
+     2,
+     3,
+     0
+    ],
+    "fit": "rank",
+    "tree_sum": 145,
+    "flag_cost": 14,
+    "nodes": 2,
+    "n_support": 44,
+    "obj": 318.0
+   },
+   {
+    "order": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "fit": "best",
+    "tree_sum": 100,
+    "flag_cost": 13,
+    "nodes": 2,
+    "n_support": 35,
+    "obj": 226.0
+   },
+   {
+    "order": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "fit": "rank",
+    "tree_sum": 129,
+    "flag_cost": 14,
+    "nodes": 2,
+    "n_support": 49,
+    "obj": 286.0
+   },
+   {
+    "order": [
+     1,
+     3,
+     2,
+     0
+    ],
+    "fit": "best",
+    "tree_sum": 92,
+    "flag_cost": 13,
+    "nodes": 2,
+    "n_support": 31,
+    "obj": 210.0
+   },
+   {
+    "order": [
+     1,
+     3,
+     2,
+     0
+    ],
+    "fit": "rank",
+    "tree_sum": 153,
+    "flag_cost": 14,
+    "nodes": 2,
+    "n_support": 51,
+    "obj": 334.0
+   },
+   {
+    "order": [
+     2,
+     0,
+     1,
+     3
+    ],
+    "fit": "best",
+    "tree_sum": 67,
+    "flag_cost": 8,
+    "nodes": 1,
+    "n_support": 17,
+    "obj": 150.0
+   },
+   {
+    "order": [
+     2,
+     0,
+     1,
+     3
+    ],
+    "fit": "rank",
+    "tree_sum": 124,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 32,
+    "obj": 272.0
+   },
+   {
+    "order": [
+     2,
+     0,
+     3,
+     1
+    ],
+    "fit": "best",
+    "tree_sum": 67,
+    "flag_cost": 8,
+    "nodes": 1,
+    "n_support": 17,
+    "obj": 150.0
+   },
+   {
+    "order": [
+     2,
+     0,
+     3,
+     1
+    ],
+    "fit": "rank",
+    "tree_sum": 131,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 36,
+    "obj": 286.0
+   },
+   {
+    "order": [
+     2,
+     1,
+     0,
+     3
+    ],
+    "fit": "best",
+    "tree_sum": 64,
+    "flag_cost": 9,
+    "nodes": 1,
+    "n_support": 18,
+    "obj": 146.0
+   },
+   {
+    "order": [
+     2,
+     1,
+     0,
+     3
+    ],
+    "fit": "rank",
+    "tree_sum": 137,
+    "flag_cost": 13,
+    "nodes": 2,
+    "n_support": 32,
+    "obj": 300.0
+   },
+   {
+    "order": [
+     2,
+     1,
+     3,
+     0
+    ],
+    "fit": "best",
+    "tree_sum": 68,
+    "flag_cost": 9,
+    "nodes": 1,
+    "n_support": 18,
+    "obj": 154.0
+   },
+   {
+    "order": [
+     2,
+     1,
+     3,
+     0
+    ],
+    "fit": "rank",
+    "tree_sum": 140,
+    "flag_cost": 13,
+    "nodes": 2,
+    "n_support": 40,
+    "obj": 306.0
+   },
+   {
+    "order": [
+     2,
+     3,
+     0,
+     1
+    ],
+    "fit": "best",
+    "tree_sum": 70,
+    "flag_cost": 8,
+    "nodes": 1,
+    "n_support": 19,
+    "obj": 156.0
+   },
+   {
+    "order": [
+     2,
+     3,
+     0,
+     1
+    ],
+    "fit": "rank",
+    "tree_sum": 125,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 40,
+    "obj": 274.0
+   },
+   {
+    "order": [
+     2,
+     3,
+     1,
+     0
+    ],
+    "fit": "best",
+    "tree_sum": 71,
+    "flag_cost": 9,
+    "nodes": 1,
+    "n_support": 18,
+    "obj": 160.0
+   },
+   {
+    "order": [
+     2,
+     3,
+     1,
+     0
+    ],
+    "fit": "rank",
+    "tree_sum": 135,
+    "flag_cost": 13,
+    "nodes": 2,
+    "n_support": 40,
+    "obj": 296.0
+   },
+   {
+    "order": [
+     3,
+     0,
+     1,
+     2
+    ],
+    "fit": "best",
+    "tree_sum": 101,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 26,
+    "obj": 226.0
+   },
+   {
+    "order": [
+     3,
+     0,
+     1,
+     2
+    ],
+    "fit": "rank",
+    "tree_sum": 125,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 49,
+    "obj": 274.0
+   },
+   {
+    "order": [
+     3,
+     0,
+     2,
+     1
+    ],
+    "fit": "best",
+    "tree_sum": 101,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 26,
+    "obj": 226.0
+   },
+   {
+    "order": [
+     3,
+     0,
+     2,
+     1
+    ],
+    "fit": "rank",
+    "tree_sum": 137,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 51,
+    "obj": 298.0
+   },
+   {
+    "order": [
+     3,
+     1,
+     0,
+     2
+    ],
+    "fit": "best",
+    "tree_sum": 107,
+    "flag_cost": 13,
+    "nodes": 2,
+    "n_support": 35,
+    "obj": 240.0
+   },
+   {
+    "order": [
+     3,
+     1,
+     0,
+     2
+    ],
+    "fit": "rank",
+    "tree_sum": 138,
+    "flag_cost": 18,
+    "nodes": 3,
+    "n_support": 50,
+    "obj": 312.0
+   },
+   {
+    "order": [
+     3,
+     1,
+     2,
+     0
+    ],
+    "fit": "best",
+    "tree_sum": 99,
+    "flag_cost": 13,
+    "nodes": 2,
+    "n_support": 31,
+    "obj": 224.0
+   },
+   {
+    "order": [
+     3,
+     1,
+     2,
+     0
+    ],
+    "fit": "rank",
+    "tree_sum": 157,
+    "flag_cost": 18,
+    "nodes": 3,
+    "n_support": 52,
+    "obj": 350.0
+   },
+   {
+    "order": [
+     3,
+     2,
+     0,
+     1
+    ],
+    "fit": "best",
+    "tree_sum": 88,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 24,
+    "obj": 200.0
+   },
+   {
+    "order": [
+     3,
+     2,
+     0,
+     1
+    ],
+    "fit": "rank",
+    "tree_sum": 134,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 51,
+    "obj": 292.0
+   },
+   {
+    "order": [
+     3,
+     2,
+     1,
+     0
+    ],
+    "fit": "best",
+    "tree_sum": 87,
+    "flag_cost": 13,
+    "nodes": 2,
+    "n_support": 28,
+    "obj": 200.0
+   },
+   {
+    "order": [
+     3,
+     2,
+     1,
+     0
+    ],
+    "fit": "rank",
+    "tree_sum": 143,
+    "flag_cost": 18,
+    "nodes": 3,
+    "n_support": 52,
+    "obj": 322.0
+   }
+  ],
+  [
+   {
+    "order": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fit": "best",
+    "tree_sum": 12,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 11,
+    "obj": 38.0
+   },
+   {
+    "order": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fit": "rank",
+    "tree_sum": 30,
+    "flag_cost": 8,
+    "nodes": 1,
+    "n_support": 19,
+    "obj": 76.0
+   },
+   {
+    "order": [
+     0,
+     1,
+     3,
+     2
+    ],
+    "fit": "best",
+    "tree_sum": 14,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 12,
+    "obj": 42.0
+   },
+   {
+    "order": [
+     0,
+     1,
+     3,
+     2
+    ],
+    "fit": "rank",
+    "tree_sum": 30,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 19,
+    "obj": 74.0
+   },
+   {
+    "order": [
+     0,
+     2,
+     1,
+     3
+    ],
+    "fit": "best",
+    "tree_sum": 12,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 11,
+    "obj": 38.0
+   },
+   {
+    "order": [
+     0,
+     2,
+     1,
+     3
+    ],
+    "fit": "rank",
+    "tree_sum": 32,
+    "flag_cost": 8,
+    "nodes": 1,
+    "n_support": 23,
+    "obj": 80.0
+   },
+   {
+    "order": [
+     0,
+     2,
+     3,
+     1
+    ],
+    "fit": "best",
+    "tree_sum": 12,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 11,
+    "obj": 38.0
+   },
+   {
+    "order": [
+     0,
+     2,
+     3,
+     1
+    ],
+    "fit": "rank",
+    "tree_sum": 34,
+    "flag_cost": 8,
+    "nodes": 1,
+    "n_support": 28,
+    "obj": 84.0
+   },
+   {
+    "order": [
+     0,
+     3,
+     1,
+     2
+    ],
+    "fit": "best",
+    "tree_sum": 14,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 12,
+    "obj": 42.0
+   },
+   {
+    "order": [
+     0,
+     3,
+     1,
+     2
+    ],
+    "fit": "rank",
+    "tree_sum": 32,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 25,
+    "obj": 78.0
+   },
+   {
+    "order": [
+     0,
+     3,
+     2,
+     1
+    ],
+    "fit": "best",
+    "tree_sum": 14,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 12,
+    "obj": 42.0
+   },
+   {
+    "order": [
+     0,
+     3,
+     2,
+     1
+    ],
+    "fit": "rank",
+    "tree_sum": 32,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 25,
+    "obj": 78.0
+   },
+   {
+    "order": [
+     1,
+     0,
+     2,
+     3
+    ],
+    "fit": "best",
+    "tree_sum": 12,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 11,
+    "obj": 38.0
+   },
+   {
+    "order": [
+     1,
+     0,
+     2,
+     3
+    ],
+    "fit": "rank",
+    "tree_sum": 32,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 13,
+    "obj": 78.0
+   },
+   {
+    "order": [
+     1,
+     0,
+     3,
+     2
+    ],
+    "fit": "best",
+    "tree_sum": 14,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 12,
+    "obj": 42.0
+   },
+   {
+    "order": [
+     1,
+     0,
+     3,
+     2
+    ],
+    "fit": "rank",
+    "tree_sum": 32,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 13,
+    "obj": 78.0
+   },
+   {
+    "order": [
+     1,
+     2,
+     0,
+     3
+    ],
+    "fit": "best",
+    "tree_sum": 12,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 11,
+    "obj": 38.0
+   },
+   {
+    "order": [
+     1,
+     2,
+     0,
+     3
+    ],
+    "fit": "rank",
+    "tree_sum": 36,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 19,
+    "obj": 86.0
+   },
+   {
+    "order": [
+     1,
+     2,
+     3,
+     0
+    ],
+    "fit": "best",
+    "tree_sum": 12,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 11,
+    "obj": 38.0
+   },
+   {
+    "order": [
+     1,
+     2,
+     3,
+     0
+    ],
+    "fit": "rank",
+    "tree_sum": 40,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 29,
+    "obj": 94.0
+   },
+   {
+    "order": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "fit": "best",
+    "tree_sum": 14,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 12,
+    "obj": 42.0
+   },
+   {
+    "order": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "fit": "rank",
+    "tree_sum": 36,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 23,
+    "obj": 86.0
+   },
+   {
+    "order": [
+     1,
+     3,
+     2,
+     0
+    ],
+    "fit": "best",
+    "tree_sum": 14,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 12,
+    "obj": 42.0
+   },
+   {
+    "order": [
+     1,
+     3,
+     2,
+     0
+    ],
+    "fit": "rank",
+    "tree_sum": 36,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 23,
+    "obj": 86.0
+   },
+   {
+    "order": [
+     2,
+     0,
+     1,
+     3
+    ],
+    "fit": "best",
+    "tree_sum": 12,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 11,
+    "obj": 38.0
+   },
+   {
+    "order": [
+     2,
+     0,
+     1,
+     3
+    ],
+    "fit": "rank",
+    "tree_sum": 32,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 19,
+    "obj": 78.0
+   },
+   {
+    "order": [
+     2,
+     0,
+     3,
+     1
+    ],
+    "fit": "best",
+    "tree_sum": 12,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 11,
+    "obj": 38.0
+   },
+   {
+    "order": [
+     2,
+     0,
+     3,
+     1
+    ],
+    "fit": "rank",
+    "tree_sum": 34,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 24,
+    "obj": 82.0
+   },
+   {
+    "order": [
+     2,
+     1,
+     0,
+     3
+    ],
+    "fit": "best",
+    "tree_sum": 12,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 11,
+    "obj": 38.0
+   },
+   {
+    "order": [
+     2,
+     1,
+     0,
+     3
+    ],
+    "fit": "rank",
+    "tree_sum": 34,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 19,
+    "obj": 82.0
+   },
+   {
+    "order": [
+     2,
+     1,
+     3,
+     0
+    ],
+    "fit": "best",
+    "tree_sum": 12,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 11,
+    "obj": 38.0
+   },
+   {
+    "order": [
+     2,
+     1,
+     3,
+     0
+    ],
+    "fit": "rank",
+    "tree_sum": 38,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 29,
+    "obj": 90.0
+   },
+   {
+    "order": [
+     2,
+     3,
+     0,
+     1
+    ],
+    "fit": "best",
+    "tree_sum": 12,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 11,
+    "obj": 38.0
+   },
+   {
+    "order": [
+     2,
+     3,
+     0,
+     1
+    ],
+    "fit": "rank",
+    "tree_sum": 34,
+    "flag_cost": 12,
+    "nodes": 2,
+    "n_support": 31,
+    "obj": 92.0
+   },
+   {
+    "order": [
+     2,
+     3,
+     1,
+     0
+    ],
+    "fit": "best",
+    "tree_sum": 12,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 11,
+    "obj": 38.0
+   },
+   {
+    "order": [
+     2,
+     3,
+     1,
+     0
+    ],
+    "fit": "rank",
+    "tree_sum": 36,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 31,
+    "obj": 86.0
+   },
+   {
+    "order": [
+     3,
+     0,
+     1,
+     2
+    ],
+    "fit": "best",
+    "tree_sum": 14,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 12,
+    "obj": 42.0
+   },
+   {
+    "order": [
+     3,
+     0,
+     1,
+     2
+    ],
+    "fit": "rank",
+    "tree_sum": 28,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 21,
+    "obj": 70.0
+   },
+   {
+    "order": [
+     3,
+     0,
+     2,
+     1
+    ],
+    "fit": "best",
+    "tree_sum": 14,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 12,
+    "obj": 42.0
+   },
+   {
+    "order": [
+     3,
+     0,
+     2,
+     1
+    ],
+    "fit": "rank",
+    "tree_sum": 28,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 21,
+    "obj": 70.0
+   },
+   {
+    "order": [
+     3,
+     1,
+     0,
+     2
+    ],
+    "fit": "best",
+    "tree_sum": 14,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 12,
+    "obj": 42.0
+   },
+   {
+    "order": [
+     3,
+     1,
+     0,
+     2
+    ],
+    "fit": "rank",
+    "tree_sum": 32,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 23,
+    "obj": 78.0
+   },
+   {
+    "order": [
+     3,
+     1,
+     2,
+     0
+    ],
+    "fit": "best",
+    "tree_sum": 14,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 12,
+    "obj": 42.0
+   },
+   {
+    "order": [
+     3,
+     1,
+     2,
+     0
+    ],
+    "fit": "rank",
+    "tree_sum": 32,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 23,
+    "obj": 78.0
+   },
+   {
+    "order": [
+     3,
+     2,
+     0,
+     1
+    ],
+    "fit": "best",
+    "tree_sum": 14,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 12,
+    "obj": 42.0
+   },
+   {
+    "order": [
+     3,
+     2,
+     0,
+     1
+    ],
+    "fit": "rank",
+    "tree_sum": 22,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 19,
+    "obj": 58.0
+   },
+   {
+    "order": [
+     3,
+     2,
+     1,
+     0
+    ],
+    "fit": "best",
+    "tree_sum": 14,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 12,
+    "obj": 42.0
+   },
+   {
+    "order": [
+     3,
+     2,
+     1,
+     0
+    ],
+    "fit": "rank",
+    "tree_sum": 26,
+    "flag_cost": 7,
+    "nodes": 1,
+    "n_support": 23,
+    "obj": 66.0
+   }
+  ]
+ ]
+}

@@ -67,7 +67,8 @@ from .qutrit_sim import Circuit
 
 __all__ = ["PairLayout", "make_layout", "adder_circuit", "zcode_fn", "phys_rows",
            "prune_label", "flavor_stage", "pair_term_circuit", "verify_pair_term",
-           "PairTerm", "interleaved_middle"]
+           "PairTerm", "interleaved_middle", "wrap_balanced",
+           "wrapped_z_trits"]
 
 N_Z = 3   # trits per component of Z on the zmax <= 5 grids (|Z| <= 13)
 
@@ -97,19 +98,38 @@ class PairLayout:
         return self.Zx[self.n:] + self.Zy[self.n:]
 
 
-def make_layout(n: int, n_pool: int = 12) -> PairLayout:
+def make_layout(n: int, n_pool: int = 12, nZ=None) -> PairLayout:
+    """``nZ`` (optional, C10g): per-component Z trits (nZx, nZy), each >= n
+    (default N_Z for both; the wrapped Z label of :func:`zcode_fn`)."""
+    nZx, nZy = (N_Z, N_Z) if nZ is None else (int(nZ[0]), int(nZ[1]))
+    if min(nZx, nZy) < n:
+        raise ValueError("Z trits must be >= n")
     a1 = 0
     z1 = list(range(1, 1 + 2 * n))
     a2 = 1 + 2 * n
-    Zx = list(range(a2 + 1, a2 + 1 + N_Z))
-    Zy = list(range(Zx[-1] + 1, Zx[-1] + 1 + N_Z))
+    Zx = list(range(a2 + 1, a2 + 1 + nZx))
+    Zy = list(range(Zx[-1] + 1, Zx[-1] + 1 + nZy))
     add_anc = [Zy[-1] + 1, Zy[-1] + 2]
     pool = list(range(add_anc[-1] + 1, add_anc[-1] + 1 + n_pool))
     return PairLayout(n, a1, z1, a2, Zx, Zy, add_anc, pool, pool[-1] + 1 if pool else add_anc[-1] + 1)
 
 
-def zcode_fn(kind: str, n: int):
-    """Z -> levels on the Z wires after the adder."""
+def wrap_balanced(v: int, m: int) -> int:
+    """v mod 3^m in the balanced range [-(3^m - 1)/2, (3^m - 1)/2]."""
+    h = (3 ** m - 1) // 2
+    return (int(v) + h) % 3 ** m - h
+
+
+def zcode_fn(kind: str, n: int, nZ=None):
+    """Z -> levels on the Z wires after the adder.  ``nZ`` (C10g, 'ours' /
+    'ours_ft' only): per-component trits of the wrapped label, Z_a mod 3^nZ_a
+    (what :func:`adder_circuit` leaves on a layout with ``nZ``)."""
+    if nZ is not None:
+        if kind not in ("ours", "ours_ft"):
+            raise ValueError("a wrapped Z label needs adder 'ours' / 'ours_ft'")
+        nx, ny = int(nZ[0]), int(nZ[1])
+        return lambda Z: tuple(grid.encode_levels(wrap_balanced(Z[0], nx), nx)
+                               + grid.encode_levels(wrap_balanced(Z[1], ny), ny))
     if kind in ("ours", "ours_ft"):
         return lambda Z: SP.Z_code(Z, N_Z)
     if kind in ("bcrs", "bcrs_ft"):
@@ -119,25 +139,46 @@ def zcode_fn(kind: str, n: int):
     raise ValueError(kind)
 
 
+def wrapped_z_trits(modes) -> tuple:
+    """C10g: the fewest per-component Z trits (nZx, nZy), each >= n, such that
+    Z -> (Z_a mod 3^nZ_a) is injective on EVERY block Z of the grid (null
+    blocks included, so that no physical column of a null block ever shares a
+    label with a non-null one; in particular no non-null blocks alias,
+    :func:`qnu.truncation.aliased_blocks`).  11 modes: (2, 2); 20 modes:
+    (2, 3); 28 modes: (3, 3) (= N_Z, no saving)."""
+    from . import truncation as tr
+    n = grid.n_trits_needed(modes)
+    Zall = [b.Z for b in SP.Wt.z_blocks(modes)]
+    nZ = tuple(int(x) for x in tr.joint_label_trits(Zall, lower=(n, n)))
+    if max(nZ) > N_Z or tr.aliased_blocks(modes, nZ) or len({tuple(c % 3 ** m for c, m in zip(Z, nZ))
+                                             for Z in Zall}) != len(Zall):
+        raise RuntimeError("no alias-free wrapped Z label within N_Z trits")
+    return nZ
+
+
 def adder_circuit(L: PairLayout, kind: str = "ours") -> Circuit:
     """A: |z1>|z2, pad>|0> -> |z1>|Z>|0> on both components.
     kind: 'ours' (qnu.arith.ripple_adder, native), 'ours_ft' (its exact
     Clifford+T form, arith_bcrs.ours_ripple_adder_exact_ft), 'bcrs' / 'bcrs_ft'
-    (balanced BCRS overflow adder, native / Clifford+P9, unsigned output)."""
+    (balanced BCRS overflow adder, native / Clifford+P9, unsigned output).
+    'ours' / 'ours_ft' add mod 3^len(Z_a) per component (no final carry), so
+    on a layout with fewer Z trits (``make_layout(nZ=...)``) they leave the
+    wrapped label."""
     n = L.n
     C = Circuit(L.k)
     comps = ((L.z1[:n], L.Zx, L.add_anc[0]), (L.z1[n:], L.Zy, L.add_anc[1]))
     for zw, Zw, anc in comps:
         if kind in ("ours", "ours_ft"):
-            add = ar.ripple_adder(N_Z, n_a=n) if kind == "ours" else \
-                bc.ours_ripple_adder_exact_ft(N_Z, n)
+            nz = len(Zw)
+            add = ar.ripple_adder(nz, n_a=n) if kind == "ours" else \
+                bc.ours_ripple_adder_exact_ft(nz, n)
             wmap = {**{add.a[i]: zw[i] for i in range(n)},
-                    **{add.b[i]: Zw[i] for i in range(N_Z)}}
+                    **{add.b[i]: Zw[i] for i in range(nz)}}
             if add.anc:
                 wmap[add.anc[0]] = anc
             C.extend(SP.remap(add.circuit, wmap, L.k))
         elif kind in ("bcrs", "bcrs_ft"):
-            if N_Z != n + 1:
+            if N_Z != n + 1 or len(Zw) != N_Z:
                 raise ValueError("BCRS overflow adder needs N_Z = n + 1")
             add = bc.balanced_bcrs_adder(n, overflow=True, correct=False,
                                          mode="native" if kind == "bcrs" else "p9")

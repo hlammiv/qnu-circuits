@@ -431,3 +431,111 @@ def test_pair_term_c5j_all_columns(m11, dE):
     T = [TW.census(FM.realize(F.circuit, m))["T"] for m in (1, 2)]
     F0 = MW.pair_term_mux2(m11, P, 0.37, dE_tol=dE, W_cache=_CACHE, **base, **ft)
     assert T[0] == T[1] <= TW.census(FM.realize(F0.circuit, 1))["T"] + 2
+
+
+# ---------------------------------------------------------------------------
+# C10g: wrapped Z label (z_label='wrapped')
+# ---------------------------------------------------------------------------
+def test_wrapped_z_trits_and_code():
+    """Alias-free wrapped Z trits per grid; the adder on a wrapped layout
+    leaves exactly zcode_fn(nZ=...) on every pair of modes."""
+    from qnu import truncation as tr
+    assert PTm.wrapped_z_trits(grid.modes(3, True)) == (2, 2)
+    assert PTm.wrapped_z_trits(grid.modes(4, True)) == (2, 3)
+    assert PTm.wrapped_z_trits(grid.modes(3, False)) == (3, 3)
+    m = grid.modes(4, True)
+    nZ = PTm.wrapped_z_trits(m)
+    assert tr.aliased_blocks(m, nZ) == []
+    L = PTm.make_layout(2, 4, nZ=nZ)
+    assert (len(L.Zx), len(L.Zy), L.k) == (2, 3, PTm.make_layout(2, 4).k - 1)
+    zc = PTm.zcode_fn("ours", 2, nZ=nZ)
+    for kind in ("ours", "ours_ft"):
+        A = PTm.adder_circuit(L, kind)
+        rows = PTm.phys_rows(m, L)[::9]                   # every (m1, m2), flavors 0
+        rr, aa, tg = SP.sim_sparse(A, rows, np.ones(len(rows)), np.arange(len(rows)))
+        assert np.allclose(np.abs(aa), 1) and len(rr) == len(rows)
+        for r_, t_ in zip(rr, tg):
+            z1 = m[[SP.z1_code(z, 2) for z in m].index(tuple(rows[t_][L.z1]))]
+            z2 = m[[SP.z1_code(z, 2) for z in m].index(tuple(rows[t_][L.z2]))]
+            Z = (z1[0] + z2[0], z1[1] + z2[1])
+            assert tuple(r_[L.Z]) == zc(Z)
+            assert not r_[L.add_anc + L.pool].any()
+    with pytest.raises(ValueError):
+        PTm.zcode_fn("bcrs", 2, nZ=nZ)
+    with pytest.raises(ValueError):
+        MW.pair_term_mux2(M4, P, 0.3, dE_tol=0.0, z_label="mod9")
+
+
+@pytest.mark.parametrize("dE,kw", [
+    (0.0, dict(C5J[0.0])),
+    (0.3, dict(C5J[0.3])),
+    (1.0, dict(C5J[1.0])),
+])
+def test_pair_term_wrapped_11_all_columns(m11, dE, kw):
+    """z_label='wrapped' on 11 modes (Z in 2 + 2 trits, adder 18 instead of
+    60 SUM): exact on all 1089 columns (NT), at least 2 x 42 = 84 SUM per pair
+    term cheaper than the balanced label with the same trees (C5J; the
+    lookups on the new codes refit within a few SUM) and 2 fewer qutrits."""
+    base = dict(sym="y", fit="best", flag="support", junction=True, inactive="auto")
+    base.update(kw)
+    PT = MW.pair_term_mux2(m11, P, 0.37, dE_tol=dE, W_cache=_CACHE, z_label="wrapped", **base)
+    r = PTm.verify_pair_term(PT, m11, P, 0.37, dE_tol=dE)
+    assert r["max_err"] < 1e-11 and r["max_leak"] < 1e-24 and r["n_cols"] == 1089
+    assert PT.info["z_label"] == ("wrapped", (2, 2))
+    PT0 = MW.pair_term_mux2(m11, P, 0.37, dE_tol=dE, W_cache=_CACHE, **base)
+    assert PT.layout.k == PT0.layout.k - 2
+    assert rs.nearterm_counts(PT.pieces["adder"])["n2"] == 18
+    assert rs.nearterm_counts(PT0.circuit)["n2"] - rs.nearterm_counts(PT.circuit)["n2"] >= 84
+
+
+def test_pair_term_wrapped_11_ft_mbu(m11):
+    """FT (Clifford+T adder, MBU) with the wrapped label: exact on all 1089
+    columns, equal T on both branches, fewer T than the balanced label."""
+    from qnu import ftmbu as FM
+    from qnu import twirl as TW
+    kw = dict(sym="y", fit="best", flag="support", junction=True, inactive="auto",
+              adder="ours_ft", ft_opt="mbu", W_cache=_CACHE, **C5J[0.3])
+    PT = MW.pair_term_mux2(m11, P, 0.37, dE_tol=0.3, z_label="wrapped", **kw)
+    r = PTm.verify_pair_term(PT, m11, P, 0.37, dE_tol=0.3)
+    assert r["max_err"] < 1e-11 and r["max_leak"] < 1e-24
+    T = [TW.census(FM.realize(PT.circuit, m))["T"] for m in (1, 2)]
+    assert T[0] == T[1]
+    PT0 = MW.pair_term_mux2(m11, P, 0.37, dE_tol=0.3, **kw)
+    assert T[0] < TW.census(FM.realize(PT0.circuit, 1))["T"]
+
+
+def test_pair_term_wrapped_20_sampled():
+    """20 modes (Zx wraps mod 9, Zy keeps 3 trits): 300 random columns, NT."""
+    m = grid.modes(4, True)
+    PT = MW.pair_term_mux2(m, P, 0.37, dE_tol=0.3, sym="y", fit="rank", flag="support",
+                           inactive="auto", z_label="wrapped")
+    cols = np.sort(np.random.default_rng(3).choice(9 * len(m) ** 2, size=300, replace=False))
+    r = PTm.verify_pair_term(PT, m, P, 0.37, dE_tol=0.3, cols=cols)
+    assert r["max_err"] < 1e-11 and r["max_leak"] < 1e-24
+    assert PT.info["z_label"] == ("wrapped", (2, 3))
+
+
+def test_z_label_28_is_balanced():
+    """28 modes: the alias-free wrap needs 3 + 3 trits, so z_label='wrapped'
+    gives the balanced circuit op for op."""
+    m = grid.modes(3, False)
+    kw = dict(sym="xy", fit="rank", flag="support", inactive="auto")
+    A = MW.pair_term_mux2(m, P, 0.37, dE_tol=1.0, z_label="wrapped", **kw).circuit
+    B = MW.pair_term_mux2(m, P, 0.37, dE_tol=1.0, **kw).circuit
+    assert A.k == B.k and len(A.ops) == len(B.ops)
+    for o, p in zip(A.ops, B.ops):
+        assert (o.kind, o.targets, o.controls, o.control_values, o.label) == \
+            (p.kind, p.targets, p.controls, p.control_values, p.label)
+        assert np.array_equal(o.U, p.U)
+
+
+def test_assembly_b_wrapped_11_modes():
+    """Assembled N = 3 step with the wrapped label against PairwiseProduct
+    (3 compiled steps, piece leak 0)."""
+    m = grid.modes(3, True)
+    zi = {z: i for i, z in enumerate(m)}
+    lo = sorted([zi[(1, -1)], zi[(1, 1)], zi[(2, 0)]])
+    asm = _check_asm(m, 3, 0.3, [tuple(lo), (lo[0], lo[1], 11 + lo[2])], 3, 0,
+                     dict(sym="y", fit="best", flag="support", junction=True, inactive="auto",
+                          z_label="wrapped", **C5J[0.3]))
+    assert asm.k == 21

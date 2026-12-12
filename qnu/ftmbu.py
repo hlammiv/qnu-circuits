@@ -509,13 +509,13 @@ def adder_component(n: int, n_a: int, a_w, b_w, anc_w, w: int, k: int, *, mbu: b
 def adder_pair(L, *, mbu: bool = False, w: int | None = None) -> tuple:
     """(A, A^dag) on a :class:`qnu.pairterm.PairLayout` (both components;
     the Z pad trits above the register trits are clean before A)."""
-    from .pairterm import N_Z
     n = L.n
     w = L.pool[0] if w is None else w
     A, Ad = Circuit(L.k), Circuit(L.k)
     parts = []
     for zw, Zw, anc in ((L.z1[:n], L.Zx, L.add_anc[0]), (L.z1[n:], L.Zy, L.add_anc[1])):
-        a_, d_ = adder_component(N_Z, n, list(zw), list(Zw), [anc][:max(N_Z - 2, 0)], w, L.k,
+        nz = len(Zw)   # N_Z, or fewer for a wrapped Z label (C10g)
+        a_, d_ = adder_component(nz, n, list(zw), list(Zw), [anc][:max(nz - 2, 0)], w, L.k,
                                  mbu=mbu, pad_clean=list(Zw[n:]))
         A.extend(a_)
         parts.append(d_)

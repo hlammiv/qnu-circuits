@@ -1077,7 +1077,8 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
                    line_gate: str = "general", n_pivots: int = 1, order=None, sym: str = "",
                    fit: str = "rank", W_cache=None, ft_opt: str | None = None,
                    ft_negate: bool = False, flag: str = "tree", junction: bool = False,
-                   inactive: str = "fixed", z1_frame=None, tree_spec=None):
+                   inactive: str = "fixed", z1_frame=None, tree_spec=None,
+                   z_label: str = "balanced"):
     """A^dag Phi [prod_j T_j M_j T_j^dag] Phi^dag A (time order: A, Phi^dag,
     flavor head, per layer T_j^dag, flag, D_j, flag^dag, T_j, flavor tail,
     Phi (+ label-offset compensation), A^dag).  ``phase='layer'``: one Phi_j
@@ -1125,7 +1126,19 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
     ``info['tree'][j].extra['spec']``).  ``z1_frame``: [(i, j, s)], an
     in-place linear change of the z1 trits (z1[i] += s z1[j]) applied once
     after S (and undone once before S^dag); the trees are built for the
-    framed leaf codes.  The z1 = 0 test is frame invariant."""
+    framed leaf codes.  The z1 = 0 test is frame invariant.
+
+    C10g option (default = the C5j circuit op for op):
+    ``z_label='wrapped'`` (adder 'ours' / 'ours_ft'): the adder works mod
+    3^nZ_a per component with the fewest trits nZ_a >= n for which the
+    wrapped label is injective on every block Z of the grid
+    (:func:`qnu.pairterm.wrapped_z_trits`; 11 modes (2, 2), 20 modes (2, 3),
+    28 modes (3, 3) = no change), and the unused Z pad wires are dropped from
+    the layout.  Every consumer of the Z register is a lookup on the label
+    (trees, inert terms, D_j and its pruning, Phi and the offset compensation,
+    the sign lookup of S) or commutes with the wrap (the negation of S:
+    trit-wise negation is -Z mod 3^nZ_a), so the pair term stays exact on all
+    physical columns."""
     if flag not in ("tree", "support"):
         raise ValueError(flag)
     if inactive not in ("fixed", "free", "auto"):
@@ -1143,8 +1156,16 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
     from . import ftmbu as FM
     from . import pairterm as PTm
     n = grid.n_trits_needed(modes)
-    L = PTm.make_layout(n, n_pool)
-    zc = PTm.zcode_fn(adder, n)
+    if z_label == "balanced":
+        nZ_w = None
+    elif z_label == "wrapped":
+        if adder not in ("ours", "ours_ft"):
+            raise ValueError("z_label='wrapped' needs adder 'ours' / 'ours_ft'")
+        nZ_w = PTm.wrapped_z_trits(modes)
+    else:
+        raise ValueError(z_label)
+    L = PTm.make_layout(n, n_pool, nZ=nZ_w)
+    zc = PTm.zcode_fn(adder, n, nZ=nZ_w)
     terms = SP.prep_terms(modes, dE_tol, n=n, zcode=zc)
     cnt: dict = {}
     layers: dict = {}
@@ -1183,6 +1204,8 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
            line_gate, n_pivots, str(order), sym, fit)
     if inactive == "free" or order == "flag" or fops or tree_spec is not None:   # C5j
         key = key + (inactive, str(fops), str(tree_spec))
+    if nZ_w is not None:   # C10g
+        key = key + ("z_label", nZ_w)
     if flag == "support" or inactive != "fixed":   # C5h: physical (Z, z1) rows, by Z
         prow: dict = {}
         for p_ in modes:
@@ -1423,4 +1446,6 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
     C.extend(A_dag)
     pieces["adder^dag"] = A_dag
     info["ft_opt"], info["ft_negate"] = ft_opt, ft_negate
+    if nZ_w is not None:
+        info["z_label"] = ("wrapped", nZ_w)
     return PTm.PairTerm(C, L, pieces, info)

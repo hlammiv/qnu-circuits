@@ -49,3 +49,7 @@ Scripts:
 - **The N = 4 (A) circuit is validated end to end.** Prep, 60 steps and readout reproduce the classical product to 2e-13, with no leak.
 - **The Trotter error is the only error.** It scales as δt². Reaching err_A ≈ 1e-2 at t = 6 needs δt ≈ 0.1, which is 60 steps.
 - The collective step beats the pairwise ordering by about 1.5× in error at equal δt, on top of being leak-free.
+- **The collective step does not conserve total momentum exactly** (found in L2c).
+  - Each twirl factor alone changes Z; only the sum over the L points restores Π_Z (`qnu/twirl.py`).
+  - The weight outside Z = (6, 0) at t ≤ 6 is 1.9e-4 / 1.1e-5 / 7.1e-7 at δt = 0.2 / 0.1 / 0.05. That is an amplitude of about 25% of err_A, scaling as δt².
+  - It is part of the Trotter error and does not grow on top of it. Unlike the antisymmetry leak, it could be removed by measuring Z.

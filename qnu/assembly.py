@@ -145,7 +145,8 @@ def _type_point(pieces, g: int, inv: bool = False) -> list:
 
 
 def point_bodies(tw: TW.Twirl, params: HM.Params, dt: float, N: int, mode: str, order: int,
-                 Wd: TW.WData, L: TW.RegLayout, ordering: str = "kg") -> dict:
+                 Wd: TW.WData, L: TW.RegLayout, ordering: str = "kg", *,
+                 frames: str = "nondiag") -> dict:
     """The interaction part of one Trotter step as named point circuits.
 
     ordering 'kg' (twirl point outer, group type inner; analysis/m1):
@@ -160,19 +161,24 @@ def point_bodies(tw: TW.Twirl, params: HM.Params, dt: float, N: int, mode: str, 
       flags^dag flags and U_3 U_3^dag cancel; one D3 at dt);
       body = f0 x L, f1 x L, f2 x (L-1), mid, b2 x (L-1), b1 x L, b0 x L.
       A gk point carries one group instead of three, so W and the flags are
-      applied 3x as often as in kg (cost: analysis/l1c)."""
+      applied 3x as often as in kg (cost: analysis/l1c).
+    ``frames`` is passed to :func:`qnu.twirl.point_pieces` ('pg': L3h)."""
     if ordering not in ("kg", "gk"):
         raise ValueError("ordering must be 'kg' or 'gk'")
     if order not in (1, 2):
         raise ValueError("order must be 1 or 2")
     if ordering == "gk":
         if order == 1:
-            pieces, _, _ = TW.point_pieces(tw, params, dt, N, mode, Wd=Wd, layout=L)
+            pieces, _, _ = TW.point_pieces(tw, params, dt, N, mode, Wd=Wd, layout=L,
+                                           frames=frames)
             return {f"p{g}": _cat(_type_point(pieces, g)) for g in range(TW.N_GROUPS)}
         tau = dt / 2
-        pf, _, _ = TW.point_pieces(tw, params, tau, N, mode, Wd=Wd, layout=L)
-        pm, _, _ = TW.point_pieces(tw, params, -tau, N, mode, Wd=Wd, layout=L)
-        p2, _, _ = TW.point_pieces(tw, params, 2 * tau, N, mode, Wd=Wd, layout=L)
+        pf, _, _ = TW.point_pieces(tw, params, tau, N, mode, Wd=Wd, layout=L,
+                                   frames=frames)
+        pm, _, _ = TW.point_pieces(tw, params, -tau, N, mode, Wd=Wd, layout=L,
+                                   frames=frames)
+        p2, _, _ = TW.point_pieces(tw, params, 2 * tau, N, mode, Wd=Wd, layout=L,
+                                   frames=frames)
         out = {}
         for g in range(TW.N_GROUPS):
             out[f"f{g}"] = _cat(_type_point(pf, g))
@@ -183,12 +189,16 @@ def point_bodies(tw: TW.Twirl, params: HM.Params, dt: float, N: int, mode: str, 
         out["mid"] = _cat(f2[:3] + [("D3(dt)", dict(p2)["D3"])] + f2[4:-1])
         return out
     if order == 1:
-        pieces, _, _ = TW.point_pieces(tw, params, dt, N, mode, Wd=Wd, layout=L)
+        pieces, _, _ = TW.point_pieces(tw, params, dt, N, mode, Wd=Wd, layout=L,
+                                       frames=frames)
         return {"point": _cat(pieces)}
     tau = dt / 2
-    pf, _, _ = TW.point_pieces(tw, params, tau, N, mode, Wd=Wd, layout=L)
-    pm, _, _ = TW.point_pieces(tw, params, -tau, N, mode, Wd=Wd, layout=L)
-    p2, _, _ = TW.point_pieces(tw, params, 2 * tau, N, mode, Wd=Wd, layout=L)
+    pf, _, _ = TW.point_pieces(tw, params, tau, N, mode, Wd=Wd, layout=L,
+                               frames=frames)
+    pm, _, _ = TW.point_pieces(tw, params, -tau, N, mode, Wd=Wd, layout=L,
+                               frames=frames)
+    p2, _, _ = TW.point_pieces(tw, params, 2 * tau, N, mode, Wd=Wd, layout=L,
+                               frames=frames)
     f = dict(pf)
     b = [(name + "^-1", P.inverse()) for name, P in reversed(pm)]
     names_f = [n for n, _ in pf]
@@ -231,7 +241,17 @@ class Assembly:
         return self.layout.k
 
     def body(self) -> Circuit:
-        """Interaction part of one step (shares Op objects between points)."""
+        """Interaction part of one step (shares Op objects between points).
+        With ``info['sink']`` (L3h) the body is passed through
+        :func:`qnu.twirl.sink_diagonals` once and cached."""
+        if self.info.get("sink"):
+            B = self.__dict__.get("_sunk_body")
+            if B is None:
+                B = self.__dict__["_sunk_body"] = TW.sink_diagonals(self._body())
+            return B
+        return self._body()
+
+    def _body(self) -> Circuit:
         C = Circuit(self.k)
         L = self.tw.L
         if self.ordering == "gk":
@@ -296,7 +316,8 @@ class Assembly:
 def build_assembly(modes, params: HM.Params, N: int, dt: float, *, order: int = 1,
                    mode: str = "nt", tw: TW.Twirl | None = None, Wd: TW.WData | None = None,
                    kinetic_design: str = "walk", flavor_gate: np.ndarray | None = None,
-                   ordering: str = "kg", fuse: bool = False) -> Assembly:
+                   ordering: str = "kg", fuse: bool = False, frames: str = "nondiag",
+                   sink: bool = False) -> Assembly:
     """Build every part of the circuit for N neutrinos, step dt, order 1 or 2,
     mode 'nt' (native SUM gates) or 'ft' (Clifford + P9 where exact).
     ``ordering``: order of the 3L collective groups in a step, as in
@@ -304,7 +325,11 @@ def build_assembly(modes, params: HM.Params, N: int, dt: float, *, order: int = 
     analysis/m1 circuit; 'gk' needs 3x the W / flag layers per step).
     ``fuse`` (C6c, default False): apply the exact SUM fusion
     :func:`qnu.twirl_opt.fuse_sums` to every point body.  A cheaper W
-    (:func:`qnu.twirl_opt.build_W_opt`, incl. pruned flags) is passed as ``Wd``."""
+    (:func:`qnu.twirl_opt.build_W_opt`, incl. pruned flags) is passed as ``Wd``.
+    L3h (opt-in, FT): ``frames='pg'`` emits the fixed frames of W and U_g as
+    Clifford + diagonal words (no non-diagonal rotation; same operators), and
+    ``sink=True`` passes each step body through
+    :func:`qnu.twirl.sink_diagonals` (exact)."""
     if kinetic_design != "walk":
         raise NotImplementedError("only the ancilla-free walk kinetic design fits the pool")
     tw = TW.build_twirl(modes) if tw is None else tw
@@ -317,14 +342,15 @@ def build_assembly(modes, params: HM.Params, N: int, dt: float, *, order: int = 
     fin, fout = frame_circuits(tw, params, L)
     kin_full = _kin(tw, params, dt, L, kinetic_design, walk)
     kin_half = _kin(tw, params, dt / 2, L, kinetic_design, walk) if order == 2 else None
-    bodies = point_bodies(tw, params, dt, N, mode, order, Wd, L, ordering)
+    bodies = point_bodies(tw, params, dt, N, mode, order, Wd, L, ordering, frames=frames)
     if fuse:
         from . import twirl_opt as TO
         bodies = {name: TO.fuse_sums(B) for name, B in bodies.items()}
     npt = tw.L if ordering == "kg" else TW.N_GROUPS * tw.L
     return Assembly(tw, params, N, mode, order, dt, L, Wd, spec, prep, fin, fout,
                     kin_full, kin_half, bodies, kinetic_design,
-                    {"points_per_step": npt if order == 1 else 2 * npt - 1, "fuse": fuse}, ordering)
+                    {"points_per_step": npt if order == 1 else 2 * npt - 1, "fuse": fuse,
+                     "frames": frames, "sink": sink}, ordering)
 
 
 # ----------------------------------------------------------------------------

@@ -106,7 +106,7 @@ __all__ = [
     "synth_isometry", "WData", "build_W", "W_circuit", "RegLayout", "make_layout",
     "point_pieces", "point_circuit", "point_target_apply", "phys_rows_N", "decode_rows",
     "verify_circuit", "verify_point", "simulate_states", "Dh_layer", "collective_step_circuit",
-    "merge_1q", "census", "count_point",
+    "merge_1q", "census", "count_point", "sink_diagonals",
 ]
 
 #: pair coefficients of the three groups in their own product basis:
@@ -424,13 +424,29 @@ class _Step:
     lvl: int
     gamma: float
     label: str
+    #: L3h axis step (optional): the pivot operator G (3 x 3) as a product of
+    #: Clifford-axis rotations [(C, (t1, t2))] (matrix order,
+    #: :func:`qnu.phasegrad.axis_matrix`); V, lvl, gamma are then unused
+    G: np.ndarray | None = None
+    ops: list | None = None
+
+    def pivot_op(self) -> np.ndarray:
+        if self.G is not None:
+            return self.G
+        v = self.V[:, self.lvl]
+        return np.eye(3, dtype=complex) + (np.exp(1j * self.gamma) - 1) * np.outer(v, v.conj())
+
+    def inverse(self) -> "_Step":
+        if self.G is not None:
+            return _Step(self.piv, self.lad, self.ctrls, self.V, self.lvl, 0.0, self.label,
+                         self.G.conj().T.copy(), [(C, -np.asarray(t)) for C, t in reversed(self.ops)])
+        return _Step(self.piv, self.lad, self.ctrls, self.V, self.lvl, -self.gamma, self.label)
 
 
 def _track(vecs, st: _Step, nq: int) -> list:
     """Apply one step to dense code-space vectors (shape (3**nq,))."""
     perm = _ladder_perm(st.lad, st.piv, nq)
-    v = st.V[:, st.lvl]
-    G1 = np.eye(3, dtype=complex) + (np.exp(1j * st.gamma) - 1) * np.outer(v, v.conj())
+    G1 = st.pivot_op()
     out = []
     for x in vecs:
         y = np.empty_like(x)
@@ -447,17 +463,100 @@ def _track(vecs, st: _Step, nq: int) -> list:
     return out
 
 
-def _emit(C: Circuit, st: _Step, wires, mode: str, pool, k) -> None:
+def _emit(C: Circuit, st: _Step, wires, mode: str, pool, k, frames: str = "nondiag") -> None:
     lad_c = Circuit(k)
     for q, cq in st.lad:
         lad_c.gate(SUM if cq == 1 else SUM_DAG, [wires[st.piv], wires[q]],
                    label="SUM" if cq == 1 else "SUM^dag")
     C.extend(lad_c)
+    if st.G is not None:
+        if frames != "pg" or mode != "ft":
+            raise NotImplementedError("axis steps (L3h) are emitted with frames='pg', mode 'ft'")
+        _emit_axis(C, st, wires, pool, k)
+        C.extend(lad_c.inverse())
+        return
+    if frames == "pg":
+        _emit_pg(C, st, wires, mode, pool, k)
+        C.extend(lad_c.inverse())
+        return
+    if frames != "nondiag":
+        raise ValueError("frames must be 'nondiag' or 'pg'")
     C.gate(st.V.conj().T, [wires[st.piv]], label=f"{st.label}:V^dag")
     SP._ctrl_phase(C, [(wires[q], v) for q, v in st.ctrls], wires[st.piv], st.lvl, st.gamma,
                    mode, pool, k, f"{st.label}:gamma")
     C.gate(st.V, [wires[st.piv]], label=f"{st.label}:V")
     C.extend(lad_c.inverse())
+
+
+def _emit_pg(C: Circuit, st: _Step, wires, mode: str, pool, k) -> None:
+    """L3h frames (``frames='pg'``): the same step operator
+    1 + (e^{i gamma} - 1)|v><v| (v = V|lvl>) with no non-diagonal rotation.
+    * no controls: the whole single-qutrit gate V P(gamma) V^dag as one word
+      (:func:`qnu.phasegrad.df_gate`);
+    * controls: A, A^dag around the controlled phase on level 0, with A a
+      column word, A|0> ~ v (:func:`qnu.phasegrad.df_column`): diagonals and
+      Cliffords only.  The operator does not depend on the rest of A."""
+    from . import phasegrad as PGm
+    t = wires[st.piv]
+    if not st.ctrls:
+        P = np.diag(np.exp(1j * st.gamma * (np.arange(3) == st.lvl)))
+        U = st.V @ P @ st.V.conj().T
+        PGm.word_emit(C, PGm.df_gate(U), t, f"{st.label}:pgR")
+        return
+    A = PGm.df_column(st.V[:, st.lvl])
+    PGm.word_emit(C, PGm.word_inverse(A), t, f"{st.label}:pgA^dag")
+    SP._ctrl_phase(C, [(wires[q], v) for q, v in st.ctrls], t, 0, st.gamma, mode, pool, k,
+                   f"{st.label}:gamma")
+    PGm.word_emit(C, A, t, f"{st.label}:pgA")
+
+
+def _product_into(C: Circuit, i: int, t: int, g: int, k, inverse: bool = False) -> None:
+    """g += i * t (mod 3) into a clean g, exactly: 2 (i + t)^2 + i^2 + t^2 = i t,
+    three C'(X) (9 T) and two SUM."""
+    from . import arith_bcrs as bcm
+    P = Circuit(k)
+    P.gate(SUM, [i, t], label="SUM")
+    P.extend(bcm.cprime_x_p9(t, g, k, inverse=True))
+    P.gate(SUM_DAG, [i, t], label="SUM^dag")
+    P.extend(bcm.cprime_x_p9(i, g, k))
+    P.extend(bcm.cprime_x_p9(t, g, k))
+    C.extend(P.inverse() if inverse else P)
+
+
+def _emit_axis(C: Circuit, st: _Step, wires, pool, k) -> None:
+    """L3h axis step on the pivot t (FT): G = prod C_i diag(1, e^{i t_i}) C_i^dag.
+    No controls: C^dag, the diagonal rotation, C per factor.  Controls: the
+    indicator ind = [controls match] in {0, 1} on an ancilla (zero test, then
+    1 - (y - y_v)^2), and per factor C^dag on t, g = ind * t on a clean
+    ancilla, the rotation diag(1, e^{i t_1}, e^{i t_2}) on g, g uncomputed,
+    C on t: one PG rotation per factor, controlled or not."""
+    t = wires[st.piv]
+    lab = f"{st.label}:ax"
+    if not st.ctrls:
+        for Cf, th in reversed(st.ops):
+            C.gate(Cf.conj().T, [t], label=lab + ":C")
+            C.gate(qs.phase(np.r_[0.0, th]), [t], label=lab + ":D")
+            C.gate(Cf, [t], label=lab + ":C")
+        return
+    m = len(st.ctrls)
+    cw = [wires[q] for q, _ in st.ctrls]
+    cv = [v for _, v in st.ctrls]
+    anc = pool.take(max(m - 1, 0) + 2)
+    tree, ((yw, yv),) = fl.zero_flag_tree(cw, cv, anc[:max(m - 1, 0)], k, n_out=1) \
+        if m > 1 else (Circuit(k), [(cw[0], cv[0])])
+    h, g = anc[-2], anc[-1]
+    ind = Circuit(k).extend(tree)
+    SP._sq_into(ind, yw, yv, h, k)                 # h = (y - y_v)^2: 0 on a match
+    ind.gate(np.roll(np.eye(3), 1, axis=0) @ np.eye(3)[[0, 2, 1]], [h], label="1-h")
+    C.extend(ind)
+    for Cf, th in reversed(st.ops):
+        C.gate(Cf.conj().T, [t], label=lab + ":C")
+        _product_into(C, h, t, g, k)
+        C.gate(qs.phase(np.r_[0.0, th]), [g], label=lab + ":D")
+        _product_into(C, h, t, g, k, inverse=True)
+        C.gate(Cf, [t], label=lab + ":C")
+    C.extend(ind.inverse())
+    pool.give(anc)
 
 
 def _min_ctrls(conflicts, pattern, cand):
@@ -704,12 +803,15 @@ def build_W(tw: Twirl, mode: str = "nt", *, reflect="auto", c1=None, c2=None) ->
     return WData(steps, c1, c2, piv, tuple(alpha), n_anc, info)
 
 
-def W_circuit(Wd: WData, wires, pool_wires, k, mode: str = "nt") -> Circuit:
-    """W in time order on the momentum ``wires`` with clean ancillas ``pool_wires``."""
+def W_circuit(Wd: WData, wires, pool_wires, k, mode: str = "nt", *,
+              frames: str = "nondiag") -> Circuit:
+    """W in time order on the momentum ``wires`` with clean ancillas ``pool_wires``.
+    ``frames='pg'`` (L3h, opt-in) emits every frame as Clifford + diagonal
+    gates (:func:`_emit_pg`); the operator of every step is unchanged."""
     C = Circuit(k)
     pool = SP._AncPool(pool_wires)
     for st in Wd.steps:
-        _emit(C, st, list(wires), mode, pool, k)
+        _emit(C, st, list(wires), mode, pool, k, frames)
     return C
 
 
@@ -844,9 +946,12 @@ def _T_layer(tw: Twirl, L: RegLayout, sign: int = -1) -> Circuit:
 
 
 def point_pieces(tw: Twirl, params: HM.Params, dt: float, N: int, mode: str = "nt", *,
-                 Wd: WData | None = None, pairs: str = "pairwise", layout=None) -> tuple:
+                 Wd: WData | None = None, pairs: str = "pairwise", layout=None,
+                 frames: str = "nondiag") -> tuple:
     """The pieces of one twirl point in time order:
     W^dag, flags, [D_1, U_2^dag, D_2, U_3^dag U_2, D_3, U_3], flags^dag, W, T_1^dag.
+    ``frames='pg'`` (L3h, opt-in): the fixed frames of W and the U pieces are
+    emitted as Clifford + diagonal words (:mod:`qnu.phasegrad`); same operators.
     Returns (list of (name, Circuit), layout, WData)."""
     if tw.dE_tol is not None:
         raise NotImplementedError("circuits implement treatment (A) only (T_1 for B0 needs "
@@ -856,7 +961,8 @@ def point_pieces(tw: Twirl, params: HM.Params, dt: float, N: int, mode: str = "n
     L = make_layout(N, n, max(Wd.n_anc, 2 * n - 1)) if layout is None else layout
     k = L.k
     nq = 2 * n
-    Wloc = W_circuit(Wd, list(range(nq)), list(range(nq, nq + Wd.n_anc)), nq + Wd.n_anc, mode)
+    Wloc = W_circuit(Wd, list(range(nq)), list(range(nq, nq + Wd.n_anc)), nq + Wd.n_anc, mode,
+                     frames=frames)
     Wr = [SP.remap(Wloc, {**{q: L.mom(r)[q] for q in range(nq)},
                           **{nq + i: L.anc[r][i] for i in range(Wd.n_anc)}}, k)
           for r in range(N)]
@@ -880,8 +986,14 @@ def point_pieces(tw: Twirl, params: HM.Params, dt: float, N: int, mode: str = "n
             pieces.append((name, _pair_layer(fw, 1 if name == "D2" else 2, ang, k, pairs)))
             continue
         C = Circuit(k)
-        for w in fw:
-            C.gate(U, [w], label="fix:U")
+        if frames == "pg":
+            from . import phasegrad as PGm
+            word = PGm.df_gate(U)
+            for w in fw:
+                PGm.word_emit(C, word, w, "fix:pgU")
+        else:
+            for w in fw:
+                C.gate(U, [w], label="fix:U")
         pieces.append((name, C))
     C = Circuit(k)
     for r in reversed(range(N)):
@@ -1155,6 +1267,91 @@ def merge_1q(C: Circuit) -> Circuit:
     out = [o for o in ops if not (len(o.targets) == 1 and not o.controls
                                   and np.allclose(o.U, np.eye(3), atol=1e-13))]
     return Circuit(C.k, out)
+
+
+def _ctrl_positions(U: np.ndarray, n: int) -> tuple:
+    """Positions i (0..n-1) of the n target wires on which U is block diagonal
+    (|l><l| on wire i commutes with U for every l)."""
+    T = U.reshape((3,) * (2 * n))
+    out = []
+    for i in range(n):
+        X = np.moveaxis(T, (i, n + i), (0, 1)).reshape(3, 3, -1)
+        off = X[~np.eye(3, dtype=bool)]
+        if np.all(np.abs(off) < 1e-13):
+            out.append(i)
+    return tuple(out)
+
+
+def sink_diagonals(C: Circuit, *, absorb_exact: bool = True) -> Circuit:
+    """Exact peephole for the FT census (L3h): carry every single-qutrit
+    diagonal rotation (a non-exact diagonal) forward in time and multiply it
+    into the next diagonal on its wire.  A pending diagonal on wire q passes
+    * any gate on which q is block diagonal (q a control, e.g. the control of
+      a SUM ladder or of C'(X); any diagonal gate);
+    * a single-qutrit monomial gate (permutation times phases), permuted;
+    and is emitted just before the first gate that does not commute with it
+    (or at the end).  Exact diagonals (Clifford, T, zeta9 class) that meet a
+    pending rotation are absorbed into it if ``absorb_exact`` (they cost
+    nothing extra there); otherwise they are kept.  A pending rotation that
+    meets a non-exact non-diagonal gate is multiplied into it.  Labels: 'rot:'
+    if any merged factor was dt-dependent.  SUM gates are untouched."""
+    pend: dict = {}
+    ops: list = []
+    cache: dict = {}
+
+    def flush(q):
+        th, rot = pend.pop(q)
+        U = np.diag(np.exp(1j * th))
+        if np.allclose(U, np.eye(3), atol=1e-13):
+            return
+        ops.append(qs.Op("gate", U=U, targets=(q,), label="rot:sunk" if rot else "fix:sunk"))
+
+    for op in C.ops:
+        if op.kind != "gate":
+            raise ValueError("permutation ops not supported")
+        if len(op.targets) == 1 and not op.controls:
+            q = op.targets[0]
+            U = op.U
+            rot = op.label.startswith("rot")
+            if np.all(np.abs(U - np.diag(np.diag(U))) < 1e-14):
+                th = np.angle(np.diag(U))
+                if q in pend and (absorb_exact or _nonexact(U)):
+                    pend[q][0] = pend[q][0] + th
+                    pend[q][1] |= rot
+                elif q not in pend and _nonexact(U):
+                    pend[q] = [th, rot]
+                else:
+                    ops.append(op)
+                continue
+            if q in pend:
+                nz = np.abs(U) > 1e-12
+                if np.all(nz.sum(axis=0) == 1) and np.all(nz.sum(axis=1) == 1):
+                    r = np.argmax(nz, axis=0)              # column x -> row r[x]
+                    th = np.empty(3)
+                    th[r] = pend[q][0]
+                    pend[q][0] = th
+                    ops.append(op)
+                    continue
+                if _nonexact(U):
+                    th, r0 = pend.pop(q)
+                    ops.append(qs.Op("gate", U=U @ np.diag(np.exp(1j * th)), targets=(q,),
+                                     label=op.label if (r0 is False or rot) else "rot:sunk"))
+                    continue
+                flush(q)
+            ops.append(op)
+            continue
+        if any(q in pend for q in op.targets):
+            key = id(op.U)
+            if key not in cache:
+                cache[key] = _ctrl_positions(op.U, len(op.targets))
+            safe = {op.targets[i] for i in cache[key]}
+            for q in op.targets:
+                if q in pend and q not in safe:
+                    flush(q)
+        ops.append(op)
+    for q in sorted(pend):
+        flush(q)
+    return Circuit(C.k, ops)
 
 
 def census(C: Circuit) -> dict:

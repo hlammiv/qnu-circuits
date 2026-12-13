@@ -1,0 +1,918 @@
+{
+ "grid": "11",
+ "T_rot": 477,
+ "n_built": 99,
+ "best": {
+  "c1": [
+   2,
+   1,
+   2,
+   1
+  ],
+  "c2": [
+   2,
+   1,
+   2,
+   0
+  ],
+  "col_order": [
+   1,
+   0
+  ],
+  "seed": 0,
+  "rot_weight": 20.0,
+  "score": 26754,
+  "point": {
+   "sum": 1230,
+   "T": 996,
+   "zeta9": 0,
+   "single": 0,
+   "general": 54,
+   "nondiag": 0
+  },
+  "W": {
+   "sum": 596,
+   "T": 480,
+   "zeta9": 0,
+   "single": 0,
+   "general": 25,
+   "nondiag": 0
+  },
+  "n_steps": 11,
+  "axis_rotations": 25,
+  "flag_ctrls": [
+   0,
+   2
+  ]
+ },
+ "top": [
+  {
+   "c1": [
+    2,
+    1,
+    2,
+    1
+   ],
+   "c2": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "col_order": [
+    1,
+    0
+   ],
+   "seed": 0,
+   "rot_weight": 20.0,
+   "score": 26754,
+   "point": {
+    "sum": 1230,
+    "T": 996,
+    "zeta9": 0,
+    "single": 0,
+    "general": 54,
+    "nondiag": 0
+   },
+   "W": {
+    "sum": 596,
+    "T": 480,
+    "zeta9": 0,
+    "single": 0,
+    "general": 25,
+    "nondiag": 0
+   },
+   "n_steps": 11,
+   "axis_rotations": 25,
+   "flag_ctrls": [
+    0,
+    2
+   ]
+  },
+  {
+   "c1": [
+    2,
+    1,
+    1,
+    0
+   ],
+   "c2": [
+    2,
+    1,
+    1,
+    2
+   ],
+   "col_order": [
+    1,
+    0
+   ],
+   "seed": 6,
+   "rot_weight": 20.0,
+   "score": 27738,
+   "point": {
+    "sum": 1250,
+    "T": 1026,
+    "zeta9": 0,
+    "single": 0,
+    "general": 56,
+    "nondiag": 0
+   },
+   "W": {
+    "sum": 597,
+    "T": 486,
+    "zeta9": 0,
+    "single": 0,
+    "general": 26,
+    "nondiag": 0
+   },
+   "n_steps": 11,
+   "axis_rotations": 26,
+   "flag_ctrls": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "c1": [
+    1,
+    0,
+    1,
+    0
+   ],
+   "c2": [
+    1,
+    0,
+    1,
+    2
+   ],
+   "col_order": [
+    1,
+    0
+   ],
+   "seed": 4,
+   "rot_weight": 20.0,
+   "score": 28716,
+   "point": {
+    "sum": 1280,
+    "T": 1050,
+    "zeta9": 0,
+    "single": 2,
+    "general": 56,
+    "nondiag": 0
+   },
+   "W": {
+    "sum": 618,
+    "T": 504,
+    "zeta9": 0,
+    "single": 1,
+    "general": 26,
+    "nondiag": 0
+   },
+   "n_steps": 11,
+   "axis_rotations": 27,
+   "flag_ctrls": [
+    0,
+    2
+   ]
+  },
+  {
+   "c1": [
+    1,
+    0,
+    2,
+    1
+   ],
+   "c2": [
+    1,
+    0,
+    2,
+    0
+   ],
+   "col_order": [
+    1,
+    0
+   ],
+   "seed": 4,
+   "rot_weight": 20.0,
+   "score": 28722,
+   "point": {
+    "sum": 1292,
+    "T": 1056,
+    "zeta9": 0,
+    "single": 2,
+    "general": 56,
+    "nondiag": 0
+   },
+   "W": {
+    "sum": 621,
+    "T": 504,
+    "zeta9": 0,
+    "single": 1,
+    "general": 26,
+    "nondiag": 0
+   },
+   "n_steps": 11,
+   "axis_rotations": 27,
+   "flag_ctrls": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "c1": [
+    1,
+    0,
+    2,
+    1
+   ],
+   "c2": [
+    1,
+    0,
+    2,
+    0
+   ],
+   "col_order": [
+    1,
+    0
+   ],
+   "seed": 3,
+   "rot_weight": 20.0,
+   "score": 28722,
+   "point": {
+    "sum": 1308,
+    "T": 1056,
+    "zeta9": 0,
+    "single": 2,
+    "general": 56,
+    "nondiag": 0
+   },
+   "W": {
+    "sum": 629,
+    "T": 504,
+    "zeta9": 0,
+    "single": 1,
+    "general": 26,
+    "nondiag": 0
+   },
+   "n_steps": 11,
+   "axis_rotations": 27,
+   "flag_ctrls": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "c1": [
+    1,
+    0,
+    1,
+    0
+   ],
+   "c2": [
+    1,
+    0,
+    2,
+    0
+   ],
+   "col_order": [
+    1,
+    0
+   ],
+   "seed": null,
+   "rot_weight": 20.0,
+   "score": 28728,
+   "point": {
+    "sum": 1290,
+    "T": 1062,
+    "zeta9": 0,
+    "single": 0,
+    "general": 58,
+    "nondiag": 0
+   },
+   "W": {
+    "sum": 618,
+    "T": 504,
+    "zeta9": 0,
+    "single": 0,
+    "general": 27,
+    "nondiag": 0
+   },
+   "n_steps": 11,
+   "axis_rotations": 27,
+   "flag_ctrls": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "c1": [
+    2,
+    1,
+    1,
+    0
+   ],
+   "c2": [
+    2,
+    1,
+    1,
+    2
+   ],
+   "col_order": [
+    1,
+    0
+   ],
+   "seed": 4,
+   "rot_weight": 20.0,
+   "score": 28728,
+   "point": {
+    "sum": 1294,
+    "T": 1062,
+    "zeta9": 0,
+    "single": 0,
+    "general": 58,
+    "nondiag": 0
+   },
+   "W": {
+    "sum": 619,
+    "T": 504,
+    "zeta9": 0,
+    "single": 0,
+    "general": 27,
+    "nondiag": 0
+   },
+   "n_steps": 11,
+   "axis_rotations": 27,
+   "flag_ctrls": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "c1": [
+    2,
+    1,
+    2,
+    1
+   ],
+   "c2": [
+    2,
+    1,
+    0,
+    1
+   ],
+   "col_order": [
+    1,
+    0
+   ],
+   "seed": 1,
+   "rot_weight": 20.0,
+   "score": 28734,
+   "point": {
+    "sum": 1298,
+    "T": 1068,
+    "zeta9": 0,
+    "single": 0,
+    "general": 58,
+    "nondiag": 0
+   },
+   "W": {
+    "sum": 630,
+    "T": 516,
+    "zeta9": 0,
+    "single": 0,
+    "general": 27,
+    "nondiag": 0
+   },
+   "n_steps": 11,
+   "axis_rotations": 27,
+   "flag_ctrls": [
+    0,
+    3
+   ]
+  },
+  {
+   "c1": [
+    1,
+    0,
+    1,
+    0
+   ],
+   "c2": [
+    1,
+    0,
+    2,
+    0
+   ],
+   "col_order": [
+    1,
+    0
+   ],
+   "seed": 0,
+   "rot_weight": 20.0,
+   "score": 28752,
+   "point": {
+    "sum": 1310,
+    "T": 1086,
+    "zeta9": 0,
+    "single": 2,
+    "general": 56,
+    "nondiag": 0
+   },
+   "W": {
+    "sum": 628,
+    "T": 516,
+    "zeta9": 0,
+    "single": 1,
+    "general": 26,
+    "nondiag": 0
+   },
+   "n_steps": 11,
+   "axis_rotations": 27,
+   "flag_ctrls": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "c1": [
+    2,
+    1,
+    2,
+    1
+   ],
+   "c2": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "col_order": [
+    1,
+    0
+   ],
+   "seed": 7,
+   "rot_weight": 0.0,
+   "score": 29484,
+   "point": {
+    "sum": 1058,
+    "T": 864,
+    "zeta9": 0,
+    "single": 2,
+    "general": 58,
+    "nondiag": 0
+   },
+   "W": {
+    "sum": 510,
+    "T": 414,
+    "zeta9": 0,
+    "single": 1,
+    "general": 27,
+    "nondiag": 0
+   },
+   "n_steps": 11,
+   "axis_rotations": 28,
+   "flag_ctrls": [
+    0,
+    2
+   ]
+  },
+  {
+   "c1": [
+    1,
+    0,
+    1,
+    0
+   ],
+   "c2": [
+    1,
+    0,
+    2,
+    0
+   ],
+   "col_order": [
+    1,
+    0
+   ],
+   "seed": 0,
+   "rot_weight": 0.0,
+   "score": 29490,
+   "point": {
+    "sum": 1054,
+    "T": 870,
+    "zeta9": 0,
+    "single": 2,
+    "general": 58,
+    "nondiag": 0
+   },
+   "W": {
+    "sum": 506,
+    "T": 414,
+    "zeta9": 0,
+    "single": 1,
+    "general": 27,
+    "nondiag": 0
+   },
+   "n_steps": 11,
+   "axis_rotations": 28,
+   "flag_ctrls": [
+    0,
+    3
+   ]
+  },
+  {
+   "c1": [
+    1,
+    0,
+    1,
+    0
+   ],
+   "c2": [
+    1,
+    0,
+    2,
+    0
+   ],
+   "col_order": [
+    1,
+    0
+   ],
+   "seed": 7,
+   "rot_weight": 20.0,
+   "score": 29598,
+   "point": {
+    "sum": 1196,
+    "T": 978,
+    "zeta9": 0,
+    "single": 0,
+    "general": 60,
+    "nondiag": 0
+   },
+   "W": {
+    "sum": 571,
+    "T": 462,
+    "zeta9": 0,
+    "single": 0,
+    "general": 28,
+    "nondiag": 0
+   },
+   "n_steps": 11,
+   "axis_rotations": 28,
+   "flag_ctrls": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "c1": [
+    2,
+    1,
+    2,
+    1
+   ],
+   "c2": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "col_order": [
+    1,
+    0
+   ],
+   "seed": 0,
+   "rot_weight": 0.0,
+   "score": 29604,
+   "point": {
+    "sum": 1194,
+    "T": 984,
+    "zeta9": 0,
+    "single": 2,
+    "general": 58,
+    "nondiag": 0
+   },
+   "W": {
+    "sum": 578,
+    "T": 474,
+    "zeta9": 0,
+    "single": 1,
+    "general": 27,
+    "nondiag": 0
+   },
+   "n_steps": 11,
+   "axis_rotations": 28,
+   "flag_ctrls": [
+    0,
+    2
+   ]
+  },
+  {
+   "c1": [
+    2,
+    1,
+    2,
+    1
+   ],
+   "c2": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "col_order": [
+    1,
+    0
+   ],
+   "seed": 4,
+   "rot_weight": 0.0,
+   "score": 29604,
+   "point": {
+    "sum": 1206,
+    "T": 984,
+    "zeta9": 0,
+    "single": 2,
+    "general": 58,
+    "nondiag": 0
+   },
+   "W": {
+    "sum": 584,
+    "T": 474,
+    "zeta9": 0,
+    "single": 1,
+    "general": 27,
+    "nondiag": 0
+   },
+   "n_steps": 11,
+   "axis_rotations": 28,
+   "flag_ctrls": [
+    0,
+    2
+   ]
+  },
+  {
+   "c1": [
+    2,
+    1,
+    2,
+    1
+   ],
+   "c2": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "col_order": [
+    1,
+    0
+   ],
+   "seed": 6,
+   "rot_weight": 20.0,
+   "score": 29700,
+   "point": {
+    "sum": 1330,
+    "T": 1080,
+    "zeta9": 0,
+    "single": 0,
+    "general": 60,
+    "nondiag": 0
+   },
+   "W": {
+    "sum": 646,
+    "T": 522,
+    "zeta9": 0,
+    "single": 0,
+    "general": 28,
+    "nondiag": 0
+   },
+   "n_steps": 11,
+   "axis_rotations": 28,
+   "flag_ctrls": [
+    0,
+    2
+   ]
+  },
+  {
+   "c1": [
+    2,
+    1,
+    2,
+    1
+   ],
+   "c2": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "col_order": [
+    1,
+    0
+   ],
+   "seed": 7,
+   "rot_weight": 20.0,
+   "score": 29700,
+   "point": {
+    "sum": 1330,
+    "T": 1080,
+    "zeta9": 0,
+    "single": 2,
+    "general": 58,
+    "nondiag": 0
+   },
+   "W": {
+    "sum": 646,
+    "T": 522,
+    "zeta9": 0,
+    "single": 1,
+    "general": 27,
+    "nondiag": 0
+   },
+   "n_steps": 11,
+   "axis_rotations": 28,
+   "flag_ctrls": [
+    0,
+    2
+   ]
+  },
+  {
+   "c1": [
+    2,
+    1,
+    2,
+    1
+   ],
+   "c2": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "col_order": [
+    1,
+    0
+   ],
+   "seed": 5,
+   "rot_weight": 20.0,
+   "score": 29700,
+   "point": {
+    "sum": 1338,
+    "T": 1080,
+    "zeta9": 0,
+    "single": 2,
+    "general": 58,
+    "nondiag": 0
+   },
+   "W": {
+    "sum": 650,
+    "T": 522,
+    "zeta9": 0,
+    "single": 1,
+    "general": 27,
+    "nondiag": 0
+   },
+   "n_steps": 11,
+   "axis_rotations": 28,
+   "flag_ctrls": [
+    0,
+    2
+   ]
+  },
+  {
+   "c1": [
+    1,
+    0,
+    1,
+    0
+   ],
+   "c2": [
+    1,
+    0,
+    1,
+    2
+   ],
+   "col_order": [
+    1,
+    0
+   ],
+   "seed": 7,
+   "rot_weight": 20.0,
+   "score": 29706,
+   "point": {
+    "sum": 1320,
+    "T": 1086,
+    "zeta9": 0,
+    "single": 0,
+    "general": 60,
+    "nondiag": 0
+   },
+   "W": {
+    "sum": 638,
+    "T": 522,
+    "zeta9": 0,
+    "single": 0,
+    "general": 28,
+    "nondiag": 0
+   },
+   "n_steps": 11,
+   "axis_rotations": 28,
+   "flag_ctrls": [
+    0,
+    2
+   ]
+  },
+  {
+   "c1": [
+    1,
+    0,
+    1,
+    0
+   ],
+   "c2": [
+    1,
+    0,
+    2,
+    0
+   ],
+   "col_order": [
+    1,
+    0
+   ],
+   "seed": 3,
+   "rot_weight": 20.0,
+   "score": 29706,
+   "point": {
+    "sum": 1322,
+    "T": 1086,
+    "zeta9": 0,
+    "single": 0,
+    "general": 60,
+    "nondiag": 0
+   },
+   "W": {
+    "sum": 640,
+    "T": 522,
+    "zeta9": 0,
+    "single": 0,
+    "general": 28,
+    "nondiag": 0
+   },
+   "n_steps": 11,
+   "axis_rotations": 28,
+   "flag_ctrls": [
+    0,
+    3
+   ]
+  },
+  {
+   "c1": [
+    2,
+    1,
+    2,
+    1
+   ],
+   "c2": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "col_order": [
+    1,
+    0
+   ],
+   "seed": null,
+   "rot_weight": 20.0,
+   "score": 29712,
+   "point": {
+    "sum": 1320,
+    "T": 1092,
+    "zeta9": 0,
+    "single": 2,
+    "general": 58,
+    "nondiag": 0
+   },
+   "W": {
+    "sum": 635,
+    "T": 522,
+    "zeta9": 0,
+    "single": 1,
+    "general": 27,
+    "nondiag": 0
+   },
+   "n_steps": 11,
+   "axis_rotations": 28,
+   "flag_ctrls": [
+    0,
+    1,
+    2
+   ]
+  }
+ ]
+}

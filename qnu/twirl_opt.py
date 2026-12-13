@@ -51,7 +51,7 @@ from . import twirl as TW
 from .qutrit_sim import Circuit, SUM, SUM_DAG
 
 __all__ = ["fuse_sums", "flag_controls", "W_matrix", "W_support", "synth_isometry_fused",
-           "build_W_opt", "search_W", "register_cost"]
+           "build_W_opt", "search_W", "register_cost", "pg_rot_estimate", "pg_W_estimate"]
 
 
 # ----------------------------------------------------------------------------
@@ -180,19 +180,54 @@ def _lad_trans(prev, new) -> int:
     return sum(1 for q in set(a) | set(b) if a.get(q, 0) != b.get(q, 0))
 
 
+def pg_rot_estimate(n_ctrls: int, n_levels: int) -> float:
+    """L3h: expected PG rotations of one Givens step with ``frames='pg'``
+    (:func:`qnu.twirl._emit_pg`), before merges: no controls -> one gate word
+    (3 interior + 2 boundary diagonals for a two-level gate, about 4 for a
+    generic one); controls -> A and A^dag (2 interior each, plus a boundary
+    diagonal for about half of the two-level columns)."""
+    if n_ctrls == 0:
+        return 5.0 if n_levels == 2 else 4.0
+    return 5.0 if n_levels == 2 else 4.0
+
+
+def pg_W_estimate(Wd: TW.WData) -> float:
+    """Sum of :func:`pg_rot_estimate` over the steps of W (a quick screen for
+    the W search; the measured count comes from :func:`register_cost`)."""
+    tot = 0.0
+    for st in Wd.steps:
+        nlev = int(np.sum(np.abs(st.V[:, st.lvl]) > 1e-12))
+        tot += pg_rot_estimate(len(st.ctrls), nlev)
+    return tot
+
+
 def synth_isometry_fused(cols, nq: int, mode: str = "nt", *, col_order=None, keep=None,
-                         max_ctrls: int | None = None, rng=None, noise: float = 0.0) -> tuple:
+                         max_ctrls: int | None = None, rng=None, noise: float = 0.0,
+                         rot_weight: float = 0.0, pg_sign: bool = False,
+                         steps: str = "reflection") -> tuple:
     """As :func:`qnu.twirl.synth_isometry`, but the greedy step cost counts the
     ladder SUMs left after :func:`fuse_sums` against the previous step (NT; FT
     adds the same ladder term to its T-weighted control cost), and ``rng`` with
     ``noise`` > 0 perturbs the greedy key multiplicatively for a seed search.
+    ``rot_weight`` (L3h, default 0 = unchanged): add rot_weight x
+    :func:`pg_rot_estimate` to the step cost, so that the greedy prefers steps
+    that remove more amplitudes per PG rotation.  ``pg_sign`` (L3h): for a
+    controlled step, take the Householder target -w instead of w (both give
+    gamma = pi) when its frame column v needs fewer PG diagonals
+    (:func:`qnu.phasegrad.df_column`); this flips the sign of the eliminated
+    amplitude, so W changes but keeps its columns (up to the phases alpha).
+    ``steps='axis'`` (L3h, FT with frames='pg' only): every step operator is a
+    product of Clifford-axis rotations (:func:`qnu.phasegrad.axis_solve`) that
+    sends the line vector to the pivot target, and keeps the third pivot level
+    (up to a phase) whenever an occupied code of a controlled line sits there;
+    the same lines, ladders and controls as the reflection steps.
     Returns (steps of W in time order, phases)."""
     starts = [tuple(int(x) for x in c) for c, _ in cols]
     vecs = [np.asarray(v, dtype=complex).copy() for _, v in cols]
     allc = list(itertools.product(range(3), repeat=nq))
     order = list(range(len(cols))) if col_order is None else list(col_order)
     keep_set = set() if keep is None else {tuple(int(x) for x in c) for c in keep}
-    steps, finished = [], []
+    steps_out, finished = [], []
     prev = None
     for j in order:
         cj = starts[j]
@@ -240,6 +275,15 @@ def synth_isometry_fused(cols, nq: int, mode: str = "nt", *, col_order=None, kee
                             lcost = _lad_trans(prev, (p, lad)) + len(lad)
                             cost = SP._ctrl_cost(len(ch), mode, "phase") + \
                                 (lcost if mode == "nt" else 0.25 * lcost)
+                            if rot_weight and steps == "axis":
+                                lvc = [l for l in range(3) if l not in S]
+                                fixc = bool(lvc) and any(
+                                    img[c][p] == lvc[0] and all(img[c][q] == pattern[q] for q in ch)
+                                    for c in occ_all)
+                                cost += rot_weight * (3.0 if fixc else 2.0)
+                            elif rot_weight:
+                                nlev = sum(1 for c in colj_on) + (0 if b in colj_on else 1)
+                                cost += rot_weight * pg_rot_estimate(len(ch), min(3, nlev))
                             key0 = cost / red
                             if rng is not None and noise > 0:
                                 key0 *= 1.0 + noise * rng.random()
@@ -256,16 +300,41 @@ def synth_isometry_fused(cols, nq: int, mode: str = "nt", *, col_order=None, kee
             nx = np.linalg.norm(x)
             w = np.zeros(3, dtype=complex)
             w[lb] = nx * (x[lb] / abs(x[lb]) if abs(x[lb]) > TW._TOL else 1.0)
+            if steps == "axis":
+                from . import phasegrad as PGm
+                lv = [l for l in range(3) if l not in S]
+                fix = None
+                if lv:
+                    cpos = [q for q, _ in ctrls]
+                    for c in occ_all:
+                        ic = img[c]
+                        if ic[p] == lv[0] and all(ic[q] == pattern[q] for q in cpos):
+                            fix = lv[0]
+                            break
+                ops = PGm.axis_solve(x / nx, lb, fix=fix)
+                G = PGm.axis_matrix(ops)
+                st = TW._Step(p, lad, ctrls, np.eye(3, dtype=complex), 0, 0.0, "fix", G, ops)
+                vecs = TW._track(vecs, st, nq)
+                steps_out.append(st)
+                prev = (p, lad)
+                continue
             v, gam = SP.phase_reflection(x / nx, w / nx)
             if v is None:
                 raise RuntimeError("degenerate elimination step")
+            if pg_sign and ctrls:
+                from . import phasegrad as PGm
+                v2, gam2 = SP.phase_reflection(x / nx, -w / nx)
+                if v2 is not None and abs(abs(gam2) - math.pi) < 1e-9 and \
+                        PGm.word_counts(PGm.df_column(v2))["diag"] < \
+                        PGm.word_counts(PGm.df_column(v))["diag"]:
+                    v, gam = v2, gam2
             lvl = int(np.argmax(np.abs(v)))
             V = TW._frame(v, lvl, S)
             if not (np.all(np.isfinite(V)) and np.isfinite(gam)):
                 raise RuntimeError("degenerate frame in elimination step")
             st = TW._Step(p, lad, ctrls, V, lvl, gam, "fix")
             vecs = TW._track(vecs, st, nq)
-            steps.append(st)
+            steps_out.append(st)
             prev = (p, lad)
         else:
             raise RuntimeError("elimination did not converge")
@@ -276,7 +345,7 @@ def synth_isometry_fused(cols, nq: int, mode: str = "nt", *, col_order=None, kee
         if abs(abs(a) - 1) > 1e-9:
             raise RuntimeError("elimination lost norm")
         phases.append(-float(np.angle(a)))
-    wsteps = [TW._Step(s.piv, s.lad, s.ctrls, s.V, s.lvl, -s.gamma, s.label) for s in reversed(steps)]
+    wsteps = [st.inverse() for st in reversed(steps_out)]
     return wsteps, phases
 
 
@@ -305,16 +374,42 @@ def _mirror_split(tw: TW.Twirl):
     return out
 
 
+def _axis_split_steps(modes, n: int, cp, sm) -> list:
+    """L3h: the zy -> -zy split of :func:`qnu.twirl._reflection_steps` with each
+    two-level Hadamard replaced by axis rotations G (same pivot, ladder and
+    controls) with G e_a ~ (e_a + e_b)/sqrt2, G e_b ~ (e_a - e_b)/sqrt2 (each
+    up to a phase; G then keeps the third level up to a phase)."""
+    from . import phasegrad as PGm
+    Ysteps, _ = TW._reflection_steps(modes, n, [cp, sm])
+    out = []
+    r = math.sqrt(0.5)
+    for st in Ysteps:
+        lv = [l for l in range(3) if abs(st.V[l, st.lvl]) > 1e-12]
+        ta = st.lvl
+        tb = [l for l in lv if l != ta][0]
+        e = np.eye(3, dtype=complex)
+        ops = PGm.axis_solve_cols([(e[ta], r * (e[ta] + e[tb])), (e[tb], r * (e[ta] - e[tb]))])
+        out.append(TW._Step(st.piv, st.lad, st.ctrls, np.eye(3, dtype=complex), 0, 0.0, "fix",
+                            PGm.axis_matrix(ops), ops))
+    return out
+
+
 def build_W_opt(tw: TW.Twirl, mode: str = "nt", *, c1=None, c2=None, reflect="general",
                 seed: int | None = None, noise: float = 0.0, fused: bool = True,
-                prune_flags: bool = True, col_order=None, max_ctrls: int | None = None) -> TW.WData:
+                prune_flags: bool = True, col_order=None, max_ctrls: int | None = None,
+                rot_weight: float = 0.0, pg_sign: bool = False,
+                steps: str = "reflection") -> TW.WData:
     """W with the same columns as :func:`qnu.twirl.build_W` (W|c1> = e^{i a1}
     chat, W|c2> = e^{i a2} shat), built with the options of the module
     docstring.  reflect: 'general' (Y^dag chat, Y^dag shat; any mirror-closed
     grid), or False (generic two-column elimination).  fused: ladder-aware
     greedy (else :func:`qnu.twirl.synth_isometry`).  prune_flags: store
-    :func:`flag_controls` in info['flag_ctrls'].  The returned WData is checked
-    against chat / shat (1e-10)."""
+    :func:`flag_controls` in info['flag_ctrls'].  ``rot_weight``, ``pg_sign``,
+    ``steps`` (L3h): see :func:`synth_isometry_fused` (``steps='axis'`` needs
+    ``fused`` and is emitted with frames='pg' in FT; the zy split Y keeps
+    reflection steps).  The returned WData is checked against
+    chat / shat (1e-10)."""
+    step_kind = steps
     modes = tw.modes
     n = grid.n_trits_needed(modes)
     nq = 2 * n
@@ -339,14 +434,28 @@ def build_W_opt(tw: TW.Twirl, mode: str = "nt", *, c1=None, c2=None, reflect="ge
     def synth(cols):
         if fused:
             return synth_isometry_fused(cols, nq, mode, rng=rng, noise=noise, col_order=col_order,
-                                        max_ctrls=max_ctrls)
+                                        max_ctrls=max_ctrls, rot_weight=rot_weight,
+                                        pg_sign=pg_sign, steps=step_kind)
+        if step_kind != "reflection":
+            raise ValueError("steps='axis' needs fused=True")
         return TW.synth_isometry(cols, nq, mode, col_order=col_order, max_ctrls=max_ctrls)
 
     info = {}
     split = _mirror_split(tw) if reflect else None
     if reflect and split is None:
         raise ValueError("reflect needs a grid closed under zy -> -zy")
-    if split is not None:
+    if split is not None and step_kind == "axis":
+        # L3h: the split as axis steps (same lines and controls); P then
+        # prepares whatever the inverse split makes of (chat, shat)
+        cp, sm = vec(split[0]), vec(split[1])
+        Ysteps = _axis_split_steps(modes, n, cp, sm)
+        cols = [ch, sh]
+        for st in reversed(Ysteps):
+            cols = TW._track(cols, st.inverse(), nq)
+        Psteps, alpha = synth([(c1, cols[0]), (c2, cols[1])])
+        steps = Psteps + Ysteps
+        info.update(n_P=len(Psteps), n_Y=len(Ysteps))
+    elif split is not None:
         cp, sm = vec(split[0]), vec(split[1])
         Psteps, alpha = synth([(c1, cp), (c2, sm)])
         Ysteps, out = TW._reflection_steps(modes, n, [cp, sm])
@@ -361,8 +470,17 @@ def build_W_opt(tw: TW.Twirl, mode: str = "nt", *, c1=None, c2=None, reflect="ge
     info["reflect"] = reflect if split is not None else False
     info["builder"] = "twirl_opt"
     info["seed"] = seed
+    if rot_weight:
+        info["rot_weight"] = rot_weight
+    if pg_sign:
+        info["pg_sign"] = True
     m_max = max([len(s.ctrls) for s in steps] + [0])
     n_anc = m_max if mode == "ft" else max(m_max - 2, 0)
+    if any(s.G is not None for s in steps):
+        n_anc = max([len(s.ctrls) + 1 for s in steps if s.G is not None and s.ctrls] + [n_anc])
+        info["steps"] = step_kind
+        info["n_axis"] = sum(1 for s in steps if s.G is not None)
+        info["axis_rotations"] = sum(len(s.ops) for s in steps if s.G is not None)
     info["ctrl_hist"] = {}
     for s in steps:
         info["ctrl_hist"][len(s.ctrls)] = info["ctrl_hist"].get(len(s.ctrls), 0) + 1
@@ -385,21 +503,26 @@ def build_W_opt(tw: TW.Twirl, mode: str = "nt", *, c1=None, c2=None, reflect="ge
 # ----------------------------------------------------------------------------
 # cost of the per-register part of one point, and the search
 # ----------------------------------------------------------------------------
-def register_cost(tw: TW.Twirl, Wd: TW.WData, mode: str = "nt", *, fuse: bool = True) -> dict:
+def register_cost(tw: TW.Twirl, Wd: TW.WData, mode: str = "nt", *, fuse: bool = True,
+                  frames: str = "nondiag", sink: bool = False) -> dict:
     """Census (:func:`qnu.twirl.census` after :func:`qnu.twirl.merge_1q`) of the
     per-register part of one point, W^dag, flags, flags^dag, W, T^dag, on one
     register (N = 1 layout), with :func:`fuse_sums` if ``fuse``.  Also W alone
-    and the flag circuit alone."""
+    and the flag circuit alone.  L3h options: ``frames`` (see
+    :func:`qnu.twirl.W_circuit`) and ``sink`` (:func:`qnu.twirl.sink_diagonals`
+    before the census)."""
     n = grid.n_trits_needed(tw.modes)
     nq = 2 * n
     L = TW.make_layout(1, n, max(Wd.n_anc, 2 * n - 1))
-    Wloc = TW.W_circuit(Wd, list(range(nq)), list(range(nq, nq + Wd.n_anc)), nq + Wd.n_anc, mode)
+    Wloc = TW.W_circuit(Wd, list(range(nq)), list(range(nq, nq + Wd.n_anc)), nq + Wd.n_anc, mode,
+                        frames=frames)
     Wr = SP.remap(Wloc, {**{q: L.mom(0)[q] for q in range(nq)},
                          **{nq + i: L.anc[0][i] for i in range(Wd.n_anc)}}, L.k)
     F = TW._flag_circuit(Wd, L, 0, mode)
     C = Circuit(L.k).extend(Wr.inverse()).extend(F).extend(F.inverse()).extend(Wr) \
         .extend(TW._T_layer(tw, L, -1))
-    f = fuse_sums if fuse else (lambda x: x)
+    f0 = fuse_sums if fuse else (lambda x: x)
+    f = (lambda x: TW.sink_diagonals(f0(x))) if sink else f0
     return {"point": TW.census(TW.merge_1q(f(C))), "W": TW.census(f(Wr)),
             "flags": TW.census(f(F)), "W_steps": len(Wd.steps), "n_anc": Wd.n_anc}
 
@@ -463,25 +586,30 @@ def search_W(tw: TW.Twirl, mode: str = "nt", *, seeds=range(8), noise=0.3,
 # point circuits with the cheaper W, and their verification
 # ----------------------------------------------------------------------------
 def point_circuit_opt(tw: TW.Twirl, params, dt: float, N: int, mode: str = "nt", *,
-                      Wd: TW.WData | None = None, fuse: bool = True) -> tuple:
+                      Wd: TW.WData | None = None, fuse: bool = True, frames: str = "nondiag",
+                      sink: bool = False) -> tuple:
     """One twirl point (:func:`qnu.twirl.point_circuit`) with ``Wd`` (default
-    :func:`preset_W`) and, if ``fuse``, :func:`fuse_sums`.  Returns (Circuit,
-    layout, WData)."""
+    :func:`preset_W`) and, if ``fuse``, :func:`fuse_sums`.  L3h: ``frames``
+    ('pg': Clifford + diagonal frames) and ``sink``
+    (:func:`qnu.twirl.sink_diagonals` last).  Returns (Circuit, layout, WData)."""
     Wd = preset_W(tw, mode) if Wd is None else Wd
-    C, L, Wd = TW.point_circuit(tw, params, dt, N, mode, Wd=Wd)
-    return (fuse_sums(C) if fuse else C), L, Wd
+    C, L, Wd = TW.point_circuit(tw, params, dt, N, mode, Wd=Wd, frames=frames)
+    C = fuse_sums(C) if fuse else C
+    return (TW.sink_diagonals(C) if sink else C), L, Wd
 
 
 def verify_point_opt(tw: TW.Twirl, params, dt: float, N: int, mode: str = "nt", *,
                      Wd: TW.WData | None = None, fuse: bool = True, inputs=None,
                      n_inputs: int | None = None, seed: int = 0,
-                     all_inputs: bool = False) -> dict:
+                     all_inputs: bool = False, frames: str = "nondiag",
+                     sink: bool = False) -> dict:
     """As :func:`qnu.twirl.verify_point` for :func:`point_circuit_opt`: the
     circuit against the exact group exponentials (global phase included) on
     every physical input (``all_inputs``) or every momentum combination with
     random flavors (``n_inputs`` subsamples), leak on dirty ancillas or
     unphysical codes."""
-    C, L, Wd = point_circuit_opt(tw, params, dt, N, mode, Wd=Wd, fuse=fuse)
+    C, L, Wd = point_circuit_opt(tw, params, dt, N, mode, Wd=Wd, fuse=fuse, frames=frames,
+                                 sink=sink)
     M = tw.M
     rng = np.random.default_rng(seed)
     if inputs is None and all_inputs:

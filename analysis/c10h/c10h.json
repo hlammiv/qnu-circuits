@@ -1,0 +1,9820 @@
+{
+ "summary": {
+  "search": {
+   "z3-flux_0.0_f012": {
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "objective": 297.0,
+    "layer_obj": [
+     {
+      "tree_sum": 43,
+      "flag_cost": 9,
+      "d_sum": 19,
+      "obj": 123.0
+     },
+     {
+      "tree_sum": 34,
+      "flag_cost": 8,
+      "d_sum": 13,
+      "obj": 97.0
+     },
+     {
+      "tree_sum": 10,
+      "flag_cost": 7,
+      "d_sum": 13,
+      "obj": 47.0
+     },
+     {
+      "tree_sum": 2,
+      "flag_cost": 7,
+      "d_sum": 12,
+      "obj": 30.0
+     }
+    ],
+    "s": 241.1,
+    "nt_sum": 487
+   },
+   "z3-flux_0.0_noframe": {
+    "spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       3,
+       0,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "objective": 303.0,
+    "layer_obj": [
+     {
+      "tree_sum": 42,
+      "flag_cost": 8,
+      "d_sum": 19,
+      "obj": 119.0
+     },
+     {
+      "tree_sum": 35,
+      "flag_cost": 8,
+      "d_sum": 13,
+      "obj": 99.0
+     },
+     {
+      "tree_sum": 12,
+      "flag_cost": 7,
+      "d_sum": 13,
+      "obj": 51.0
+     },
+     {
+      "tree_sum": 4,
+      "flag_cost": 7,
+      "d_sum": 12,
+      "obj": 34.0
+     }
+    ],
+    "s": 228.3,
+    "nt_sum": 489,
+    "c5j_balanced_spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       3,
+       0,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "same_spec_as_c5j": true,
+    "tables_identical_to_c5j": false
+   },
+   "z3-flux_0.3_f321": {
+    "spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "objective": 218.0,
+    "layer_obj": [
+     {
+      "tree_sum": 57,
+      "flag_cost": 7,
+      "d_sum": 19,
+      "obj": 147.0
+     },
+     {
+      "tree_sum": 20,
+      "flag_cost": 8,
+      "d_sum": 15,
+      "obj": 71.0
+     }
+    ],
+    "s": 106.7,
+    "nt_sum": 410
+   },
+   "z3-flux_0.3_noframe": {
+    "spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "objective": 228.0,
+    "layer_obj": [
+     {
+      "tree_sum": 55,
+      "flag_cost": 8,
+      "d_sum": 19,
+      "obj": 145.0
+     },
+     {
+      "tree_sum": 26,
+      "flag_cost": 8,
+      "d_sum": 15,
+      "obj": 83.0
+     }
+    ],
+    "s": 112.1,
+    "nt_sum": 414,
+    "c5j_balanced_spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "same_spec_as_c5j": true,
+    "tables_identical_to_c5j": false
+   },
+   "z3-flux_1.0_f011": {
+    "spec": [
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "objective": 203.0,
+    "layer_obj": [
+     {
+      "tree_sum": 58,
+      "flag_cost": 8,
+      "d_sum": 21,
+      "obj": 153.0
+     },
+     {
+      "tree_sum": 12,
+      "flag_cost": 7,
+      "d_sum": 12,
+      "obj": 50.0
+     }
+    ],
+    "s": 89.9,
+    "nt_sum": 401
+   },
+   "z3-flux_1.0_noframe": {
+    "spec": [
+     [
+      [
+       2,
+       1,
+       0,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "objective": 217.0,
+    "layer_obj": [
+     {
+      "tree_sum": 64,
+      "flag_cost": 9,
+      "d_sum": 21,
+      "obj": 167.0
+     },
+     {
+      "tree_sum": 12,
+      "flag_cost": 7,
+      "d_sum": 12,
+      "obj": 50.0
+     }
+    ],
+    "s": 82.1,
+    "nt_sum": 411,
+    "c5j_balanced_spec": [
+     [
+      [
+       2,
+       1,
+       0,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "same_spec_as_c5j": true,
+    "tables_identical_to_c5j": true
+   },
+   "z4-flux_0.0_noframe": {
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       1,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       2,
+       3,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       1,
+       0,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "objective": 1263.0,
+    "layer_obj": [
+     {
+      "tree_sum": 113,
+      "flag_cost": 12,
+      "d_sum": 35,
+      "obj": 285.0
+     },
+     {
+      "tree_sum": 126,
+      "flag_cost": 12,
+      "d_sum": 35,
+      "obj": 311.0
+     },
+     {
+      "tree_sum": 77,
+      "flag_cost": 12,
+      "d_sum": 32,
+      "obj": 210.0
+     },
+     {
+      "tree_sum": 48,
+      "flag_cost": 13,
+      "d_sum": 23,
+      "obj": 145.0
+     },
+     {
+      "tree_sum": 42,
+      "flag_cost": 13,
+      "d_sum": 17,
+      "obj": 127.0
+     },
+     {
+      "tree_sum": 29,
+      "flag_cost": 13,
+      "d_sum": 19,
+      "obj": 103.0
+     },
+     {
+      "tree_sum": 2,
+      "flag_cost": 8,
+      "d_sum": 18,
+      "obj": 38.0
+     },
+     {
+      "tree_sum": 6,
+      "flag_cost": 7,
+      "d_sum": 18,
+      "obj": 44.0
+     }
+    ],
+    "s": 953.2,
+    "nt_sum": 1713,
+    "l2d_flag_spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       1,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       2,
+       3,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       1,
+       0,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "same_spec_as_l2d_flag": true
+   },
+   "z4-flux_0.3_noframe": {
+    "spec": [
+     [
+      [
+       3,
+       0,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       0,
+       3,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "objective": 932.0,
+    "layer_obj": [
+     {
+      "tree_sum": 147,
+      "flag_cost": 12,
+      "d_sum": 37,
+      "obj": 355.0
+     },
+     {
+      "tree_sum": 112,
+      "flag_cost": 12,
+      "d_sum": 36,
+      "obj": 284.0
+     },
+     {
+      "tree_sum": 58,
+      "flag_cost": 12,
+      "d_sum": 26,
+      "obj": 166.0
+     },
+     {
+      "tree_sum": 22,
+      "flag_cost": 13,
+      "d_sum": 13,
+      "obj": 83.0
+     },
+     {
+      "tree_sum": 6,
+      "flag_cost": 7,
+      "d_sum": 18,
+      "obj": 44.0
+     }
+    ],
+    "s": 567.4,
+    "nt_sum": 1424,
+    "l2d_flag_spec": [
+     [
+      [
+       3,
+       0,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       0,
+       3,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "same_spec_as_l2d_flag": false
+   },
+   "z4-flux_1.0_noframe": {
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       3,
+       2,
+       0,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "objective": 697.0,
+    "layer_obj": [
+     {
+      "tree_sum": 216,
+      "flag_cost": 13,
+      "d_sum": 37,
+      "obj": 495.0
+     },
+     {
+      "tree_sum": 42,
+      "flag_cost": 12,
+      "d_sum": 32,
+      "obj": 140.0
+     },
+     {
+      "tree_sum": 10,
+      "flag_cost": 12,
+      "d_sum": 18,
+      "obj": 62.0
+     }
+    ],
+    "s": 573.6,
+    "nt_sum": 1231,
+    "l2d_flag_spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       3,
+       2,
+       0,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "same_spec_as_l2d_flag": false
+   }
+  },
+  "refine": {
+   "z3-flux_0.0_f012": {
+    "start": [
+     487,
+     402
+    ],
+    "nt": [
+     485,
+     394
+    ],
+    "spec": [
+     [
+      [
+       1,
+       2,
+       0,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "start_spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "n_evals": 189
+   },
+   "z3-flux_0.0_noframe": {
+    "start": [
+     489,
+     388
+    ],
+    "nt": [
+     479,
+     384
+    ],
+    "spec": [
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       3,
+       0,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "start_spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       3,
+       0,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "n_evals": 330
+   },
+   "z3-flux_0.3_f321": {
+    "start": [
+     410,
+     333
+    ],
+    "nt": [
+     406,
+     333
+    ],
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "start_spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "n_evals": 95
+   },
+   "z3-flux_0.3_noframe": {
+    "start": [
+     414,
+     333
+    ],
+    "nt": [
+     414,
+     333
+    ],
+    "spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "start_spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "n_evals": 95
+   },
+   "z3-flux_1.0_f011": {
+    "start": [
+     401,
+     326
+    ],
+    "nt": [
+     401,
+     322
+    ],
+    "spec": [
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "start_spec": [
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "n_evals": 142
+   },
+   "z3-flux_1.0_noframe": {
+    "start": [
+     411,
+     328
+    ],
+    "nt": [
+     411,
+     324
+    ],
+    "spec": [
+     [
+      [
+       2,
+       1,
+       0,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "start_spec": [
+     [
+      [
+       2,
+       1,
+       0,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "n_evals": 142
+   },
+   "z4-flux_0.0_noframe": {
+    "start": [
+     1713,
+     1547
+    ],
+    "nt": [
+     1704,
+     1539
+    ],
+    "spec": [
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       1,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       2,
+       3,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       1,
+       3,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "start_spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       1,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       2,
+       3,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       1,
+       0,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "n_evals": 46
+   },
+   "z4-flux_0.3_noframe": {
+    "start": [
+     1424,
+     1284
+    ],
+    "nt": [
+     1416,
+     1276
+    ],
+    "spec": [
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       0,
+       3,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "start_spec": [
+     [
+      [
+       3,
+       0,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       0,
+       3,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "n_evals": 28
+   },
+   "z4-flux_1.0_noframe": {
+    "start": [
+     1231,
+     1126
+    ],
+    "nt": [
+     1231,
+     1126
+    ],
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       3,
+       2,
+       0,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "start_spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       3,
+       2,
+       0,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "n_evals": 11
+   }
+  },
+  "pair": {
+   "z3-flux/0.0/nt": {
+    "before": {
+     "variant": "c5j",
+     "max_err": 3.214824217497108e-14,
+     "n_cols": 1089,
+     "sum": 485,
+     "depth2": 394,
+     "T": 78,
+     "rot": 260,
+     "units_ii": 554,
+     "qutrits": 16
+    },
+    "after": {
+     "variant": "noframe_refined",
+     "max_err": 3.346489187978982e-14,
+     "n_cols": 1089,
+     "sum": 479,
+     "depth2": 384,
+     "T": 78,
+     "rot": 260,
+     "units_ii": 576,
+     "qutrits": 16
+    },
+    "all": {
+     "c10g:c5j": {
+      "sum": 485,
+      "depth2": 394,
+      "T": 78,
+      "rot": 260
+     },
+     "f012": {
+      "sum": 487,
+      "depth2": 402,
+      "T": 80,
+      "rot": 260
+     },
+     "f012_refined": {
+      "sum": 485,
+      "depth2": 394,
+      "T": 78,
+      "rot": 260
+     },
+     "noframe": {
+      "sum": 489,
+      "depth2": 388,
+      "T": 78,
+      "rot": 266
+     },
+     "noframe_refined": {
+      "sum": 479,
+      "depth2": 384,
+      "T": 78,
+      "rot": 260
+     }
+    }
+   },
+   "z3-flux/0.0/ft": {
+    "before": {
+     "variant": "c5j",
+     "max_err": 2.2324219430612714e-14,
+     "n_cols": 1089,
+     "sum": 491,
+     "depth2": 395,
+     "T": 84,
+     "rot": 260,
+     "units_ii": 554,
+     "qutrits": 16
+    },
+    "after": {
+     "variant": "c10g:c5j",
+     "max_err": null,
+     "n_cols": null,
+     "sum": 491,
+     "depth2": 395,
+     "T": 84,
+     "rot": 260,
+     "units_ii": 554,
+     "qutrits": 16
+    },
+    "all": {
+     "c10g:c5j": {
+      "sum": 491,
+      "depth2": 395,
+      "T": 84,
+      "rot": 260
+     },
+     "f012": {
+      "sum": 493,
+      "depth2": 404,
+      "T": 86,
+      "rot": 260
+     },
+     "f012_refined": {
+      "sum": 491,
+      "depth2": 395,
+      "T": 84,
+      "rot": 260
+     },
+     "noframe": {
+      "sum": 495,
+      "depth2": 391,
+      "T": 84,
+      "rot": 266
+     },
+     "noframe_refined": {
+      "sum": 485,
+      "depth2": 389,
+      "T": 84,
+      "rot": 260
+     }
+    }
+   },
+   "z3-flux/0.3/nt": {
+    "before": {
+     "variant": "c5j",
+     "max_err": 3.292049966670593e-14,
+     "n_cols": 1089,
+     "sum": 410,
+     "depth2": 333,
+     "T": 46,
+     "rot": 205,
+     "units_ii": 487,
+     "qutrits": 16
+    },
+    "after": {
+     "variant": "f321_refined",
+     "max_err": 3.036353413425593e-14,
+     "n_cols": 1089,
+     "sum": 406,
+     "depth2": 333,
+     "T": 44,
+     "rot": 215,
+     "units_ii": 507,
+     "qutrits": 16
+    },
+    "all": {
+     "c10g:c5j": {
+      "sum": 410,
+      "depth2": 333,
+      "T": 46,
+      "rot": 205
+     },
+     "c10g:both": {
+      "sum": 414,
+      "depth2": 333,
+      "T": 44,
+      "rot": 205
+     },
+     "f321": {
+      "sum": 410,
+      "depth2": 333,
+      "T": 46,
+      "rot": 205
+     },
+     "f321_refined": {
+      "sum": 406,
+      "depth2": 333,
+      "T": 44,
+      "rot": 215
+     },
+     "noframe": {
+      "sum": 414,
+      "depth2": 333,
+      "T": 44,
+      "rot": 205
+     },
+     "noframe_refined": {
+      "sum": 414,
+      "depth2": 333,
+      "T": 44,
+      "rot": 205
+     }
+    }
+   },
+   "z3-flux/0.3/ft": {
+    "before": {
+     "variant": "both",
+     "max_err": 1.4542651974703385e-14,
+     "n_cols": 1089,
+     "sum": 432,
+     "depth2": 358,
+     "T": 62,
+     "rot": 205,
+     "units_ii": 483,
+     "qutrits": 16
+    },
+    "after": {
+     "variant": "c10g:both",
+     "max_err": null,
+     "n_cols": null,
+     "sum": 432,
+     "depth2": 358,
+     "T": 62,
+     "rot": 205,
+     "units_ii": 483,
+     "qutrits": 16
+    },
+    "all": {
+     "c10g:c5j": {
+      "sum": 428,
+      "depth2": 358,
+      "T": 64,
+      "rot": 205
+     },
+     "c10g:both": {
+      "sum": 432,
+      "depth2": 358,
+      "T": 62,
+      "rot": 205
+     },
+     "f321": {
+      "sum": 428,
+      "depth2": 358,
+      "T": 64,
+      "rot": 205
+     },
+     "f321_refined": {
+      "sum": 424,
+      "depth2": 358,
+      "T": 62,
+      "rot": 215
+     },
+     "noframe": {
+      "sum": 432,
+      "depth2": 358,
+      "T": 62,
+      "rot": 205
+     },
+     "noframe_refined": {
+      "sum": 432,
+      "depth2": 358,
+      "T": 62,
+      "rot": 205
+     }
+    }
+   },
+   "z3-flux/1.0/nt": {
+    "before": {
+     "variant": "c5j",
+     "max_err": 2.2624471867237914e-14,
+     "n_cols": 1089,
+     "sum": 401,
+     "depth2": 326,
+     "T": 46,
+     "rot": 218,
+     "units_ii": 481,
+     "qutrits": 16
+    },
+    "after": {
+     "variant": "c10g:c5j",
+     "max_err": null,
+     "n_cols": null,
+     "sum": 401,
+     "depth2": 326,
+     "T": 46,
+     "rot": 218,
+     "units_ii": 481,
+     "qutrits": 16
+    },
+    "all": {
+     "c10g:c5j": {
+      "sum": 401,
+      "depth2": 326,
+      "T": 46,
+      "rot": 218
+     },
+     "f011": {
+      "sum": 401,
+      "depth2": 326,
+      "T": 46,
+      "rot": 218
+     },
+     "f011_refined": {
+      "sum": 401,
+      "depth2": 322,
+      "T": 46,
+      "rot": 218
+     },
+     "noframe": {
+      "sum": 411,
+      "depth2": 328,
+      "T": 48,
+      "rot": 226
+     },
+     "noframe_refined": {
+      "sum": 411,
+      "depth2": 324,
+      "T": 48,
+      "rot": 226
+     }
+    }
+   },
+   "z3-flux/1.0/ft": {
+    "before": {
+     "variant": "c5j",
+     "max_err": 1.3819631792846234e-14,
+     "n_cols": 1089,
+     "sum": 419,
+     "depth2": 348,
+     "T": 64,
+     "rot": 218,
+     "units_ii": 481,
+     "qutrits": 16
+    },
+    "after": {
+     "variant": "c10g:c5j",
+     "max_err": null,
+     "n_cols": null,
+     "sum": 419,
+     "depth2": 348,
+     "T": 64,
+     "rot": 218,
+     "units_ii": 481,
+     "qutrits": 16
+    },
+    "all": {
+     "c10g:c5j": {
+      "sum": 419,
+      "depth2": 348,
+      "T": 64,
+      "rot": 218
+     },
+     "f011": {
+      "sum": 419,
+      "depth2": 348,
+      "T": 64,
+      "rot": 218
+     },
+     "f011_refined": {
+      "sum": 419,
+      "depth2": 342,
+      "T": 64,
+      "rot": 218
+     },
+     "noframe": {
+      "sum": 429,
+      "depth2": 350,
+      "T": 66,
+      "rot": 226
+     },
+     "noframe_refined": {
+      "sum": 429,
+      "depth2": 344,
+      "T": 66,
+      "rot": 226
+     }
+    }
+   },
+   "z4-flux/0.0/nt": {
+    "before": {
+     "variant": "flag",
+     "max_err": 1.8501763444022678e-13,
+     "n_cols": 3600,
+     "sum": 1713,
+     "depth2": 1547,
+     "T": 224,
+     "rot": 949,
+     "units_ii": 1809,
+     "qutrits": 17
+    },
+    "after": {
+     "variant": "noframe_refined",
+     "max_err": 3.2546863978320165e-13,
+     "n_cols": 3600,
+     "sum": 1704,
+     "depth2": 1539,
+     "T": 226,
+     "rot": 958,
+     "units_ii": 1849,
+     "qutrits": 17
+    },
+    "all": {
+     "c10g:flag": {
+      "sum": 1713,
+      "depth2": 1547,
+      "T": 224,
+      "rot": 949
+     },
+     "noframe": {
+      "sum": 1713,
+      "depth2": 1547,
+      "T": 224,
+      "rot": 949
+     },
+     "noframe_refined": {
+      "sum": 1704,
+      "depth2": 1539,
+      "T": 226,
+      "rot": 958
+     }
+    }
+   },
+   "z4-flux/0.0/ft": {
+    "before": {
+     "variant": "flag",
+     "max_err": 5.319431193806379e-14,
+     "n_cols": 3600,
+     "sum": 1687,
+     "depth2": 1510,
+     "T": 200,
+     "rot": 949,
+     "units_ii": 1809,
+     "qutrits": 17
+    },
+    "after": {
+     "variant": "c10g:flag",
+     "max_err": null,
+     "n_cols": null,
+     "sum": 1687,
+     "depth2": 1510,
+     "T": 200,
+     "rot": 949,
+     "units_ii": 1809,
+     "qutrits": 17
+    },
+    "all": {
+     "c10g:flag": {
+      "sum": 1687,
+      "depth2": 1510,
+      "T": 200,
+      "rot": 949
+     },
+     "noframe": {
+      "sum": 1687,
+      "depth2": 1510,
+      "T": 200,
+      "rot": 949
+     },
+     "noframe_refined": {
+      "sum": 1678,
+      "depth2": 1506,
+      "T": 202,
+      "rot": 958
+     }
+    }
+   },
+   "z4-flux/0.3/nt": {
+    "before": {
+     "variant": "flag",
+     "max_err": 2.373428331960068e-13,
+     "n_cols": 3600,
+     "sum": 1420,
+     "depth2": 1284,
+     "T": 146,
+     "rot": 913,
+     "units_ii": 1896,
+     "qutrits": 17
+    },
+    "after": {
+     "variant": "noframe_refined",
+     "max_err": 2.822784396382978e-13,
+     "n_cols": 3600,
+     "sum": 1416,
+     "depth2": 1276,
+     "T": 146,
+     "rot": 909,
+     "units_ii": 1876,
+     "qutrits": 17
+    },
+    "all": {
+     "c10g:flag": {
+      "sum": 1420,
+      "depth2": 1284,
+      "T": 146,
+      "rot": 913
+     },
+     "noframe": {
+      "sum": 1424,
+      "depth2": 1284,
+      "T": 146,
+      "rot": 904
+     },
+     "noframe_refined": {
+      "sum": 1416,
+      "depth2": 1276,
+      "T": 146,
+      "rot": 909
+     }
+    }
+   },
+   "z4-flux/0.3/ft": {
+    "before": {
+     "variant": "flag",
+     "max_err": 7.119229398795601e-14,
+     "n_cols": 3600,
+     "sum": 1424,
+     "depth2": 1285,
+     "T": 152,
+     "rot": 913,
+     "units_ii": 1896,
+     "qutrits": 17
+    },
+    "after": {
+     "variant": "c10g:flag",
+     "max_err": null,
+     "n_cols": null,
+     "sum": 1424,
+     "depth2": 1285,
+     "T": 152,
+     "rot": 913,
+     "units_ii": 1896,
+     "qutrits": 17
+    },
+    "all": {
+     "c10g:flag": {
+      "sum": 1424,
+      "depth2": 1285,
+      "T": 152,
+      "rot": 913
+     },
+     "noframe": {
+      "sum": 1428,
+      "depth2": 1284,
+      "T": 152,
+      "rot": 904
+     },
+     "noframe_refined": {
+      "sum": 1420,
+      "depth2": 1282,
+      "T": 152,
+      "rot": 909
+     }
+    }
+   },
+   "z4-flux/1.0/nt": {
+    "before": {
+     "variant": "search",
+     "max_err": 1.696794046696711e-13,
+     "n_cols": 3600,
+     "sum": 1231,
+     "depth2": 1136,
+     "T": 96,
+     "rot": 891,
+     "units_ii": 1850,
+     "qutrits": 17
+    },
+    "after": {
+     "variant": "c10g:search",
+     "max_err": null,
+     "n_cols": null,
+     "sum": 1231,
+     "depth2": 1136,
+     "T": 96,
+     "rot": 891,
+     "units_ii": 1850,
+     "qutrits": 17
+    },
+    "all": {
+     "c10g:search": {
+      "sum": 1231,
+      "depth2": 1136,
+      "T": 96,
+      "rot": 891
+     },
+     "noframe": {
+      "sum": 1231,
+      "depth2": 1126,
+      "T": 96,
+      "rot": 891
+     },
+     "noframe_refined": {
+      "sum": 1231,
+      "depth2": 1126,
+      "T": 96,
+      "rot": 891
+     }
+    }
+   },
+   "z4-flux/1.0/ft": {
+    "before": {
+     "variant": "search",
+     "max_err": 5.4259112037262195e-14,
+     "n_cols": 3600,
+     "sum": 1253,
+     "depth2": 1168,
+     "T": 120,
+     "rot": 891,
+     "units_ii": 1850,
+     "qutrits": 17
+    },
+    "after": {
+     "variant": "c10g:search",
+     "max_err": null,
+     "n_cols": null,
+     "sum": 1253,
+     "depth2": 1168,
+     "T": 120,
+     "rot": 891,
+     "units_ii": 1850,
+     "qutrits": 17
+    },
+    "all": {
+     "c10g:search": {
+      "sum": 1253,
+      "depth2": 1168,
+      "T": 120,
+      "rot": 891
+     },
+     "noframe": {
+      "sum": 1253,
+      "depth2": 1158,
+      "T": 120,
+      "rot": 891
+     },
+     "noframe_refined": {
+      "sum": 1253,
+      "depth2": 1158,
+      "T": 120,
+      "rot": 891
+     }
+    }
+   }
+  },
+  "step": {
+   "z3-flux/N3/0.0/nt": {
+    "before": {
+     "variant": "c5j",
+     "qutrits": 21,
+     "err": 9.540237359128789e-14,
+     "sum": 2464.0,
+     "depth2": 1980.6666666666667,
+     "T": 390.0,
+     "rot": 1300.0,
+     "units_ii": 2872.0
+    },
+    "after": {
+     "variant": "noframe_refined",
+     "qutrits": 21,
+     "err": 8.084455468520033e-14,
+     "sum": 2434.0,
+     "depth2": 1930.6666666666667,
+     "T": 390.0,
+     "rot": 1300.0,
+     "units_ii": 2982.0
+    }
+   },
+   "z3-flux/N3/0.0/ft": {
+    "before": {
+     "variant": "c5j",
+     "qutrits": 21,
+     "err": 1.6715236549132264e-13,
+     "sum": 2494.0,
+     "depth2": 1981.6666666666667,
+     "T": 420.0,
+     "rot": 1300.0,
+     "units_ii": 2872.0
+    },
+    "after": {
+     "variant": "c10g",
+     "qutrits": 21,
+     "err": 1.6715236549132264e-13,
+     "sum": 2494.0,
+     "depth2": 1981.6666666666667,
+     "T": 420.0,
+     "rot": 1300.0,
+     "units_ii": 2872.0
+    }
+   },
+   "z3-flux/N4/0.0/nt": {
+    "before": {
+     "variant": "c5j",
+     "qutrits": 26,
+     "err": 9.138168364103614e-14,
+     "sum": 4902.0,
+     "depth2": 3573.6666666666665,
+     "T": 780.0,
+     "rot": 2600.0,
+     "units_ii": 5676.0
+    },
+    "after": {
+     "variant": "noframe_refined",
+     "qutrits": 26,
+     "err": null,
+     "sum": 4842.0,
+     "depth2": 3473.6666666666665,
+     "T": 780.0,
+     "rot": 2600.0,
+     "units_ii": 5896.0
+    }
+   },
+   "z3-flux/N4/0.0/ft": {
+    "before": {
+     "variant": "c5j",
+     "qutrits": 26,
+     "err": 1.6034943736382473e-13,
+     "sum": 4962.0,
+     "depth2": 3941.0,
+     "T": 840.0,
+     "rot": 2600.0,
+     "units_ii": 5676.0
+    },
+    "after": {
+     "variant": "c10g",
+     "qutrits": 26,
+     "err": 1.6034943736382473e-13,
+     "sum": 4962.0,
+     "depth2": 3941.0,
+     "T": 840.0,
+     "rot": 2600.0,
+     "units_ii": 5676.0
+    }
+   },
+   "z3-flux/N3/0.3/nt": {
+    "before": {
+     "variant": "c5j",
+     "qutrits": 21,
+     "err": 5.111287030000605e-14,
+     "sum": 2089.0,
+     "depth2": 1675.6666666666667,
+     "T": 230.0,
+     "rot": 1025.0,
+     "units_ii": 2537.0
+    },
+    "after": {
+     "variant": "f321_refined",
+     "qutrits": 21,
+     "err": 5.3187273111165026e-14,
+     "sum": 2069.0,
+     "depth2": 1675.6666666666667,
+     "T": 220.0,
+     "rot": 1075.0,
+     "units_ii": 2637.0
+    }
+   },
+   "z3-flux/N3/0.3/ft": {
+    "before": {
+     "variant": "both",
+     "qutrits": 21,
+     "err": 1.2206834312809756e-13,
+     "sum": 2199.0,
+     "depth2": 1796.6666666666667,
+     "T": 310.0,
+     "rot": 1025.0,
+     "units_ii": 2517.0
+    },
+    "after": {
+     "variant": "c10g",
+     "qutrits": 21,
+     "err": 1.2206834312809756e-13,
+     "sum": 2199.0,
+     "depth2": 1796.6666666666667,
+     "T": 310.0,
+     "rot": 1025.0,
+     "units_ii": 2517.0
+    }
+   },
+   "z3-flux/N4/0.3/nt": {
+    "before": {
+     "variant": "c5j",
+     "qutrits": 26,
+     "err": 4.5705309556102674e-14,
+     "sum": 4152.0,
+     "depth2": 2843.6666666666665,
+     "T": 460.0,
+     "rot": 2050.0,
+     "units_ii": 5006.0
+    },
+    "after": {
+     "variant": "f321_refined",
+     "qutrits": 26,
+     "err": null,
+     "sum": 4112.0,
+     "depth2": 2883.6666666666665,
+     "T": 440.0,
+     "rot": 2150.0,
+     "units_ii": 5206.0
+    }
+   },
+   "z3-flux/N4/0.3/ft": {
+    "before": {
+     "variant": "both",
+     "qutrits": 26,
+     "err": 1.1598008606075723e-13,
+     "sum": 4372.0,
+     "depth2": 3571.0,
+     "T": 620.0,
+     "rot": 2050.0,
+     "units_ii": 4966.0
+    },
+    "after": {
+     "variant": "c10g",
+     "qutrits": 26,
+     "err": 1.1598008606075723e-13,
+     "sum": 4372.0,
+     "depth2": 3571.0,
+     "T": 620.0,
+     "rot": 2050.0,
+     "units_ii": 4966.0
+    }
+   },
+   "z3-flux/N3/1.0/nt": {
+    "before": {
+     "variant": "c5j",
+     "qutrits": 21,
+     "err": 4.0620358403570776e-14,
+     "sum": 2044.0,
+     "depth2": 1640.6666666666667,
+     "T": 230.0,
+     "rot": 1090.0,
+     "units_ii": 2507.0
+    },
+    "after": {
+     "variant": "c10g",
+     "qutrits": 21,
+     "err": 4.0620358403570776e-14,
+     "sum": 2044.0,
+     "depth2": 1640.6666666666667,
+     "T": 230.0,
+     "rot": 1090.0,
+     "units_ii": 2507.0
+    }
+   },
+   "z3-flux/N3/1.0/ft": {
+    "before": {
+     "variant": "c5j",
+     "qutrits": 21,
+     "err": 1.1798172717499054e-13,
+     "sum": 2134.0,
+     "depth2": 1746.6666666666667,
+     "T": 320.0,
+     "rot": 1090.0,
+     "units_ii": 2507.0
+    },
+    "after": {
+     "variant": "c10g",
+     "qutrits": 21,
+     "err": 1.1798172717499054e-13,
+     "sum": 2134.0,
+     "depth2": 1746.6666666666667,
+     "T": 320.0,
+     "rot": 1090.0,
+     "units_ii": 2507.0
+    }
+   },
+   "z3-flux/N4/1.0/nt": {
+    "before": {
+     "variant": "c5j",
+     "qutrits": 26,
+     "err": 3.788305633604016e-14,
+     "sum": 4062.0,
+     "depth2": 2733.6666666666665,
+     "T": 460.0,
+     "rot": 2180.0,
+     "units_ii": 4946.0
+    },
+    "after": {
+     "variant": "c10g",
+     "qutrits": 26,
+     "err": 3.788305633604016e-14,
+     "sum": 4062.0,
+     "depth2": 2733.6666666666665,
+     "T": 460.0,
+     "rot": 2180.0,
+     "units_ii": 4946.0
+    }
+   },
+   "z3-flux/N4/1.0/ft": {
+    "before": {
+     "variant": "c5j",
+     "qutrits": 26,
+     "err": 1.1111869042977438e-13,
+     "sum": 4242.0,
+     "depth2": 3471.0,
+     "T": 640.0,
+     "rot": 2180.0,
+     "units_ii": 4946.0
+    },
+    "after": {
+     "variant": "c10g",
+     "qutrits": 26,
+     "err": 1.1111869042977438e-13,
+     "sum": 4242.0,
+     "depth2": 3471.0,
+     "T": 640.0,
+     "rot": 2180.0,
+     "units_ii": 4946.0
+    }
+   },
+   "z4-flux/N3/0.0/nt": {
+    "before": {
+     "variant": "flag",
+     "qutrits": 22,
+     "err": null,
+     "sum": 8646.0,
+     "depth2": 7760.0,
+     "T": 1120.0,
+     "rot": 4745.0,
+     "units_ii": 9222.0
+    },
+    "after": {
+     "variant": "noframe_refined",
+     "qutrits": 22,
+     "err": null,
+     "sum": 8601.0,
+     "depth2": 7720.0,
+     "T": 1130.0,
+     "rot": 4790.0,
+     "units_ii": 9422.0
+    }
+   },
+   "z4-flux/N3/0.0/ft": {
+    "before": {
+     "variant": "flag",
+     "qutrits": 22,
+     "err": null,
+     "sum": 8516.0,
+     "depth2": 7574.333333333333,
+     "T": 1000.0,
+     "rot": 4745.0,
+     "units_ii": 9222.0
+    },
+    "after": {
+     "variant": "c10g",
+     "qutrits": 22,
+     "err": null,
+     "sum": 8516.0,
+     "depth2": 7574.333333333333,
+     "T": 1000.0,
+     "rot": 4745.0,
+     "units_ii": 9222.0
+    }
+   },
+   "z4-flux/N4/0.0/nt": {
+    "before": {
+     "variant": "flag",
+     "qutrits": 27,
+     "err": null,
+     "sum": 17238.0,
+     "depth2": 15496.0,
+     "T": 2240.0,
+     "rot": 9490.0,
+     "units_ii": 18326.0
+    },
+    "after": {
+     "variant": "noframe_refined",
+     "qutrits": 27,
+     "err": null,
+     "sum": 17148.0,
+     "depth2": 15416.0,
+     "T": 2260.0,
+     "rot": 9580.0,
+     "units_ii": 18726.0
+    }
+   },
+   "z4-flux/N4/0.0/ft": {
+    "before": {
+     "variant": "flag",
+     "qutrits": 27,
+     "err": null,
+     "sum": 16978.0,
+     "depth2": 15109.0,
+     "T": 2000.0,
+     "rot": 9490.0,
+     "units_ii": 18326.0
+    },
+    "after": {
+     "variant": "c10g",
+     "qutrits": 27,
+     "err": null,
+     "sum": 16978.0,
+     "depth2": 15109.0,
+     "T": 2000.0,
+     "rot": 9490.0,
+     "units_ii": 18326.0
+    }
+   },
+   "z4-flux/N3/0.3/nt": {
+    "before": {
+     "variant": "flag",
+     "qutrits": 22,
+     "err": null,
+     "sum": 7181.0,
+     "depth2": 6445.0,
+     "T": 730.0,
+     "rot": 4565.0,
+     "units_ii": 9657.0
+    },
+    "after": {
+     "variant": "noframe_refined",
+     "qutrits": 22,
+     "err": 1.6006290801803574e-13,
+     "sum": 7161.0,
+     "depth2": 6405.0,
+     "T": 730.0,
+     "rot": 4545.0,
+     "units_ii": 9557.0
+    }
+   },
+   "z4-flux/N3/0.3/ft": {
+    "before": {
+     "variant": "flag",
+     "qutrits": 22,
+     "err": null,
+     "sum": 7201.0,
+     "depth2": 6449.333333333333,
+     "T": 760.0,
+     "rot": 4565.0,
+     "units_ii": 9657.0
+    },
+    "after": {
+     "variant": "c10g",
+     "qutrits": 22,
+     "err": null,
+     "sum": 7201.0,
+     "depth2": 6449.333333333333,
+     "T": 760.0,
+     "rot": 4565.0,
+     "units_ii": 9657.0
+    }
+   },
+   "z4-flux/N4/0.3/nt": {
+    "before": {
+     "variant": "flag",
+     "qutrits": 27,
+     "err": null,
+     "sum": 14308.0,
+     "depth2": 12866.0,
+     "T": 1460.0,
+     "rot": 9130.0,
+     "units_ii": 19196.0
+    },
+    "after": {
+     "variant": "noframe_refined",
+     "qutrits": 27,
+     "err": null,
+     "sum": 14268.0,
+     "depth2": 12786.0,
+     "T": 1460.0,
+     "rot": 9090.0,
+     "units_ii": 18996.0
+    }
+   },
+   "z4-flux/N4/0.3/ft": {
+    "before": {
+     "variant": "flag",
+     "qutrits": 27,
+     "err": null,
+     "sum": 14348.0,
+     "depth2": 12859.0,
+     "T": 1520.0,
+     "rot": 9130.0,
+     "units_ii": 19196.0
+    },
+    "after": {
+     "variant": "c10g",
+     "qutrits": 27,
+     "err": null,
+     "sum": 14348.0,
+     "depth2": 12859.0,
+     "T": 1520.0,
+     "rot": 9130.0,
+     "units_ii": 19196.0
+    }
+   },
+   "z4-flux/N3/1.0/nt": {
+    "before": {
+     "variant": "search",
+     "qutrits": 22,
+     "err": 1.1543843873753734e-13,
+     "sum": 6236.0,
+     "depth2": 5705.0,
+     "T": 480.0,
+     "rot": 4455.0,
+     "units_ii": 9427.0
+    },
+    "after": {
+     "variant": "c10g",
+     "qutrits": 22,
+     "err": 1.1543843873753734e-13,
+     "sum": 6236.0,
+     "depth2": 5705.0,
+     "T": 480.0,
+     "rot": 4455.0,
+     "units_ii": 9427.0
+    }
+   },
+   "z4-flux/N3/1.0/ft": {
+    "before": {
+     "variant": "search",
+     "qutrits": 22,
+     "err": 1.9611372652030164e-13,
+     "sum": 6346.0,
+     "depth2": 5864.333333333333,
+     "T": 600.0,
+     "rot": 4455.0,
+     "units_ii": 9427.0
+    },
+    "after": {
+     "variant": "c10g",
+     "qutrits": 22,
+     "err": 1.9611372652030164e-13,
+     "sum": 6346.0,
+     "depth2": 5864.333333333333,
+     "T": 600.0,
+     "rot": 4455.0,
+     "units_ii": 9427.0
+    }
+   },
+   "z4-flux/N4/1.0/nt": {
+    "before": {
+     "variant": "search",
+     "qutrits": 27,
+     "err": null,
+     "sum": 12418.0,
+     "depth2": 11386.0,
+     "T": 960.0,
+     "rot": 8910.0,
+     "units_ii": 18736.0
+    },
+    "after": {
+     "variant": "c10g",
+     "qutrits": 27,
+     "err": null,
+     "sum": 12418.0,
+     "depth2": 11386.0,
+     "T": 960.0,
+     "rot": 8910.0,
+     "units_ii": 18736.0
+    }
+   },
+   "z4-flux/N4/1.0/ft": {
+    "before": {
+     "variant": "search",
+     "qutrits": 27,
+     "err": null,
+     "sum": 12638.0,
+     "depth2": 11689.0,
+     "T": 1200.0,
+     "rot": 8910.0,
+     "units_ii": 18736.0
+    },
+    "after": {
+     "variant": "c10g",
+     "qutrits": 27,
+     "err": null,
+     "sum": 12638.0,
+     "depth2": 11689.0,
+     "T": 1200.0,
+     "rot": 8910.0,
+     "units_ii": 18736.0
+    }
+   }
+  }
+ },
+ "parts": {
+  "pair_z3-flux_0.0.json": {
+   "c10g:c5j/nt": {
+    "sum": 485,
+    "depth2": 394,
+    "T": 78,
+    "t_depth": 72,
+    "single": 30,
+    "general": 184,
+    "nondiag": 78,
+    "zeta9": 88,
+    "rot": 260,
+    "fix": 120,
+    "units_ii": 554,
+    "nrot": 292,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       1,
+       2,
+       0,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "label_sum": 57,
+    "flag_cost": [
+     9,
+     8,
+     7,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 15.7
+   },
+   "c10g:c5j/ft": {
+    "sum": 491,
+    "depth2": 395,
+    "T": 84,
+    "t_depth": 69,
+    "single": 30,
+    "general": 184,
+    "nondiag": 78,
+    "zeta9": 64,
+    "rot": 260,
+    "fix": 96,
+    "units_ii": 554,
+    "nrot": 292,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       1,
+       2,
+       0,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "label_sum": 57,
+    "flag_cost": [
+     9,
+     8,
+     7,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 7.0
+   },
+   "f012/nt": {
+    "sum": 487,
+    "depth2": 402,
+    "T": 80,
+    "t_depth": 74,
+    "single": 34,
+    "general": 186,
+    "nondiag": 78,
+    "zeta9": 82,
+    "rot": 260,
+    "fix": 120,
+    "units_ii": 562,
+    "nrot": 298,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "label_sum": 57,
+    "flag_cost": [
+     9,
+     8,
+     7,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 19.0
+   },
+   "f012/ft": {
+    "sum": 493,
+    "depth2": 404,
+    "T": 86,
+    "t_depth": 71,
+    "single": 34,
+    "general": 186,
+    "nondiag": 78,
+    "zeta9": 58,
+    "rot": 260,
+    "fix": 96,
+    "units_ii": 562,
+    "nrot": 298,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "label_sum": 57,
+    "flag_cost": [
+     9,
+     8,
+     7,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 7.5
+   },
+   "f012_refined/nt": {
+    "sum": 485,
+    "depth2": 394,
+    "T": 78,
+    "t_depth": 72,
+    "single": 30,
+    "general": 184,
+    "nondiag": 78,
+    "zeta9": 88,
+    "rot": 260,
+    "fix": 120,
+    "units_ii": 554,
+    "nrot": 292,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       1,
+       2,
+       0,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "label_sum": 57,
+    "flag_cost": [
+     9,
+     8,
+     7,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 6.8
+   },
+   "f012_refined/ft": {
+    "sum": 491,
+    "depth2": 395,
+    "T": 84,
+    "t_depth": 69,
+    "single": 30,
+    "general": 184,
+    "nondiag": 78,
+    "zeta9": 64,
+    "rot": 260,
+    "fix": 96,
+    "units_ii": 554,
+    "nrot": 292,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       1,
+       2,
+       0,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "label_sum": 57,
+    "flag_cost": [
+     9,
+     8,
+     7,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 7.2
+   },
+   "noframe/nt": {
+    "sum": 489,
+    "depth2": 388,
+    "T": 78,
+    "t_depth": 72,
+    "single": 32,
+    "general": 196,
+    "nondiag": 76,
+    "zeta9": 78,
+    "rot": 266,
+    "fix": 116,
+    "units_ii": 576,
+    "nrot": 304,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       3,
+       0,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 57,
+    "flag_cost": [
+     8,
+     8,
+     7,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 12.6
+   },
+   "noframe/ft": {
+    "sum": 495,
+    "depth2": 391,
+    "T": 84,
+    "t_depth": 69,
+    "single": 32,
+    "general": 196,
+    "nondiag": 76,
+    "zeta9": 54,
+    "rot": 266,
+    "fix": 92,
+    "units_ii": 576,
+    "nrot": 304,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       3,
+       0,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 57,
+    "flag_cost": [
+     8,
+     8,
+     7,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 7.5
+   },
+   "noframe_refined/nt": {
+    "sum": 479,
+    "depth2": 384,
+    "T": 78,
+    "t_depth": 72,
+    "single": 32,
+    "general": 196,
+    "nondiag": 76,
+    "zeta9": 72,
+    "rot": 260,
+    "fix": 116,
+    "units_ii": 576,
+    "nrot": 304,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       3,
+       0,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 57,
+    "flag_cost": [
+     8,
+     8,
+     7,
+     7
+    ],
+    "beats_c10g": true,
+    "max_err": 3.346489187978982e-14,
+    "max_leak": 0.0,
+    "times": [
+     0.37,
+     2.1
+    ],
+    "n_cols": 1089,
+    "n_cols_total": 1089,
+    "s": 20.6
+   },
+   "noframe_refined/ft": {
+    "sum": 485,
+    "depth2": 389,
+    "T": 84,
+    "t_depth": 69,
+    "single": 32,
+    "general": 196,
+    "nondiag": 76,
+    "zeta9": 48,
+    "rot": 260,
+    "fix": 92,
+    "units_ii": 576,
+    "nrot": 304,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       3,
+       0,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 57,
+    "flag_cost": [
+     8,
+     8,
+     7,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 7.3
+   }
+  },
+  "pair_z3-flux_0.3.json": {
+   "c10g:c5j/nt": {
+    "sum": 410,
+    "depth2": 333,
+    "T": 46,
+    "t_depth": 40,
+    "single": 19,
+    "general": 180,
+    "nondiag": 54,
+    "zeta9": 58,
+    "rot": 205,
+    "fix": 106,
+    "units_ii": 487,
+    "nrot": 253,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": [
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    "label_sum": 34,
+    "flag_cost": [
+     7,
+     8
+    ],
+    "beats_c10g": false,
+    "s": 8.6
+   },
+   "c10g:c5j/ft": {
+    "sum": 428,
+    "depth2": 358,
+    "T": 64,
+    "t_depth": 55,
+    "single": 19,
+    "general": 180,
+    "nondiag": 54,
+    "zeta9": 34,
+    "rot": 205,
+    "fix": 82,
+    "units_ii": 487,
+    "nrot": 253,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": [
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    "label_sum": 34,
+    "flag_cost": [
+     7,
+     8
+    ],
+    "beats_c10g": false,
+    "s": 4.5
+   },
+   "c10g:both/nt": {
+    "sum": 414,
+    "depth2": 333,
+    "T": 44,
+    "t_depth": 38,
+    "single": 21,
+    "general": 180,
+    "nondiag": 51,
+    "zeta9": 58,
+    "rot": 205,
+    "fix": 105,
+    "units_ii": 483,
+    "nrot": 252,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 34,
+    "flag_cost": [
+     8,
+     8
+    ],
+    "beats_c10g": false,
+    "s": 9.8
+   },
+   "c10g:both/ft": {
+    "sum": 432,
+    "depth2": 358,
+    "T": 62,
+    "t_depth": 53,
+    "single": 21,
+    "general": 180,
+    "nondiag": 51,
+    "zeta9": 34,
+    "rot": 205,
+    "fix": 81,
+    "units_ii": 483,
+    "nrot": 252,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 34,
+    "flag_cost": [
+     8,
+     8
+    ],
+    "beats_c10g": false,
+    "s": 6.0
+   },
+   "f321/nt": {
+    "sum": 410,
+    "depth2": 333,
+    "T": 46,
+    "t_depth": 40,
+    "single": 19,
+    "general": 180,
+    "nondiag": 54,
+    "zeta9": 58,
+    "rot": 205,
+    "fix": 106,
+    "units_ii": 487,
+    "nrot": 253,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": [
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    "label_sum": 34,
+    "flag_cost": [
+     7,
+     8
+    ],
+    "beats_c10g": false,
+    "s": 4.0
+   },
+   "f321/ft": {
+    "sum": 428,
+    "depth2": 358,
+    "T": 64,
+    "t_depth": 55,
+    "single": 19,
+    "general": 180,
+    "nondiag": 54,
+    "zeta9": 34,
+    "rot": 205,
+    "fix": 82,
+    "units_ii": 487,
+    "nrot": 253,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": [
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    "label_sum": 34,
+    "flag_cost": [
+     7,
+     8
+    ],
+    "beats_c10g": false,
+    "s": 4.1
+   },
+   "f321_refined/nt": {
+    "sum": 406,
+    "depth2": 333,
+    "T": 44,
+    "t_depth": 38,
+    "single": 15,
+    "general": 192,
+    "nondiag": 54,
+    "zeta9": 58,
+    "rot": 215,
+    "fix": 104,
+    "units_ii": 507,
+    "nrot": 261,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": [
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    "label_sum": 34,
+    "flag_cost": [
+     7,
+     8
+    ],
+    "beats_c10g": true,
+    "max_err": 3.036353413425593e-14,
+    "max_leak": 0.0,
+    "times": [
+     0.37,
+     2.1
+    ],
+    "n_cols": 1089,
+    "n_cols_total": 1089,
+    "s": 19.2
+   },
+   "f321_refined/ft": {
+    "sum": 424,
+    "depth2": 358,
+    "T": 62,
+    "t_depth": 53,
+    "single": 15,
+    "general": 192,
+    "nondiag": 54,
+    "zeta9": 34,
+    "rot": 215,
+    "fix": 80,
+    "units_ii": 507,
+    "nrot": 261,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": [
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    "label_sum": 34,
+    "flag_cost": [
+     7,
+     8
+    ],
+    "beats_c10g": false,
+    "s": 5.2
+   },
+   "noframe/nt": {
+    "sum": 414,
+    "depth2": 333,
+    "T": 44,
+    "t_depth": 38,
+    "single": 21,
+    "general": 180,
+    "nondiag": 51,
+    "zeta9": 58,
+    "rot": 205,
+    "fix": 105,
+    "units_ii": 483,
+    "nrot": 252,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 34,
+    "flag_cost": [
+     8,
+     8
+    ],
+    "beats_c10g": false,
+    "s": 5.7
+   },
+   "noframe/ft": {
+    "sum": 432,
+    "depth2": 358,
+    "T": 62,
+    "t_depth": 53,
+    "single": 21,
+    "general": 180,
+    "nondiag": 51,
+    "zeta9": 34,
+    "rot": 205,
+    "fix": 81,
+    "units_ii": 483,
+    "nrot": 252,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 34,
+    "flag_cost": [
+     8,
+     8
+    ],
+    "beats_c10g": false,
+    "s": 5.9
+   },
+   "noframe_refined/nt": {
+    "sum": 414,
+    "depth2": 333,
+    "T": 44,
+    "t_depth": 38,
+    "single": 21,
+    "general": 180,
+    "nondiag": 51,
+    "zeta9": 58,
+    "rot": 205,
+    "fix": 105,
+    "units_ii": 483,
+    "nrot": 252,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 34,
+    "flag_cost": [
+     8,
+     8
+    ],
+    "beats_c10g": false,
+    "s": 5.8
+   },
+   "noframe_refined/ft": {
+    "sum": 432,
+    "depth2": 358,
+    "T": 62,
+    "t_depth": 53,
+    "single": 21,
+    "general": 180,
+    "nondiag": 51,
+    "zeta9": 34,
+    "rot": 205,
+    "fix": 81,
+    "units_ii": 483,
+    "nrot": 252,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 34,
+    "flag_cost": [
+     8,
+     8
+    ],
+    "beats_c10g": false,
+    "s": 5.9
+   }
+  },
+  "pair_z3-flux_1.0.json": {
+   "c10g:c5j/nt": {
+    "sum": 401,
+    "depth2": 326,
+    "T": 46,
+    "t_depth": 40,
+    "single": 17,
+    "general": 185,
+    "nondiag": 47,
+    "zeta9": 68,
+    "rot": 218,
+    "fix": 99,
+    "units_ii": 481,
+    "nrot": 249,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": [
+     [
+      0,
+      1,
+      1
+     ]
+    ],
+    "label_sum": 33,
+    "flag_cost": [
+     8,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 10.8
+   },
+   "c10g:c5j/ft": {
+    "sum": 419,
+    "depth2": 348,
+    "T": 64,
+    "t_depth": 55,
+    "single": 17,
+    "general": 185,
+    "nondiag": 47,
+    "zeta9": 44,
+    "rot": 218,
+    "fix": 75,
+    "units_ii": 481,
+    "nrot": 249,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": [
+     [
+      0,
+      1,
+      1
+     ]
+    ],
+    "label_sum": 33,
+    "flag_cost": [
+     8,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 5.2
+   },
+   "f011/nt": {
+    "sum": 401,
+    "depth2": 326,
+    "T": 46,
+    "t_depth": 40,
+    "single": 17,
+    "general": 185,
+    "nondiag": 47,
+    "zeta9": 68,
+    "rot": 218,
+    "fix": 99,
+    "units_ii": 481,
+    "nrot": 249,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": [
+     [
+      0,
+      1,
+      1
+     ]
+    ],
+    "label_sum": 33,
+    "flag_cost": [
+     8,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 5.8
+   },
+   "f011/ft": {
+    "sum": 419,
+    "depth2": 348,
+    "T": 64,
+    "t_depth": 55,
+    "single": 17,
+    "general": 185,
+    "nondiag": 47,
+    "zeta9": 44,
+    "rot": 218,
+    "fix": 75,
+    "units_ii": 481,
+    "nrot": 249,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": [
+     [
+      0,
+      1,
+      1
+     ]
+    ],
+    "label_sum": 33,
+    "flag_cost": [
+     8,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 5.2
+   },
+   "f011_refined/nt": {
+    "sum": 401,
+    "depth2": 322,
+    "T": 46,
+    "t_depth": 40,
+    "single": 17,
+    "general": 185,
+    "nondiag": 47,
+    "zeta9": 68,
+    "rot": 218,
+    "fix": 99,
+    "units_ii": 481,
+    "nrot": 249,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": [
+     [
+      0,
+      1,
+      1
+     ]
+    ],
+    "label_sum": 33,
+    "flag_cost": [
+     8,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 10.4
+   },
+   "f011_refined/ft": {
+    "sum": 419,
+    "depth2": 342,
+    "T": 64,
+    "t_depth": 55,
+    "single": 17,
+    "general": 185,
+    "nondiag": 47,
+    "zeta9": 44,
+    "rot": 218,
+    "fix": 75,
+    "units_ii": 481,
+    "nrot": 249,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": [
+     [
+      0,
+      1,
+      1
+     ]
+    ],
+    "label_sum": 33,
+    "flag_cost": [
+     8,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 6.0
+   },
+   "noframe/nt": {
+    "sum": 411,
+    "depth2": 328,
+    "T": 48,
+    "t_depth": 42,
+    "single": 25,
+    "general": 192,
+    "nondiag": 55,
+    "zeta9": 60,
+    "rot": 226,
+    "fix": 106,
+    "units_ii": 519,
+    "nrot": 272,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       2,
+       1,
+       0,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 33,
+    "flag_cost": [
+     9,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 8.3
+   },
+   "noframe/ft": {
+    "sum": 429,
+    "depth2": 350,
+    "T": 66,
+    "t_depth": 57,
+    "single": 25,
+    "general": 192,
+    "nondiag": 55,
+    "zeta9": 36,
+    "rot": 226,
+    "fix": 82,
+    "units_ii": 519,
+    "nrot": 272,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       2,
+       1,
+       0,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 33,
+    "flag_cost": [
+     9,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 4.5
+   },
+   "noframe_refined/nt": {
+    "sum": 411,
+    "depth2": 324,
+    "T": 48,
+    "t_depth": 42,
+    "single": 25,
+    "general": 192,
+    "nondiag": 55,
+    "zeta9": 60,
+    "rot": 226,
+    "fix": 106,
+    "units_ii": 519,
+    "nrot": 272,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       2,
+       1,
+       0,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 33,
+    "flag_cost": [
+     9,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 8.7
+   },
+   "noframe_refined/ft": {
+    "sum": 429,
+    "depth2": 344,
+    "T": 66,
+    "t_depth": 57,
+    "single": 25,
+    "general": 192,
+    "nondiag": 55,
+    "zeta9": 36,
+    "rot": 226,
+    "fix": 82,
+    "units_ii": 519,
+    "nrot": 272,
+    "qutrits": 16,
+    "spec": [
+     [
+      [
+       2,
+       1,
+       0,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 33,
+    "flag_cost": [
+     9,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 4.0
+   }
+  },
+  "pair_z4-flux_0.0.json": {
+   "c10g:flag/nt": {
+    "sum": 1713,
+    "depth2": 1547,
+    "T": 224,
+    "t_depth": 182,
+    "single": 69,
+    "general": 709,
+    "nondiag": 161,
+    "zeta9": 234,
+    "rot": 949,
+    "fix": 224,
+    "units_ii": 1809,
+    "nrot": 939,
+    "qutrits": 17,
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       1,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       2,
+       3,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       1,
+       0,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 197,
+    "flag_cost": [
+     12,
+     12,
+     12,
+     13,
+     13,
+     13,
+     8,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 156.3
+   },
+   "c10g:flag/ft": {
+    "sum": 1687,
+    "depth2": 1510,
+    "T": 200,
+    "t_depth": 150,
+    "single": 69,
+    "general": 709,
+    "nondiag": 161,
+    "zeta9": 182,
+    "rot": 949,
+    "fix": 172,
+    "units_ii": 1809,
+    "nrot": 939,
+    "qutrits": 17,
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       1,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       2,
+       3,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       1,
+       0,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 197,
+    "flag_cost": [
+     12,
+     12,
+     12,
+     13,
+     13,
+     13,
+     8,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 118.6
+   },
+   "noframe/nt": {
+    "sum": 1713,
+    "depth2": 1547,
+    "T": 224,
+    "t_depth": 182,
+    "single": 69,
+    "general": 709,
+    "nondiag": 161,
+    "zeta9": 234,
+    "rot": 949,
+    "fix": 224,
+    "units_ii": 1809,
+    "nrot": 939,
+    "qutrits": 17,
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       1,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       2,
+       3,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       1,
+       0,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 197,
+    "flag_cost": [
+     12,
+     12,
+     12,
+     13,
+     13,
+     13,
+     8,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 118.5
+   },
+   "noframe/ft": {
+    "sum": 1687,
+    "depth2": 1510,
+    "T": 200,
+    "t_depth": 150,
+    "single": 69,
+    "general": 709,
+    "nondiag": 161,
+    "zeta9": 182,
+    "rot": 949,
+    "fix": 172,
+    "units_ii": 1809,
+    "nrot": 939,
+    "qutrits": 17,
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       1,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       2,
+       3,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       1,
+       0,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 197,
+    "flag_cost": [
+     12,
+     12,
+     12,
+     13,
+     13,
+     13,
+     8,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 118.8
+   },
+   "noframe_refined/nt": {
+    "sum": 1704,
+    "depth2": 1539,
+    "T": 226,
+    "t_depth": 184,
+    "single": 71,
+    "general": 730,
+    "nondiag": 159,
+    "zeta9": 219,
+    "rot": 958,
+    "fix": 221,
+    "units_ii": 1849,
+    "nrot": 960,
+    "qutrits": 17,
+    "spec": [
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       1,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       2,
+       3,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       1,
+       3,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 197,
+    "flag_cost": [
+     12,
+     12,
+     12,
+     13,
+     13,
+     13,
+     8,
+     7
+    ],
+    "beats_c10g": true,
+    "max_err": 3.2546863978320165e-13,
+    "max_leak": 0.0,
+    "times": [
+     0.37,
+     2.1
+    ],
+    "n_cols": 3600,
+    "n_cols_total": 3600,
+    "s": 288.1
+   },
+   "noframe_refined/ft": {
+    "sum": 1678,
+    "depth2": 1506,
+    "T": 202,
+    "t_depth": 152,
+    "single": 71,
+    "general": 730,
+    "nondiag": 159,
+    "zeta9": 167,
+    "rot": 958,
+    "fix": 169,
+    "units_ii": 1849,
+    "nrot": 960,
+    "qutrits": 17,
+    "spec": [
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       1,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       2,
+       3,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       1,
+       3,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 197,
+    "flag_cost": [
+     12,
+     12,
+     12,
+     13,
+     13,
+     13,
+     8,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 128.2
+   }
+  },
+  "pair_z4-flux_0.3.json": {
+   "c10g:flag/nt": {
+    "sum": 1420,
+    "depth2": 1284,
+    "T": 146,
+    "t_depth": 114,
+    "single": 30,
+    "general": 821,
+    "nondiag": 112,
+    "zeta9": 131,
+    "rot": 913,
+    "fix": 181,
+    "units_ii": 1896,
+    "nrot": 963,
+    "qutrits": 17,
+    "spec": [
+     [
+      [
+       3,
+       0,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       0,
+       3,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 130,
+    "flag_cost": [
+     13,
+     12,
+     12,
+     13,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 182.8
+   },
+   "c10g:flag/ft": {
+    "sum": 1424,
+    "depth2": 1285,
+    "T": 152,
+    "t_depth": 117,
+    "single": 30,
+    "general": 821,
+    "nondiag": 112,
+    "zeta9": 79,
+    "rot": 913,
+    "fix": 129,
+    "units_ii": 1896,
+    "nrot": 963,
+    "qutrits": 17,
+    "spec": [
+     [
+      [
+       3,
+       0,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       0,
+       3,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 130,
+    "flag_cost": [
+     13,
+     12,
+     12,
+     13,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 151.4
+   },
+   "noframe/nt": {
+    "sum": 1424,
+    "depth2": 1284,
+    "T": 146,
+    "t_depth": 116,
+    "single": 29,
+    "general": 804,
+    "nondiag": 114,
+    "zeta9": 140,
+    "rot": 904,
+    "fix": 183,
+    "units_ii": 1865,
+    "nrot": 947,
+    "qutrits": 17,
+    "spec": [
+     [
+      [
+       3,
+       0,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       0,
+       3,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 130,
+    "flag_cost": [
+     13,
+     12,
+     12,
+     13,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 187.9
+   },
+   "noframe/ft": {
+    "sum": 1428,
+    "depth2": 1284,
+    "T": 152,
+    "t_depth": 118,
+    "single": 29,
+    "general": 804,
+    "nondiag": 114,
+    "zeta9": 88,
+    "rot": 904,
+    "fix": 131,
+    "units_ii": 1865,
+    "nrot": 947,
+    "qutrits": 17,
+    "spec": [
+     [
+      [
+       3,
+       0,
+       1,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       0,
+       3,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 130,
+    "flag_cost": [
+     13,
+     12,
+     12,
+     13,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 148.6
+   },
+   "noframe_refined/nt": {
+    "sum": 1416,
+    "depth2": 1276,
+    "T": 146,
+    "t_depth": 114,
+    "single": 34,
+    "general": 812,
+    "nondiag": 109,
+    "zeta9": 131,
+    "rot": 909,
+    "fix": 177,
+    "units_ii": 1876,
+    "nrot": 955,
+    "qutrits": 17,
+    "spec": [
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       0,
+       3,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 130,
+    "flag_cost": [
+     12,
+     12,
+     12,
+     13,
+     7
+    ],
+    "beats_c10g": true,
+    "max_err": 2.822784396382978e-13,
+    "max_leak": 0.0,
+    "times": [
+     0.37,
+     2.1
+    ],
+    "n_cols": 3600,
+    "n_cols_total": 3600,
+    "s": 334.8
+   },
+   "noframe_refined/ft": {
+    "sum": 1420,
+    "depth2": 1282,
+    "T": 152,
+    "t_depth": 117,
+    "single": 34,
+    "general": 812,
+    "nondiag": 109,
+    "zeta9": 79,
+    "rot": 909,
+    "fix": 125,
+    "units_ii": 1876,
+    "nrot": 955,
+    "qutrits": 17,
+    "spec": [
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       0,
+       3,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 130,
+    "flag_cost": [
+     12,
+     12,
+     12,
+     13,
+     7
+    ],
+    "beats_c10g": false,
+    "s": 145.7
+   }
+  },
+  "pair_z4-flux_1.0.json": {
+   "c10g:search/nt": {
+    "sum": 1231,
+    "depth2": 1136,
+    "T": 96,
+    "t_depth": 72,
+    "single": 20,
+    "general": 845,
+    "nondiag": 70,
+    "zeta9": 95,
+    "rot": 891,
+    "fix": 139,
+    "units_ii": 1850,
+    "nrot": 935,
+    "qutrits": 17,
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       3,
+       2
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 87,
+    "flag_cost": [
+     13,
+     12,
+     12
+    ],
+    "beats_c10g": false,
+    "s": 182.2
+   },
+   "c10g:search/ft": {
+    "sum": 1253,
+    "depth2": 1168,
+    "T": 120,
+    "t_depth": 95,
+    "single": 20,
+    "general": 845,
+    "nondiag": 70,
+    "zeta9": 43,
+    "rot": 891,
+    "fix": 87,
+    "units_ii": 1850,
+    "nrot": 935,
+    "qutrits": 17,
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       3,
+       2
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 87,
+    "flag_cost": [
+     13,
+     12,
+     12
+    ],
+    "beats_c10g": false,
+    "s": 132.1
+   },
+   "noframe/nt": {
+    "sum": 1231,
+    "depth2": 1126,
+    "T": 96,
+    "t_depth": 72,
+    "single": 20,
+    "general": 845,
+    "nondiag": 70,
+    "zeta9": 95,
+    "rot": 891,
+    "fix": 139,
+    "units_ii": 1850,
+    "nrot": 935,
+    "qutrits": 17,
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       3,
+       2,
+       0,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 87,
+    "flag_cost": [
+     13,
+     12,
+     12
+    ],
+    "beats_c10g": false,
+    "s": 183.1
+   },
+   "noframe/ft": {
+    "sum": 1253,
+    "depth2": 1158,
+    "T": 120,
+    "t_depth": 95,
+    "single": 20,
+    "general": 845,
+    "nondiag": 70,
+    "zeta9": 43,
+    "rot": 891,
+    "fix": 87,
+    "units_ii": 1850,
+    "nrot": 935,
+    "qutrits": 17,
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       3,
+       2,
+       0,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 87,
+    "flag_cost": [
+     13,
+     12,
+     12
+    ],
+    "beats_c10g": false,
+    "s": 131.3
+   },
+   "noframe_refined/nt": {
+    "sum": 1231,
+    "depth2": 1126,
+    "T": 96,
+    "t_depth": 72,
+    "single": 20,
+    "general": 845,
+    "nondiag": 70,
+    "zeta9": 95,
+    "rot": 891,
+    "fix": 139,
+    "units_ii": 1850,
+    "nrot": 935,
+    "qutrits": 17,
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       3,
+       2,
+       0,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 87,
+    "flag_cost": [
+     13,
+     12,
+     12
+    ],
+    "beats_c10g": false,
+    "s": 131.7
+   },
+   "noframe_refined/ft": {
+    "sum": 1253,
+    "depth2": 1158,
+    "T": 120,
+    "t_depth": 95,
+    "single": 20,
+    "general": 845,
+    "nondiag": 70,
+    "zeta9": 43,
+    "rot": 891,
+    "fix": 87,
+    "units_ii": 1850,
+    "nrot": 935,
+    "qutrits": 17,
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       1,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       3,
+       2,
+       0,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "label_sum": 87,
+    "flag_cost": [
+     13,
+     12,
+     12
+    ],
+    "beats_c10g": false,
+    "s": 132.6
+   }
+  },
+  "refine_z3-flux_0.0_f012.json": {
+   "grid": "z3-flux",
+   "dE": 0.0,
+   "frame": [
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "tag": "f012",
+   "K": "all",
+   "sweeps": [
+    {
+     "spec": [
+      [
+       [
+        1,
+        2,
+        0,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        2,
+        0,
+        1,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        3,
+        1,
+        2
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        1,
+        2,
+        3
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      485,
+      394
+     ]
+    },
+    {
+     "spec": [
+      [
+       [
+        1,
+        2,
+        0,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        2,
+        0,
+        1,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        3,
+        1,
+        2
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        1,
+        2,
+        3
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      485,
+      394
+     ]
+    }
+   ],
+   "start_spec": [
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      0,
+      1,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      3,
+      1,
+      2
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     "best"
+    ]
+   ],
+   "start": [
+    487,
+    402
+   ],
+   "spec": [
+    [
+     [
+      1,
+      2,
+      0,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      0,
+      1,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      3,
+      1,
+      2
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     "best"
+    ]
+   ],
+   "nt": [
+    485,
+    394
+   ],
+   "done": true
+  },
+  "refine_z3-flux_0.0_noframe.json": {
+   "grid": "z3-flux",
+   "dE": 0.0,
+   "frame": null,
+   "tag": "noframe",
+   "K": "all",
+   "sweeps": [
+    {
+     "spec": [
+      [
+       [
+        0,
+        2,
+        3,
+        1
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        2,
+        3,
+        1
+       ],
+       "best"
+      ],
+      [
+       [
+        3,
+        0,
+        2,
+        1
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        2,
+        3,
+        1
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      479,
+      384
+     ]
+    },
+    {
+     "spec": [
+      [
+       [
+        0,
+        2,
+        3,
+        1
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        2,
+        3,
+        1
+       ],
+       "best"
+      ],
+      [
+       [
+        3,
+        0,
+        2,
+        1
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        2,
+        3,
+        1
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      479,
+      384
+     ]
+    }
+   ],
+   "start_spec": [
+    [
+     [
+      0,
+      2,
+      1,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      2,
+      3,
+      1
+     ],
+     "best"
+    ],
+    [
+     [
+      3,
+      0,
+      1,
+      2
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     "best"
+    ]
+   ],
+   "start": [
+    489,
+    388
+   ],
+   "spec": [
+    [
+     [
+      0,
+      2,
+      3,
+      1
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      2,
+      3,
+      1
+     ],
+     "best"
+    ],
+    [
+     [
+      3,
+      0,
+      2,
+      1
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      2,
+      3,
+      1
+     ],
+     "best"
+    ]
+   ],
+   "nt": [
+    479,
+    384
+   ],
+   "done": true
+  },
+  "refine_z3-flux_0.3_f321.json": {
+   "grid": "z3-flux",
+   "dE": 0.3,
+   "frame": [
+    [
+     3,
+     2,
+     1
+    ]
+   ],
+   "tag": "f321",
+   "K": "all",
+   "sweeps": [
+    {
+     "spec": [
+      [
+       [
+        0,
+        1,
+        2,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        3,
+        2,
+        1
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      406,
+      333
+     ]
+    },
+    {
+     "spec": [
+      [
+       [
+        0,
+        1,
+        2,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        3,
+        2,
+        1
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      406,
+      333
+     ]
+    },
+    {
+     "spec": [
+      [
+       [
+        0,
+        1,
+        2,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        3,
+        2,
+        1
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      406,
+      333
+     ]
+    },
+    {
+     "spec": [
+      [
+       [
+        0,
+        1,
+        2,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        3,
+        2,
+        1
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      406,
+      333
+     ]
+    }
+   ],
+   "start_spec": [
+    [
+     [
+      0,
+      2,
+      1,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      3,
+      2,
+      1
+     ],
+     "best"
+    ]
+   ],
+   "start": [
+    410,
+    333
+   ],
+   "spec": [
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      3,
+      2,
+      1
+     ],
+     "best"
+    ]
+   ],
+   "nt": [
+    406,
+    333
+   ],
+   "done": true
+  },
+  "refine_z3-flux_0.3_noframe.json": {
+   "grid": "z3-flux",
+   "dE": 0.3,
+   "frame": null,
+   "tag": "noframe",
+   "K": "all",
+   "sweeps": [
+    {
+     "spec": [
+      [
+       [
+        0,
+        2,
+        1,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        2,
+        1,
+        3
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      414,
+      333
+     ]
+    },
+    {
+     "spec": [
+      [
+       [
+        0,
+        2,
+        1,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        2,
+        1,
+        3
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      414,
+      333
+     ]
+    }
+   ],
+   "start_spec": [
+    [
+     [
+      0,
+      2,
+      1,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      2,
+      1,
+      3
+     ],
+     "best"
+    ]
+   ],
+   "start": [
+    414,
+    333
+   ],
+   "spec": [
+    [
+     [
+      0,
+      2,
+      1,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      2,
+      1,
+      3
+     ],
+     "best"
+    ]
+   ],
+   "nt": [
+    414,
+    333
+   ],
+   "done": true
+  },
+  "refine_z3-flux_1.0_f011.json": {
+   "grid": "z3-flux",
+   "dE": 1.0,
+   "frame": [
+    [
+     0,
+     1,
+     1
+    ]
+   ],
+   "tag": "f011",
+   "K": "all",
+   "sweeps": [
+    {
+     "spec": [
+      [
+       [
+        2,
+        0,
+        1,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        2,
+        3,
+        0,
+        1
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      401,
+      322
+     ]
+    },
+    {
+     "spec": [
+      [
+       [
+        2,
+        0,
+        1,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        2,
+        3,
+        0,
+        1
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      401,
+      322
+     ]
+    },
+    {
+     "spec": [
+      [
+       [
+        2,
+        0,
+        1,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        2,
+        3,
+        0,
+        1
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      401,
+      322
+     ]
+    },
+    {
+     "spec": [
+      [
+       [
+        2,
+        0,
+        1,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        2,
+        3,
+        0,
+        1
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      401,
+      322
+     ]
+    }
+   ],
+   "start_spec": [
+    [
+     [
+      2,
+      0,
+      1,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      0,
+      1,
+      3
+     ],
+     "best"
+    ]
+   ],
+   "start": [
+    401,
+    326
+   ],
+   "spec": [
+    [
+     [
+      2,
+      0,
+      1,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      3,
+      0,
+      1
+     ],
+     "best"
+    ]
+   ],
+   "nt": [
+    401,
+    322
+   ],
+   "done": true
+  },
+  "refine_z3-flux_1.0_noframe.json": {
+   "grid": "z3-flux",
+   "dE": 1.0,
+   "frame": null,
+   "tag": "noframe",
+   "K": "all",
+   "sweeps": [
+    {
+     "spec": [
+      [
+       [
+        2,
+        1,
+        0,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        2,
+        3,
+        0,
+        1
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      411,
+      324
+     ]
+    },
+    {
+     "spec": [
+      [
+       [
+        2,
+        1,
+        0,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        2,
+        3,
+        0,
+        1
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      411,
+      324
+     ]
+    },
+    {
+     "spec": [
+      [
+       [
+        2,
+        1,
+        0,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        2,
+        3,
+        0,
+        1
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      411,
+      324
+     ]
+    },
+    {
+     "spec": [
+      [
+       [
+        2,
+        1,
+        0,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        2,
+        3,
+        0,
+        1
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      411,
+      324
+     ]
+    }
+   ],
+   "start_spec": [
+    [
+     [
+      2,
+      1,
+      0,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      0,
+      1,
+      3
+     ],
+     "best"
+    ]
+   ],
+   "start": [
+    411,
+    328
+   ],
+   "spec": [
+    [
+     [
+      2,
+      1,
+      0,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      3,
+      0,
+      1
+     ],
+     "best"
+    ]
+   ],
+   "nt": [
+    411,
+    324
+   ],
+   "done": true
+  },
+  "refine_z4-flux_0.0_noframe.json": {
+   "grid": "z4-flux",
+   "dE": 0.0,
+   "frame": null,
+   "tag": "noframe",
+   "K": "4",
+   "sweeps": [
+    {
+     "spec": [
+      [
+       [
+        0,
+        2,
+        3,
+        1
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        3,
+        2,
+        1
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        3,
+        2,
+        1
+       ],
+       "best"
+      ],
+      [
+       [
+        2,
+        3,
+        1,
+        0
+       ],
+       "best"
+      ],
+      [
+       [
+        1,
+        2,
+        3,
+        0
+       ],
+       "best"
+      ],
+      [
+       [
+        2,
+        1,
+        3,
+        0
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        1,
+        2,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        2,
+        3,
+        1
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      1704,
+      1539
+     ]
+    },
+    {
+     "spec": [
+      [
+       [
+        0,
+        2,
+        3,
+        1
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        3,
+        2,
+        1
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        3,
+        2,
+        1
+       ],
+       "best"
+      ],
+      [
+       [
+        2,
+        3,
+        1,
+        0
+       ],
+       "best"
+      ],
+      [
+       [
+        1,
+        2,
+        3,
+        0
+       ],
+       "best"
+      ],
+      [
+       [
+        2,
+        1,
+        3,
+        0
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        1,
+        2,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        2,
+        3,
+        1
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      1704,
+      1539
+     ]
+    }
+   ],
+   "start_spec": [
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      3,
+      2,
+      1
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      0,
+      3,
+      1
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      3,
+      1,
+      0
+     ],
+     "best"
+    ],
+    [
+     [
+      1,
+      2,
+      3,
+      0
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      1,
+      0,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     "best"
+    ]
+   ],
+   "start": [
+    1713,
+    1547
+   ],
+   "spec": [
+    [
+     [
+      0,
+      2,
+      3,
+      1
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      3,
+      2,
+      1
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      3,
+      2,
+      1
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      3,
+      1,
+      0
+     ],
+     "best"
+    ],
+    [
+     [
+      1,
+      2,
+      3,
+      0
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      1,
+      3,
+      0
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      2,
+      3,
+      1
+     ],
+     "best"
+    ]
+   ],
+   "nt": [
+    1704,
+    1539
+   ],
+   "done": true
+  },
+  "refine_z4-flux_0.3_noframe.json": {
+   "grid": "z4-flux",
+   "dE": 0.3,
+   "frame": null,
+   "tag": "noframe",
+   "K": "4",
+   "sweeps": [
+    {
+     "spec": [
+      [
+       [
+        2,
+        3,
+        0,
+        1
+       ],
+       "best"
+      ],
+      [
+       [
+        2,
+        0,
+        3,
+        1
+       ],
+       "best"
+      ],
+      [
+       [
+        2,
+        3,
+        0,
+        1
+       ],
+       "best"
+      ],
+      [
+       [
+        1,
+        0,
+        3,
+        2
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        2,
+        3,
+        1
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      1416,
+      1276
+     ]
+    },
+    {
+     "spec": [
+      [
+       [
+        2,
+        3,
+        0,
+        1
+       ],
+       "best"
+      ],
+      [
+       [
+        2,
+        0,
+        3,
+        1
+       ],
+       "best"
+      ],
+      [
+       [
+        2,
+        3,
+        0,
+        1
+       ],
+       "best"
+      ],
+      [
+       [
+        1,
+        0,
+        3,
+        2
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        2,
+        3,
+        1
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      1416,
+      1276
+     ]
+    }
+   ],
+   "start_spec": [
+    [
+     [
+      3,
+      0,
+      1,
+      2
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      2,
+      1,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      3,
+      0,
+      1
+     ],
+     "best"
+    ],
+    [
+     [
+      1,
+      0,
+      3,
+      2
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     "best"
+    ]
+   ],
+   "start": [
+    1424,
+    1284
+   ],
+   "spec": [
+    [
+     [
+      2,
+      3,
+      0,
+      1
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      0,
+      3,
+      1
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      3,
+      0,
+      1
+     ],
+     "best"
+    ],
+    [
+     [
+      1,
+      0,
+      3,
+      2
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      2,
+      3,
+      1
+     ],
+     "best"
+    ]
+   ],
+   "nt": [
+    1416,
+    1276
+   ],
+   "done": true
+  },
+  "refine_z4-flux_1.0_noframe.json": {
+   "grid": "z4-flux",
+   "dE": 1.0,
+   "frame": null,
+   "tag": "noframe",
+   "K": "4",
+   "sweeps": [
+    {
+     "spec": [
+      [
+       [
+        0,
+        1,
+        2,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        0,
+        2,
+        1,
+        3
+       ],
+       "best"
+      ],
+      [
+       [
+        3,
+        2,
+        0,
+        1
+       ],
+       "best"
+      ]
+     ],
+     "nt": [
+      1231,
+      1126
+     ]
+    }
+   ],
+   "start_spec": [
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      2,
+      1,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      3,
+      2,
+      0,
+      1
+     ],
+     "best"
+    ]
+   ],
+   "start": [
+    1231,
+    1126
+   ],
+   "spec": [
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      2,
+      1,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      3,
+      2,
+      0,
+      1
+     ],
+     "best"
+    ]
+   ],
+   "nt": [
+    1231,
+    1126
+   ],
+   "done": true
+  },
+  "search_z3-flux_0.0_f012.json": {
+   "grid": "z3-flux",
+   "M": 11,
+   "dE": 0.0,
+   "frame": [
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "tag": "f012",
+   "z_label": [
+    "wrapped",
+    [
+     2,
+     2
+    ]
+   ],
+   "spec": [
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      0,
+      1,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      3,
+      1,
+      2
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     "best"
+    ]
+   ],
+   "nt": {
+    "sum": 487,
+    "depth2": 402,
+    "T": 80,
+    "t_depth": 74,
+    "single": 34,
+    "general": 186,
+    "nondiag": 78,
+    "zeta9": 82,
+    "rot": 260,
+    "fix": 120,
+    "units_ii": 562,
+    "nrot": 298
+   },
+   "objective": 297.0,
+   "layer_obj": [
+    {
+     "tree_sum": 43,
+     "flag_cost": 9,
+     "d_sum": 19,
+     "obj": 123.0
+    },
+    {
+     "tree_sum": 34,
+     "flag_cost": 8,
+     "d_sum": 13,
+     "obj": 97.0
+    },
+    {
+     "tree_sum": 10,
+     "flag_cost": 7,
+     "d_sum": 13,
+     "obj": 47.0
+    },
+    {
+     "tree_sum": 2,
+     "flag_cost": 7,
+     "d_sum": 12,
+     "obj": 30.0
+    }
+   ],
+   "flags": [
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        1,
+        0,
+        1
+       ]
+      ]
+     ],
+     "cost": 9,
+     "n_support": 17
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        1,
+        0,
+        1
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 16
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        1,
+        0,
+        1
+       ]
+      ]
+     ],
+     "cost": 7,
+     "n_support": 13
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        1,
+        0,
+        1
+       ]
+      ]
+     ],
+     "cost": 7,
+     "n_support": 11
+    }
+   ],
+   "label_lines": [
+    17,
+    13,
+    13,
+    12
+   ],
+   "d_sum": [
+    19,
+    13,
+    13,
+    12
+   ],
+   "n_layers": 4,
+   "s": 241.1
+  },
+  "search_z3-flux_0.0_noframe.json": {
+   "grid": "z3-flux",
+   "M": 11,
+   "dE": 0.0,
+   "frame": null,
+   "tag": "noframe",
+   "z_label": [
+    "wrapped",
+    [
+     2,
+     2
+    ]
+   ],
+   "spec": [
+    [
+     [
+      0,
+      2,
+      1,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      2,
+      3,
+      1
+     ],
+     "best"
+    ],
+    [
+     [
+      3,
+      0,
+      1,
+      2
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     "best"
+    ]
+   ],
+   "nt": {
+    "sum": 489,
+    "depth2": 388,
+    "T": 78,
+    "t_depth": 72,
+    "single": 32,
+    "general": 196,
+    "nondiag": 76,
+    "zeta9": 78,
+    "rot": 266,
+    "fix": 116,
+    "units_ii": 576,
+    "nrot": 304
+   },
+   "objective": 303.0,
+   "layer_obj": [
+    {
+     "tree_sum": 42,
+     "flag_cost": 8,
+     "d_sum": 19,
+     "obj": 119.0
+    },
+    {
+     "tree_sum": 35,
+     "flag_cost": 8,
+     "d_sum": 13,
+     "obj": 99.0
+    },
+    {
+     "tree_sum": 12,
+     "flag_cost": 7,
+     "d_sum": 13,
+     "obj": 51.0
+    },
+    {
+     "tree_sum": 4,
+     "flag_cost": 7,
+     "d_sum": 12,
+     "obj": 34.0
+    }
+   ],
+   "flags": [
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 17
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 15
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 7,
+     "n_support": 13
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 7,
+     "n_support": 11
+    }
+   ],
+   "label_lines": [
+    17,
+    13,
+    13,
+    12
+   ],
+   "d_sum": [
+    19,
+    13,
+    13,
+    12
+   ],
+   "n_layers": 4,
+   "s": 228.3
+  },
+  "search_z3-flux_0.3_f321.json": {
+   "grid": "z3-flux",
+   "M": 11,
+   "dE": 0.3,
+   "frame": [
+    [
+     3,
+     2,
+     1
+    ]
+   ],
+   "tag": "f321",
+   "z_label": [
+    "wrapped",
+    [
+     2,
+     2
+    ]
+   ],
+   "spec": [
+    [
+     [
+      0,
+      2,
+      1,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      3,
+      2,
+      1
+     ],
+     "best"
+    ]
+   ],
+   "nt": {
+    "sum": 410,
+    "depth2": 333,
+    "T": 46,
+    "t_depth": 40,
+    "single": 19,
+    "general": 180,
+    "nondiag": 54,
+    "zeta9": 58,
+    "rot": 205,
+    "fix": 106,
+    "units_ii": 487,
+    "nrot": 253
+   },
+   "objective": 218.0,
+   "layer_obj": [
+    {
+     "tree_sum": 57,
+     "flag_cost": 7,
+     "d_sum": 19,
+     "obj": 147.0
+    },
+    {
+     "tree_sum": 20,
+     "flag_cost": 8,
+     "d_sum": 15,
+     "obj": 71.0
+    }
+   ],
+   "flags": [
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 7,
+     "n_support": 13
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 17
+    }
+   ],
+   "label_lines": [
+    17,
+    13
+   ],
+   "d_sum": [
+    19,
+    15
+   ],
+   "n_layers": 2,
+   "s": 106.7
+  },
+  "search_z3-flux_0.3_noframe.json": {
+   "grid": "z3-flux",
+   "M": 11,
+   "dE": 0.3,
+   "frame": null,
+   "tag": "noframe",
+   "z_label": [
+    "wrapped",
+    [
+     2,
+     2
+    ]
+   ],
+   "spec": [
+    [
+     [
+      0,
+      2,
+      1,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      2,
+      1,
+      3
+     ],
+     "best"
+    ]
+   ],
+   "nt": {
+    "sum": 414,
+    "depth2": 333,
+    "T": 44,
+    "t_depth": 38,
+    "single": 21,
+    "general": 180,
+    "nondiag": 51,
+    "zeta9": 58,
+    "rot": 205,
+    "fix": 105,
+    "units_ii": 483,
+    "nrot": 252
+   },
+   "objective": 228.0,
+   "layer_obj": [
+    {
+     "tree_sum": 55,
+     "flag_cost": 8,
+     "d_sum": 19,
+     "obj": 145.0
+    },
+    {
+     "tree_sum": 26,
+     "flag_cost": 8,
+     "d_sum": 15,
+     "obj": 83.0
+    }
+   ],
+   "flags": [
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        2
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        1
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 17
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        2
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 13
+    }
+   ],
+   "label_lines": [
+    17,
+    13
+   ],
+   "d_sum": [
+    19,
+    15
+   ],
+   "n_layers": 2,
+   "s": 112.1
+  },
+  "search_z3-flux_1.0_f011.json": {
+   "grid": "z3-flux",
+   "M": 11,
+   "dE": 1.0,
+   "frame": [
+    [
+     0,
+     1,
+     1
+    ]
+   ],
+   "tag": "f011",
+   "z_label": [
+    "wrapped",
+    [
+     2,
+     2
+    ]
+   ],
+   "spec": [
+    [
+     [
+      2,
+      0,
+      1,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      0,
+      1,
+      3
+     ],
+     "best"
+    ]
+   ],
+   "nt": {
+    "sum": 401,
+    "depth2": 326,
+    "T": 46,
+    "t_depth": 40,
+    "single": 17,
+    "general": 185,
+    "nondiag": 47,
+    "zeta9": 68,
+    "rot": 218,
+    "fix": 99,
+    "units_ii": 481,
+    "nrot": 249
+   },
+   "objective": 203.0,
+   "layer_obj": [
+    {
+     "tree_sum": 58,
+     "flag_cost": 8,
+     "d_sum": 21,
+     "obj": 153.0
+    },
+    {
+     "tree_sum": 12,
+     "flag_cost": 7,
+     "d_sum": 12,
+     "obj": 50.0
+    }
+   ],
+   "flags": [
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        1
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 17
+    },
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        2,
+        0
+       ]
+      ]
+     ],
+     "cost": 7,
+     "n_support": 11
+    }
+   ],
+   "label_lines": [
+    19,
+    12
+   ],
+   "d_sum": [
+    21,
+    12
+   ],
+   "n_layers": 2,
+   "s": 89.9
+  },
+  "search_z3-flux_1.0_noframe.json": {
+   "grid": "z3-flux",
+   "M": 11,
+   "dE": 1.0,
+   "frame": null,
+   "tag": "noframe",
+   "z_label": [
+    "wrapped",
+    [
+     2,
+     2
+    ]
+   ],
+   "spec": [
+    [
+     [
+      2,
+      1,
+      0,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      0,
+      1,
+      3
+     ],
+     "best"
+    ]
+   ],
+   "nt": {
+    "sum": 411,
+    "depth2": 328,
+    "T": 48,
+    "t_depth": 42,
+    "single": 25,
+    "general": 192,
+    "nondiag": 55,
+    "zeta9": 60,
+    "rot": 226,
+    "fix": 106,
+    "units_ii": 519,
+    "nrot": 272
+   },
+   "objective": 217.0,
+   "layer_obj": [
+    {
+     "tree_sum": 64,
+     "flag_cost": 9,
+     "d_sum": 21,
+     "obj": 167.0
+    },
+    {
+     "tree_sum": 12,
+     "flag_cost": 7,
+     "d_sum": 12,
+     "obj": 50.0
+    }
+   ],
+   "flags": [
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        1,
+        0,
+        1
+       ]
+      ]
+     ],
+     "cost": 9,
+     "n_support": 18
+    },
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        1,
+        0
+       ]
+      ]
+     ],
+     "cost": 7,
+     "n_support": 11
+    }
+   ],
+   "label_lines": [
+    19,
+    12
+   ],
+   "d_sum": [
+    21,
+    12
+   ],
+   "n_layers": 2,
+   "s": 82.1
+  },
+  "search_z4-flux_0.0_noframe.json": {
+   "grid": "z4-flux",
+   "M": 20,
+   "dE": 0.0,
+   "frame": null,
+   "tag": "noframe",
+   "z_label": [
+    "wrapped",
+    [
+     2,
+     3
+    ]
+   ],
+   "spec": [
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      3,
+      2,
+      1
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      0,
+      3,
+      1
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      3,
+      1,
+      0
+     ],
+     "best"
+    ],
+    [
+     [
+      1,
+      2,
+      3,
+      0
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      1,
+      0,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     "best"
+    ]
+   ],
+   "nt": {
+    "sum": 1713,
+    "depth2": 1547,
+    "T": 224,
+    "t_depth": 182,
+    "single": 69,
+    "general": 709,
+    "nondiag": 161,
+    "zeta9": 234,
+    "rot": 949,
+    "fix": 224,
+    "units_ii": 1809,
+    "nrot": 939
+   },
+   "objective": 1263.0,
+   "layer_obj": [
+    {
+     "tree_sum": 113,
+     "flag_cost": 12,
+     "d_sum": 35,
+     "obj": 285.0
+    },
+    {
+     "tree_sum": 126,
+     "flag_cost": 12,
+     "d_sum": 35,
+     "obj": 311.0
+    },
+    {
+     "tree_sum": 77,
+     "flag_cost": 12,
+     "d_sum": 32,
+     "obj": 210.0
+    },
+    {
+     "tree_sum": 48,
+     "flag_cost": 13,
+     "d_sum": 23,
+     "obj": 145.0
+    },
+    {
+     "tree_sum": 42,
+     "flag_cost": 13,
+     "d_sum": 17,
+     "obj": 127.0
+    },
+    {
+     "tree_sum": 29,
+     "flag_cost": 13,
+     "d_sum": 19,
+     "obj": 103.0
+    },
+    {
+     "tree_sum": 2,
+     "flag_cost": 8,
+     "d_sum": 18,
+     "obj": 38.0
+    },
+    {
+     "tree_sum": 6,
+     "flag_cost": 7,
+     "d_sum": 18,
+     "obj": 44.0
+    }
+   ],
+   "flags": [
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": 12,
+     "n_support": 31
+    },
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": 12,
+     "n_support": 30
+    },
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": 12,
+     "n_support": 37
+    },
+    {
+     "forms": [
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        1,
+        0,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": 13,
+     "n_support": 36
+    },
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        1,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": 13,
+     "n_support": 32
+    },
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        1,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": 13,
+     "n_support": 25
+    },
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        2,
+        1,
+        0
+       ]
+      ]
+     ],
+     "cost": 8,
+     "n_support": 17
+    },
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        2,
+        0
+       ]
+      ]
+     ],
+     "cost": 7,
+     "n_support": 17
+    }
+   ],
+   "label_lines": [
+    34,
+    34,
+    22,
+    15,
+    15,
+    17,
+    18,
+    18
+   ],
+   "d_sum": [
+    35,
+    35,
+    32,
+    23,
+    17,
+    19,
+    18,
+    18
+   ],
+   "n_layers": 8,
+   "s": 953.2
+  },
+  "search_z4-flux_0.3_noframe.json": {
+   "grid": "z4-flux",
+   "M": 20,
+   "dE": 0.3,
+   "frame": null,
+   "tag": "noframe",
+   "z_label": [
+    "wrapped",
+    [
+     2,
+     3
+    ]
+   ],
+   "spec": [
+    [
+     [
+      3,
+      0,
+      1,
+      2
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      2,
+      1,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      2,
+      3,
+      0,
+      1
+     ],
+     "best"
+    ],
+    [
+     [
+      1,
+      0,
+      3,
+      2
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     "best"
+    ]
+   ],
+   "nt": {
+    "sum": 1424,
+    "depth2": 1284,
+    "T": 146,
+    "t_depth": 116,
+    "single": 29,
+    "general": 804,
+    "nondiag": 114,
+    "zeta9": 140,
+    "rot": 904,
+    "fix": 183,
+    "units_ii": 1865,
+    "nrot": 947
+   },
+   "objective": 932.0,
+   "layer_obj": [
+    {
+     "tree_sum": 147,
+     "flag_cost": 12,
+     "d_sum": 37,
+     "obj": 355.0
+    },
+    {
+     "tree_sum": 112,
+     "flag_cost": 12,
+     "d_sum": 36,
+     "obj": 284.0
+    },
+    {
+     "tree_sum": 58,
+     "flag_cost": 12,
+     "d_sum": 26,
+     "obj": 166.0
+    },
+    {
+     "tree_sum": 22,
+     "flag_cost": 13,
+     "d_sum": 13,
+     "obj": 83.0
+    },
+    {
+     "tree_sum": 6,
+     "flag_cost": 7,
+     "d_sum": 18,
+     "obj": 44.0
+    }
+   ],
+   "flags": [
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        1,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": 13,
+     "n_support": 32
+    },
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": 12,
+     "n_support": 36
+    },
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": 12,
+     "n_support": 40
+    },
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        1,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": 13,
+     "n_support": 29
+    },
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        2,
+        0
+       ]
+      ]
+     ],
+     "cost": 7,
+     "n_support": 17
+    }
+   ],
+   "label_lines": [
+    36,
+    35,
+    20,
+    11,
+    18
+   ],
+   "d_sum": [
+    37,
+    36,
+    26,
+    13,
+    18
+   ],
+   "n_layers": 5,
+   "s": 567.4
+  },
+  "search_z4-flux_1.0_noframe.json": {
+   "grid": "z4-flux",
+   "M": 20,
+   "dE": 1.0,
+   "frame": null,
+   "tag": "noframe",
+   "z_label": [
+    "wrapped",
+    [
+     2,
+     3
+    ]
+   ],
+   "spec": [
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      0,
+      2,
+      1,
+      3
+     ],
+     "best"
+    ],
+    [
+     [
+      3,
+      2,
+      0,
+      1
+     ],
+     "best"
+    ]
+   ],
+   "nt": {
+    "sum": 1231,
+    "depth2": 1126,
+    "T": 96,
+    "t_depth": 72,
+    "single": 20,
+    "general": 845,
+    "nondiag": 70,
+    "zeta9": 95,
+    "rot": 891,
+    "fix": 139,
+    "units_ii": 1850,
+    "nrot": 935
+   },
+   "objective": 697.0,
+   "layer_obj": [
+    {
+     "tree_sum": 216,
+     "flag_cost": 13,
+     "d_sum": 37,
+     "obj": 495.0
+    },
+    {
+     "tree_sum": 42,
+     "flag_cost": 12,
+     "d_sum": 32,
+     "obj": 140.0
+    },
+    {
+     "tree_sum": 10,
+     "flag_cost": 12,
+     "d_sum": 18,
+     "obj": 62.0
+    }
+   ],
+   "flags": [
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        1,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": 13,
+     "n_support": 26
+    },
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": 12,
+     "n_support": 23
+    },
+    {
+     "forms": [
+      [
+       3,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": 12,
+     "n_support": 24
+    }
+   ],
+   "label_lines": [
+    36,
+    27,
+    18
+   ],
+   "d_sum": [
+    37,
+    32,
+    18
+   ],
+   "n_layers": 3,
+   "s": 573.6
+  },
+  "step_z3-flux_N3_0.0.json": {
+   "nt": {
+    "variant": "noframe_refined",
+    "spec": [
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       3,
+       0,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "per_step": {
+     "sum": 2434.0,
+     "depth2": 1930.6666666666667,
+     "T": 390.0,
+     "t_depth": 360.0,
+     "single": 160.0,
+     "general": 1031.0,
+     "nondiag": 380.0,
+     "zeta9": 360.0,
+     "rot": 1300.0,
+     "fix": 631.0,
+     "units_ii": 2982.0,
+     "nrot": 1571.0
+    },
+    "qutrits": 21,
+    "ancillas": 6,
+    "pairs_per_step": [
+     5,
+     5,
+     5
+    ],
+    "compiled_vs_classical": 8.084455468520033e-14,
+    "piece_leak": 0.0,
+    "verify_steps": 3,
+    "n_verify_states": 2,
+    "s": 40.8
+   }
+  },
+  "step_z3-flux_N3_0.3.json": {
+   "nt": {
+    "variant": "f321_refined",
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": [
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    "per_step": {
+     "sum": 2069.0,
+     "depth2": 1675.6666666666667,
+     "T": 220.0,
+     "t_depth": 190.0,
+     "single": 75.0,
+     "general": 1011.0,
+     "nondiag": 270.0,
+     "zeta9": 290.0,
+     "rot": 1075.0,
+     "fix": 571.0,
+     "units_ii": 2637.0,
+     "nrot": 1356.0
+    },
+    "qutrits": 21,
+    "ancillas": 6,
+    "pairs_per_step": [
+     5,
+     5,
+     5
+    ],
+    "compiled_vs_classical": 5.3187273111165026e-14,
+    "piece_leak": 0.0,
+    "verify_steps": 3,
+    "n_verify_states": 2,
+    "s": 37.2
+   }
+  },
+  "step_z3-flux_N4_0.0.json": {
+   "nt": {
+    "variant": "noframe_refined",
+    "spec": [
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       3,
+       0,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "per_step": {
+     "sum": 4842.0,
+     "depth2": 3473.6666666666665,
+     "T": 780.0,
+     "t_depth": 720.0,
+     "single": 320.0,
+     "general": 2028.0,
+     "nondiag": 760.0,
+     "zeta9": 720.0,
+     "rot": 2600.0,
+     "fix": 1228.0,
+     "units_ii": 5896.0,
+     "nrot": 3108.0
+    },
+    "qutrits": 26,
+    "ancillas": 6,
+    "pairs_per_step": [
+     10,
+     10,
+     10
+    ],
+    "s": 32.1
+   }
+  },
+  "step_z3-flux_N4_0.3.json": {
+   "nt": {
+    "variant": "f321_refined",
+    "spec": [
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": [
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    "per_step": {
+     "sum": 4112.0,
+     "depth2": 2883.6666666666665,
+     "T": 440.0,
+     "t_depth": 370.0,
+     "single": 150.0,
+     "general": 1988.0,
+     "nondiag": 540.0,
+     "zeta9": 580.0,
+     "rot": 2150.0,
+     "fix": 1108.0,
+     "units_ii": 5206.0,
+     "nrot": 2678.0
+    },
+    "qutrits": 26,
+    "ancillas": 6,
+    "pairs_per_step": [
+     10,
+     10,
+     10
+    ],
+    "s": 24.9
+   }
+  },
+  "step_z4-flux_N3_0.0.json": {
+   "nt": {
+    "variant": "noframe_refined",
+    "spec": [
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       1,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       2,
+       3,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       1,
+       3,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "per_step": {
+     "sum": 8601.0,
+     "depth2": 7720.0,
+     "T": 1130.0,
+     "t_depth": 920.0,
+     "single": 358.0,
+     "general": 3737.0,
+     "nondiag": 795.0,
+     "zeta9": 1095.0,
+     "rot": 4790.0,
+     "fix": 1195.0,
+     "units_ii": 9422.0,
+     "nrot": 4890.0
+    },
+    "qutrits": 22,
+    "ancillas": 7,
+    "pairs_per_step": [
+     5,
+     5,
+     5
+    ],
+    "s": 318.1
+   }
+  },
+  "step_z4-flux_N3_0.3.json": {
+   "nt": {
+    "variant": "noframe_refined",
+    "spec": [
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       0,
+       3,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "per_step": {
+     "sum": 7161.0,
+     "depth2": 6405.0,
+     "T": 730.0,
+     "t_depth": 570.0,
+     "single": 173.0,
+     "general": 4147.0,
+     "nondiag": 545.0,
+     "zeta9": 655.0,
+     "rot": 4545.0,
+     "fix": 975.0,
+     "units_ii": 9557.0,
+     "nrot": 4865.0
+    },
+    "qutrits": 22,
+    "ancillas": 7,
+    "pairs_per_step": [
+     5,
+     5,
+     5
+    ],
+    "compiled_vs_classical": 1.6006290801803574e-13,
+    "piece_leak": 0.0,
+    "verify_steps": 3,
+    "n_verify_states": 2,
+    "s": 630.1
+   }
+  },
+  "step_z4-flux_N4_0.0.json": {
+   "nt": {
+    "variant": "noframe_refined",
+    "spec": [
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       3,
+       2,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       1,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       2,
+       3,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       1,
+       3,
+       0
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "per_step": {
+     "sum": 17148.0,
+     "depth2": 15416.0,
+     "T": 2260.0,
+     "t_depth": 1840.0,
+     "single": 714.0,
+     "general": 7416.0,
+     "nondiag": 1590.0,
+     "zeta9": 2190.0,
+     "rot": 9580.0,
+     "fix": 2330.0,
+     "units_ii": 18726.0,
+     "nrot": 9720.0
+    },
+    "qutrits": 27,
+    "ancillas": 7,
+    "pairs_per_step": [
+     10,
+     10,
+     10
+    ],
+    "s": 252.1
+   }
+  },
+  "step_z4-flux_N4_0.3.json": {
+   "nt": {
+    "variant": "noframe_refined",
+    "spec": [
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       0,
+       3,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      "best"
+     ],
+     [
+      [
+       1,
+       0,
+       3,
+       2
+      ],
+      "best"
+     ],
+     [
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      "best"
+     ]
+    ],
+    "frame": null,
+    "per_step": {
+     "sum": 14268.0,
+     "depth2": 12786.0,
+     "T": 1460.0,
+     "t_depth": 1140.0,
+     "single": 344.0,
+     "general": 8236.0,
+     "nondiag": 1090.0,
+     "zeta9": 1310.0,
+     "rot": 9090.0,
+     "fix": 1890.0,
+     "units_ii": 18996.0,
+     "nrot": 9670.0
+    },
+    "qutrits": 27,
+    "ancillas": 7,
+    "pairs_per_step": [
+     10,
+     10,
+     10
+    ],
+    "s": 304.8
+   }
+  }
+ }
+}

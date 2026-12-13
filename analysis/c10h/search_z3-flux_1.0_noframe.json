@@ -1,0 +1,123 @@
+{
+ "grid": "z3-flux",
+ "M": 11,
+ "dE": 1.0,
+ "frame": null,
+ "tag": "noframe",
+ "z_label": [
+  "wrapped",
+  [
+   2,
+   2
+  ]
+ ],
+ "spec": [
+  [
+   [
+    2,
+    1,
+    0,
+    3
+   ],
+   "best"
+  ],
+  [
+   [
+    2,
+    0,
+    1,
+    3
+   ],
+   "best"
+  ]
+ ],
+ "nt": {
+  "sum": 411,
+  "depth2": 328,
+  "T": 48,
+  "t_depth": 42,
+  "single": 25,
+  "general": 192,
+  "nondiag": 55,
+  "zeta9": 60,
+  "rot": 226,
+  "fix": 106,
+  "units_ii": 519,
+  "nrot": 272
+ },
+ "objective": 217.0,
+ "layer_obj": [
+  {
+   "tree_sum": 64,
+   "flag_cost": 9,
+   "d_sum": 21,
+   "obj": 167.0
+  },
+  {
+   "tree_sum": 12,
+   "flag_cost": 7,
+   "d_sum": 12,
+   "obj": 50.0
+  }
+ ],
+ "flags": [
+  {
+   "forms": [
+    [
+     2,
+     [
+      0,
+      0,
+      1,
+      1
+     ]
+    ],
+    [
+     0,
+     [
+      1,
+      1,
+      0,
+      1
+     ]
+    ]
+   ],
+   "cost": 9,
+   "n_support": 18
+  },
+  {
+   "forms": [
+    [
+     3,
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    [
+     0,
+     [
+      1,
+      0,
+      1,
+      0
+     ]
+    ]
+   ],
+   "cost": 7,
+   "n_support": 11
+  }
+ ],
+ "label_lines": [
+  19,
+  12
+ ],
+ "d_sum": [
+  21,
+  12
+ ],
+ "n_layers": 2,
+ "s": 82.1
+}

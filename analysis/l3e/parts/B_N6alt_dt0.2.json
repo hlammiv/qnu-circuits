@@ -1,0 +1,35 @@
+{
+ "treatment": "B",
+ "N": 6,
+ "dt": 0.2,
+ "dE_tol": 0.3,
+ "t": 6.0,
+ "exact": {
+  "Z": [
+   10,
+   0
+  ],
+  "dim": 36783,
+  "nnz": 993255,
+  "split_check": 8.85173105775389e-15,
+  "orbitals": [
+   1,
+   2,
+   3,
+   6,
+   8,
+   10
+  ]
+ },
+ "state": "alt",
+ "state_dim": 36741600,
+ "representation": "product-space momentum sector",
+ "run": {
+  "errA_T": 0.03279217908213684,
+  "leak_T": 0.006751524848557348,
+  "n_steps": 30,
+  "K": 0.8198044770534207,
+  "norm_dev": 1.6519008383397704e-12,
+  "seconds": 4941.52241230011
+ }
+}

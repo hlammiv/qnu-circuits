@@ -11,7 +11,9 @@ small computations that were missing:
           partial-sum evaluation at N = 3 (11 modes; 20 modes for (B)), and
           pattern norms for the triangle-inequality count at any N; about 1 min.
   tables  (default) everything else: L3a-L3d, the FT cost model; prints the
-          tables and writes l3.json.
+          tables and writes l3.json.  (B) 11 / 20-mode step costs are the
+          C10g wrapped-label steps (c10g/c10g.json); Trotter constants for
+          N = 6-8 (11 modes) are from l3e/l3e.json.
 
 Run from the qnu-circuits root, one section at a time:
 
@@ -306,6 +308,8 @@ def section_tables(R):
     c6e2 = load("c6e2/c6e2.json")
     c6e3 = load("c6e3/c6e3.json")
     l1c = load("l1c/l1c.json")
+    c10g = load("c10g/c10g.json")
+    l3e = load("l3e/l3e.json")
     cen = R.get("census_A11", {})
 
     T = {}
@@ -362,15 +366,24 @@ def section_tables(R):
             ft = {k: A20_ab["ft"][k]["alpha"] * N + A20_ab["ft"][k]["beta"] * C2(N) for k in A20_ab["ft"]}
             src = "formula (C10f point fit + N=3 step)"
         row("(A) 20 flux, C10f", src, N, nt, ft, 8 * N, 3 * N)
-    # (B) 11 modes, C5j
+    # (B) 11 modes: C5j trees with the C10g wrapped Z label (c10g step parts,
+    # z_label="wrapped"; the balanced C5j / C10g numbers are kept in "c10g_refresh")
     B = {}
+    refresh = []
     for dE in ("0.0", "0.3", "1.0"):
         for N in (3, 4):
-            nt = c5j["step"][f"N{N}/{dE}/c5j nt"]["per_step"]
-            ft = c5j["step"][f"N{N}/{dE}/c5j mbu"]["per_step"]
+            st = c10g["parts"][f"step_z3-flux_N{N}_{dE}.json"]
+            nt, ft = st["nt/wrapped"]["per_step"], st["ft/wrapped"]["per_step"]
             B[("11", dE, N)] = (nt, ft)
+            refresh.append({"grid": "11", "dE": dE, "N": N,
+                            "c5j_nt": c5j["step"][f"N{N}/{dE}/c5j nt"]["per_step"],
+                            "c5j_mbu": c5j["step"][f"N{N}/{dE}/c5j mbu"]["per_step"],
+                            "balanced_nt": st["nt/balanced"]["per_step"], "balanced_ft": st["ft/balanced"]["per_step"],
+                            "wrapped_nt": nt, "wrapped_ft": ft, "variant_ft": st["ft/wrapped"]["variant"],
+                            "qutrits": (st["nt/balanced"]["qutrits"], st["nt/wrapped"]["qutrits"])})
             if dE == "0.3":
-                row(f"(B) 11 flux, C5j, dE {dE}, walk", "c5j/c5j.json", N, nt, ft, 5 * N + 8, 8)
+                row(f"(B) 11 flux, C5j + C10g wrapped, dE {dE}, walk", "c10g/c10g.json parts (wrapped)", N, nt, ft,
+                    st["nt/wrapped"]["qutrits"], st["nt/wrapped"]["ancillas"])
     # flagsq kinetic variant by substitution (exact additivity, checked on l1c2)
     kw, kq = l1c2["kin"]["walk"], l1c2["kin"]["flagsq mbu"]
     chk = l1c2["step"]["N3/0.3/mbu"]["per_step"], l1c2["step"]["N3/0.3/mbu walk"]["per_step"]
@@ -384,19 +397,34 @@ def section_tables(R):
         ftq["depth2"] = None
         ftq["t_depth"] = None
         B[("11q", "0.3", N)] = (nt, ftq)
-        row("(B) 11 flux, C5j, dE 0.3, flagsq", "c5j + l1c2 kin (substitution)", N, None, ftq, 5 * N + 8, 8,
+        row("(B) 11 flux, C5j + C10g wrapped, dE 0.3, flagsq", "c10g wrapped + l1c2 kin (substitution)", N, None, ftq,
+            5 * N + 6, 6,
             "flagsq: 5 ancillas in the shared block")
-    # (B) 20 / 28 modes, L2d
+    # (B) 20 modes: L2d trees with the C10g wrapped Z label; 28 modes: L2d (the
+    # wrapped label is the balanced one there, C10g)
     for g, gl in (("z4-flux", "20"), ("z3-full", "28")):
         for dE in ("0.0", "0.3", "1.0"):
             for N in (3, 4):
                 st = l2d["step"][f"{g}_N{N}_{dE}"]
-                nt, ft = st[f"{dE}/nt"]["per_step"], st[f"{dE}/ft"]["per_step"]
+                if gl == "20":
+                    sg = c10g["parts"][f"step_{g}_N{N}_{dE}.json"]
+                    nt, ft = sg["nt/wrapped"]["per_step"], sg["ft/wrapped"]["per_step"]
+                    q, anc = sg["nt/wrapped"]["qutrits"], sg["nt/wrapped"]["ancillas"]
+                    lab, src = f"(B) 20 flux, L2d + C10g wrapped, dE {dE}, walk", "c10g/c10g.json parts (wrapped)"
+                    refresh.append({"grid": "20", "dE": dE, "N": N,
+                                    "balanced_nt": sg["nt/balanced"]["per_step"],
+                                    "balanced_ft": sg["ft/balanced"]["per_step"],
+                                    "wrapped_nt": nt, "wrapped_ft": ft, "variant_ft": sg["ft/wrapped"]["variant"],
+                                    "qutrits": (sg["nt/balanced"]["qutrits"], q)})
+                else:
+                    nt, ft = st[f"{dE}/nt"]["per_step"], st[f"{dE}/ft"]["per_step"]
+                    q, anc = st[f"{dE}/nt"]["qutrits"], 8
+                    lab, src = f"(B) 28 full, L2d, dE {dE}, walk", "l2d/l2d.json"
                 B[(gl, dE, N)] = (nt, ft)
                 if dE == "0.3":
-                    row(f"(B) {gl} {'flux' if 'flux' in g else 'full'}, L2d, dE {dE}, walk", "l2d/l2d.json",
-                        N, nt, ft, st[f"{dE}/nt"]["qutrits"], 8)
+                    row(lab, src, N, nt, ft, q, anc)
     T["L3a"] = rows
+    T["c10g_refresh"] = refresh
 
     # ---------------- L3b: scaling laws and extrapolation ----------------
     lawA = {mode: fit_A({N: A11[N][0 if mode == "nt" else 1] for N in A11 if N <= 8}) for mode in ("nt", "ft")}
@@ -451,8 +479,9 @@ def section_tables(R):
             e[f"B{g}_ft"] = B_at(g, "0.3", N, "ft")
         e["qutrits_A"] = 8 * N
         a = antisym(N)
-        e["qutrits_B_serial"] = 5 * N + max(8, a["ancillas"])
-        e["qutrits_B_parallel"] = 5 * N + 8 * (N // 2)
+        # 11-mode wrapped pair term: 2 x 5 register + 6 shared qutrits (C10g)
+        e["qutrits_B_serial"] = 5 * N + max(6, a["ancillas"])
+        e["qutrits_B_parallel"] = 5 * N + 6 * (N // 2)
         e["antisym"] = a
         # parallel-layer (B) depth model: (2 n_layers - 1) layers of one pair term each
         nl = N - 1 if N % 2 == 0 else N
@@ -461,7 +490,7 @@ def section_tables(R):
     T["L3b"] = {"lawA11": lawA, "lawA11_check16": lawA_check, "depthA11": depth_law, "A20_alpha_beta": A20_ab,
                 "lawB_per_pair_per_register": lawB, "rows": ext,
                 "notes": {"A_qutrits": "N x (5 register + 3 pool); antisymmetrizer reuses the pool",
-                          "B_qutrits": "5 N + shared 8-qutrit block (serial pair terms); "
+                          "B_qutrits": "11 modes, wrapped label (C10g): 5 N + shared 6-qutrit block (serial pair terms); "
                                        "C9d needs ceil((N-1)/2)+1 ancillas",
                           "B_parallel": "model, not built: floor(N/2) blocks, one Strang layer at a time",
                           "twirl_L": {"11": 28, "20": L20}}}
@@ -482,7 +511,6 @@ def section_tables(R):
     fin = [f for f in m1["finals"] if f["scheme"] == "circuit" and f["order"] == 2 and f["dt"] == 0.05][0]
     addK("(A) coll kg 11", 3, 0.05, max(fin["err_A"]), "m1/validate.json (max of 3 states)")
     addK("(A) coll kg 11", 4, 0.05, max(l2a["summary"]["classical err_A(6)"]["0.05"]), "l2a/l2a.json (max of 3)")
-    addK("(A) coll kg 11", 5, 0.05, c6e2["a5"]["runs"]["fcoll-kg"]["0.05"]["errA_T"], "c6e2/c6e2.json")
     # (A) pairwise layered (reference for the bound)
     finp = [f for f in m1["finals"] if f["scheme"] == "pairwise equal dt" and f["order"] == 2 and f["dt"] == 0.05][0]
     addK("(A) pairwise 11", 3, 0.05, max(finp["err_A"]), "m1/validate.json")
@@ -498,7 +526,13 @@ def section_tables(R):
                     r = tr[k]["layers-cyclic"]
                     addK(f"(B) 0.3 {gl}" + (" mid" if suf else ""), N, r["dt"][-1], r["errA6"][-1],
                          "l2d/l2d.json summary.trotter")
-    addK("(B) 0.3 11", 5, 0.05, c6e2["b5"]["runs"]["spw-layers-cyclic"]["0.05"]["errA_T"], "c6e2/c6e2.json")
+    # N >= 5 (11 modes): l3e K_for_l3, the max over the states run at each N (two at
+    # N = 5, 6: the c6e2 state chain and a second, y-symmetric one; one at N = 7, 8)
+    for trt, case in (("A", "(A) coll kg 11"), ("B", "(B) 0.3 11")):
+        for Ns_, r in sorted(l3e["K_for_l3"][trt].items(), key=lambda x: int(x[0])):
+            if int(Ns_) >= 5:
+                addK(case, int(Ns_), r["dt"], r["err"],
+                     f"l3e/l3e.json (max of {r['n_states']} state(s): {r['state']}; {r['source']})")
     # linearity in t (l2a classical, dt = 0.05): err(t) = C t dt^2
     ser = l2a["classical"]["0.05"]["series"]
     ts = np.array([s["t"] for s in ser])
@@ -514,12 +548,28 @@ def section_tables(R):
         c = [e for e in emp if e["case"] == case and e["N"] == N]
         return c[0]["K"] if c else None
 
+    KFIT = {"(A) coll kg 11": l3e["fits"]["A"], "(B) 0.3 11": l3e["fits"]["B"]}
+    KFORM = ["prop"]          # "prop": K = b N on N >= 5 (used); "affine": sensitivity check
+
     def Kmodel(case, N):
-        """K used for step counts: measured where available, else the value at the
-        largest measured N (flat; labelled assumption)."""
+        """K used for step counts: measured where available (11 modes: N <= 8 for
+        (A), N <= 6 for (B), l3e).  Beyond the largest measured N: the l3e fit
+        K = b N on N >= 5 (11 modes; extrapolation), or for the 20 / 28-mode (B)
+        grids the K at their largest measured N (4) scaled by the 11-mode (B)
+        ratio K11(N) / K11(4) (assumption).  Below the smallest measured N: the
+        K there."""
         Ns = sorted(e["N"] for e in emp if e["case"] == case)
         if N in Ns:
             return Kof(case, N), "measured"
+        if N < Ns[0]:
+            return Kof(case, Ns[0]), f"K of N={Ns[0]} (assumption)"
+        if case in KFIT:
+            f = KFIT[case][KFORM[0]]
+            return f["a"] + f["b"] * N, f"fit {f['form']} on N={f['N'][0]}..{f['N'][-1]} (l3e), extrapolated"
+        if case in ("(B) 0.3 20", "(B) 0.3 28"):
+            k11, _ = Kmodel("(B) 0.3 11", N)
+            return (Kof(case, Ns[-1]) * k11 / Kof("(B) 0.3 11", Ns[-1]),
+                    f"K(N={Ns[-1]}) x K11(N)/K11({Ns[-1]}) (assumption)")
         return Kof(case, Ns[-1]), f"flat from N={Ns[-1]} (assumption)"
 
     def nsteps(K, eps):
@@ -609,6 +659,17 @@ def section_tables(R):
             if a < b:
                 cross[f"to_t6_eps1e-3 {model}"] = N
                 break
+    # sensitivity of the to-t6 crossover to the K extrapolation (affine fit)
+    KFORM[0] = "affine"
+    for model in ("LB", "PG", "MP"):
+        c = c_unit(model, 1e-10)
+        for N in range(3, 200):
+            KA, _ = Kmodel("(A) coll kg 11", N)
+            KB, _ = Kmodel("(B) 0.3 11", N)
+            if nsteps(KA, 1e-3) * teq_step(A11_at(N, "ft"), c) < nsteps(KB, 1e-3) * teq_step(B_at("11", "0.3", N, "ft"), c):
+                cross[f"to_t6_eps1e-3 {model}, affine K fit"] = N
+                break
+    KFORM[0] = "prop"
     for N in range(3, 400):
         if A11_at(N, "nt")["sum"] < B_at("11", "0.3", N, "nt")["sum"]:
             cross["per_step NT SUM"] = N

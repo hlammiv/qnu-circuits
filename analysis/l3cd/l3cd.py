@@ -1,0 +1,165 @@
+"""L3cd: L3's fault-tolerant totals re-priced with published qutrit synthesis.
+
+No new circuits.  The per-step gate census by kind (L3 / L3h) is priced with
+  CD  Clifford+D (sde-peeling exact synthesis + Householder-form search of
+      R_Z(theta) = diag(e^{-i theta/2}, e^{i theta/2}, 1), Frobenius error):
+        R_Z, phase-copy fits   meas  4.5 + 6.36 log3(1/eps)
+                               unit  6.4 + 9.70 log3(1/eps)
+        reflection, as-found   meas 13.6 + 6.37 log3(1/eps)
+                               unit 22.5 + 9.70 log3(1/eps)
+        D4-type zeta_9 phase   meas 4, unit 7 T
+  CR  Clifford+R Householder (Gustafson et al., arXiv:2503.20203):
+        N_R = 3.20 + 10.77 log10(1/eps) R gates per R_Z or reflection,
+        4 T (meas) / 7 T (unit) per R; zeta_9 phases as in CD.
+Rotation kinds (qnu.resources.ft_counts):
+  single  single-level phase diag(e^{i phi}, 1, 1) -> 2 R_Z  (not Clifford-
+          equivalent to one R_Z: spectra {e^{i phi},1,1} vs {e^{-i t/2},e^{i t/2},1})
+  general diag(1, e^{ia}, e^{ib})                  -> 2 R_Z
+  nondiag arbitrary single-qutrit gate             -> 3 Householder reflections
+Error budget: delta = eps / (total synthesized factors), each factor at delta in
+Frobenius norm, which bounds the operator norm (for Householder-form errors
+||.||_F = sqrt(2) ||.||_op, so this is conservative by ~2 T per factor).
+
+  bash -c 'ulimit -v 3000000; timeout 600 python3 analysis/l3cd/l3cd.py > analysis/l3cd/l3cd.out'
+
+Reads analysis/l3/l3.json, analysis/l3f/l3f.json, analysis/l3h/l3h.json.
+Writes l3cd.json.
+"""
+import json
+import math
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+AN = os.path.join(HERE, "..")
+OUT = os.path.join(HERE, "l3cd.json")
+
+L3 = lambda e: math.log(1 / e, 3)          # noqa: E731
+L10 = lambda e: math.log10(1 / e)          # noqa: E731
+
+RZ = {"meas": (4.5, 6.36), "unit": (6.4, 9.70)}
+REFL = {"meas": (13.6, 6.37), "unit": (22.5, 9.70)}
+D4 = {"meas": 4, "unit": 7}
+CR_FIT = (3.20, 10.77)
+T_PER_R = {"meas": 4, "unit": 7}
+
+
+def per_factor(model, gad, delta):
+    """T per R_Z and per reflection at Frobenius error delta."""
+    if model == "CD":
+        a, b = RZ[gad]
+        c, d = REFL[gad]
+        return a + b * L3(delta), c + d * L3(delta)
+    if model == "CR":
+        t = T_PER_R[gad] * (CR_FIT[0] + CR_FIT[1] * L10(delta))
+        return t, t
+    raise ValueError(model)
+
+
+def price(ft, n, prepT, eps, model, gad):
+    n_rz = 2 * (ft["single"] + ft["general"])
+    n_ref = 3 * ft["nondiag"]
+    delta = eps / (n * (n_rz + n_ref))
+    t_rz, t_ref = per_factor(model, gad, delta)
+    step = ft["T"] + D4[gad] * ft["zeta9"] + n_rz * t_rz + n_ref * t_ref
+    return dict(total=n * step + prepT, step=step, delta=delta, t_rz=t_rz, t_ref=t_ref,
+                rot_share=(n_rz * t_rz + n_ref * t_ref) / step,
+                nondiag_share=n_ref * t_ref / step)
+
+
+MODELS = [("CD", "meas"), ("CD", "unit"), ("CR", "meas"), ("CR", "unit")]
+KEYMAP = {"(A) 11": "A11", "(A) 20": "A20", "(B) 11 walk": "B11", "(B) 11 flagsq": "B11q",
+          "(B) 20": "B20", "(B) 28": "B28"}
+
+
+def main():
+    T = json.load(open(os.path.join(AN, "l3", "l3.json")))["tables"]
+    F = {(r["case"], r["N"], r["eps"]): r
+         for r in json.load(open(os.path.join(AN, "l3f", "l3f.json")))["totals"]["rows"]}
+    H = json.load(open(os.path.join(AN, "l3h", "l3h.json")))["census"]
+    ext = {r["N"]: r for r in T["L3b"]["rows"]}
+    a20 = [r for r in T["L3a"] if r["case"].startswith("(A) 20") and r["N"] == 3][0]
+    split = {k: a20[f"ft_{k}"] / a20["ft_units_ii"] for k in ("single", "general", "nondiag")}
+    nst = {(r["case"], r["N"], r["eps"]): r["n_steps"] for r in T["totals"]}
+
+    rows = []
+    for t in T["totals"]:
+        ft = dict(ext[t["N"]][KEYMAP[t["case"]] + "_ft"])
+        if "single" not in ft:
+            ft.update({k: ft["units_ii"] * v for k, v in split.items()})
+        prepT = ext[t["N"]]["antisym"]["T"]
+        f = F[(t["case"], t["N"], t["eps"])]
+        row = dict(case=t["case"], N=t["N"], eps=t["eps"], n_steps=t["n_steps"],
+                   single=ft["single"], general=ft["general"], nondiag=ft["nondiag"],
+                   zeta9=ft["zeta9"], T_exact=ft["T"],
+                   Teq_LB=t["Teq_LB"], Teq_PG_L3=t["Teq_PG"], Teq_MP=t["Teq_MP"],
+                   Teq_PGb=f["Teq_PGb_kind5"])
+        for m, g in MODELS:
+            p = price(ft, t["n_steps"], prepT, t["eps"], m, g)
+            row.update({f"Teq_{m}_{g}": p["total"], f"step_{m}_{g}": p["step"],
+                        f"delta_{m}_{g}": p["delta"], f"Trz_{m}_{g}": p["t_rz"],
+                        f"Tref_{m}_{g}": p["t_ref"], f"nondiag_share_{m}_{g}": p["nondiag_share"]})
+        rows.append(row)
+
+    # (A) with axis-step frames (L3h): no non-diagonal rotations; measured N only
+    axis = []
+    for key, c in H.items():
+        g, Ns, variant = key.split()
+        if variant not in ("axis", "C6c"):
+            continue
+        N = int(Ns[1:])
+        case = f"(A) {g}"
+        for eps in (1e-2, 1e-3):
+            n = nst[(case, N, eps)]
+            prepT = ext[N]["antisym"]["T"]
+            row = dict(case=case, variant=variant, N=N, eps=eps, n_steps=n,
+                       single=c["single"], general=c["general"], nondiag=c["nondiag"],
+                       zeta9=c["zeta9"], T_exact=c["T"])
+            for m, gd in MODELS:
+                row[f"Teq_{m}_{gd}"] = price(c, n, prepT, eps, m, gd)["total"]
+            axis.append(row)
+
+    pick = {(r["case"], r["N"], r["eps"]): r for r in rows}
+    ax = {(r["case"], r["variant"], r["N"], r["eps"]): r for r in axis}
+    cols = ["Teq_LB", "Teq_PG_L3", "Teq_PGb"] + [f"Teq_{m}_{g}" for m, g in MODELS] + ["Teq_MP"]
+    ratio = {c: pick[("(A) 11", 4, 1e-3)][c] / pick[("(B) 11 walk", 4, 1e-3)][c] for c in cols}
+    ratio_axis = {f"Teq_{m}_{g}": ax[("(A) 11", "axis", 4, 1e-3)][f"Teq_{m}_{g}"]
+                  / pick[("(B) 11 walk", 4, 1e-3)][f"Teq_{m}_{g}"] for m, g in MODELS}
+    # crossover: first N at which (B) 11 walk exceeds (A) 11 (eps 1e-3)
+    cross = {}
+    for c in cols:
+        Ns = sorted({r["N"] for r in rows})
+        over = [N for N in Ns if pick[("(B) 11 walk", N, 1e-3)][c] > pick[("(A) 11", N, 1e-3)][c]]
+        cross[c] = over[0] if over else None
+    # per-gate reference at 1e-10
+    ref = {}
+    for m, g in MODELS:
+        rz, rf = per_factor(m, g, 1e-10)
+        rz2, _ = per_factor(m, g, 0.5e-10)
+        _, rf3 = per_factor(m, g, 1e-10 / 3)
+        ref[f"{m}_{g}"] = dict(R_Z=rz, diagonal_2RZ=2 * rz2, arbitrary_3refl=3 * rf3)
+    R = dict(rows=rows, axis=axis, A_over_B11walk_N4_eps1e3=ratio,
+             Aaxis_over_B11walk_N4_eps1e3=ratio_axis, crossover_N_eps1e3=cross,
+             per_gate_at_1e10=ref, A20_kind_split_from_N3=split)
+    json.dump(R, open(OUT, "w"), indent=1)
+
+    print("T per gate at eps = 1e-10 (diagonal: 2 R_Z at eps/2; arbitrary: 3 reflections at eps/3)")
+    for k, v in ref.items():
+        print(f"  {k:8s} R_Z {v['R_Z']:7.1f}  diagonal {v['diagonal_2RZ']:7.1f}  arbitrary {v['arbitrary_3refl']:7.1f}")
+    for N in (4, 16):
+        print(f"\nN = {N}, eps = 1e-3: T-equivalents to t = 6")
+        print(f"{'case':15s} " + " ".join(f"{c[4:]:>10s}" for c in cols) + "  delta(CD_meas) nondiag share")
+        for case in KEYMAP:
+            r = pick[(case, N, 1e-3)]
+            print(f"{case:15s} " + " ".join(f"{r[c]:10.2e}" for c in cols)
+                  + f"  {r['delta_CD_meas']:.1e} {r['nondiag_share_CD_meas']:.2f}")
+    print("\n(A) 11 axis frames (L3h), eps = 1e-3:")
+    for N in (2, 3, 4):
+        r = ax[("(A) 11", "axis", N, 1e-3)]
+        print(f"  N={N} " + " ".join(f"{m}_{g} {r[f'Teq_{m}_{g}']:.2e}" for m, g in MODELS))
+    print("\n(A) 11 / (B) 11 walk, N = 4, eps = 1e-3:", {k[4:]: round(v, 1) for k, v in ratio.items()})
+    print("(A) 11 axis / (B) 11 walk:", {k[4:]: round(v, 1) for k, v in ratio_axis.items()})
+    print("first N with (B) > (A) (eps 1e-3, N grid of L3):", {k[4:]: v for k, v in cross.items()})
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,32 @@
+T per gate at eps = 1e-10 (diagonal: 2 R_Z at eps/2; arbitrary: 3 reflections at eps/3)
+  CD_meas  R_Z   137.8  diagonal   283.6  arbitrary   460.4
+  CD_unit  R_Z   209.7  diagonal   431.6  arbitrary   706.5
+  CR_meas  R_Z   443.6  diagonal   913.1  arbitrary  1392.5
+  CR_unit  R_Z   776.3  diagonal  1598.0  arbitrary  2436.8
+
+N = 4, eps = 1e-3: T-equivalents to t = 6
+case                    LB      PG_L3        PGb    CD_meas    CD_unit    CR_meas    CR_unit         MP  delta(CD_meas) nondiag share
+(A) 11            5.50e+08   6.88e+09   5.30e+09   1.09e+09   1.67e+09   3.30e+09   5.77e+09   6.34e+10  1.3e-10 0.83
+(A) 20            2.32e+09   2.84e+10   2.46e+10   4.56e+09   6.96e+09   1.37e+10   2.39e+10   2.64e+11  3.4e-11 0.91
+(B) 11 walk       2.91e+07   3.73e+08   1.23e+08   4.49e+07   6.85e+07   1.41e+08   2.47e+08   3.59e+09  2.7e-09 0.28
+(B) 11 flagsq     2.88e+07   3.68e+08   1.23e+08   4.50e+07   6.86e+07   1.41e+08   2.48e+08   3.54e+09  2.7e-09 0.28
+(B) 20            1.28e+08   1.74e+09   4.30e+08   1.85e+08   2.82e+08   5.88e+08   1.03e+09   1.60e+10  6.9e-10 0.17
+(B) 28            1.77e+08   2.37e+09   5.76e+08   2.60e+08   3.97e+08   8.28e+08   1.45e+09   2.21e+10  5.0e-10 0.15
+
+N = 16, eps = 1e-3: T-equivalents to t = 6
+case                    LB      PG_L3        PGb    CD_meas    CD_unit    CR_meas    CR_unit         MP  delta(CD_meas) nondiag share
+(A) 11            6.86e+09   8.80e+10   5.80e+10   1.49e+10   2.27e+10   4.61e+10   8.05e+10   8.16e+11  1.1e-11 0.57
+(A) 20            2.43e+10   3.06e+11   2.62e+11   4.84e+10   7.39e+10   1.46e+11   2.55e+11   2.83e+12  3.5e-12 0.92
+(B) 11 walk       3.48e+09   4.76e+10   1.49e+10   5.34e+09   8.15e+09   1.69e+10   2.95e+10   4.31e+11  2.8e-11 0.29
+(B) 11 flagsq     3.47e+09   4.52e+10   1.49e+10   5.35e+09   8.15e+09   1.69e+10   2.95e+10   4.30e+11  2.8e-11 0.29
+(B) 20            1.53e+10   2.10e+11   5.19e+10   2.20e+10   3.36e+10   7.01e+10   1.23e+11   1.92e+12  7.0e-12 0.17
+(B) 28            2.12e+10   2.86e+11   6.96e+10   3.10e+10   4.72e+10   9.87e+10   1.73e+11   2.65e+12  5.1e-12 0.15
+
+(A) 11 axis frames (L3h), eps = 1e-3:
+  N=2 CD_meas 3.73e+08 CD_unit 5.57e+08 CR_meas 1.16e+09 CR_unit 2.01e+09
+  N=3 CD_meas 6.60e+08 CD_unit 9.88e+08 CR_meas 2.05e+09 CR_unit 3.57e+09
+  N=4 CD_meas 1.07e+09 CD_unit 1.60e+09 CR_meas 3.34e+09 CR_unit 5.81e+09
+
+(A) 11 / (B) 11 walk, N = 4, eps = 1e-3: {'LB': 18.9, 'PG_L3': 18.5, 'PGb': 43.1, 'CD_meas': 24.4, 'CD_unit': 24.4, 'CR_meas': 23.4, 'CR_unit': 23.4, 'MP': 17.6}
+(A) 11 axis / (B) 11 walk: {'CD_meas': 23.8, 'CD_unit': 23.4, 'CR_meas': 23.6, 'CR_unit': 23.5}
+first N with (B) > (A) (eps 1e-3, N grid of L3): {'LB': None, 'PG_L3': None, 'PGb': None, 'CD_meas': None, 'CD_unit': None, 'CR_meas': None, 'CR_unit': None, 'MP': None}

@@ -6,6 +6,8 @@
 
 Scripts (from the `qnu-circuits` root): `l3cd.py` (seconds) writes `l3cd.json` and `l3cd.out`; `plot.py` draws the figure; `plot_resources.py` redraws L3's four-panel resources figure (`resources.png/pdf`, used in the notes) with the FT panels priced by Clifford+D. There are no new circuits: the per-step census by gate kind comes from `analysis/l3` (and `analysis/l3h` for the axis W).
 
+> **Update:** the totals table below uses L3's step counts. The notes and figures use the max-over-states Trotter constant (section "Trotter constant" below). At N = 4 that raises (B) about 2.2× and gives (A)/(B) = 10.5×.
+
 ## Why
 
 L3/L3f priced synthesized rotations with our own c(δ) models:
@@ -56,6 +58,14 @@ None is a synthesis compiler. This folder replaces them with published compilers
 - **Per step** (δ = 1e-10, Clifford+D measured), (A) 11 / (B) 11 walk = 26.8, 9.0, 6.3, 4.6, 3.8, 2.8, 2.0, 1.6, 1.2, 1.07 at N = 2, 3, 4, 5, 6, 8, 12, 16, 24, 32. Per step, (A) becomes cheaper only from N ≈ 35 (it was N ≈ 19 under the L3 per-unit models).
 - **The ranking is model-independent.** Clifford+D and Clifford+R differ by a nearly constant factor of 3.0–3.2 (measured), so the comparisons from L3 hold for both.
 - ε = 1e-2, N = 4, Clifford+D measured: (B) 11 1.2e7, (B) 20 4.9e7, (A) 11 3.0e8.
+
+## Trotter constant: max over all states (`*_Kmax` columns; used in the notes and figures)
+
+L3 used the L1c state set for (B) at N ≤ 4. The l2d "mid" states have larger K at N = 4, so the totals now use the max over every state run, consistent with N ≥ 5 (l3e).
+- **K values:** (B) 11 at N = 4 goes from 0.115 to **0.577** (65 → 145 steps at ε = 1e-3); 20 modes from 0.134 to 0.410; 28 modes from 0.115 to 0.609. N = 3 and N ≥ 5 on 11 modes are unchanged, since those were already the max. Beyond N = 4 on 20 / 28 modes, K is scaled by the 11-mode ratio K₁₁(N)/K₁₁(4) (an assumption). With the larger K₁₁(4), the 20-mode K beyond N = 4 comes out *lower* than before (0.76 vs 1.25 at N = 8).
+- **N = 4, ε = 1e-3, Clifford+D measured (unitary):** (B) 11 **1.04e8** (1.6e8), (B) 20 **3.3e8** (5.0e8), (B) 28 6.2e8 (9.4e8), (A) 11 1.09e9 (unchanged). Clifford+R measured: (B) 11 3.3e8, (B) 20 1.1e9.
+- **(A)/(B) at N = 4 is 10.5×** (Clifford+D; 10.1× with Clifford+R), down from 24×. Against N: 94, 33, 10.5, 9.5, 7.9, 3.9, 3.5, 2.8, 2.1, 1.8 at N = 2, 3, 4, 5, 6, 8, 12, 16, 24, 32.
+- **Near term, ε = 1e-2, N = 4:** (B) 11 1.9e5 SUM (was 8.8e4), (B) 20 5.6e5 (3.2e5), (B) 28 1.0e6 (4.5e5); (A) 11 2.0e6.
 
 ## Side fix
 

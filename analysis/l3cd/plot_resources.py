@@ -6,6 +6,7 @@ writes resources.png / .pdf.
   python3 analysis/l3cd/plot_resources.py
 """
 import json
+import math
 import os
 
 import matplotlib
@@ -115,6 +116,8 @@ style(ax)
 # (c) total to t = 6 vs target error
 ax = axs[1, 0]
 cur = T["curve"]
+KMAX = {(r["case"], r["N"]): r["K_max"] for r in json.load(open(os.path.join(HERE, "l3cd.json")))["rows"]
+        if r["case"].startswith("(B)")}
 ext = {r["N"]: r for r in rows}
 for key, name in (("A11", "(A) 11"), ("B11", "(B) 11 walk"), ("B11q", "(B) 11 flagsq"), ("B20", "(B) 20")):
     for N, ls in ((4, "-"), (16, "--")):
@@ -122,8 +125,10 @@ for key, name in (("A11", "(A) 11"), ("B11", "(B) 11 walk"), ("B11q", "(B) 11 fl
         e = [d["eps"] for d in c]
         ft = ft_of(ext[N], key)
         prep = ext[N]["antisym"]["T"]
-        lo = [CD.price(ft, d["n_steps"], prep, d["eps"], "CD", "meas")["total"] for d in c]
-        hi = [CD.price(ft, d["n_steps"], prep, d["eps"], "CD", "unit")["total"] for d in c]
+        km = KMAX.get((name, N))
+        ns = [d["n_steps"] if km is None else math.ceil(6 * math.sqrt(km / d["eps"])) for d in c]
+        lo = [CD.price(ft, n, prep, d["eps"], "CD", "meas")["total"] for n, d in zip(ns, c)]
+        hi = [CD.price(ft, n, prep, d["eps"], "CD", "unit")["total"] for n, d in zip(ns, c)]
         ax.plot(e, lo, ls, color=COL[key], lw=2,
                 label=f"{LAB[key]}, N = {N}" + (" (extrap.)" if N == 16 else ""))
         if N == 4:
@@ -133,7 +138,7 @@ ax.set_yscale("log")
 ax.invert_xaxis()
 ax.set_xlabel(r"target Trotter error $\varepsilon$ at t = 6 (synthesis error $\leq \varepsilon$)")
 ax.set_ylabel("T-equivalents to t = 6")
-ax.set_title("(c) total FT cost to t = 6 (Clifford+D; band: unitary gadgets)", loc="left")
+ax.set_title("(c) total FT cost to t = 6 (Clifford+D, max-state K; band: unitary gadgets)", loc="left")
 ax.legend(frameon=False, fontsize=7, ncol=2, loc="upper left")
 style(ax)
 

@@ -29,4 +29,27 @@ case                    LB      PG_L3        PGb    CD_meas    CD_unit    CR_mea
 
 (A) 11 / (B) 11 walk, N = 4, eps = 1e-3: {'LB': 18.9, 'PG_L3': 18.5, 'PGb': 43.1, 'CD_meas': 24.4, 'CD_unit': 24.4, 'CR_meas': 23.4, 'CR_unit': 23.4, 'MP': 17.6}
 (A) 11 axis / (B) 11 walk: {'CD_meas': 23.8, 'CD_unit': 23.4, 'CR_meas': 23.6, 'CR_unit': 23.5}
+
+max-over-states K for (B) (L3 used the L1c state set at N <= 4):
+  (B) 11 walk  N= 3 K 0.103 -> 0.103  steps 61 -> 61  CD_meas 2.06e+07 -> 2.06e+07
+  (B) 11 walk  N= 4 K 0.115 -> 0.577  steps 65 -> 145  CD_meas 4.49e+07 -> 1.04e+08
+  (B) 11 walk  N= 5 K 0.657 -> 0.657  steps 154 -> 154  CD_meas 2.03e+08 -> 2.03e+08
+  (B) 11 walk  N= 8 K 1.076 -> 1.076  steps 197 -> 197  CD_meas 7.89e+08 -> 7.89e+08
+  (B) 11 walk  N=16 K 2.152 -> 2.152  steps 279 -> 279  CD_meas 5.34e+09 -> 5.34e+09
+  (B) 20       N= 3 K 0.103 -> 0.103  steps 61 -> 61  CD_meas 7.82e+07 -> 7.82e+07
+  (B) 20       N= 4 K 0.134 -> 0.410  steps 70 -> 122  CD_meas 1.85e+08 -> 3.31e+08
+  (B) 20       N= 5 K 0.761 -> 0.467  steps 166 -> 130  CD_meas 8.39e+08 -> 6.51e+08
+  (B) 20       N= 8 K 1.246 -> 0.764  steps 212 -> 166  CD_meas 3.26e+09 -> 2.52e+09
+  (B) 20       N=16 K 2.492 -> 1.529  steps 300 -> 235  CD_meas 2.20e+10 -> 1.71e+10
+  (B) 28       N= 3 K 0.103 -> 0.103  steps 61 -> 61  CD_meas 1.19e+08 -> 1.19e+08
+  (B) 28       N= 4 K 0.115 -> 0.609  steps 65 -> 149  CD_meas 2.60e+08 -> 6.19e+08
+  (B) 28       N= 5 K 0.657 -> 0.693  steps 154 -> 158  CD_meas 1.18e+09 -> 1.21e+09
+  (B) 28       N= 8 K 1.076 -> 1.135  steps 197 -> 203  CD_meas 4.58e+09 -> 4.72e+09
+  (B) 28       N=16 K 2.152 -> 2.271  steps 279 -> 286  CD_meas 3.10e+10 -> 3.18e+10
+  NT SUM, N=4, eps 1e-2, (A) 11      : 2.03e+06 -> 2.03e+06
+  NT SUM, N=4, eps 1e-2, (B) 11 walk : 8.80e+04 -> 1.92e+05
+  NT SUM, N=4, eps 1e-2, (B) 20      : 3.16e+05 -> 5.59e+05
+  NT SUM, N=4, eps 1e-2, (B) 28      : 4.51e+05 -> 1.01e+06
+(A) 11 / (B) 11 walk, N = 4, eps 1e-3, Kmax: {'CD_meas_Kmax': 10.5, 'CD_unit_Kmax': 10.5, 'CR_meas_Kmax': 10.1, 'CR_unit_Kmax': 10.1}
+vs N (CD meas, Kmax): {2: 93.68, 3: 32.93, 4: 10.52, 5: 9.51, 6: 7.87, 8: 3.94, 12: 3.48, 16: 2.79, 24: 2.14, 32: 1.84}
 first N with (B) > (A) (eps 1e-3, N grid of L3): {'LB': None, 'PG_L3': None, 'PGb': None, 'CD_meas': None, 'CD_unit': None, 'CR_meas': None, 'CR_unit': None, 'MP': None}

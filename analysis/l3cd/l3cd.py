@@ -81,6 +81,34 @@ def main():
     split = {k: a20[f"ft_{k}"] / a20["ft_units_ii"] for k in ("single", "general", "nondiag")}
     nst = {(r["case"], r["N"], r["eps"]): r["n_steps"] for r in T["totals"]}
 
+    # K = max over all states run (L3 used the L1c state set for (B) at N <= 4, and
+    # the "mid" states are larger at N = 4).  Kmax(case, N) for (B):
+    emp = {}
+    for e in T["L3c"]["empirical"]:
+        if e["case"].startswith("(B) 0.3"):
+            g = e["case"].split()[2]
+            emp[(g, e["N"])] = max(emp.get((g, e["N"]), 0.0), e["K"])
+    fitB = json.load(open(os.path.join(AN, "l3e", "l3e.json")))["fits"]["B"]["prop"]
+
+    def kmax11(N):
+        if (("11", N)) in emp:
+            return emp[("11", N)]
+        if N < 3:
+            return emp[("11", 3)]
+        return fitB["a"] + fitB["b"] * N
+
+    def kmax(case, N):
+        g = {"(B) 11 walk": "11", "(B) 11 flagsq": "11", "(B) 20": "20", "(B) 28": "28"}.get(case)
+        if g is None:
+            return None
+        if g == "11":
+            return kmax11(N)
+        if (g, N) in emp:
+            return emp[(g, N)]
+        if N < 3:
+            return emp[(g, 3)]
+        return emp[(g, 4)] * kmax11(N) / kmax11(4)
+
     rows = []
     for t in T["totals"]:
         ft = dict(ext[t["N"]][KEYMAP[t["case"]] + "_ft"])
@@ -98,6 +126,18 @@ def main():
             row.update({f"Teq_{m}_{g}": p["total"], f"step_{m}_{g}": p["step"],
                         f"delta_{m}_{g}": p["delta"], f"Trz_{m}_{g}": p["t_rz"],
                         f"Tref_{m}_{g}": p["t_ref"], f"nondiag_share_{m}_{g}": p["nondiag_share"]})
+        # max-over-states K (same as L3 for (A))
+        K = kmax(t["case"], t["N"])
+        nt = ext[t["N"]][KEYMAP[t["case"]] + "_nt"]["sum"]
+        prepS = ext[t["N"]]["antisym"]["sum"]
+        if K is None:
+            K, n2 = t["K"], t["n_steps"]
+        else:
+            n2 = math.ceil(6 * math.sqrt(K / t["eps"]))
+        row.update(K_L3=t["K"], K_max=K, n_steps_Kmax=n2, nt_sum_L3=t["n_steps"] * nt + prepS,
+                   nt_sum_Kmax=n2 * nt + prepS)
+        for m, g in MODELS:
+            row[f"Teq_{m}_{g}_Kmax"] = price(ft, n2, prepT, t["eps"], m, g)["total"]
         rows.append(row)
 
     # (A) with axis-step frames (L3h): no non-diagonal rotations; measured N only
@@ -137,7 +177,12 @@ def main():
         rz2, _ = per_factor(m, g, 0.5e-10)
         _, rf3 = per_factor(m, g, 1e-10 / 3)
         ref[f"{m}_{g}"] = dict(R_Z=rz, diagonal_2RZ=2 * rz2, arbitrary_3refl=3 * rf3)
-    R = dict(rows=rows, axis=axis, A_over_B11walk_N4_eps1e3=ratio,
+    kcols = [f"Teq_{m}_{g}_Kmax" for m, g in MODELS]
+    ratio_kmax = {c: pick[("(A) 11", 4, 1e-3)][c] / pick[("(B) 11 walk", 4, 1e-3)][c] for c in kcols}
+    Ns_all = sorted({r["N"] for r in rows})
+    ratio_kmax_vsN = {N: pick[("(A) 11", N, 1e-3)]["Teq_CD_meas_Kmax"] / pick[("(B) 11 walk", N, 1e-3)]["Teq_CD_meas_Kmax"]
+                      for N in Ns_all}
+    R = dict(rows=rows, A_over_B11walk_N4_eps1e3_Kmax=ratio_kmax, A_over_B11walk_vsN_CDmeas_Kmax=ratio_kmax_vsN, axis=axis, A_over_B11walk_N4_eps1e3=ratio,
              Aaxis_over_B11walk_N4_eps1e3=ratio_axis, crossover_N_eps1e3=cross,
              per_gate_at_1e10=ref, A20_kind_split_from_N3=split)
     json.dump(R, open(OUT, "w"), indent=1)
@@ -158,6 +203,17 @@ def main():
         print(f"  N={N} " + " ".join(f"{m}_{g} {r[f'Teq_{m}_{g}']:.2e}" for m, g in MODELS))
     print("\n(A) 11 / (B) 11 walk, N = 4, eps = 1e-3:", {k[4:]: round(v, 1) for k, v in ratio.items()})
     print("(A) 11 axis / (B) 11 walk:", {k[4:]: round(v, 1) for k, v in ratio_axis.items()})
+    print("\nmax-over-states K for (B) (L3 used the L1c state set at N <= 4):")
+    for case in ("(B) 11 walk", "(B) 20", "(B) 28"):
+        for N in (3, 4, 5, 8, 16):
+            r = pick[(case, N, 1e-3)]
+            print(f"  {case:12s} N={N:2d} K {r['K_L3']:.3f} -> {r['K_max']:.3f}  steps {r['n_steps']} -> {r['n_steps_Kmax']}"
+                  f"  CD_meas {r['Teq_CD_meas']:.2e} -> {r['Teq_CD_meas_Kmax']:.2e}")
+    for case in ("(A) 11", "(B) 11 walk", "(B) 20", "(B) 28"):
+        r = pick[(case, 4, 1e-2)]
+        print(f"  NT SUM, N=4, eps 1e-2, {case:12s}: {r['nt_sum_L3']:.2e} -> {r['nt_sum_Kmax']:.2e}")
+    print("(A) 11 / (B) 11 walk, N = 4, eps 1e-3, Kmax:", {k[4:]: round(v, 1) for k, v in ratio_kmax.items()})
+    print("vs N (CD meas, Kmax):", {N: round(v, 2) for N, v in ratio_kmax_vsN.items()})
     print("first N with (B) > (A) (eps 1e-3, N grid of L3):", {k[4:]: v for k, v in cross.items()})
 
 

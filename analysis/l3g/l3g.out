@@ -1,0 +1,53 @@
+[      0s] done []
+[     0s] check c10g {'grid': '11', 'mode': 'nt', 'N': 3, 'depth2_sched': 1675.6666666666667, 'depth2_c10g': 1675.6666666666667, 'tdepth_sched': 200.0, 'tdepth_c10g': 200.0}
+[     0s] check c10g {'grid': '11', 'mode': 'nt', 'N': 4, 'depth2_sched': 2843.6666666666665, 'depth2_c10g': 2843.6666666666665, 'tdepth_sched': 380.0, 'tdepth_c10g': 380.0}
+[     0s] check c10g {'grid': '11', 'mode': 'ft', 'N': 3, 'depth2_sched': 1796.6666666666667, 'depth2_c10g': 1796.6666666666667, 'tdepth_sched': 265.0, 'tdepth_c10g': 265.0}
+[     0s] check c10g {'grid': '11', 'mode': 'ft', 'N': 4, 'depth2_sched': 3571.0, 'depth2_c10g': 3571.0, 'tdepth_sched': 530.0, 'tdepth_c10g': 530.0}
+[     0s] check c10g {'grid': '20', 'mode': 'nt', 'N': 3, 'depth2_sched': 6445.0, 'depth2_c10g': 6445.0, 'tdepth_sched': 570.0, 'tdepth_c10g': 570.0}
+[     0s] check c10g {'grid': '20', 'mode': 'nt', 'N': 4, 'depth2_sched': 12866.0, 'depth2_c10g': 12866.0, 'tdepth_sched': 1140.0, 'tdepth_c10g': 1140.0}
+[     0s] check c10g {'grid': '20', 'mode': 'ft', 'N': 3, 'depth2_sched': 6449.333333333333, 'depth2_c10g': 6449.333333333333, 'tdepth_sched': 585.0, 'tdepth_c10g': 585.0}
+[     0s] check c10g {'grid': '20', 'mode': 'ft', 'N': 4, 'depth2_sched': 12859.0, 'depth2_c10g': 12859.0, 'tdepth_sched': 1170.0, 'tdepth_c10g': 1170.0}
+[     1s] check oplevel {'mode': 'nt', 'N': 4, 'B': 1, 'steps': 1, 'depth2_maxplus': 2846.0, 'depth2_oplevel': 2846.0, 'depth2_qnu': 2846, 'ftw_maxplus': 393832.0, 'ftw_oplevel': 393832.0}
+[     1s] check oplevel {'mode': 'nt', 'N': 4, 'B': 1, 'steps': 2, 'depth2_maxplus': 5690.0, 'depth2_oplevel': 5690.0, 'depth2_qnu': 5690, 'ftw_maxplus': 787616.0, 'ftw_oplevel': 787616.0}
+[     1s] check oplevel {'mode': 'nt', 'N': 4, 'B': 2, 'steps': 1, 'depth2_maxplus': 1678.0, 'depth2_oplevel': 1678.0, 'depth2_qnu': 1678, 'ftw_maxplus': 226850.0, 'ftw_oplevel': 226850.0}
+[     1s] check oplevel {'mode': 'nt', 'N': 4, 'B': 2, 'steps': 2, 'depth2_maxplus': 3356.0, 'depth2_oplevel': 3356.0, 'depth2_qnu': 3356, 'ftw_maxplus': 453700.0, 'ftw_oplevel': 453700.0}
+[     1s] check oplevel {'mode': 'nt', 'N': 5, 'B': 1, 'steps': 1, 'depth2_maxplus': 4914.0, 'depth2_oplevel': 4914.0, 'depth2_qnu': 4914, 'ftw_maxplus': 683912.0, 'ftw_oplevel': 683912.0}
+[     1s] check oplevel {'mode': 'nt', 'N': 5, 'B': 1, 'steps': 2, 'depth2_maxplus': 9729.0, 'depth2_oplevel': 9729.0, 'depth2_qnu': 9729, 'ftw_maxplus': 1356332.0, 'ftw_oplevel': 1356332.0}
+[     1s] check oplevel {'mode': 'nt', 'N': 5, 'B': 2, 'steps': 1, 'depth2_maxplus': 3010.0, 'depth2_oplevel': 3010.0, 'depth2_qnu': 3010, 'ftw_maxplus': 406250.0, 'ftw_oplevel': 406250.0}
+[     1s] check oplevel {'mode': 'nt', 'N': 5, 'B': 2, 'steps': 2, 'depth2_maxplus': 6018.0, 'depth2_oplevel': 6018.0, 'depth2_qnu': 6018, 'ftw_maxplus': 812492.0, 'ftw_oplevel': 812492.0}
+[     2s] check oplevel {'mode': 'nt', 'N': 6, 'B': 1, 'steps': 1, 'depth2_maxplus': 7020.0, 'depth2_oplevel': 7020.0, 'depth2_qnu': 7020, 'ftw_maxplus': 984494.0, 'ftw_oplevel': 984494.0}
+[     2s] check oplevel {'mode': 'nt', 'N': 6, 'B': 1, 'steps': 2, 'depth2_maxplus': 14136.0, 'depth2_oplevel': 14136.0, 'depth2_qnu': 14136, 'ftw_maxplus': 1980388.0, 'ftw_oplevel': 1980388.0}
+[     2s] check oplevel {'mode': 'nt', 'N': 6, 'B': 3, 'steps': 1, 'depth2_maxplus': 3010.0, 'depth2_oplevel': 3010.0, 'depth2_qnu': 3010, 'ftw_maxplus': 406250.0, 'ftw_oplevel': 406250.0}
+[     2s] check oplevel {'mode': 'nt', 'N': 6, 'B': 3, 'steps': 2, 'depth2_maxplus': 6020.0, 'depth2_oplevel': 6020.0, 'depth2_qnu': 6020, 'ftw_maxplus': 812500.0, 'ftw_oplevel': 812500.0}
+[     2s] check oplevel {'mode': 'ft', 'N': 4, 'B': 1, 'steps': 1, 'depth2_maxplus': 3573.0, 'depth2_oplevel': 3573.0, 'depth2_qnu': 3573, 'ftw_maxplus': 439638.0, 'ftw_oplevel': 439638.0}
+[     3s] check oplevel {'mode': 'ft', 'N': 4, 'B': 1, 'steps': 2, 'depth2_maxplus': 7144.0, 'depth2_oplevel': 7144.0, 'depth2_qnu': 7144, 'ftw_maxplus': 879248.0, 'ftw_oplevel': 879248.0}
+[     3s] check oplevel {'mode': 'ft', 'N': 4, 'B': 2, 'steps': 1, 'depth2_maxplus': 1800.0, 'depth2_oplevel': 1800.0, 'depth2_qnu': 1800, 'ftw_maxplus': 221118.0, 'ftw_oplevel': 221118.0}
+[     3s] check oplevel {'mode': 'ft', 'N': 4, 'B': 2, 'steps': 2, 'depth2_maxplus': 3600.0, 'depth2_oplevel': 3600.0, 'depth2_qnu': 3600, 'ftw_maxplus': 442236.0, 'ftw_oplevel': 442236.0}
+[     3s] check oplevel {'mode': 'ft', 'N': 5, 'B': 1, 'steps': 1, 'depth2_maxplus': 6418.0, 'depth2_oplevel': 6418.0, 'depth2_qnu': 6418, 'ftw_maxplus': 789270.0, 'ftw_oplevel': 789270.0}
+[     3s] check oplevel {'mode': 'ft', 'N': 5, 'B': 1, 'steps': 2, 'depth2_maxplus': 12830.0, 'depth2_oplevel': 12830.0, 'depth2_qnu': 12830, 'ftw_maxplus': 1578512.0, 'ftw_oplevel': 1578512.0}
+[     3s] check oplevel {'mode': 'ft', 'N': 5, 'B': 2, 'steps': 1, 'depth2_maxplus': 3231.0, 'depth2_oplevel': 3231.0, 'depth2_qnu': 3231, 'ftw_maxplus': 395934.0, 'ftw_oplevel': 395934.0}
+[     3s] check oplevel {'mode': 'ft', 'N': 5, 'B': 2, 'steps': 2, 'depth2_maxplus': 6460.0, 'depth2_oplevel': 6460.0, 'depth2_qnu': 6460, 'ftw_maxplus': 791868.0, 'ftw_oplevel': 791868.0}
+[     4s] check oplevel {'mode': 'ft', 'N': 6, 'B': 1, 'steps': 1, 'depth2_maxplus': 9613.0, 'depth2_oplevel': 9613.0, 'depth2_qnu': 9613, 'ftw_maxplus': 1182606.0, 'ftw_oplevel': 1182606.0}
+[     4s] check oplevel {'mode': 'ft', 'N': 6, 'B': 1, 'steps': 2, 'depth2_maxplus': 19227.0, 'depth2_oplevel': 19227.0, 'depth2_qnu': 19227, 'ftw_maxplus': 2365184.0, 'ftw_oplevel': 2365184.0}
+[     4s] check oplevel {'mode': 'ft', 'N': 6, 'B': 3, 'steps': 1, 'depth2_maxplus': 3232.0, 'depth2_oplevel': 3232.0, 'depth2_qnu': 3232, 'ftw_maxplus': 395934.0, 'ftw_oplevel': 395934.0}
+[     4s] check oplevel {'mode': 'ft', 'N': 6, 'B': 3, 'steps': 2, 'depth2_maxplus': 6464.0, 'depth2_oplevel': 6464.0, 'depth2_qnu': 6464, 'ftw_maxplus': 791868.0, 'ftw_oplevel': 791868.0}
+[     4s] 11 N= 2 NT d2       346 ->      346 (x1.00) width 16 -> 16 | FT Td(1e-3) 5.057e+04 -> 5.057e+04 (x1.00) width 20 -> 20
+[     5s] 11 N= 3 NT d2      1676 ->     1676 (x1.00) width 21 -> 21 | FT Td(1e-3) 2.550e+05 -> 2.550e+05 (x1.00) width 25 -> 25
+[     5s] 11 N= 4 NT d2      2844 ->     1678 (x1.69) width 26 -> 32 | FT Td(1e-3) 5.239e+05 -> 2.635e+05 (x1.99) width 30 -> 40
+[     5s] 11 N= 5 NT d2      4815 ->     3009 (x1.60) width 31 -> 37 | FT Td(1e-3) 1.003e+06 -> 5.034e+05 (x1.99) width 35 -> 45
+[     5s] 11 N= 6 NT d2      6940 ->     3010 (x2.31) width 36 -> 48 | FT Td(1e-3) 1.537e+06 -> 5.144e+05 (x2.99) width 40 -> 60
+[     5s] 11 N= 8 NT d2     12840 ->     4342 (x2.96) width 46 -> 64 | FT Td(1e-3) 3.054e+06 -> 7.662e+05 (x3.99) width 50 -> 80
+[     7s] 11 N=12 NT d2     30202 ->     7006 (x4.31) width 67 -> 96 | FT Td(1e-3) 7.728e+06 -> 1.291e+06 (x5.99) width 71 -> 120
+[    10s] 11 N=16 NT d2     55028 ->     9670 (x5.69) width 89 -> 128 | FT Td(1e-3) 1.465e+07 -> 1.835e+06 (x7.99) width 93 -> 160
+[    27s] 11 N=24 NT d2    127120 ->    14998 (x8.48) width 133 -> 192 | FT Td(1e-3) 3.549e+07 -> 2.961e+06 (x11.99) width 137 -> 240
+[    73s] 11 N=32 NT d2    229154 ->    20326 (x11.27) width 177 -> 256 | FT Td(1e-3) 6.591e+07 -> 4.123e+06 (x15.99) width 181 -> 320
+[    73s] 20 N= 2 NT d2      1310 ->     1310 (x1.00) width 17 -> 17 | FT Td(1e-3) 2.107e+05 -> 2.107e+05 (x1.00) width 22 -> 22
+[    73s] 20 N= 3 NT d2      6445 ->     6445 (x1.00) width 22 -> 22 | FT Td(1e-3) 1.102e+06 -> 1.102e+06 (x1.00) width 27 -> 27
+[    74s] 20 N= 4 NT d2     12866 ->     6446 (x2.00) width 27 -> 34 | FT Td(1e-3) 2.280e+06 -> 1.143e+06 (x1.99) width 32 -> 44
+[    74s] 20 N= 5 NT d2     23137 ->    11582 (x2.00) width 32 -> 39 | FT Td(1e-3) 4.365e+06 -> 2.186e+06 (x2.00) width 37 -> 49
+[    75s] 20 N= 6 NT d2     34694 ->    11582 (x3.00) width 37 -> 51 | FT Td(1e-3) 6.684e+06 -> 2.233e+06 (x2.99) width 42 -> 66
+[    75s] 20 N= 8 NT d2     66794 ->    16718 (x4.00) width 47 -> 68 | FT Td(1e-3) 1.328e+07 -> 3.326e+06 (x3.99) width 52 -> 88
+[    77s] 20 N=12 NT d2    161810 ->    26990 (x6.00) width 67 -> 102 | FT Td(1e-3) 3.357e+07 -> 5.602e+06 (x5.99) width 72 -> 132
+[    81s] 20 N=16 NT d2    297914 ->    37262 (x8.00) width 89 -> 136 | FT Td(1e-3) 6.360e+07 -> 7.957e+06 (x7.99) width 94 -> 176
+[    99s] 20 N=24 NT d2    693386 ->    57806 (x12.00) width 133 -> 204 | FT Td(1e-3) 1.538e+08 -> 1.283e+07 (x11.99) width 138 -> 264
+[   148s] 20 N=32 NT d2   1253210 ->    78350 (x16.00) width 177 -> 272 | FT Td(1e-3) 2.854e+08 -> 1.784e+07 (x15.99) width 182 -> 352

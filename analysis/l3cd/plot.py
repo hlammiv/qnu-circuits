@@ -49,16 +49,16 @@ rows = [r for r in R["rows"] if r["eps"] == 1e-3]
 for case, key in (("(A) 11", "A"), ("(B) 11 walk", "B")):
     rr = sorted((r for r in rows if r["case"] == case), key=lambda r: r["N"])
     N = [r["N"] for r in rr]
-    lo = [r["Teq_CD_meas"] for r in rr]
-    hi = [r["Teq_CD_unit"] for r in rr]
+    lo = [r["Teq_CD_meas_Kmax"] for r in rr]
+    hi = [r["Teq_CD_unit_Kmax"] for r in rr]
     b.fill_between(N, lo, hi, color=C[key], alpha=0.2, lw=0)
     b.plot(N, lo, "-o", color=C[key], ms=4, lw=2, label=f"{case[:3]} Clifford+D")
-    b.plot(N, [r["Teq_CR_meas"] for r in rr], "--", color=C[key], lw=1.5, label=f"{case[:3]} Clifford+R")
-    b.plot(N, [r["Teq_PGb"] for r in rr], ":", color=C[key], lw=1.5, label=f"{case[:3]} built PG")
+    b.plot(N, [r["Teq_CR_meas_Kmax"] for r in rr], "--", color=C[key], lw=1.5, label=f"{case[:3]} Clifford+R")
+    b.plot(N, [r["Teq_PGb"] * r["n_steps_Kmax"] / r["n_steps"] for r in rr], ":", color=C[key], lw=1.5, label=f"{case[:3]} built PG")
 b.set_xscale("log"); b.set_yscale("log")
 b.set_xticks([2, 4, 8, 16, 32]); b.set_xticklabels(["2", "4", "8", "16", "32"])
 b.set_xlabel("N"); b.set_ylabel(r"$T$-equivalents to $t=6$")
-b.set_title(r"(b) totals, 11 modes, $\varepsilon=10^{-3}$ (band: meas.–unitary gadgets)", loc="left", fontsize=10)
+b.set_title(r"(b) totals, 11 modes, $\varepsilon=10^{-3}$, max-state K (band: unitary gadgets)", loc="left", fontsize=10)
 b.legend(fontsize=7, frameon=False, ncol=2)
 b.grid(alpha=0.25)
 fig.tight_layout()

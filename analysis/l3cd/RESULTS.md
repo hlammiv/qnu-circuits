@@ -4,7 +4,7 @@
 
 *(a) T per synthesized gate vs. its precision. Bands span measured to unitary gadgets. (b) T-equivalents to t = 6 on 11 modes at ε = 1e-3 vs. N, for (A) and (B); the band is Clifford+D measured to unitary.*
 
-Scripts (from the `qnu-circuits` root): `l3cd.py` (seconds) writes `l3cd.json` and `l3cd.out`; `plot.py` draws the figure. There are no new circuits: the per-step census by gate kind comes from `analysis/l3` (and `analysis/l3h` for the axis W).
+Scripts (from the `qnu-circuits` root): `l3cd.py` (seconds) writes `l3cd.json` and `l3cd.out`; `plot.py` draws the figure; `plot_resources.py` redraws L3's four-panel resources figure (`resources.png/pdf`, used in the notes) with the FT panels priced by Clifford+D. There are no new circuits: the per-step census by gate kind comes from `analysis/l3` (and `analysis/l3h` for the axis W).
 
 ## Why
 
@@ -53,6 +53,7 @@ None is a synthesis compiler. This folder replaces them with published compilers
 - **(A)/(B) at N = 4 is 24×** under both Clifford+D and Clifford+R, against 43× with the built PG. Clifford+D charges a non-diagonal gate only 1.6× a diagonal (built PG: 5×), so (A)'s non-diagonal frames lose most of their penalty. They are still 83% of (A)'s cost.
 - **The axis W stops paying off under Clifford+D.** It swaps 9464 non-diagonal gates per step (28 392 reflections) for 15 140 general diagonals (30 280 R_Z) and 4× the exact T. The (A) total moves from 1.09e9 to 1.07e9, against ÷3.0 under PG.
 - **(A)/(B) vs. N** (Clifford+D measured, measured K and K = bN beyond): 94, 33, 24, 9.5, 7.9, 3.9, 2.8, 1.8 at N = 2, 3, 4, 5, 6, 8, 16, 32. (A) does not overtake (B) by N = 32 under any model. LB and the L3 per-unit models reach 1.2 at N = 32.
+- **Per step** (δ = 1e-10, Clifford+D measured), (A) 11 / (B) 11 walk = 26.8, 9.0, 6.3, 4.6, 3.8, 2.8, 2.0, 1.6, 1.2, 1.07 at N = 2, 3, 4, 5, 6, 8, 12, 16, 24, 32. Per step, (A) becomes cheaper only from N ≈ 35 (it was N ≈ 19 under the L3 per-unit models).
 - **The ranking is model-independent.** Clifford+D and Clifford+R differ by a nearly constant factor of 3.0–3.2 (measured), so the comparisons from L3 hold for both.
 - ε = 1e-2, N = 4, Clifford+D measured: (B) 11 1.2e7, (B) 20 4.9e7, (A) 11 3.0e8.
 

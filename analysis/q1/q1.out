@@ -1,0 +1,16 @@
+[      0s] == section gates
+[      0s] SUM qubit circuit: 13 CNOT, 12 T, err 2.26777463080717e-16
+[      0s] SUM^dag qubit circuit: 13 CNOT, 12 T, err 2.26777463080717e-16
+[      6s] Toffoli-count search {'AGL(4,2)': 322560, 'Toffoli_classes': 105, 'reached': {0: {'SUM': False, 'SUM^dag': False}, 1: {'SUM': False, 'SUM^dag': False}, 2: {'SUM': False, 'SUM^dag': False}}, 'classes_0': 1, 'classes_1': 82, 'classes_2': 1816}
+[     73s] Haar single-qutrit gates reached with 1 CNOT: 0/20
+[     73s] Haar single-qutrit gates reached with 2 CNOT: 20/20
+[     74s] Haar single-qutrit gates reached with the 11-rotation sequence: 20/20
+[     74s] diagonal / permutation circuits: max err 3.3306690738754696e-16 perm CNOTs {'012': 0, '021': 3, '102': 1, '120': 2, '201': 2, '210': 1}
+[     74s] single-level phase, rotations per level {0: 1, 1: 1, 2: 1}
+[     74s] qutrit T diag(1,z9,z9^-1): 2 rotations, 0 T on qubits
+[     74s] D4 diag(1,1,z9): 1 rotations, 0 T on qubits
+[     74s] qutrit S diag(1,1,w): 1 rotations, 0 T on qubits
+[     74s] Z diag(1,w,w^2): 2 rotations, 0 T on qubits
+[     74s] qutrit DFT (Clifford): FT 2 rotations 4 T; NT 2 CNOT; err 4.8e-16
+[     74s] B12 (levels 1,2 Hadamard): FT 0 rotations 2 T; NT 2 CNOT; err 8.5e-16
+[     90s] Turro G(0.37): FT 3 rotations 0 T; NT 2 CNOT; err 9.2e-16

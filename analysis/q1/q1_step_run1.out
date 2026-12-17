@@ -1,0 +1,6 @@
+[      0s] == section step
+[    285s] nt per step: {'cnot': 27845.666666666668, 'cnot_depth': 22137.333333333332, 'T': 25068.0, 'rot': 2781.6666666666665, 'clifford_1q': 80.0, 'u1q': 2126.0, 'nonclifford_depth': 15896.333333333334, 'n_gates': 57901.333333333336} types: {'1q diagonal': 1453.3333333333333, '1q monomial (fit)': 30.0, 'SUM-type': 2089.0, '1q identity': 90.33333333333333, '1q non-monomial': 344.3333333333333} fits 40 max err 2.434909185329438e-15
+[   1241s] ft per step: {'cnot': 30017.0, 'cnot_depth': 24016.0, 'T': 27708.0, 'rot': 3247.0, 'clifford_1q': 1305.0, 'u1q': 0.0, 'nonclifford_depth': 17668.666666666668, 'n_gates': 62277.0} types: {'1q diagonal': 1396.0, 'SUM-type': 2199.0, '1q identity': 55.0, '1q MBU Fourier': 40.0, '1q monomial': 170.0, '1q non-monomial': 385.0} fits 30 max err 9.226380847435024e-16
+[   1241s] == section e2e
+[   2381s] e2e nt orbitals (1, 3, 7): 486 qutrit rows, max |amp diff| 7.82e-13, leak 1.0e-28
+[   3245s] e2e nt orbitals (1, 3, 18): 486 qutrit rows, max |amp diff| 7.00e-13, leak 0.0e+00

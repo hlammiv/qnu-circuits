@@ -1,0 +1,7 @@
+19:59:03 exact N=7 Z=(10, 0): dim 88878, nnz 2799588, split check 1.5e-14, 9 s
+19:59:05 [N=7 alt] setup 2 s, nconf 358267, dim 783529929 (11.68 GB state), blocks 429 (max 8), maxrss 0.51 GB
+20:34:17 [N=7 alt] dt=0.2 err_A 2.494492e-01 K 6.23623 leak 7.753e-02 norm_dev 1.4e-13 (2112 s)
+21:23:49 [N=7 alt] dt=0.1 err_A 6.372726e-02 K 6.37273 leak 1.195e-02 norm_dev 2.8e-13 (2971 s)
+23:29:03 exact N=7: loaded exact_N7alt_dE0.3.npz
+23:29:04 [N=7 alt] setup 2 s, nconf 358267, dim 783529929 (11.68 GB state), blocks 429 (max 8), maxrss 0.51 GB
+01:07:27 [N=7 alt] dt=0.05 err_A 1.557243e-02 K 6.22897 leak 5.344e-04 norm_dev 7.2e-13 (5903 s)

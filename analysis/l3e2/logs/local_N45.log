@@ -1,0 +1,30 @@
+17:33:08 exact N=4 Z=(6, 0): dim 1776, nnz 28782, split check 2.0e-15, 0 s
+17:33:08 [N=4] setup 1 s, nconf 586, dim 47466 (0.00 GB state), blocks 429 (max 8), maxrss 0.20 GB
+17:33:11 [N=4] dt=0.2 err_A 4.529369e-03 K 0.11323 leak 2.700e-04 norm_dev 1.3e-07 (3 s)
+17:33:12 [N=4] dt=0.1 err_A 1.130365e-03 K 0.11304 leak 3.284e-05 norm_dev 5.8e-08 (0 s)
+17:33:12 [N=4] dt=0.05 err_A 2.826402e-04 K 0.11306 leak 4.096e-06 norm_dev 7.3e-09 (1 s)
+17:33:13 exact N=5 Z=(8, 0): dim 9120, nnz 197106, split check 5.4e-15, 0 s
+17:33:14 [N=5] setup 1 s, nconf 5510, dim 1338930 (0.01 GB state), blocks 429 (max 8), maxrss 0.21 GB
+17:33:21 [N=5] dt=0.2 err_A 8.645648e-03 K 0.21614 leak 1.186e-03 norm_dev 7.3e-08 (7 s)
+17:33:29 [N=5] dt=0.1 err_A 2.150372e-03 K 0.21504 leak 1.853e-04 norm_dev 7.0e-08 (8 s)
+17:33:46 [N=5] dt=0.05 err_A 5.367141e-04 K 0.21469 leak 3.929e-05 norm_dev 1.2e-07 (17 s)
+17:33:47 exact N=5 Z=(7, 0): dim 6816, nnz 144132, split check 1.5e-14, 0 s
+17:33:47 [N=5 alt] setup 1 s, nconf 4235, dim 1029105 (0.01 GB state), blocks 429 (max 8), maxrss 0.21 GB
+17:33:55 [N=5 alt] dt=0.2 err_A 2.658188e-02 K 0.66455 leak 4.785e-03 norm_dev 1.1e-09 (8 s)
+17:34:04 [N=5 alt] dt=0.1 err_A 6.582285e-03 K 0.65823 leak 1.068e-03 norm_dev 3.1e-08 (9 s)
+17:34:22 [N=5 alt] dt=0.05 err_A 1.641977e-03 K 0.65679 leak 2.611e-04 norm_dev 1.5e-07 (18 s)
+17:34:22 exact N=4: loaded exact_N4_dE0.3.npz
+17:34:23 [N=4] setup 1 s, nconf 586, dim 47466 (0.00 GB state), blocks 429 (max 8), maxrss 0.20 GB
+17:34:26 [N=4] dt=0.2 err_A 4.529394e-03 K 0.11323 leak 2.700e-04 norm_dev 6.6e-14 (4 s)
+17:34:27 [N=4] dt=0.1 err_A 1.130544e-03 K 0.11305 leak 3.293e-05 norm_dev 1.2e-13 (0 s)
+17:34:27 [N=4] dt=0.05 err_A 2.825252e-04 K 0.11301 leak 4.091e-06 norm_dev 2.2e-13 (1 s)
+17:34:28 exact N=5: loaded exact_N5_dE0.3.npz
+17:34:28 [N=5] setup 1 s, nconf 5510, dim 1338930 (0.02 GB state), blocks 429 (max 8), maxrss 0.20 GB
+17:34:36 [N=5] dt=0.2 err_A 8.645685e-03 K 0.21614 leak 1.186e-03 norm_dev 1.2e-13 (8 s)
+17:34:45 [N=5] dt=0.1 err_A 2.150372e-03 K 0.21504 leak 1.853e-04 norm_dev 2.3e-13 (9 s)
+17:35:03 [N=5] dt=0.05 err_A 5.369568e-04 K 0.21478 leak 3.927e-05 norm_dev 4.6e-13 (18 s)
+17:35:03 exact N=5: loaded exact_N5alt_dE0.3.npz
+17:35:04 [N=5 alt] setup 1 s, nconf 4235, dim 1029105 (0.02 GB state), blocks 429 (max 8), maxrss 0.20 GB
+17:35:12 [N=5 alt] dt=0.2 err_A 2.658195e-02 K 0.66455 leak 4.785e-03 norm_dev 9.5e-15 (8 s)
+17:35:21 [N=5 alt] dt=0.1 err_A 6.582317e-03 K 0.65823 leak 1.068e-03 norm_dev 2.5e-14 (9 s)
+17:35:38 [N=5 alt] dt=0.05 err_A 1.642027e-03 K 0.65681 leak 2.611e-04 norm_dev 1.0e-13 (17 s)

@@ -1,0 +1,7 @@
+17:42:48 exact N=7: loaded exact_N7_dE0.3.npz
+17:42:51 [N=7] setup 3 s, nconf 455980, dim 997228260 (14.86 GB state), blocks 429 (max 8), maxrss 0.51 GB
+18:28:58 [N=7] dt=0.2 err_A 4.018192e-02 K 1.00455 leak 1.279e-02 norm_dev 3.2e-13 (2767 s)
+19:58:52 [N=7] dt=0.1 err_A 9.891073e-03 K 0.98911 leak 1.875e-03 norm_dev 6.1e-13 (5393 s)
+21:23:50 exact N=7: loaded exact_N7_dE0.3.npz
+21:23:52 [N=7] setup 2 s, nconf 455980, dim 997228260 (14.86 GB state), blocks 429 (max 8), maxrss 0.52 GB
+23:29:01 [N=7] dt=0.05 err_A 2.465921e-03 K 0.98637 leak 4.523e-04 norm_dev 1.3e-12 (7509 s)

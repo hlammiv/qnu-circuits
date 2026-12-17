@@ -1,0 +1,43 @@
+{
+ "treatment": "B",
+ "N": 6,
+ "dt": 0.2,
+ "dE_tol": 0.3,
+ "t": 6.0,
+ "cycle": "layers-cyclic",
+ "order": 2,
+ "exact": {
+  "Z": [
+   10,
+   1
+  ],
+  "dim": 35073,
+  "nnz": 938499,
+  "split_check": 7.83700477965988e-15,
+  "orbitals": [
+   1,
+   2,
+   3,
+   7,
+   8,
+   10
+  ]
+ },
+ "state": "chain",
+ "dtype": "complex64",
+ "state_dim": 35276310,
+ "nconf": 48390,
+ "representation": "product-space momentum sector, (mode tuple, flavor) layout",
+ "run": {
+  "errA_T": 0.021320404701123206,
+  "leak_T": 0.0025264901317430468,
+  "norm_dev": 6.616673120518612e-08,
+  "leak_out_of_distinct": 0.0020180366120266615,
+  "n_steps": 30,
+  "K": 0.53301011752808,
+  "seconds": 197.41830015182495,
+  "seconds_per_step": 6.580610028902689,
+  "threads": 2,
+  "maxrss_gb": 0.5691719055175781
+ }
+}

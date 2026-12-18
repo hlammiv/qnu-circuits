@@ -6,7 +6,7 @@
 
 Scripts (from the `qnu-circuits` root): `l3cd.py` (seconds) writes `l3cd.json` and `l3cd.out`; `plot.py` draws the figure; `plot_resources.py` redraws L3's four-panel resources figure (`resources.png/pdf`, used in the notes) with the FT panels priced by Clifford+D. There are no new circuits: the per-step census by gate kind comes from `analysis/l3` (and `analysis/l3h` for the axis W).
 
-> **Update:** the totals table below uses L3's step counts. The notes and figures use the max-over-states Trotter constant (section "Trotter constant" below). At N = 4 that raises (B) about 2.2× and gives (A)/(B) = 10.5×.
+> **Update (L3e6):** the totals table below uses L3's step counts. The notes and figures use the max-over-states Trotter constant from `analysis/l3e6` (section "Trotter constant" below): phase-fixed K in the `*_Kmax` columns (headline), raw err_A K in `*_Kraw` (footnote). At N = 4 this raises (B) 11 about 8.6x and (A) 11 about 1.4x, and gives (A)/(B) = 3.9x.
 
 ## Why
 
@@ -59,13 +59,14 @@ None is a synthesis compiler. This folder replaces them with published compilers
 - **The ranking is model-independent.** Clifford+D and Clifford+R differ by a nearly constant factor of 3.0–3.2 (measured), so the comparisons from L3 hold for both.
 - ε = 1e-2, N = 4, Clifford+D measured: (B) 11 1.2e7, (B) 20 4.9e7, (A) 11 3.0e8.
 
-## Trotter constant: max over all states (`*_Kmax` columns; used in the notes and figures)
+## Trotter constant: max over all states (l3e6; `*_Kmax` = phase-fixed, `*_Kraw` = raw)
 
-L3 used the L1c state set for (B) at N ≤ 4. The l2d "mid" states have larger K at N = 4, so the totals now use the max over every state run, consistent with N ≥ 5 (l3e).
-- **K values:** (B) 11 at N = 4 goes from 0.115 to **0.577** (65 → 145 steps at ε = 1e-3); 20 modes from 0.134 to 0.410; 28 modes from 0.115 to 0.609. N = 3 and N ≥ 5 on 11 modes are unchanged, since those were already the max. Beyond N = 4 on 20 / 28 modes, K is scaled by the 11-mode ratio K₁₁(N)/K₁₁(4) (an assumption). With the larger K₁₁(4), the 20-mode K beyond N = 4 comes out *lower* than before (0.76 vs 1.25 at N = 8).
-- **N = 4, ε = 1e-3, Clifford+D measured (unitary):** (B) 11 **1.04e8** (1.6e8), (B) 20 **3.3e8** (5.0e8), (B) 28 6.2e8 (9.4e8), (A) 11 1.09e9 (unchanged). Clifford+R measured: (B) 11 3.3e8, (B) 20 1.1e9.
-- **(A)/(B) at N = 4 is 10.5×** (Clifford+D; 10.1× with Clifford+R), down from 24×. Against N: 94, 33, 10.5, 9.5, 7.9, 3.9, 3.5, 2.8, 2.1, 1.8 at N = 2, 3, 4, 5, 6, 8, 12, 16, 24, 32.
-- **Near term, ε = 1e-2, N = 4:** (B) 11 1.9e5 SUM (was 8.8e4), (B) 20 5.6e5 (3.2e5), (B) 28 1.0e6 (4.5e5); (A) 11 2.0e6.
+L3 took (B) K at N <= 4 from two hand-picked low-momentum states (l2d LO4 and "mid"). L3e6 ran every state on 11 modes up to N = 5 and on 20 modes at N = 4, and guided samples beyond. Same K definition (err(t = 6)/dt^2), same n = ceil(6 sqrt(K/eps)).
+- **K used:** 11 modes measured at N = 3-7, then the bN cover fit (A pf 0.57 N, raw 0.94 N; B pf max(7.2, 1.15 N), raw 3.41 N); N = 2 uses N = 3. 20 / 28 modes: measured at N = 4 ((A) 20: 10.9 / 14.6 from 17 guided states; (B) 20: 23.7 / 28.8 from all states; (B) 28: 105 / 119 from 122 guided states, converged in dt), scaled by K11(N)/K11(4) elsewhere (an assumption).
+- **Phase-fixed** removes one global phase per initial state; for (B) about 97% of err_A is such a phase (l3e5). It is the right measure for observables of a fixed initial state, not inside phase estimation.
+- **N = 4, eps = 1e-3, Clifford+D measured (unitary), phase-fixed K:** (B) 11 **3.9e8** (5.9e8), (B) 20 **2.7e9** (4.2e9), (A) 11 **1.5e9** (2.3e9), (A) 20 1.4e10. Clifford+R measured: (B) 11 1.2e9, (B) 20 8.7e9, (A) 11 4.5e9. Raw K: (B) 11 4.3e8, (B) 20 3.0e9, (A) 11 2.0e9.
+- **(A)/(B) at N = 4 is 3.9x** on 11 modes (3.7x Clifford+R; 4.5x raw), down from 10.5x; on 20 modes 5.0x. Against N (11 modes, CD measured, pf): 32, 10.2, 3.9, 3.4, 2.9, 2.0, 1.4, 1.1, 0.86, 0.74 at N = 2, 3, 4, 5, 6, 8, 12, 16, 24, 32, so (B) becomes the more expensive treatment near N = 20.
+- **Near term, eps = 1e-2, N = 4 (SUM gates):** (B) 11 6.7e5, (B) 20 4.2e6, (B) 28 1.3e7; (A) 11 2.7e6 (raw: 7.4e5, 4.6e6, 1.4e7; 3.5e6).
 
 ## Side fix
 

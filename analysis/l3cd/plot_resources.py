@@ -138,7 +138,7 @@ ax.set_yscale("log")
 ax.invert_xaxis()
 ax.set_xlabel(r"target Trotter error $\varepsilon$ at t = 6 (synthesis error $\leq \varepsilon$)")
 ax.set_ylabel("T-equivalents to t = 6")
-ax.set_title("(c) total FT cost to t = 6 (Clifford+D, max-state K; band: unitary gadgets)", loc="left")
+ax.set_title("(c) FT cost to t = 6 (Clifford+D, max-state K)", loc="left")
 ax.legend(frameon=False, fontsize=7, ncol=2, loc="upper left")
 style(ax)
 

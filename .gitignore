@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+analysis/l2e/parts/
+analysis/l4x/states/

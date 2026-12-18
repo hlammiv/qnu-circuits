@@ -77,7 +77,7 @@ def teq(key, gad="meas"):
     return np.array([step_cd(ft_of(r, key), gad, corr=CORR.get(CASE[key])) for r in rows]), meas
 
 
-TURRO_RZ = 2   # one generic single-qutrit G(theta) per pair, priced as a diagonal (2 R_Z)
+TURRO_RZ = 3 * 1.07  # per pair: G(theta) is no Clifford-diagonalizable phase and needs 3 reflections (l3j), ~1.07 R_Z each
 
 
 fig, axs = plt.subplots(2, 2, figsize=(12, 9))
@@ -109,7 +109,7 @@ for key in ("A11", "A20", "B11", "B11q", "B20", "B28"):
     ax.plot(Ns, y, ":", color=COL[key], lw=1.5)
     ax.plot(Ns[meas], y[meas], "o-", color=COL[key], lw=2, ms=5, label=LAB[key])
 ax.plot(Ns, [r["ft_units"] / 2 * TURRO_RZ * CD.per_factor("CD", "meas", DELTA)[0] for r in tr], "--",
-        color=COL["turro"], lw=1.5, label="Turro et al. (one rotation = 2 $R_Z$ per pair, 0 T)")
+        color=COL["turro"], lw=1.5, label="Turro et al. (3 reflections per pair, 0 T)")
 ax.set_xscale("log")
 ax.set_yscale("log")
 ax.set_xticks([2, 4, 8, 16, 32])

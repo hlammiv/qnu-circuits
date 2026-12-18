@@ -55,12 +55,16 @@ def per_factor(model, gad, delta):
     raise ValueError(model)
 
 
-def price(ft, n, prepT, eps, model, gad):
+def price(ft, n, prepT, eps, model, gad, corr=None):
     n_rz = 2 * (ft["single"] + ft["general"])
     n_ref = 3 * ft["nondiag"]
+    z9 = ft["zeta9"]
+    if corr is not None:  # compiled census (l3j): fewer R_Z / reflections, leftover zeta9 phases
+        z9 = z9 + corr["z9_per_diag"] * (ft["single"] + ft["general"])
+        n_rz, n_ref = corr["rz"] * n_rz, corr["ref"] * n_ref
     delta = eps / (n * (n_rz + n_ref))
     t_rz, t_ref = per_factor(model, gad, delta)
-    step = ft["T"] + D4[gad] * ft["zeta9"] + n_rz * t_rz + n_ref * t_ref
+    step = ft["T"] + D4[gad] * z9 + n_rz * t_rz + n_ref * t_ref
     return dict(total=n * step + prepT, step=step, delta=delta, t_rz=t_rz, t_ref=t_ref,
                 rot_share=(n_rz * t_rz + n_ref * t_ref) / step,
                 nondiag_share=n_ref * t_ref / step)
@@ -84,6 +88,22 @@ def main():
     # K = max over states from l3e6 (phase-fixed = headline, raw = footnote).
     # 11 modes: measured N = 3..7, bN cover beyond; N = 2 uses N = 3.
     # 20 / 28 modes: measured at N = 4, scaled by K11(N) / K11(4) (as L3 did).
+    # Compiled census (l3j, N = 4): ratio of actual R_Z / reflections to the 2-per-diagonal,
+    # 3-per-non-diagonal model; one leftover zeta9 phase (D4) per diagonal that needs only one R_Z.
+    # Applied at every N; (A) 20 uses the (A) 11 ratios and (B) 28 the (B) 20 ratios (assumption);
+    # (B) 11 flagsq is left on the model census.
+    AJ = json.load(open(os.path.join(AN, "l3j", "angles.json")))
+
+    def _corr(key):
+        c = AJ[key]
+        ps = c["per_step"]
+        rz = sum(c["rz_per_step"].values())
+        refl = sum(int(k) * v for k, v in c["nondiag_refl_per_step"].items())
+        return dict(rz=rz / (2 * (ps["single"] + ps["general"])),
+                    ref=refl / (3 * ps["nondiag"]),
+                    z9_per_diag=sum(c["one_rz_diagonals_per_step"].values()) / (ps["single"] + ps["general"]))
+    CORR = {"(A) 11": _corr("A11 N4"), "(A) 20": _corr("A11 N4"), "(B) 11 walk": _corr("B11 N4"),
+            "(B) 20": _corr("B20 N4"), "(B) 28": _corr("B20 N4")}
     L6 = json.load(open(os.path.join(AN, "l3e6", "l3e6.json")))
     emp = {}
     for r in L6["table"]:
@@ -141,7 +161,9 @@ def main():
             key = "K_max" if tag == "Kmax" else "K_raw"
             row.update({key: K, f"n_steps_{tag}": n2, f"nt_sum_{tag}": n2 * nt + prepS})
             for m, g in MODELS:
-                row[f"Teq_{m}_{g}_{tag}"] = price(ft, n2, prepT, t["eps"], m, g)["total"]
+                row[f"Teq_{m}_{g}_{tag}"] = price(ft, n2, prepT, t["eps"], m, g, CORR.get(t["case"]))["total"]
+                row[f"Teq_{m}_{g}_{tag}_modelcensus"] = price(ft, n2, prepT, t["eps"], m, g)["total"]
+        row["census"] = "compiled (l3j)" if t["case"] in CORR else "model"
         rows.append(row)
 
     # (A) with axis-step frames (L3h): no non-diagonal rotations; measured N only
@@ -189,7 +211,7 @@ def main():
     ratio_kraw = {c[:-4] + "Kraw": pick[("(A) 11", 4, 1e-3)][c[:-4] + "Kraw"] / pick[("(B) 11 walk", 4, 1e-3)][c[:-4] + "Kraw"] for c in kcols}
     ratio_kraw_vsN = {N: pick[("(A) 11", N, 1e-3)]["Teq_CD_meas_Kraw"] / pick[("(B) 11 walk", N, 1e-3)]["Teq_CD_meas_Kraw"]
                       for N in Ns_all}
-    R = dict(rows=rows, K_source="l3e6: Kmax = phase-fixed max over states (headline), Kraw = raw err_A max over states",
+    R = dict(rows=rows, census_corr=CORR, K_source="l3e6: Kmax = phase-fixed max over states (headline), Kraw = raw err_A max over states",
              A_over_B11walk_N4_eps1e3_Kraw=ratio_kraw, A_over_B11walk_vsN_CDmeas_Kraw=ratio_kraw_vsN,
              A_over_B11walk_N4_eps1e3_Kmax=ratio_kmax, A_over_B11walk_vsN_CDmeas_Kmax=ratio_kmax_vsN, axis=axis, A_over_B11walk_N4_eps1e3=ratio,
              Aaxis_over_B11walk_N4_eps1e3=ratio_axis, crossover_N_eps1e3=cross,

@@ -59,15 +59,22 @@ def ft_of(r, key):
     return ft
 
 
-def step_cd(ft, gad, delta=DELTA):
+CORR = json.load(open(os.path.join(HERE, "l3cd.json")))["census_corr"]   # compiled census (l3j)
+CASE = {"A11": "(A) 11", "A20": "(A) 20", "B11": "(B) 11 walk", "B11q": "(B) 11 flagsq", "B20": "(B) 20", "B28": "(B) 28"}
+
+
+def step_cd(ft, gad, delta=DELTA, corr=None):
     t_rz, t_ref = CD.per_factor("CD", gad, delta)
-    return (ft["T"] + CD.D4[gad] * ft.get("zeta9", 0) + 2 * (ft["single"] + ft["general"]) * t_rz
-            + 3 * ft["nondiag"] * t_ref)
+    n_rz, n_ref, z9 = 2 * (ft["single"] + ft["general"]), 3 * ft["nondiag"], ft.get("zeta9", 0)
+    if corr:
+        z9 += corr["z9_per_diag"] * (ft["single"] + ft["general"])
+        n_rz, n_ref = corr["rz"] * n_rz, corr["ref"] * n_ref
+    return ft["T"] + CD.D4[gad] * z9 + n_rz * t_rz + n_ref * t_ref
 
 
 def teq(key, gad="meas"):
     meas = np.array([r[f"{key}_ft"].get("kind") == "measured" for r in rows])
-    return np.array([step_cd(ft_of(r, key), gad) for r in rows]), meas
+    return np.array([step_cd(ft_of(r, key), gad, corr=CORR.get(CASE[key])) for r in rows]), meas
 
 
 TURRO_RZ = 2   # one generic single-qutrit G(theta) per pair, priced as a diagonal (2 R_Z)
@@ -116,8 +123,7 @@ style(ax)
 # (c) total to t = 6 vs target error
 ax = axs[1, 0]
 cur = T["curve"]
-KMAX = {(r["case"], r["N"]): r["K_max"] for r in json.load(open(os.path.join(HERE, "l3cd.json")))["rows"]
-        if r["case"].startswith("(B)")}
+KMAX = {(r["case"], r["N"]): r["K_max"] for r in json.load(open(os.path.join(HERE, "l3cd.json")))["rows"]}
 ext = {r["N"]: r for r in rows}
 for key, name in (("A11", "(A) 11"), ("B11", "(B) 11 walk"), ("B11q", "(B) 11 flagsq"), ("B20", "(B) 20")):
     for N, ls in ((4, "-"), (16, "--")):
@@ -127,8 +133,8 @@ for key, name in (("A11", "(A) 11"), ("B11", "(B) 11 walk"), ("B11q", "(B) 11 fl
         prep = ext[N]["antisym"]["T"]
         km = KMAX.get((name, N))
         ns = [d["n_steps"] if km is None else math.ceil(6 * math.sqrt(km / d["eps"])) for d in c]
-        lo = [CD.price(ft, n, prep, d["eps"], "CD", "meas")["total"] for n, d in zip(ns, c)]
-        hi = [CD.price(ft, n, prep, d["eps"], "CD", "unit")["total"] for n, d in zip(ns, c)]
+        lo = [CD.price(ft, n, prep, d["eps"], "CD", "meas", CORR.get(name))["total"] for n, d in zip(ns, c)]
+        hi = [CD.price(ft, n, prep, d["eps"], "CD", "unit", CORR.get(name))["total"] for n, d in zip(ns, c)]
         ax.plot(e, lo, ls, color=COL[key], lw=2,
                 label=f"{LAB[key]}, N = {N}" + (" (extrap.)" if N == 16 else ""))
         if N == 4:

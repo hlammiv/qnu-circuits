@@ -1,0 +1,4 @@
+kernels/
+__pycache__/
+*.npz
+*.log

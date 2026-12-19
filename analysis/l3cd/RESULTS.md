@@ -6,7 +6,7 @@
 
 Scripts (from the `qnu-circuits` root): `l3cd.py` (seconds) writes `l3cd.json` and `l3cd.out`; `plot.py` draws the figure; `plot_resources.py` redraws L3's four-panel resources figure (`resources.png/pdf`, used in the notes) with the FT panels priced by Clifford+D. There are no new circuits: the per-step census by gate kind comes from `analysis/l3` (and `analysis/l3h` for the axis W).
 
-> **Update (L3j, L3e6):** the totals table below uses L3's step counts and the model census. The notes and figures use (i) the max-over-states phase-fixed Trotter constant from `analysis/l3e6` (`*_Kmax`; raw in `*_Kraw`) and (ii) the compiled census from `analysis/l3j` (`census_corr`): R_Z per diagonal 0.85-0.92 of the 2-per-diagonal model, reflections per non-diagonal 0.36 ((A): mostly one reflection) and 0.61-0.68 ((B)) of the 3-per-gate model, plus one leftover zeta9 phase per one-R_Z diagonal. `*_modelcensus` keeps the old census. At N = 4, eps = 1e-3: (B) 11 3.0e8, (A) 11 6.4e8, (A)/(B) = 2.1x.
+> **Update (L3j, L3e6, L3e3):** the totals table below uses L3's step counts and the model census. The notes and figures use (i) the max-over-states phase-fixed Trotter constant (`*_Kmax`; raw in `*_Kraw`): `analysis/l3e6` for (A), the leading-order δt → 0 value of `analysis/l3e3` for (B) on 11 modes (every state, N = 3–9), and on 20 / 28 modes K(4) × K11(N)/K11(4) × 1.1 for N ≠ 4 (the margin from `analysis/l3e7`) and (ii) the compiled census from `analysis/l3j` (`census_corr`): R_Z per diagonal 0.85-0.92 of the 2-per-diagonal model, reflections per non-diagonal 0.36 ((A): mostly one reflection) and 0.61-0.68 ((B)) of the 3-per-gate model, plus one leftover zeta9 phase per one-R_Z diagonal. `*_modelcensus` keeps the old census. At N = 4, eps = 1e-3: (B) 11 2.9e8, (A) 11 6.4e8, (A)/(B) = 2.2x.
 
 ## Why
 
@@ -62,8 +62,8 @@ None is a synthesis compiler. This folder replaces them with published compilers
 ## Compiled census (l3j)
 
 Ratios measured at N = 4 (N = 3 agrees within 5%) and applied at every N; (A) 20 uses (A) 11's and (B) 28 uses (B) 20's ratios; (B) 11 flagsq stays on the model census. Per-gate costs stay on the fits: the compiler's own step model is 2% ((B), delta ~ 4e-10) to 12% ((A), 1.3e-10) higher, because a prescribed delta lands on the next search level.
-- **N = 4, eps = 1e-3, Clifford+D measured (unitary), phase-fixed K:** (B) 11 **3.0e8** (4.6e8), (B) 20 **2.4e9** (3.6e9), (A) 11 **6.4e8** (9.8e8), (A) 20 5.3e9. Clifford+R measured: (B) 11 9.6e8, (A) 11 1.9e9. Raw K: (B) 11 3.4e8, (A) 11 8.4e8.
-- **(A)/(B) at N = 4 is 2.1x** on 11 modes (2.0x Clifford+R, 2.5x raw K); 2.2x on 20 modes. Against N (11 modes): 16, 5.4, 2.1, 1.9, 1.7, 1.3, 0.94, 0.80, 0.67, 0.61 at N = 2, 3, 4, 5, 6, 8, 12, 16, 24, 32, so the totals cross near N = 10.
+- **N = 4, eps = 1e-3, Clifford+D measured (unitary), phase-fixed K:** (B) 11 **2.9e8** (4.5e8), (B) 20 **2.4e9** (3.6e9), (A) 11 **6.4e8** (9.8e8), (A) 20 5.3e9. Clifford+R measured: (B) 11 9.2e8, (A) 11 1.9e9. Raw K: (B) 11 3.3e8, (A) 11 8.4e8.
+- **(A)/(B) at N = 4 is 2.2x** on 11 modes (2.1x Clifford+R, 2.6x raw K); 2.2x on 20 modes. Against N (11 modes): 16, 5.5, 2.2, 2.0, 1.6, 1.6, 0.94, 0.80, 0.67, 0.61 at N = 2, 3, 4, 5, 6, 8, 12, 16, 24, 32, so the totals cross near N = 11. (B) at N = 8 now uses the measured K_LO = 6.0 instead of the cover 9.2.
 - **Per step** at delta = 1e-10, (A)/(B) is 4.9, 3.6, 2.7, 2.3, 1.8, 1.35, 1.15, 0.97, 0.88 at N = 3, 4, 5, 6, 8, 12, 16, 24, 32: crossover near N = 22 (was 35).
 - The Turro et al. baseline in `resources.png` (d) is still priced as 2 R_Z per pair.
 

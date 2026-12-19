@@ -58,7 +58,7 @@ for case, key in (("(A) 11", "A"), ("(B) 11 walk", "B")):
 b.set_xscale("log"); b.set_yscale("log")
 b.set_xticks([2, 4, 8, 16, 32]); b.set_xticklabels(["2", "4", "8", "16", "32"])
 b.set_xlabel("N"); b.set_ylabel(r"$T$-equivalents to $t=6$")
-b.set_title(r"(b) totals, 11 modes, $\varepsilon=10^{-3}$, max-state K (band: unitary gadgets)", loc="left", fontsize=10)
+b.set_title(r"(b) totals, 11 modes, $\varepsilon=10^{-3}$, max-state K", loc="left", fontsize=10)
 b.legend(fontsize=7, frameon=False, ncol=2)
 b.grid(alpha=0.25)
 fig.tight_layout()

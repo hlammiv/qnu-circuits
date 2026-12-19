@@ -112,6 +112,13 @@ def main():
                 emp[(r["treatment"], r["grid"], r["N"], kind)] = r[kind]["used"]
     cover = {(tr, kind): L6["fits"][f"{tr}_{kind}"]["bN_cover"]["b"]
              for tr in ("A", "B") for kind in ("pf", "raw")}
+    # (B) on 11 modes: the leading-order K (dt -> 0) of analysis/l3e3, every state, N = 3..9,
+    # replaces the finite-dt l3e6 / l3e7 maxima (2-5% above it at dt = 0.1-0.2).
+    L33 = json.load(open(os.path.join(AN, "l3e3", "l3e3.json")))["table"]
+    for Ns, r in L33.items():
+        emp[("B", "11", int(Ns), "pf")] = r["K_pf"]
+        emp[("B", "11", int(Ns), "raw")] = r["K_raw"]
+    SCALE_MARGIN = 1.1  # l3e7: the K11(N)/K11(4) scaling holds to +-25% on 20 modes, not a bound
 
     def k11(tr, N, kind):
         if (tr, "11", N, kind) in emp:
@@ -128,7 +135,8 @@ def main():
             return k11(tr, N, kind)
         if (tr, g, 4, kind) not in emp:
             return None
-        return emp[(tr, g, 4, kind)] * k11(tr, N, kind) / k11(tr, 4, kind)
+        m = 1.0 if N == 4 else SCALE_MARGIN
+        return m * emp[(tr, g, 4, kind)] * k11(tr, N, kind) / k11(tr, 4, kind)
 
     rows = []
     for t in T["totals"]:
@@ -211,7 +219,7 @@ def main():
     ratio_kraw = {c[:-4] + "Kraw": pick[("(A) 11", 4, 1e-3)][c[:-4] + "Kraw"] / pick[("(B) 11 walk", 4, 1e-3)][c[:-4] + "Kraw"] for c in kcols}
     ratio_kraw_vsN = {N: pick[("(A) 11", N, 1e-3)]["Teq_CD_meas_Kraw"] / pick[("(B) 11 walk", N, 1e-3)]["Teq_CD_meas_Kraw"]
                       for N in Ns_all}
-    R = dict(rows=rows, census_corr=CORR, K_source="l3e6: Kmax = phase-fixed max over states (headline), Kraw = raw err_A max over states",
+    R = dict(rows=rows, census_corr=CORR, K_source="l3e6 ((A)); l3e3 leading-order ((B) 11 modes, N = 3-9); 20 / 28 modes K(4) x K11(N)/K11(4) x 1.1 (N != 4). Kmax = phase-fixed max over states (headline), Kraw = raw",
              A_over_B11walk_N4_eps1e3_Kraw=ratio_kraw, A_over_B11walk_vsN_CDmeas_Kraw=ratio_kraw_vsN,
              A_over_B11walk_N4_eps1e3_Kmax=ratio_kmax, A_over_B11walk_vsN_CDmeas_Kmax=ratio_kmax_vsN, axis=axis, A_over_B11walk_N4_eps1e3=ratio,
              Aaxis_over_B11walk_N4_eps1e3=ratio_axis, crossover_N_eps1e3=cross,
@@ -234,7 +242,7 @@ def main():
         print(f"  N={N} " + " ".join(f"{m}_{g} {r[f'Teq_{m}_{g}']:.2e}" for m, g in MODELS))
     print("\n(A) 11 / (B) 11 walk, N = 4, eps = 1e-3:", {k[4:]: round(v, 1) for k, v in ratio.items()})
     print("(A) 11 axis / (B) 11 walk:", {k[4:]: round(v, 1) for k, v in ratio_axis.items()})
-    print("\nmax-over-states K (l3e6; pf headline, raw footnote):")
+    print("\nmax-over-states K (l3e6 (A), l3e3 LO (B) 11; pf headline, raw footnote):")
     for case in ("(A) 11", "(A) 20", "(B) 11 walk", "(B) 20", "(B) 28"):
         for N in (3, 4, 5, 8, 16):
             r = pick[(case, N, 1e-3)]

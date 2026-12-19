@@ -30,26 +30,37 @@ case                    LB      PG_L3        PGb    CD_meas    CD_unit    CR_mea
 (A) 11 / (B) 11 walk, N = 4, eps = 1e-3: {'LB': 18.9, 'PG_L3': 18.5, 'PGb': 43.1, 'CD_meas': 24.4, 'CD_unit': 24.4, 'CR_meas': 23.4, 'CR_unit': 23.4, 'MP': 17.6}
 (A) 11 axis / (B) 11 walk: {'CD_meas': 23.8, 'CD_unit': 23.4, 'CR_meas': 23.6, 'CR_unit': 23.5}
 
-max-over-states K for (B) (L3 used the L1c state set at N <= 4):
-  (B) 11 walk  N= 3 K 0.103 -> 0.103  steps 61 -> 61  CD_meas 2.06e+07 -> 2.06e+07
-  (B) 11 walk  N= 4 K 0.115 -> 0.577  steps 65 -> 145  CD_meas 4.49e+07 -> 1.04e+08
-  (B) 11 walk  N= 5 K 0.657 -> 0.657  steps 154 -> 154  CD_meas 2.03e+08 -> 2.03e+08
-  (B) 11 walk  N= 8 K 1.076 -> 1.076  steps 197 -> 197  CD_meas 7.89e+08 -> 7.89e+08
-  (B) 11 walk  N=16 K 2.152 -> 2.152  steps 279 -> 279  CD_meas 5.34e+09 -> 5.34e+09
-  (B) 20       N= 3 K 0.103 -> 0.103  steps 61 -> 61  CD_meas 7.82e+07 -> 7.82e+07
-  (B) 20       N= 4 K 0.134 -> 0.410  steps 70 -> 122  CD_meas 1.85e+08 -> 3.31e+08
-  (B) 20       N= 5 K 0.761 -> 0.467  steps 166 -> 130  CD_meas 8.39e+08 -> 6.51e+08
-  (B) 20       N= 8 K 1.246 -> 0.764  steps 212 -> 166  CD_meas 3.26e+09 -> 2.52e+09
-  (B) 20       N=16 K 2.492 -> 1.529  steps 300 -> 235  CD_meas 2.20e+10 -> 1.71e+10
-  (B) 28       N= 3 K 0.103 -> 0.103  steps 61 -> 61  CD_meas 1.19e+08 -> 1.19e+08
-  (B) 28       N= 4 K 0.115 -> 0.609  steps 65 -> 149  CD_meas 2.60e+08 -> 6.19e+08
-  (B) 28       N= 5 K 0.657 -> 0.693  steps 154 -> 158  CD_meas 1.18e+09 -> 1.21e+09
-  (B) 28       N= 8 K 1.076 -> 1.135  steps 197 -> 203  CD_meas 4.58e+09 -> 4.72e+09
-  (B) 28       N=16 K 2.152 -> 2.271  steps 279 -> 286  CD_meas 3.10e+10 -> 3.18e+10
-  NT SUM, N=4, eps 1e-2, (A) 11      : 2.03e+06 -> 2.03e+06
-  NT SUM, N=4, eps 1e-2, (B) 11 walk : 8.80e+04 -> 1.92e+05
-  NT SUM, N=4, eps 1e-2, (B) 20      : 3.16e+05 -> 5.59e+05
-  NT SUM, N=4, eps 1e-2, (B) 28      : 4.51e+05 -> 1.01e+06
-(A) 11 / (B) 11 walk, N = 4, eps 1e-3, Kmax: {'CD_meas_Kmax': 10.5, 'CD_unit_Kmax': 10.5, 'CR_meas_Kmax': 10.1, 'CR_unit_Kmax': 10.1}
-vs N (CD meas, Kmax): {2: 93.68, 3: 32.93, 4: 10.52, 5: 9.51, 6: 7.87, 8: 3.94, 12: 3.48, 16: 2.79, 24: 2.14, 32: 1.84}
+max-over-states K (l3e6 (A), l3e3 LO (B) 11; pf headline, raw footnote):
+  (A) 11       N= 3 K 1.012 -> pf 2.150 raw 2.960  steps 191 -> 279 / 327  CD_meas 6.77e+08 -> 4.18e+08 / 4.93e+08
+  (A) 11       N= 4 K 1.330 -> pf 2.411 raw 4.045  steps 219 -> 295 / 382  CD_meas 1.09e+09 -> 6.44e+08 / 8.42e+08
+  (A) 11       N= 5 K 2.358 -> pf 2.832 raw 4.719  steps 292 -> 320 / 413  CD_meas 1.93e+09 -> 9.48e+08 / 1.24e+09
+  (A) 11       N= 8 K 1.887 -> pf 4.532 raw 7.551  steps 261 -> 404 / 522  CD_meas 3.11e+09 -> 2.37e+09 / 3.10e+09
+  (A) 11       N=16 K 6.114 -> pf 9.064 raw 15.102  steps 470 -> 572 / 738  CD_meas 1.49e+10 -> 1.02e+10 / 1.33e+10
+  (A) 20       N= 3 K 1.012 -> pf 10.724 raw 11.758  steps 191 -> 622 / 651  CD_meas 2.90e+09 -> 3.84e+09 / 4.03e+09
+  (A) 20       N= 4 K 1.330 -> pf 10.931 raw 14.608  steps 219 -> 628 / 726  CD_meas 4.56e+09 -> 5.29e+09 / 6.15e+09
+  (A) 20       N= 5 K 2.358 -> pf 14.127 raw 18.746  steps 292 -> 714 / 822  CD_meas 7.84e+09 -> 7.70e+09 / 8.91e+09
+  (A) 20       N= 8 K 1.887 -> pf 22.603 raw 29.993  steps 261 -> 903 / 1040  CD_meas 1.18e+10 -> 1.65e+10 / 1.91e+10
+  (A) 20       N=16 K 6.114 -> pf 45.206 raw 59.987  steps 470 -> 1276 / 1470  CD_meas 4.84e+10 -> 5.27e+10 / 6.10e+10
+  (B) 11 walk  N= 3 K 0.103 -> pf 1.990 raw 2.337  steps 61 -> 268 / 291  CD_meas 2.06e+07 -> 7.62e+07 / 8.30e+07
+  (B) 11 walk  N= 4 K 0.115 -> pf 6.720 raw 8.370  steps 65 -> 492 / 549  CD_meas 4.49e+07 -> 2.93e+08 / 3.28e+08
+  (B) 11 walk  N= 5 K 0.657 -> pf 5.590 raw 10.672  steps 154 -> 449 / 620  CD_meas 2.03e+08 -> 4.87e+08 / 6.82e+08
+  (B) 11 walk  N= 8 K 1.076 -> pf 6.025 raw 30.076  steps 197 -> 466 / 1041  CD_meas 7.89e+08 -> 1.52e+09 / 3.50e+09
+  (B) 11 walk  N=16 K 2.152 -> pf 18.366 raw 54.571  steps 279 -> 814 / 1402  CD_meas 5.34e+09 -> 1.27e+10 / 2.24e+10
+  (B) 20       N= 3 K 0.103 -> pf 7.729 raw 8.842  steps 61 -> 528 / 565  CD_meas 7.82e+07 -> 6.51e+08 / 6.99e+08
+  (B) 20       N= 4 K 0.134 -> pf 23.722 raw 28.787  steps 70 -> 925 / 1019  CD_meas 1.85e+08 -> 2.39e+09 / 2.64e+09
+  (B) 20       N= 5 K 0.761 -> pf 21.707 raw 40.374  steps 166 -> 884 / 1206  CD_meas 8.39e+08 -> 4.19e+09 / 5.78e+09
+  (B) 20       N= 8 K 1.246 -> pf 23.394 raw 113.778  steps 212 -> 918 / 2024  CD_meas 3.26e+09 -> 1.31e+10 / 2.96e+10
+  (B) 20       N=16 K 2.492 -> pf 71.315 raw 206.444  steps 300 -> 1603 / 2727  CD_meas 2.20e+10 -> 1.09e+11 / 1.90e+11
+  (B) 28       N= 3 K 0.103 -> pf 34.114 raw 36.417  steps 61 -> 1109 / 1146  CD_meas 1.19e+08 -> 2.15e+09 / 2.23e+09
+  (B) 28       N= 4 K 0.115 -> pf 104.708 raw 118.569  steps 65 -> 1942 / 2067  CD_meas 2.60e+08 -> 7.88e+09 / 8.41e+09
+  (B) 28       N= 5 K 0.657 -> pf 95.811 raw 166.295  steps 154 -> 1858 / 2447  CD_meas 1.18e+09 -> 1.38e+10 / 1.84e+10
+  (B) 28       N= 8 K 1.076 -> pf 103.260 raw 468.631  steps 197 -> 1929 / 4108  CD_meas 4.58e+09 -> 4.30e+10 / 9.41e+10
+  (B) 28       N=16 K 2.152 -> pf 314.776 raw 850.306  steps 279 -> 3367 / 5533  CD_meas 3.10e+10 -> 3.59e+11 / 6.00e+11
+  NT SUM, N=4, eps 1e-2, (A) 11      : 2.03e+06 -> 2.73e+06 / 3.51e+06
+  NT SUM, N=4, eps 1e-2, (B) 11 walk : 8.80e+04 -> 6.49e+05 / 7.23e+05
+  NT SUM, N=4, eps 1e-2, (B) 20      : 3.16e+05 -> 4.19e+06 / 4.61e+06
+  NT SUM, N=4, eps 1e-2, (B) 28      : 4.51e+05 -> 1.32e+07 / 1.40e+07
+(A) 11 / (B) 11 walk, N = 4, eps 1e-3, Kmax: {'CD_meas_Kmax': 2.2, 'CD_unit_Kmax': 2.2, 'CR_meas_Kmax': 2.1, 'CR_unit_Kmax': 2.1}
+vs N (CD meas, Kmax): {2: 16.4, 3: 5.48, 4: 2.2, 5: 1.95, 6: 1.64, 8: 1.56, 12: 0.94, 16: 0.8, 24: 0.67, 32: 0.61}
+raw: N = 4 {'CD_meas_Kraw': 2.6, 'CD_unit_Kraw': 2.6, 'CR_meas_Kraw': 2.4, 'CR_unit_Kraw': 2.4} vs N {2: 17.74, 3: 5.93, 4: 2.57, 5: 1.81, 6: 1.22, 8: 0.88, 12: 0.7, 16: 0.59, 24: 0.5, 32: 0.45}
 first N with (B) > (A) (eps 1e-3, N grid of L3): {'LB': None, 'PG_L3': None, 'PGb': None, 'CD_meas': None, 'CD_unit': None, 'CR_meas': None, 'CR_unit': None, 'MP': None}

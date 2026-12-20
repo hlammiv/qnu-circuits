@@ -1,0 +1,11 @@
+{"K": 3, "form": "tour", "nfix": 0, "status": "INFEASIBLE", "time": 0.55, "conflicts": 173, "branches": 9819, "workers": 1}
+{"K": 6, "form": "tour", "nfix": 0, "status": "INFEASIBLE", "time": 115.72, "conflicts": 44237, "branches": 1508057, "workers": 1}
+{"K": 12, "form": "tour", "nfix": 0, "status": "UNKNOWN", "time": 600.12, "conflicts": 50785, "branches": 4168831, "workers": 1, "note": "free search"}
+{"K": 3, "form": "lex", "nfix": 0, "status": "INFEASIBLE", "time": 1.0, "conflicts": 117, "branches": 9782, "workers": 1}
+{"K": 6, "form": "lex", "nfix": 0, "status": "INFEASIBLE", "time": 320.06, "conflicts": 27014, "branches": 1321416, "workers": 1}
+{"kind": "count", "form": "lex", "status": "OPTIMAL", "n": 542880, "time": 69.5}
+{"K": 12, "form": "lex", "nfix": 12, "status": "OPTIMAL", "time": 0.15, "workers": 1, "exact_residual": 0, "note": "A4 cycle, 12 fixed"}
+{"K": 12, "form": "lex", "nfix": 6, "status": "OPTIMAL", "time": 313.57, "conflicts": 22922, "branches": 1508195, "workers": 1, "exact_residual": 0, "note": "A4 cycle, 6 fixed"}
+{"K": 9, "form": "lex", "nfix": 1, "status": "UNKNOWN", "time": 970.3, "workers": 1, "note": "orbit 0 fixed, stopped by hand"}
+{"K": 9, "form": "tour", "nfix": 0, "status": "UNKNOWN", "time": 16000.08, "conflicts": 1506854, "branches": 56215780, "workers": 1}
+{"K": 9, "form": "lex", "nfix": 0, "status": "UNKNOWN", "time": 30000.11, "conflicts": 2008528, "branches": 118584555, "workers": 1}

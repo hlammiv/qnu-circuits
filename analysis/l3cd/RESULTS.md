@@ -8,6 +8,8 @@ Scripts (from the `qnu-circuits` root): `l3cd.py` (seconds) writes `l3cd.json` a
 
 > **Update (L3j, L3e6, L3e3):** the totals table below uses L3's step counts and the model census. The notes and figures use (i) the max-over-states phase-fixed Trotter constant (`*_Kmax`; raw in `*_Kraw`): `analysis/l3e6` for (A), the leading-order δt → 0 value of `analysis/l3e3` for (B) on 11 modes (every state, N = 3–9), and on 20 / 28 modes K(4) × K11(N)/K11(4) × 1.1 for N ≠ 4 (the margin from `analysis/l3e7`) and (ii) the compiled census from `analysis/l3j` (`census_corr`): R_Z per diagonal 0.85-0.92 of the 2-per-diagonal model, reflections per non-diagonal 0.36 ((A): mostly one reflection) and 0.61-0.68 ((B)) of the 3-per-gate model, plus one leftover zeta9 phase per one-R_Z diagonal. `*_modelcensus` keeps the old census. At N = 4, eps = 1e-3: (B) 11 2.9e8, (A) 11 6.4e8, (A)/(B) = 2.2x.
 
+> **(A) 28 (L3e7c):** `l3cd.json` key `A28` holds the (A) 28-mode rows (census law from `analysis/l3e7c`, K = 1163 / 1276 from `analysis/l3e7`, (A) 11 compiled-census ratios), the comparison with (B) 28 and the crossings. N = 4, eps = 1e-3, Clifford+D measured: (A) 28 1.08e11 T-eq, 13.7x (B) 28; no crossing up to N = 400. All other keys are unchanged. See `analysis/l3e7c/RESULTS.md`.
+
 ## Why
 
 L3/L3f priced synthesized rotations with our own c(δ) models:

@@ -22,7 +22,8 @@ Frobenius norm, which bounds the operator norm (for Householder-form errors
 
   bash -c 'ulimit -v 3000000; timeout 600 python3 analysis/l3cd/l3cd.py > analysis/l3cd/l3cd.out'
 
-Reads analysis/l3/l3.json, analysis/l3f/l3f.json, analysis/l3h/l3h.json.
+Reads analysis/l3/l3.json, analysis/l3f/l3f.json, analysis/l3h/l3h.json, analysis/l3e7c/l3e7c.json
+((A) 28 census law; rows in "A28", compared with (B) 28).
 Writes l3cd.json.
 """
 import json
@@ -118,6 +119,12 @@ def main():
     for Ns, r in L33.items():
         emp[("B", "11", int(Ns), "pf")] = r["K_pf"]
         emp[("B", "11", int(Ns), "raw")] = r["K_raw"]
+    # l3e7 maxima only where l3e6 has none: adds (A) 28 at N = 4 (dt-converged); existing values unchanged
+    for r in json.load(open(os.path.join(AN, "l3e7", "l3e7.json")))["table"]:
+        for kind in ("pf", "raw"):
+            k = (r["treatment"], r["grid"], r["N"], kind)
+            if k not in emp and r.get(kind) and r[kind].get("used") is not None:
+                emp[k] = r[kind]["used"]
     SCALE_MARGIN = 1.1  # l3e7: the K11(N)/K11(4) scaling holds to +-25% on 20 modes, not a bound
 
     def k11(tr, N, kind):
@@ -174,6 +181,8 @@ def main():
         row["census"] = "compiled (l3j)" if t["case"] in CORR else "model"
         rows.append(row)
 
+    a28 = A28_rows(T, ext, kmax, CORR["(A) 11"], CORR["(B) 28"], {(r["case"], r["N"], r["eps"]): r for r in rows})
+
     # (A) with axis-step frames (L3h): no non-diagonal rotations; measured N only
     axis = []
     for key, c in H.items():
@@ -223,7 +232,7 @@ def main():
              A_over_B11walk_N4_eps1e3_Kraw=ratio_kraw, A_over_B11walk_vsN_CDmeas_Kraw=ratio_kraw_vsN,
              A_over_B11walk_N4_eps1e3_Kmax=ratio_kmax, A_over_B11walk_vsN_CDmeas_Kmax=ratio_kmax_vsN, axis=axis, A_over_B11walk_N4_eps1e3=ratio,
              Aaxis_over_B11walk_N4_eps1e3=ratio_axis, crossover_N_eps1e3=cross,
-             per_gate_at_1e10=ref, A20_kind_split_from_N3=split)
+             per_gate_at_1e10=ref, A20_kind_split_from_N3=split, A28=a28)
     json.dump(R, open(OUT, "w"), indent=1)
 
     print("T per gate at eps = 1e-10 (diagonal: 2 R_Z at eps/2; arbitrary: 3 reflections at eps/3)")
@@ -255,6 +264,110 @@ def main():
     print("vs N (CD meas, Kmax):", {N: round(v, 2) for N, v in ratio_kmax_vsN.items()})
     print("raw: N = 4", {k[4:]: round(v, 1) for k, v in ratio_kraw.items()}, "vs N", {N: round(v, 2) for N, v in ratio_kraw_vsN.items()})
     print("first N with (B) > (A) (eps 1e-3, N grid of L3):", {k[4:]: v for k, v in cross.items()})
+    print("\n(A) 28 (l3e7c census law, l3e7 K, compiled-census ratios of (A) 11) vs (B) 28, Kmax:")
+    for c in a28["compare"]:
+        print(f"  N={c['N']:2d} eps={c['eps']:.0e} n {c['n_A28']}/{c['n_B28']}  NT SUM {c['nt_A28']:.2e}/{c['nt_B28']:.2e}"
+              f"  CD meas {c['Teq_CD_meas_A28']:.2e}/{c['Teq_CD_meas_B28']:.2e} = {c['ratio_CD_meas']:.2f}"
+              f"  CR meas ratio {c['ratio_CR_meas']:.2f}")
+    print("  crossings:", a28["crossing"])
+    print("  (A) 28 / (B) 28 at large N:", a28["ratio_A28_over_B28_large_N"])
+
+
+def A28_rows(T, ext, kmax, corr, corrB, pick):
+    """(A) on the 28-mode full grid: per-step census from analysis/l3e7c (exact law
+    a N + b C(N,2) + c), K from l3e7 at N = 4 (x K11(N)/K11(4) x 1.1 elsewhere, kmax),
+    compiled-census ratios of (A) 11 (assumption, as for (A) 20).  Rows at L3's N and
+    both eps; (B) 28 compared from the main rows; crossings scanned on N = 2..400 with
+    the (B) 28 per-pair / per-register law of L3."""
+    E = json.load(open(os.path.join(AN, "l3e7c", "l3e7c.json")))
+    law = E["law"]
+    LB = T["L3b"]["lawB_per_pair_per_register"]["28 0.3"]
+
+    def c2(N):
+        return N * (N - 1) // 2
+
+    def a28(N, mode):
+        return {k: round(v["a"] * N + v["b"] * c2(N) + v["c"]) for k, v in law[mode].items()}  # exact integer law
+
+    def b28(N, mode):
+        P = 2 * c2(N) - N // 2
+        return {k: P * x + N * y for k, (x, y) in LB[mode].items()}
+
+    def prep(N):  # C9d antisymmetrizer (as analysis/l3 antisym, register length 5)
+        return {"sum": c2(N) * (27 * 5 + 1) + 3 * ((N - 2) ** 2 // 4), "T": 75 * 5 * c2(N)}
+
+    for N, e in ext.items():  # the formulas reproduce L3's rows
+        assert prep(N)["T"] == e["antisym"]["T"] and prep(N)["sum"] == e["antisym"]["sum"]
+        assert all(abs(b28(N, "ft")[k] - e["B28_ft"][k]) < 1e-6 for k in ("T", "single", "general", "nondiag", "zeta9"))
+        assert abs(b28(N, "nt")["sum"] - e["B28_nt"]["sum"]) < 1e-6
+
+    def total(case, N, eps, kind, model, gad, census=True):
+        if case == "(A) 28":
+            ft, nt, K, cr = a28(N, "ft"), a28(N, "nt")["sum"], kmax("(A) 28", N, kind), corr
+        else:
+            ft, nt, K, cr = b28(N, "ft"), b28(N, "nt")["sum"], kmax("(B) 28", N, kind), corrB
+        n = math.ceil(6 * math.sqrt(K / eps))
+        p = price(ft, n, prep(N)["T"], eps, model, gad, cr if census else None)
+        return dict(K=K, n=n, nt=n * nt + prep(N)["sum"], step=p["step"], total=p["total"], delta=p["delta"])
+
+    rows, comp = [], []
+    for N in sorted(ext):
+        ft, nt = a28(N, "ft"), a28(N, "nt")
+        for mode, d in (("nt", nt), ("ft", ft)):  # two-qutrit depth: measured, else the N >= 3 linear law
+            m = E["census"][mode].get(str(N))
+            dl = E["depth2_law"][mode]
+            d["depth2"] = m["depth2"] if m else dl["intercept"] + dl["slope"] * N
+        for eps in (1e-2, 1e-3):
+            row = dict(case="(A) 28", N=N, eps=eps, nt_sum_step=nt["sum"], nt_depth2_step=nt["depth2"],
+                       T_exact=ft["T"], single=ft["single"], general=ft["general"], nondiag=ft["nondiag"],
+                       zeta9=ft["zeta9"], units_ii=ft["units_ii"], ft_depth2_step=ft["depth2"],
+                       census="compiled (l3j ratios of (A) 11, assumption)")
+            for tag, kind in (("Kmax", "pf"), ("Kraw", "raw")):
+                for m, g in MODELS:
+                    r = total("(A) 28", N, eps, kind, m, g)
+                    row[f"Teq_{m}_{g}_{tag}"] = r["total"]
+                    row[f"Teq_{m}_{g}_{tag}_modelcensus"] = total("(A) 28", N, eps, kind, m, g, False)["total"]
+                key = "K_max" if tag == "Kmax" else "K_raw"
+                row.update({key: r["K"], f"n_steps_{tag}": r["n"], f"nt_sum_{tag}": r["nt"]})
+            rows.append(row)
+            b = pick[("(B) 28", N, eps)]
+            c = dict(N=N, eps=eps, n_A28=row["n_steps_Kmax"], n_B28=b["n_steps_Kmax"],
+                     nt_A28=row["nt_sum_Kmax"], nt_B28=b["nt_sum_Kmax"], ratio_nt=row["nt_sum_Kmax"] / b["nt_sum_Kmax"])
+            for m, g in MODELS:
+                c[f"Teq_{m}_{g}_A28"] = row[f"Teq_{m}_{g}_Kmax"]
+                c[f"Teq_{m}_{g}_B28"] = b[f"Teq_{m}_{g}_Kmax"]
+                c[f"ratio_{m}_{g}"] = row[f"Teq_{m}_{g}_Kmax"] / b[f"Teq_{m}_{g}_Kmax"]
+                assert abs(total("(B) 28", N, eps, "pf", m, g)["total"] / b[f"Teq_{m}_{g}_Kmax"] - 1) < 1e-9
+            c["ratio_CD_meas_Kraw"] = row["Teq_CD_meas_Kraw"] / b["Teq_CD_meas_Kraw"]
+            comp.append(c)
+
+    # first N where (A) 28 is cheaper than (B) 28
+    def first(f):
+        for N in range(2, 401):
+            if f(N):
+                return N
+        return None
+    cross = {
+        "per_step_NT_SUM": first(lambda N: a28(N, "nt")["sum"] < b28(N, "nt")["sum"]),
+        "per_step_CD_meas_delta1e-10": first(lambda N: price(a28(N, "ft"), 1, 0, 1e-10, "CD", "meas", corr)["step"]
+                                         < price(b28(N, "ft"), 1, 0, 1e-10, "CD", "meas", corrB)["step"]),
+    }
+    for eps in (1e-2, 1e-3):
+        cross[f"total_NT_SUM_eps{eps:.0e}"] = first(
+            lambda N: total("(A) 28", N, eps, "pf", "CD", "meas")["nt"] < total("(B) 28", N, eps, "pf", "CD", "meas")["nt"])
+        for m, g in MODELS:
+            cross[f"total_{m}_{g}_eps{eps:.0e}"] = first(
+                lambda N: total("(A) 28", N, eps, "pf", m, g)["total"] < total("(B) 28", N, eps, "pf", m, g)["total"])
+        cross[f"total_CD_meas_Kraw_eps{eps:.0e}"] = first(
+            lambda N: total("(A) 28", N, eps, "raw", "CD", "meas")["total"] < total("(B) 28", N, eps, "raw", "CD", "meas")["total"])
+    large = {N: {f"eps{eps:.0e}": dict(
+        CD_meas=total("(A) 28", N, eps, "pf", "CD", "meas")["total"] / total("(B) 28", N, eps, "pf", "CD", "meas")["total"],
+        NT_SUM=total("(A) 28", N, eps, "pf", "CD", "meas")["nt"] / total("(B) 28", N, eps, "pf", "CD", "meas")["nt"])
+        for eps in (1e-2, 1e-3)} for N in (64, 128, 256, 400)}
+    return dict(rows=rows, compare=comp, crossing=cross, ratio_A28_over_B28_large_N=large, census_corr=corr,
+                law_source="analysis/l3e7c/l3e7c.json", K_source="l3e7 (A) 28 N = 4: pf 1163 / raw 1276; "
+                "N != 4: x K11_A(N)/K11_A(4) x 1.1",
+                census_corr_note="(A) 11 compiled-census ratios (l3j, N = 4), as for (A) 20 (assumption)")
 
 
 if __name__ == "__main__":

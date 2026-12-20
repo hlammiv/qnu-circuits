@@ -1,0 +1,58 @@
+{
+ "mode": "nt",
+ "N": 2,
+ "dt": 0.2,
+ "orbitals": [
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   33
+  ],
+  [
+   3,
+   63
+  ]
+ ],
+ "max_err": {
+  "1": 1.899719626794552e-12,
+  "2": 3.8040359609900784e-12
+ },
+ "register_leak": {
+  "1": 0.0,
+  "2": 0.0
+ },
+ "prep_leak": 0.0,
+ "step_census_dt0p2": {
+  "sum": 171671,
+  "depth2": 80091,
+  "T": 20064,
+  "t_depth": 8778,
+  "zeta9": 146300,
+  "single": 1286,
+  "general": 888,
+  "nondiag": 44732,
+  "rot": 1678,
+  "fix": 191528,
+  "units_ii": 92526
+ },
+ "step_census_dt0p1": {
+  "sum": 171671,
+  "depth2": 80091,
+  "T": 20064,
+  "t_depth": 8778,
+  "zeta9": 146300,
+  "single": 1286,
+  "general": 888,
+  "nondiag": 44732,
+  "rot": 1678,
+  "fix": 191528,
+  "units_ii": 92526
+ },
+ "census_section_match": true,
+ "qutrits": 16,
+ "s": 158.0,
+ "rss_gb": 0.11
+}

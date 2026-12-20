@@ -26,7 +26,7 @@ Panels:
 | (A) | 11 | 7 | 22 of 330 (2 new) | 0.2 | 3.36 | 5.24 | 3.36 / 5.24 |
 | (A) | 20 | 3 | 143 of 1140, varV-guided | 0.2 / 0.1 | 9.05 | 10.12 | new |
 | (A) | 20 | 4 | 78 of 4845 (61 new, varV-guided) | 0.2 / 0.1 | 10.93 | 14.61 | 10.93 / 14.61 |
-| (A) | 28 | 4 | 2 of 20475 | 0.1, saturated | **≥ 94** | **≥ 95** | not run |
+| (A) | 28 | 4 | 8 of 20475 (2 + 6 guided) | 0.0125, converged | **1163** | **1276** | not run |
 | (B) | 11 | 3 | all 165 | 0.2 | 2.04 | 2.40 | 2.04 / 2.40 |
 | (B) | 11 | 4 | all 330 | 0.2 | 7.18 | 8.84 | 7.18 / 8.84 |
 | (B) | 11 | 5 | all 462 | 0.1 | 5.74 | 10.91 | 5.74 / 10.91 |
@@ -40,7 +40,7 @@ Panels:
 Did any max move?
 - **Only (B) 11 modes N = 6 phase-fixed moved:** 5.83 → 6.26 (+7%). The new state is (1,−2),(1,−1),(1,1),(2,±1),(2,2). By δt it gives 5.85 / 6.26 / 6.11 at 0.2 / 0.1 / 0.05.
 - Every other l3e6 max stands to within 0.01. That includes 28-mode (B), which is now exhaustive.
-- New entries: (A) and (B) on 20 modes at N = 3 and N = 5, the scaling test; and (A) on 28 modes, a lower bound only.
+- New entries: (A) and (B) on 20 modes at N = 3 and N = 5, the scaling test; and (A) on 28 modes, δt-converged.
 
 ## (B) on 28 modes, N = 4: now exhaustive, the max stands
 
@@ -63,10 +63,18 @@ Did any max move?
 - δt: 10.93 / 10.91 (pf) and 14.14 / 14.61 (raw) at δt = 0.2 / 0.1 (l3e6).
 
 28 modes (new):
-- **K_pf ≥ 94, K_raw ≥ 95.** Two states at δt = 0.1: the (B) maximiser orbit (93.8 / 93.8) and the (B) second orbit (94.2 / 95.4).
-- **This is a lower bound.** At δt = 0.1 the error is 0.94, saturated. For (B) the same state went 76 → 105 from δt = 0.1 to 0.025.
-- So (A) on 28 modes is at least as large as (B), not half of it as on 20 modes (10.9 vs 23.7).
-- A δt = 0.05 run takes about 9 h per state on one core (Fock dim 1.9 M, 105 collective groups, 120 steps). Two were started and stopped unfinished.
+- **K_pf = 1163, K_raw = 1276, eleven times (B) (105 / 119).** The max is the (B) second orbit, (−2,−2),(−2,−1),(2,1),(2,2), at δt = 0.0125.
+- **Converged in δt.** For state (−2,−1),(−1,0),(1,0),(2,1):
+
+  | δt | 0.1 | 0.05 | 0.025 | 0.0125 | 0.00625 |
+  |---|---|---|---|---|---|
+  | K_raw | 94 (saturated) | 176 | 932 | 1146 | 1166 |
+  | K_pf | 94 | 176 | 904 | 1072 | 1086 |
+  | out-of-Z leak | 0.38 | 0.134 | 0.037 | 0.0095 | 0.0024 |
+
+  - The step from 0.0125 to 0.00625 changes K by 1.7% (raw) and 1.3% (pf). δt ≥ 0.05 is outside the asymptotic regime, so the earlier "≥ 94" was far too low.
+- **Flat over states.** Eight states (the two (B) maximiser orbits plus six guided by varV, F and Λ_A) give K_raw 725–1276 and K_pf 699–1163 at δt = 0.0125. With this little spread a missed state is unlikely to be much higher; the guided picks are not above the (B) orbits.
+- Cost: one thread per state, 19–20 h at δt = 0.0125 and 27 h at 0.00625 on the loaded machine (Fock dim 1.9 M, 105 collective groups).
 
 ## 11 modes, N = 6 and 7
 
@@ -109,11 +117,11 @@ Did any max move?
 - **(B) 28 modes K(4) = 105 pf / 119 raw:** confidence now high (exhaustive, δt-converged).
 - **(B) 11 modes:** max(7.2, 1.15 N) still covers every measured N, including the new N = 6 value 6.26 (cover 6.9).
 - **(A) 20 modes K(4) = 10.9 / 14.6:** confidence medium (66 varV-guided states, varV validated at N = 3).
-- **(A) 28 modes:** K(4) ≥ 94; it needs a δt ≤ 0.05 run before it is used.
+- **(A) 28 modes K(4) = 1163 pf / 1276 raw:** confidence medium (δt-converged; 8 of 2666 orbits, flat over them). At ε = 10⁻³ this is n = 6471 steps against 1942 for (B) on 28 modes. No (A) 28-mode step census exists yet, so there is no gate total.
 - **Other grids and N:** the scaling guess is good to about 25%. Use the measured values in the table where they exist.
 
 ## Not done
-- **(A) on 28 modes at δt ≤ 0.05.** At this machine's speed one state takes about 9 h. Two runs were started and stopped unfinished, so the converged value is unknown: only K ≥ 94. Only 2 states were run, with no varV-guided set.
+- **(A) on 28 modes:** 8 of 2666 orbits; no step census (gate count per step) for the full-plane grid, so no total.
 - **(A) on 11 modes, N = 6 and 7, all states.** This was not affordable: 15–30 min per state at N = 6 and 1.5–6 h at N = 7 on a shared core. Coverage is 46 of 462 and 22 of 330.
 - **(B) on 11 modes, N = 6:** 80 orbits not run, all from the random rest tier. The random tiers so far reach at most 4.20 / 8.74. **N = 7:** 10 of 174 orbits; the last top-F state did not finish.
 - **(A) on 20 modes, N = 5:** not run. **(B) on 20 modes, N = 5:** 50 orbits only.

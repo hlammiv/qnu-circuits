@@ -181,7 +181,7 @@ for ax, (kind, key), title in zip(axs, KEYS, ("(a) phase-fixed K (headline)", "(
             if s["treatment"] == tr and s["kind"] == kind:
                 ax.scatter(s["N"] + dx, s["predicted"], marker="x", s=28, color=INK, lw=1, zorder=4)
     ax.set_yscale("log")
-    ax.set_ylim(1e-3, 300)
+    ax.set_ylim(1e-3, 3000)
     ax.set_xlabel("N")
     ax.set_ylabel("K = err / δt²")
     ax.set_title(title, fontsize=9, loc="left", color=INK)

@@ -1,0 +1,50 @@
+{
+ "grid": "11",
+ "W": "11_conf10",
+ "N": 3,
+ "shared": {
+  "sum": 46086,
+  "depth2": 15912,
+  "T": 42480,
+  "t_depth": 13940,
+  "zeta9": 1866,
+  "single": 1002,
+  "general": 51,
+  "nondiag": 3540,
+  "units_ii": 8184,
+  "rot": 1170,
+  "fix": 5289
+ },
+ "default": {
+  "sum": 48402,
+  "depth2": 16586,
+  "T": 38610,
+  "t_depth": 12540,
+  "zeta9": 3630,
+  "single": 1002,
+  "general": 699,
+  "nondiag": 7098,
+  "units_ii": 16596,
+  "rot": 1170,
+  "fix": 11259
+ },
+ "qutrits_shared": 24,
+ "qutrits_default": 24,
+ "teq_shared": 1902447.6276406818,
+ "teq_default": 3654463.590285972,
+ "s": 54.8,
+ "rss_gb": 0.3,
+ "delta": {
+  "sum": -2316,
+  "depth2": -674,
+  "T": 3870,
+  "t_depth": 1400,
+  "zeta9": -1764,
+  "single": 0,
+  "general": -648,
+  "nondiag": -3558,
+  "units_ii": -8412,
+  "rot": 0,
+  "fix": -5970
+ }
+}

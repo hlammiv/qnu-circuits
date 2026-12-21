@@ -1,0 +1,830 @@
+{
+ "grid": "11",
+ "pair": 7,
+ "c1": [
+  2,
+  1,
+  2,
+  0
+ ],
+ "c2": [
+  2,
+  1,
+  1,
+  0
+ ],
+ "L": 28,
+ "M": 11,
+ "runs": 200,
+ "look": 1,
+ "lruns": 8,
+ "wseeds": 16,
+ "W_teq": 9559.869430050727,
+ "W_plan": [
+  [
+   1,
+   0
+  ],
+  88
+ ],
+ "W_steps": 13,
+ "flag_ctrls": [
+  0,
+  3
+ ],
+ "mean_teq": 10001.88813407422,
+ "old_mean_teq": 11077.08304228109,
+ "old_W": "conf7",
+ "rows": [
+  {
+   "k": 0,
+   "steps": 12,
+   "plan": [
+    [
+     0,
+     1
+    ],
+    0.3,
+    32
+   ],
+   "n_anc": 2,
+   "teq": 10021.196545767429,
+   "best_any": 10021.196545767429,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 276,
+   "depth2": 272,
+   "T": 264,
+   "t_depth": 264,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 22,
+   "units_ii": 44,
+   "rot": 0,
+   "fix": 34
+  },
+  {
+   "k": 1,
+   "steps": 12,
+   "plan": [
+    [
+     0,
+     1
+    ],
+    0.3,
+    100122
+   ],
+   "n_anc": 2,
+   "teq": 10021.196545767429,
+   "best_any": 10021.196545767429,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 281,
+   "depth2": 271,
+   "T": 264,
+   "t_depth": 264,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 22,
+   "units_ii": 44,
+   "rot": 0,
+   "fix": 34
+  },
+  {
+   "k": 2,
+   "steps": 12,
+   "plan": [
+    [
+     1,
+     0
+    ],
+    0.1,
+    200139
+   ],
+   "n_anc": 2,
+   "teq": 10009.196545767429,
+   "best_any": 10009.196545767429,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 271,
+   "depth2": 260,
+   "T": 252,
+   "t_depth": 252,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 22,
+   "units_ii": 44,
+   "rot": 0,
+   "fix": 34
+  },
+  {
+   "k": 3,
+   "steps": 12,
+   "plan": [
+    [
+     1,
+     0
+    ],
+    0.3,
+    300045
+   ],
+   "n_anc": 2,
+   "teq": 10450.52366148413,
+   "best_any": 10450.52366148413,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 276,
+   "depth2": 261,
+   "T": 252,
+   "t_depth": 252,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 23,
+   "units_ii": 46,
+   "rot": 0,
+   "fix": 35
+  },
+  {
+   "k": 4,
+   "steps": 12,
+   "plan": [
+    [
+     1,
+     0
+    ],
+    0.1,
+    400133
+   ],
+   "n_anc": 2,
+   "teq": 9567.869430050727,
+   "best_any": 9567.869430050727,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 266,
+   "depth2": 256,
+   "T": 252,
+   "t_depth": 252,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 21,
+   "units_ii": 42,
+   "rot": 0,
+   "fix": 33
+  },
+  {
+   "k": 5,
+   "steps": 12,
+   "plan": [
+    [
+     0,
+     1
+    ],
+    0.3,
+    500080
+   ],
+   "n_anc": 2,
+   "teq": 10021.196545767429,
+   "best_any": 10021.196545767429,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 280,
+   "depth2": 267,
+   "T": 264,
+   "t_depth": 264,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 22,
+   "units_ii": 44,
+   "rot": 0,
+   "fix": 34
+  },
+  {
+   "k": 6,
+   "steps": 12,
+   "plan": [
+    [
+     1,
+     0
+    ],
+    0.6,
+    600101
+   ],
+   "n_anc": 2,
+   "teq": 10021.196545767429,
+   "best_any": 10021.196545767429,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 279,
+   "depth2": 270,
+   "T": 264,
+   "t_depth": 264,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 22,
+   "units_ii": 44,
+   "rot": 0,
+   "fix": 34
+  },
+  {
+   "k": 7,
+   "steps": 12,
+   "plan": [
+    [
+     0,
+     1
+    ],
+    0.3,
+    700062
+   ],
+   "n_anc": 2,
+   "teq": 9567.869430050727,
+   "best_any": 9567.869430050727,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 268,
+   "depth2": 257,
+   "T": 252,
+   "t_depth": 252,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 21,
+   "units_ii": 42,
+   "rot": 0,
+   "fix": 33
+  },
+  {
+   "k": 8,
+   "steps": 13,
+   "plan": [
+    [
+     0,
+     1
+    ],
+    0.1,
+    800138
+   ],
+   "n_anc": 2,
+   "teq": 10466.52366148413,
+   "best_any": 10466.52366148413,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 280,
+   "depth2": 272,
+   "T": 264,
+   "t_depth": 264,
+   "zeta9": 13,
+   "single": 0,
+   "general": 0,
+   "nondiag": 23,
+   "units_ii": 46,
+   "rot": 0,
+   "fix": 36
+  },
+  {
+   "k": 9,
+   "steps": 12,
+   "plan": [
+    [
+     1,
+     0
+    ],
+    0.6,
+    900191
+   ],
+   "n_anc": 2,
+   "teq": 9591.869430050727,
+   "best_any": 9591.869430050727,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 296,
+   "depth2": 285,
+   "T": 276,
+   "t_depth": 276,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 21,
+   "units_ii": 42,
+   "rot": 0,
+   "fix": 33
+  },
+  {
+   "k": 10,
+   "steps": 13,
+   "plan": [
+    [
+     1,
+     0
+    ],
+    0.6,
+    1000179
+   ],
+   "n_anc": 2,
+   "teq": 10037.196545767429,
+   "best_any": 10037.196545767429,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 292,
+   "depth2": 280,
+   "T": 276,
+   "t_depth": 276,
+   "zeta9": 13,
+   "single": 0,
+   "general": 0,
+   "nondiag": 22,
+   "units_ii": 44,
+   "rot": 0,
+   "fix": 35
+  },
+  {
+   "k": 11,
+   "steps": 12,
+   "plan": [
+    [
+     0,
+     1
+    ],
+    0.6,
+    1100172
+   ],
+   "n_anc": 2,
+   "teq": 10450.52366148413,
+   "best_any": 10450.52366148413,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 271,
+   "depth2": 261,
+   "T": 252,
+   "t_depth": 252,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 23,
+   "units_ii": 46,
+   "rot": 0,
+   "fix": 35
+  },
+  {
+   "k": 12,
+   "steps": 12,
+   "plan": [
+    [
+     0,
+     1
+    ],
+    0.6,
+    1200160
+   ],
+   "n_anc": 2,
+   "teq": 9579.869430050727,
+   "best_any": 9579.869430050727,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 279,
+   "depth2": 271,
+   "T": 264,
+   "t_depth": 264,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 21,
+   "units_ii": 42,
+   "rot": 0,
+   "fix": 33
+  },
+  {
+   "k": 13,
+   "steps": 12,
+   "plan": [
+    [
+     1,
+     0
+    ],
+    0.1,
+    1300037
+   ],
+   "n_anc": 2,
+   "teq": 10009.196545767429,
+   "best_any": 10009.196545767429,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 262,
+   "depth2": 252,
+   "T": 252,
+   "t_depth": 252,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 22,
+   "units_ii": 44,
+   "rot": 0,
+   "fix": 34
+  },
+  {
+   "k": 14,
+   "steps": 13,
+   "plan": [
+    [
+     0,
+     1
+    ],
+    0.1,
+    1400036
+   ],
+   "n_anc": 2,
+   "teq": 10454.52366148413,
+   "best_any": 10454.52366148413,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 275,
+   "depth2": 264,
+   "T": 252,
+   "t_depth": 252,
+   "zeta9": 13,
+   "single": 0,
+   "general": 0,
+   "nondiag": 23,
+   "units_ii": 46,
+   "rot": 0,
+   "fix": 36
+  },
+  {
+   "k": 15,
+   "steps": 12,
+   "plan": [
+    [
+     1,
+     0
+    ],
+    0.1,
+    1500091
+   ],
+   "n_anc": 2,
+   "teq": 10009.196545767429,
+   "best_any": 10009.196545767429,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 267,
+   "depth2": 257,
+   "T": 252,
+   "t_depth": 252,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 22,
+   "units_ii": 44,
+   "rot": 0,
+   "fix": 34
+  },
+  {
+   "k": 16,
+   "steps": 12,
+   "plan": [
+    [
+     0,
+     1
+    ],
+    0.6,
+    1600010
+   ],
+   "n_anc": 2,
+   "teq": 9591.869430050727,
+   "best_any": 9591.869430050727,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 288,
+   "depth2": 278,
+   "T": 276,
+   "t_depth": 276,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 21,
+   "units_ii": 42,
+   "rot": 0,
+   "fix": 33
+  },
+  {
+   "k": 17,
+   "steps": 13,
+   "plan": [
+    [
+     1,
+     0
+    ],
+    0.1,
+    1700109
+   ],
+   "n_anc": 2,
+   "teq": 10454.52366148413,
+   "best_any": 10454.52366148413,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 266,
+   "depth2": 257,
+   "T": 252,
+   "t_depth": 252,
+   "zeta9": 13,
+   "single": 0,
+   "general": 0,
+   "nondiag": 23,
+   "units_ii": 46,
+   "rot": 0,
+   "fix": 36
+  },
+  {
+   "k": 18,
+   "steps": 12,
+   "plan": [
+    [
+     1,
+     0
+    ],
+    0.3,
+    1800075
+   ],
+   "n_anc": 2,
+   "teq": 10462.52366148413,
+   "best_any": 10462.52366148413,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 280,
+   "depth2": 272,
+   "T": 264,
+   "t_depth": 264,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 23,
+   "units_ii": 46,
+   "rot": 0,
+   "fix": 35
+  },
+  {
+   "k": 19,
+   "steps": 12,
+   "plan": [
+    [
+     1,
+     0
+    ],
+    0.1,
+    1900025
+   ],
+   "n_anc": 2,
+   "teq": 10021.196545767429,
+   "best_any": 10021.196545767429,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 280,
+   "depth2": 270,
+   "T": 264,
+   "t_depth": 264,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 22,
+   "units_ii": 44,
+   "rot": 0,
+   "fix": 34
+  },
+  {
+   "k": 20,
+   "steps": 12,
+   "plan": [
+    [
+     1,
+     0
+    ],
+    0.3,
+    2000087
+   ],
+   "n_anc": 2,
+   "teq": 10021.196545767429,
+   "best_any": 10021.196545767429,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 281,
+   "depth2": 270,
+   "T": 264,
+   "t_depth": 264,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 22,
+   "units_ii": 44,
+   "rot": 0,
+   "fix": 34
+  },
+  {
+   "k": 21,
+   "steps": 12,
+   "plan": [
+    [
+     1,
+     0
+    ],
+    0.6,
+    2100035
+   ],
+   "n_anc": 2,
+   "teq": 9567.869430050727,
+   "best_any": 9567.869430050727,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 264,
+   "depth2": 256,
+   "T": 252,
+   "t_depth": 252,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 21,
+   "units_ii": 42,
+   "rot": 0,
+   "fix": 33
+  },
+  {
+   "k": 22,
+   "steps": 12,
+   "plan": [
+    [
+     1,
+     0
+    ],
+    0.1,
+    2200145
+   ],
+   "n_anc": 2,
+   "teq": 9579.869430050727,
+   "best_any": 9579.869430050727,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 276,
+   "depth2": 266,
+   "T": 264,
+   "t_depth": 264,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 21,
+   "units_ii": 42,
+   "rot": 0,
+   "fix": 33
+  },
+  {
+   "k": 23,
+   "steps": 12,
+   "plan": [
+    [
+     1,
+     0
+    ],
+    0.1,
+    2300031
+   ],
+   "n_anc": 2,
+   "teq": 10009.196545767429,
+   "best_any": 10009.196545767429,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 264,
+   "depth2": 256,
+   "T": 252,
+   "t_depth": 252,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 22,
+   "units_ii": 44,
+   "rot": 0,
+   "fix": 34
+  },
+  {
+   "k": 24,
+   "steps": 12,
+   "plan": [
+    [
+     1,
+     0
+    ],
+    0.6,
+    2400047
+   ],
+   "n_anc": 2,
+   "teq": 10021.196545767429,
+   "best_any": 10021.196545767429,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 278,
+   "depth2": 266,
+   "T": 264,
+   "t_depth": 264,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 22,
+   "units_ii": 44,
+   "rot": 0,
+   "fix": 34
+  },
+  {
+   "k": 25,
+   "steps": 12,
+   "plan": [
+    [
+     0,
+     1
+    ],
+    0.1,
+    2500024
+   ],
+   "n_anc": 2,
+   "teq": 10009.196545767429,
+   "best_any": 10009.196545767429,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 271,
+   "depth2": 257,
+   "T": 252,
+   "t_depth": 252,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 22,
+   "units_ii": 44,
+   "rot": 0,
+   "fix": 34
+  },
+  {
+   "k": 26,
+   "steps": 12,
+   "plan": [
+    [
+     1,
+     0
+    ],
+    0.1,
+    2600133
+   ],
+   "n_anc": 2,
+   "teq": 10033.196545767429,
+   "best_any": 10033.196545767429,
+   "n_runs": 202,
+   "probe": null,
+   "rank": 0,
+   "sum": 290,
+   "depth2": 280,
+   "T": 276,
+   "t_depth": 276,
+   "zeta9": 12,
+   "single": 0,
+   "general": 0,
+   "nondiag": 22,
+   "units_ii": 44,
+   "rot": 0,
+   "fix": 34
+  }
+ ],
+ "s": 644.9,
+ "price": {
+  "T_RZ": 137.79944824480484,
+  "T_REF": 147.10903857223377,
+  "T_D4": 4,
+  "delta": 1e-10
+ }
+}

@@ -6,6 +6,8 @@
 
 > **Adopted (L3i2):** the shared W is now the headline FT pricing of (A) 11 / 20 / 28 in `analysis/l3cd` (`l3cd.json`; the C6c-W values are kept under `A_FT_C6cW`). Near term keeps the C6c W. `l3i_totals.py` now reads the C6c-W default from `A_FT_C6cW` and also asserts that l3cd's headline equals the shared-W totals here; its outputs are unchanged. Since the C5k adoption l3cd's (B) FT values are C5k's; the (A)/(B) ratios here use the pre-C5k (B) values (`B_FT_preC5k`), so `l3i.json` is unchanged.
 
+> **L3i2 search (not yet in l3cd):** a beam search over the junction eliminations cuts the junction price by a further 26% / 22% / 15% (11 / 20 / 28 modes); see [L3i2](#l3i2-better-junction-search). The numbers in "Answer" below are the l3i search that l3cd uses now.
+
 ## Answer
 
 - **Sharing W pays in the FT circuit.** Each block W, T†, W† between two twirl points becomes one junction G_k. FT cost per order-2 step, Clifford+D measured at δ = 1e-10:
@@ -46,6 +48,67 @@
     - The support never grows, and a junction is a two-row isometry on M codes: 13, 23 and 34 steps on 11, 20 and 28 modes.
     - Per junction this is 11.1k / 19.0k / 29.5k T-eq, against the default block's 19.0k / 34.6k / 38.3k.
   - Near term, a junction has more SUMs than the block (290 vs 238 on 11 modes), so the C6c verdict for NT stands.
+
+## L3i2: better junction search
+
+- **What was wrong with the l3i search.** The greedy key of `synth_isometry_fused` is (control cost) / (amplitudes removed). An uncontrolled step costs 0 there, so the greedy often takes a step that removes one amplitude. The FT price of a junction is almost all per step, though: each step costs about two non-diagonal gates (≈ 880 T-eq), and the controls cost only ≈ 12 T each.
+- **The new search** (`l3i2.py`), per junction:
+  - A beam search over the same eliminations (same moves, confined to the physical codes, physical codes protected). The step key gets a per-step term (`STEP_K` = 880 in the control-cost units). States are ranked by cost so far + STEP_K × (amplitudes left) / 2.
+  - 4 beam runs (both column orders, with and without key noise). Width × moves per state: 128 × 8 on 11 modes, 64 × 8 on 20, 40 × 6 on 28.
+  - 16 (11, 20) or 8 (28) seeded greedy runs as well. Every finished state is priced by the census, and the cheapest is kept.
+  - A two-column elimination on M codes must remove 2M − 3 amplitudes, and a step removes at most 2. So a junction needs at least 10 / 19 / 27 steps.
+  - The special pair was re-screened over every physical pair with the new search (first 3 / 3 / 2 junctions, `parts/pairs2_*.json`). The confined W' is the best of 16 seeded greedy runs.
+- **Junction price per register** (T-eq, Clifford+D measured, δ = 1e-10, model census):
+
+  | grid | pair (c1, c2) | steps / junction | l3i | **L3i2** | block W T† W† (default W) |
+  |---|---|---|---|---|---|
+  | 11 modes | 10: (2,1,0,0), (0,1,0,0) | 11 (bound 10) | 11.1k | **8.2k** | 19.0k |
+  | 20 modes | 12: (2,1,0,2), (2,1,0,0) | 20 (bound 19) | 19.0k | **14.7k** | 34.6k |
+  | 28 modes | 1: (0,2,0,0), (0,1,0,0) (as l3i) | 28–30 (bound 27) | 29.5k | **25.0k** | 38.3k |
+
+  - The beam won every junction on every grid.
+  - Every junction on 11 and 20 modes reaches the same price (8216 / 14706).
+  - W' costs 9.6k / 17.8k / 28.4k. The seeds did not improve W' on 28 modes.
+- **Step price ratio** (shared over default, N = 3, δ = 1e-10, model census): 11 modes 0.65 → **0.52**, 20 modes 0.59 → **0.48**, 28 modes 0.79 → **0.68**.
+- **Per-register change per order-2 step**, shared minus default (exact; N = 2 and 3 agree):
+
+  | grid | T | zeta9 | general | nondiag | SUM |
+  |---|---|---|---|---|---|
+  | 11, l3i → L3i2 | +4512 → **+1290** | −480 → **−588** | −216 → −216 | −836 → **−1186** | +3136 → **−772** |
+  | 20, l3i → L3i2 | +7068 → **−4998** | −2178 → **−2598** | −390 → −390 | −4360 → **−5588** | +2942 → **−10722** |
+  | 28, l3i → L3i2 | +55248 → **+30120** | −2076 → **−2954** | −624 → −624 | −3826 → **−5884** | +52654 → **+24670** |
+
+- **Totals to t = 6** (ε = 1e-3, Clifford+D measured, compiled census, l3cd's `price()` with the same step counts; ratio to the C6c W, l3i → L3i2):
+
+  | grid | N = 2 | 4 | 8 | 16 | 32 |
+  |---|---|---|---|---|---|
+  | (A) 11 | 0.62 → 0.49 | 0.67 → **0.56** | 0.74 → 0.66 | 0.82 → 0.76 | 0.89 → 0.85 |
+  | (A) 20 | 0.59 → 0.49 | 0.60 → **0.50** | 0.62 → 0.52 | 0.65 → 0.56 | 0.70 → 0.62 |
+  | (A) 28 | 0.78 → 0.67 | 0.80 → **0.70** | 0.83 → 0.74 | 0.86 → 0.80 | 0.91 → 0.86 |
+
+  - At N = 4, L3i2 over l3i: 0.84 (11), 0.83 (20), 0.88 (28). At N = 32: 0.96 / 0.89 / 0.95.
+  - N = 4: (A) 11 goes from 4.3e8 to 3.6e8 T-eq, (A) 20 from 3.2e9 to 2.6e9, and (A) 28 from 8.6e10 to 7.5e10.
+  - (A)/(B) at N = 4 against l3cd's current (C5k) (B): 1.84 → 1.55 (11), 1.72 → 1.42 (20), 12.7 → 11.1 (28). The 20-mode crossing moves from N = 8–12 to N = 5–6; the 11-mode one stays between N = 8 and 12.
+  - The model census gives the same picture: 0.53 / 0.47 / 0.68 at N = 4.
+- **Depth.** T-depth per step (N = 3) is 13940 / 69148 / 164792, against 12540 / 74932 / 141284 with the default and 16942 / 79928 / 183530 with l3i. On 20 modes it is now below the default.
+- **What did not help:**
+  - *Lookahead over frames.* The free frame columns could matter for the next junction. On 11 modes (pair 7), keeping 3 candidates per junction and probing the next junction with 8 runs each gave 10.7k, against 10.5k for 48 greedy runs without lookahead (`parts/sweep2_11_conf7_{A,B}.json`). Junction prices are quantized in units of one non-diagonal gate, so the probes mostly tie.
+  - *More greedy seeds* help slowly: 48 runs give 10.5k and 200 runs give 10.0k (`..._C`). The beam gives 8.2k.
+  - *`rot_weight`* (the L3h per-step rotation term) did not lower the greedy price of the first junction on 11 or 28 modes (weights 10–300).
+- **Verification.** The assembled circuit was compared with the classical collective product, as in l3i (two order-2 steps at δt = 0.2, `qnu.evolution.trotter_evolve_collective`):
+  - 11 modes, N = 2: max error 5.0e-12; register leak 0.
+  - 11 modes, N = 3: max error 4.4e-12; register leak 0.
+  - 20 modes, N = 2: max error 2.6e-11; register leak 0.
+  - 28 modes, N = 2: max error 6.5e-11; register leak 0.
+
+  Every frame was checked during the sweep: the X columns sit on c1 and c2, the frame is unitary, and the support stays the M physical codes.
+- **Classical cost** (2 processes): 4 min (11), 46 min (20), 2.8 h (28) per sweep, plus the pair screens (2 / 19 / 41 min).
+- **Files:**
+  - `l3i2.py`: sections `pairs`, `sweep`, `step`, `verify`, `totals`. It reuses l3i's pricing, body and verifier, and `qnu/` is not changed.
+  - `parts/pairs2_*.json`, `parts/sweep2_*.json`, `parts/step2_*.json`, `parts/verify2_*.json`.
+  - `l3i2.json` and `l3i2_totals.out`, from `python3 analysis/l3i/l3i2.py totals --use='{"11": "conf10", "20": "conf12", "28": "conf1"}'`. It reads l3cd and does not change it, and it asserts that l3cd's headline equals the l3i totals.
+  - Run as in the `l3i2.py` docstring, e.g. `sweep --grid=28 --pair=auto --runs=8 --beams=4 --width=40 --expand=6 --wseeds=16`. Junction pickles go to `scratch/`, which is not kept.
+  - Not yet folded into `analysis/l3cd`. To adopt it, swap the per-register change above for l3i's in l3cd's `shared_w_change()` (`parts/step2_*` in place of `parts/step_*`).
 
 ## Construction
 

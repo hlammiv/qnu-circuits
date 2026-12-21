@@ -113,6 +113,163 @@ __all__ = ["fit_lines", "line_walk", "build_tree", "search_tree", "leaf_amplitud
 
 TOL = 1e-12
 
+# ----------------------------------------------------------------------------
+# C5i: transform engine for the OMP fits (opt-in; default 'dense' = unchanged)
+# ----------------------------------------------------------------------------
+# Every OMP candidate here is a character block on Z_3^m (a Fourier line), so
+# the products the greedy loop needs (block^T v for all candidates, and the
+# Gram blocks) are character sums sum_i v_i w^(q . c_i) for all q at once: one
+# m-dimensional FFT of size 3^m per product instead of K x N dense work, and no
+# (K, N, w) block array.  The projected Gram blocks are kept incrementally
+# (G_k -= c_k c_k^T per new basis vector); block^T res needs no projection
+# because res is orthogonal to the basis.  Same candidates, weights and tie
+# rule as :func:`omp_blocks`; the final least-squares solve and the exactness
+# check are unchanged.
+OMP_ENGINE = "dense"
+FFT_MAX_M = 15
+
+
+def set_omp_engine(name: str) -> str:
+    """Select the OMP engine ('dense': :func:`omp_blocks`, the default;
+    'fft': :func:`_omp_fft`).  Returns the previous engine."""
+    global OMP_ENGINE
+    if name not in ("dense", "fft"):
+        raise ValueError(name)
+    old, OMP_ENGINE = OMP_ENGINE, name
+    return old
+
+
+_W3 = np.exp(2j * np.pi / 3)
+
+
+def _flat(Q, m: int) -> np.ndarray:
+    """C-order flat index of rows of Q in (3,)*m."""
+    Q = np.asarray(Q, dtype=np.int64).reshape(-1, m)
+    return (Q % 3) @ (3 ** np.arange(m - 1, -1, -1, dtype=np.int64))
+
+
+def _char_sums(flat_pts: np.ndarray, wts: np.ndarray, m: int) -> np.ndarray:
+    """g(q) = sum_i wts[i] w^(q . c_i) for every q in Z_3^m (flat C order),
+    c_i the point with flat index flat_pts[i]."""
+    h = np.zeros(3 ** m, dtype=complex)
+    np.add.at(h, flat_pts, wts)
+    if m == 0:
+        return h
+    return (np.fft.ifftn(h.reshape((3,) * m)) * 3 ** m).reshape(-1)
+
+
+def _omp_fft(trans, gram0, col_of, y, *, weights=None, tol: float = 1e-9, fixed=None,
+             dead_rel: float = 1e-10) -> list:
+    """:func:`omp_blocks` with implicit blocks: ``trans(v)`` = (K, w) array of
+    block_k^T v, ``gram0`` = (K, w, w) Gram blocks, ``col_of(k)`` = (N, w)
+    columns of block k.  Candidates whose projected Gram trace fell below
+    ``dead_rel`` x the original (in the span, up to rounding) are skipped."""
+    G = np.array(gram0, dtype=float)
+    K, w = G.shape[:2]
+    y = np.asarray(y, dtype=float)
+    N = len(y)
+    scale = max(1.0, float(np.linalg.norm(y)))
+    tr0 = np.maximum(np.trace(G, axis1=1, axis2=2), 1.0)
+    res = y.copy()
+    nQ = 0
+    basis = []
+
+    def add(u):
+        nonlocal res, nQ
+        res = res - u * (u @ res)
+        c = trans(u)
+        G[...] -= c[:, :, None] * c[:, None, :]
+        nQ += 1
+
+    def orth(cols):
+        for c in np.asarray(cols, dtype=float).T:
+            r = c.copy()
+            for _ in range(2):
+                for u in basis:
+                    r = r - u * (u @ r)
+            nr = np.linalg.norm(r)
+            if nr > 1e-10 * max(1.0, np.linalg.norm(c)):
+                u = r / nr
+                basis.append(u)
+                add(u)
+    if fixed is not None and np.size(fixed):
+        orth(np.asarray(fixed, dtype=float).reshape(N, -1))
+    wts = np.zeros(K) if weights is None else np.asarray(weights, dtype=float)
+    sel = []
+    taken = np.zeros(K, dtype=bool)
+    while True:
+        rn = np.linalg.norm(res)
+        if rn <= tol * scale:
+            return sel
+        if nQ >= N:
+            raise RuntimeError("omp: full rank without an exact fit")
+        red = _block_reduction(G, trans(res))
+        red[np.trace(G, axis1=1, axis2=2) <= dead_rel * tr0] = 0.0
+        red[taken] = 0.0
+        best = red.max()
+        if best <= (tol * scale) ** 2:
+            raise RuntimeError("omp: no candidate reduces the residual")
+        ok = np.where(red >= best * (1 - 1e-9) - 1e-18)[0]
+        pick = int(ok[np.lexsort((ok, wts[ok]))][0])
+        sel.append(pick)
+        taken[pick] = True
+        orth(col_of(pick))
+
+
+def _lines_fft_ops(Pc, t1, t0, m, Qs):
+    """(trans, gram0, col_of) of the line blocks (columns r = 1, 2:
+    [t1 + q.c = r] - [t0 + q.c = r]) for the candidates Qs (K, m), rows at
+    the points Pc (nC, m)."""
+    fp = _flat(Pc, m)
+    idx = _flat(Qs, m)
+    e1 = _W3 ** t1 - _W3 ** t0
+
+    def trans(v):
+        g = _char_sums(fp, v * e1, m)[idx]
+        return np.stack([(2.0 / 3.0) * np.real(_W3 ** (-r) * g) for r in (1, 2)], -1)
+
+    def S(wv, t, r):   # sum_i wv_i [t_i + q.c_i = r], every candidate q
+        g = _char_sums(fp, wv * _W3 ** t, m)[idx]
+        return (wv.sum() + 2.0 * np.real(_W3 ** (-r) * g)) / 3.0
+    d = (t1 - t0) % 3
+    one = np.ones(len(t1))
+    G = np.zeros((len(Qs), 2, 2))
+    for a_, r in enumerate((1, 2)):
+        for b_, rp in enumerate((1, 2)):
+            v = -S((d == (r - rp) % 3).astype(float), t1, r) \
+                - S((d == (rp - r) % 3).astype(float), t1, rp)
+            if r == rp:
+                v = v + S(one, t1, r) + S(one, t0, r)
+            G[:, a_, b_] = v
+
+    def col_of(k):
+        s = (Pc @ Qs[k]) % 3
+        return np.stack([((t1 + s) % 3 == r).astype(float) - ((t0 + s) % 3 == r).astype(float)
+                         for r in (1, 2)], 1)
+    return trans, G, col_of
+
+
+def _fourier_fft_ops(P, m, Qs):
+    """(trans, gram0, col_of) of the (cos, sin) character blocks of
+    :func:`fit_fourier_omp` for the candidates Qs at the points P."""
+    fp = _flat(P, m)
+    idx = _flat(Qs, m)
+    N = len(P)
+
+    def trans(v):
+        g = _char_sums(fp, v, m)[idx]
+        return np.stack([g.real, g.imag], -1)
+    g1 = _char_sums(fp, np.ones(N), m)[idx]
+    G = np.zeros((len(Qs), 2, 2))
+    G[:, 0, 0] = (N + g1.real) / 2
+    G[:, 1, 1] = (N - g1.real) / 2
+    G[:, 0, 1] = G[:, 1, 0] = -g1.imag / 2
+
+    def col_of(k):
+        ph = 2 * np.pi * ((P @ Qs[k]) % 3) / 3.0
+        return np.stack([np.cos(ph), np.sin(ph)], 1)
+    return trans, G, col_of
+
 
 # ----------------------------------------------------------------------------
 # line fits
@@ -154,6 +311,8 @@ def fit_lines(points, cons, m: int, *, line_gate: str = "general", tol: float = 
         return _fit_lines_omp(P, ci, t1, t0, y, m, line_gate, max_weight)
     if method == "best":
         return _fit_lines_best(points, cons, m, line_gate, max_weight)
+    if method == "best_rot":   # C5k: fewest line gates (rotations) first, then SUM
+        return _fit_lines_best(points, cons, m, line_gate, max_weight, key="rot")
     Q = np.zeros((nC, 0))
 
     def gain(col):
@@ -314,9 +473,10 @@ def walk_cost(lines: dict, m: int) -> int:
     return len(SP.tsp_walk(pts, m)) - 1
 
 
-def _fit_lines_best(points, cons, m, line_gate, max_weight):
+def _fit_lines_best(points, cons, m, line_gate, max_weight, key: str = "sum"):
     """The cheapest walk among the rank fit and OMP fits capped at weight
-    1, 2, ... (each exact)."""
+    1, 2, ... (each exact).  ``key='rot'`` (C5k): the fewest line gates
+    (synthesized rotations), then the cheapest walk."""
     mw = m if max_weight is None else max_weight
     cands = [fit_lines(points, cons, m, line_gate=line_gate, max_weight=max_weight)]
     for w in range(1, mw + 1):
@@ -325,7 +485,31 @@ def _fit_lines_best(points, cons, m, line_gate, max_weight):
                                    method="omp"))
         except RuntimeError:
             continue
+    if key == "rot":   # only fits exact to 1e-11 (a sparse OMP fit can pass at ~1e-9)
+        good = [L for L in cands if _line_residual(L, points, cons, m) <= RES_TOL_ROT] or cands[:1]
+        return min(good, key=lambda L: (len(L), walk_cost(L, m)))
     return min(cands, key=lambda L: (walk_cost(L, m), len(L)))
+
+
+RES_TOL_ROT = 1e-11
+
+
+def _line_residual(lines: dict, points, cons, m: int) -> float:
+    """max |F(c_i, t1) - F(c_i, t0) - val| over the constraints, relative to
+    max(1, max |val|)."""
+    if not cons:
+        return 0.0
+    P = np.asarray(points, dtype=np.int64).reshape(-1, m)
+    ci = np.array([c[0] for c in cons], dtype=np.int64)
+    t1 = np.array([c[1] for c in cons], dtype=np.int64)
+    t0 = np.array([c[2] for c in cons], dtype=np.int64)
+    y = np.array([c[3] for c in cons], dtype=float)
+    d = -y
+    for q, v in lines.items():
+        s = (P[ci] @ np.array(q, dtype=np.int64)) % 3
+        v = np.asarray(v, dtype=float)
+        d = d + v[(t1 + s) % 3] - v[(t0 + s) % 3]
+    return float(np.max(np.abs(d)) / max(1.0, float(np.max(np.abs(y)))))
 
 
 def _fit_lines_omp(P, ci, t1, t0, y, m, line_gate, max_weight):
@@ -333,7 +517,21 @@ def _fit_lines_omp(P, ci, t1, t0, y, m, line_gate, max_weight):
     if nC == 0 or np.max(np.abs(y)) < 1e-14:
         return {}
     cands = list(_all_chars(m, max_weight))
-    Qs = np.array(cands, dtype=np.int64)
+    Qs = np.array(cands, dtype=np.int64).reshape(-1, m)
+    if OMP_ENGINE == "fft" and line_gate != "single" and m <= FFT_MAX_M:   # C5i
+        trans, G0, col_of = _lines_fft_ops(P[ci], t1, t0, m, Qs)
+        wts = np.array([sum(1 for v in q if v) for q in cands], dtype=float)
+        sel = _omp_fft(trans, G0, col_of, y, weights=wts)
+        A = np.concatenate([col_of(i) for i in sel], 1)
+        x, *_ = np.linalg.lstsq(A, y, rcond=None)
+        if np.max(np.abs(A @ x - y)) > 1e-8 * max(1.0, np.max(np.abs(y))):
+            raise RuntimeError("omp line fit is not exact")
+        out: dict = {}
+        for i, b_ in enumerate(sel):
+            v = out.setdefault(cands[b_], np.zeros(3))
+            v[1] += x[2 * i]
+            v[2] += x[2 * i + 1]
+        return {q: v for q, v in out.items() if np.max(np.abs(v)) > 1e-14}
     S = (P[ci] @ Qs.T) % 3                                   # (nC, K)
     cols = []
     for r in (1, 2):
@@ -633,11 +831,16 @@ def fit_fourier_omp(points, values, m: int, *, groups=None, max_weight=None) -> 
     if not cands:
         cands = []
     Qs = np.array(cands, dtype=np.int64).reshape(-1, m)
-    ph = 2 * np.pi * ((P @ Qs.T) % 3) / 3.0                   # (N, K)
-    blocks = np.stack([np.cos(ph).T, np.sin(ph).T], -1)       # (K, N, 2)
     wts = np.array([sum(1 for v in q if v) for q in cands], dtype=float)
-    sel = omp_blocks(blocks, y, weights=wts, fixed=fixed)
-    A = np.concatenate([fixed] + [blocks[i] for i in sel], 1)
+    if OMP_ENGINE == "fft" and len(cands) and m <= FFT_MAX_M:   # C5i
+        trans, G0, col_of = _fourier_fft_ops(P, m, Qs)
+        sel = _omp_fft(trans, G0, col_of, y, weights=wts, fixed=fixed)
+        A = np.concatenate([fixed] + [col_of(i) for i in sel], 1)
+    else:
+        ph = 2 * np.pi * ((P @ Qs.T) % 3) / 3.0                   # (N, K)
+        blocks = np.stack([np.cos(ph).T, np.sin(ph).T], -1)       # (K, N, 2)
+        sel = omp_blocks(blocks, y, weights=wts, fixed=fixed)
+        A = np.concatenate([fixed] + [blocks[i] for i in sel], 1)
     x, *_ = np.linalg.lstsq(A, y, rcond=None)
     if np.max(np.abs(A @ x - y)) > 1e-8 * max(1.0, np.max(np.abs(y))):
         raise RuntimeError("omp Fourier fit is not exact")
@@ -658,14 +861,15 @@ def fit_phase(groups, layout: SP.Layout, *, extra=None, max_weight=None,
     """Phi(Z, z1) with Phi = arg fhat - arg actual on every leaf (one free
     offset per term); ``extra``: optional grid function on (Z, z1) added
     exactly.  ``method``: 'rank' (fit_sparse_fourier), 'best' (cheapest of
-    rank and OMP fits at several weight caps).  Returns (Circuit, grid
+    rank and OMP fits at several weight caps), 'best_rot' (C5k: the same
+    candidates, fewest phase gates first).  Returns (Circuit, grid
     function, n_points, n_support)."""
     pts, vals, grp = phase_targets(groups)
     m = len(layout.Z) + len(layout.z1)
     wires = list(layout.Z) + list(layout.z1)
     vals = np.angle(np.exp(1j * np.array(vals)))
     cands = [SP.fit_sparse_fourier(pts, vals, m, groups=grp, max_weight=max_weight)]
-    if method == "best":
+    if method in ("best", "best_rot"):
         mw = m if max_weight is None else max_weight
         for w in range(1, min(mw, 6) + 1):
             try:
@@ -674,12 +878,23 @@ def fit_phase(groups, layout: SP.Layout, *, extra=None, max_weight=None,
                 continue
     elif method != "rank":
         raise ValueError(method)
+    if method == "best_rot":   # C5k: only fits exact to 1e-11 on the points (mod offsets)
+        P_ = np.asarray(pts, dtype=np.int64).reshape(-1, m)
+        g_ = np.asarray(grp)
+
+        def _res(th):
+            d = th[tuple(P_.T)] - vals
+            return max(float(np.ptp(d[g_ == gv])) for gv in np.unique(g_))
+        cands = [c_ for c_ in cands if _res(c_[0]) <= RES_TOL_ROT * max(1.0, float(np.max(np.abs(vals))))] \
+            or cands[:1]
     best = None
     for th, sup in cands:
         thx = th if extra is None else th + extra
         C = SP.diagonal_walk(thx, wires, layout.k, label="rot:Ph")
         from . import resources as rs
         c = rs.nearterm_counts(C)["n2"]
+        if method == "best_rot":   # C5k: fewest phase gates first
+            c = (sum(1 for o in C.ops if o.label == "rot:Ph"), c)
         if best is None or c < best[0]:
             best = (c, C, thx, sup)
     return best[1], best[2], len(pts), len(best[3])
@@ -721,6 +936,74 @@ def shift_lookup(ctrl: Sequence[int], table: dict, f: int, k: int) -> Circuit:
     return C.gate(_DFT.conj().T, [f], label="F^dag")
 
 
+def _lookup2_ft(F, x: int, y: int, t: int, k: int, anc: Sequence[int], *, sign: int = 1,
+                mbu: bool = False) -> Circuit:
+    """C5k: t += sign F[x, y] (F a full 3x3 table over F_3) in exact Clifford+T.
+    F = q + c x^2 y^2 with q of degree <= 3 (:func:`qnu.ftmbu.shift2`, clean
+    ancilla anc[0] if q is cubic); the x^2 y^2 part as a = y^2 into anc[1]
+    (one C'(X)), t += c x^2 a (a cubic shift2 on (x, a)), a cleared (MBU: a
+    Clifford phase; else the square again)."""
+    from . import ftmbu as FM
+    from . import arith_bcrs as bc
+    F = np.asarray(F, dtype=np.int64) % 3
+    c22 = bc.f3_poly2(lambda a_, b_: F[a_, b_]).get((2, 2), 0) % 3
+    C = Circuit(k)
+    q = lambda a_, b_: (F[a_, b_] - c22 * a_ * a_ * b_ * b_) % 3        # noqa: E731
+    C.extend(FM.shift2(q, x, y, t, k, w=anc[0], sign=sign, mbu=mbu))
+    if c22:
+        a = anc[1]
+        C.extend(FM.shift2(lambda u, v: v * v, x, y, a, k))
+        C.extend(FM.shift2(lambda u, v: c22 * u * u * v, x, a, t, k, w=anc[0], sign=sign, mbu=mbu))
+        if mbu:
+            C.extend(FM.mbu_clear(a, lambda m: Circuit(k).gate(
+                FM._wdiag(lambda v: -m * v * v), [y], label="fix:mbu"), k))
+        else:
+            C.extend(FM.shift2(lambda u, v: v * v, x, y, a, k, sign=-1))
+    return C
+
+
+def lookup_plan_ft(table: dict, m: int) -> tuple:
+    """C5k: write a sign table {code (m trits): value} (don't-cares off the
+    table) as t += F(x_i, x_j) + c x_l (m = 3; m = 2: l = None) with F a full
+    3x3 table: the first consistent (i, j, l, c) in a fixed order, don't-cares
+    of F set to 0.  Returns (i, j, l, c, F) or raises ValueError."""
+    if m == 2:
+        opts = [(0, 1, None, 0)]
+    elif m == 3:
+        opts = [(i, j, l_, c) for (i, j, l_) in ((0, 1, 2), (0, 2, 1), (1, 2, 0))
+                for c in range(3)]
+    else:
+        raise ValueError(f"lookup_ft: {m} varying trits not supported")
+    for i, j, l_, c in opts:
+        F = {}
+        ok = True
+        for code, v in table.items():
+            key = (code[i], code[j])
+            val = (v - (c * code[l_] if l_ is not None else 0)) % 3
+            if F.setdefault(key, val) != val:
+                ok = False
+                break
+        if ok:
+            Fm = np.zeros((3, 3), dtype=np.int64)
+            for (a_, b_), v in F.items():
+                Fm[a_, b_] = v
+            return i, j, l_, c, Fm
+    raise ValueError("lookup_ft: no (pair + linear) form")
+
+
+def lookup_ft(ctrl: Sequence[int], table: dict, f: int, k: int, anc: Sequence[int], *,
+              sign: int = 1, mbu: bool = False) -> Circuit:
+    """C5k: f += sign g(c) for the codes of ``table`` (as :func:`shift_lookup`,
+    but exact Clifford+T, no synthesized rotation): :func:`lookup_plan_ft`,
+    :func:`_lookup2_ft`, and SUM^c from the linear trit."""
+    i, j, l_, c, F = lookup_plan_ft(table, len(ctrl))
+    C = _lookup2_ft(F, ctrl[i], ctrl[j], f, k, anc, sign=sign, mbu=mbu)
+    cc = (sign * c) % 3
+    if l_ is not None and cc:
+        C.gate(SUM if cc == 1 else SUM_DAG, [ctrl[l_], f], label="SUM" if cc == 1 else "SUM^dag")
+    return C
+
+
 def ctrl_negate(fw: int, tw: int, k: int) -> Circuit:
     """t -> -t (levels 1 <-> 2) iff f = 1 (f in {0, 1}; f = 2 is a don't-care),
     up to a phase that depends on f only: V^dag, a fitted diagonal on (f, t'),
@@ -733,7 +1016,7 @@ def ctrl_negate(fw: int, tw: int, k: int) -> Circuit:
 
 
 def reflection_circuit(L, phys_z: Sequence[tuple], axes: str, zc, flag_wires: Sequence[int],
-                       negate=None, inverse: bool = False):
+                       negate=None, inverse: bool = False, lookup=None):
     """S: for each axis a in ``axes`` ('x', 'y'), flag f_a = [Z_a < 0] (from
     the Z_a trits, exact on the physical Z), then Z_a -> -Z_a and z1_a -> -z1_a
     controlled on f_a.  On physical inputs S maps (Z, z1) to the canonical
@@ -742,7 +1025,9 @@ def reflection_circuit(L, phys_z: Sequence[tuple], axes: str, zc, flag_wires: Se
     ``negate(f, t)`` (optional, L1c2): builder of the controlled negation
     (default :func:`ctrl_negate`); ``inverse=True`` builds S^dag explicitly
     (negations are involutions on f in {0, 1}; for builders that are not
-    exactly invertible, e.g. with measurement-based uncompute)."""
+    exactly invertible, e.g. with measurement-based uncompute).
+    ``lookup(ctrl, table, f, sign)`` (optional, C5k): builder of the sign
+    lookup (default :func:`shift_lookup`; the inverse is built with sign -1)."""
     k = L.k
     n = L.n
     neg = (lambda f_, t_: ctrl_negate(f_, t_, k)) if negate is None else negate
@@ -765,20 +1050,26 @@ def reflection_circuit(L, phys_z: Sequence[tuple], axes: str, zc, flag_wires: Se
                 raise RuntimeError("sign not a function of the varying trits")
             table[key] = g
         fw = flag_wires[ai]
-        look = shift_lookup([Zw[i] for i in vary], table, fw, k)
+        lc = [Zw[i] for i in vary]
+        if lookup is None:
+            look = shift_lookup(lc, table, fw, k)
+            look_inv = None
+        else:
+            look = lookup(lc, table, fw, 1)
+            look_inv = lookup(lc, table, fw, -1) if inverse else None
         nonzero = [i for i in range(len(Zw)) if any(c[i] for c in codes)]
         tw = [Zw[i] for i in nonzero] + list(z1w)
-        parts.append((look, fw, tw))
+        parts.append((look, fw, tw, look_inv))
     if not inverse:
-        for look, fw, tw in parts:
+        for look, fw, tw, _ in parts:
             C.extend(look)
             for w in tw:
                 C.extend(neg(fw, w))
     else:
-        for look, fw, tw in reversed(parts):
+        for look, fw, tw, look_inv in reversed(parts):
             for w in reversed(tw):
                 C.extend(neg(fw, w))
-            C.extend(look.inverse())
+            C.extend(look.inverse() if look_inv is None else look_inv)
 
     def canon(Z):
         Z = list(Z)
@@ -1078,7 +1369,7 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
                    fit: str = "rank", W_cache=None, ft_opt: str | None = None,
                    ft_negate: bool = False, flag: str = "tree", junction: bool = False,
                    inactive: str = "fixed", z1_frame=None, tree_spec=None,
-                   z_label: str = "balanced"):
+                   z_label: str = "balanced", ft_lookup: bool = False):
     """A^dag Phi [prod_j T_j M_j T_j^dag] Phi^dag A (time order: A, Phi^dag,
     flavor head, per layer T_j^dag, flag, D_j, flag^dag, T_j, flavor tail,
     Phi (+ label-offset compensation), A^dag).  ``phase='layer'``: one Phi_j
@@ -1100,7 +1391,9 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
     computed per layer: h = (y - v)^2 - (b + 1)^2, cleared by measurement).
     ``ft_negate=True``: the controlled negations of S by
     :func:`qnu.ftmbu.ctrl_negate_ft` (Clifford+T) instead of the fixed
-    non-Clifford V gates.
+    non-Clifford V gates.  ``ft_lookup=True`` (C5k): the sign lookups of S by
+    :func:`lookup_ft` (exact Clifford+T, ancillas pool[1], pool[2]) instead of
+    the fitted line walk (whose phases are synthesized rotations).
 
     C5h options (defaults = the C5w / L1c2 circuit):
     ``flag='support'``: the z1 = 0 flag of layer j only has to be right on the
@@ -1150,8 +1443,8 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
     fops = [tuple(int(x) for x in o) for o in (z1_frame or [])]
     if ft_opt not in (None, "exact", "mbu"):
         raise ValueError(ft_opt)
-    if (ft_opt or ft_negate) and adder != "ours_ft":
-        raise ValueError("ft_opt / ft_negate need adder='ours_ft'")
+    if (ft_opt or ft_negate or ft_lookup) and adder != "ours_ft":
+        raise ValueError("ft_opt / ft_negate / ft_lookup need adder='ours_ft'")
     mbu = ft_opt == "mbu"
     from . import ftmbu as FM
     from . import pairterm as PTm
@@ -1184,9 +1477,13 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
         flag_w = list(L.add_anc[:len(sym)])
         negf = (lambda f_, t_: FM.ctrl_negate_ft(f_, t_, L.pool[0], L.k, mbu=mbu)) \
             if ft_negate else None
-        Sc, canon = reflection_circuit(L, [b_.Z for b_ in blocks], sym, zc, flag_w, negate=negf)
-        Sc_dag = Sc.inverse() if not (ft_negate and mbu) else reflection_circuit(
-            L, [b_.Z for b_ in blocks], sym, zc, flag_w, negate=negf, inverse=True)[0]
+        lookf = (lambda c_, tb_, f_, s_: lookup_ft(c_, tb_, f_, L.k, [L.pool[1], L.pool[2]],
+                                                   sign=s_, mbu=mbu)) if ft_lookup else None
+        Sc, canon = reflection_circuit(L, [b_.Z for b_ in blocks], sym, zc, flag_w, negate=negf,
+                                       lookup=lookf)
+        Sc_dag = Sc.inverse() if not ((ft_negate or ft_lookup) and mbu) else reflection_circuit(
+            L, [b_.Z for b_ in blocks], sym, zc, flag_w, negate=negf, inverse=True,
+            lookup=lookf)[0]
         canon_ok = lambda Z: canon(Z) == tuple(Z)
         phys_c = sorted({tuple(zc(b_.Z)) for b_ in blocks if canon_ok(b_.Z)})
     else:
@@ -1375,7 +1672,7 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
     pieces = {"adder": A}
     info = {"n_terms": len(terms), "n_groups": len(groups), "tree": tinfo, "flavor": finfo}
     if phase == "union":
-        pm = "best" if fit == "best" else "rank"
+        pm = fit if fit in ("best", "best_rot") else "rank"
         Ph, th, npt, nsup = fit_phase(list(zip(groups, acts)), lay, method=pm)
         Ph_end = Ph if extra is None else SP.diagonal_walk(th + extra, list(L.Z) + list(L.z1), k,
                                                          label="rot:Ph")
@@ -1446,6 +1743,8 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
     C.extend(A_dag)
     pieces["adder^dag"] = A_dag
     info["ft_opt"], info["ft_negate"] = ft_opt, ft_negate
+    if ft_lookup:
+        info["ft_lookup"] = True
     if nZ_w is not None:
         info["z_label"] = ("wrapped", nZ_w)
     return PTm.PairTerm(C, L, pieces, info)

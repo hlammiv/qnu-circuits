@@ -4,6 +4,8 @@
 
 *(a) FT cost of one (B) pair term at ΔE_tol = 0.3 (T-equivalents, Clifford+D measured, L3cd compiled-census rates at the grid's δ), relative to the pair term L3 uses, split by piece (trees T_j, the phase Φ, the reflection S, the rest: adder, flavor stage). Each bar adds one change: L3 = the FT pair term L3 uses, +neg = Clifford+T negations in S, +lookup = Clifford+T sign lookup in S, +search = FT tree search. (b) Totals to t = 6 at ε = 1e-3 after / before, against N. (c) Wall time of the sparse fits, dense vs FFT OMP (one thread; the 28-mode flag search time of the dense engine is L2d's).*
 
+> **Adopted:** the C5k pair term is now the headline FT pricing of (B) 11 walk / 11 flagsq / 20 / 28 in `analysis/l3cd` (`l3cd.json`; the pre-C5k values are kept under `B_FT_preC5k`). NT keeps C10h's pair terms. `c5ki.py` reads its baseline δ and totals from `B_FT_preC5k`, so its numbers below are unchanged.
+
 ## Answer
 
 - **C5k pays in FT: −14 to −22 % per (B) pair term at ΔE_tol = 0.3, and the same fraction off the (B) totals** (N = 4, ε = 1e-3, Clifford+D measured: (B) 11 2.93e8 → **2.34e8**, (B) 20 2.39e9 → **1.85e9**, (B) 28 7.88e9 → **6.78e9** T-eq; ratios 0.80 / 0.77 / 0.86, flat in N and the same under Clifford+D unitary and Clifford+R).

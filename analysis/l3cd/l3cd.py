@@ -34,6 +34,17 @@ ratios of (A) 11 are applied to the junction gates as to W (assumption, as in l3
 The C6c-W FT values are kept in "A_FT_C6cW" (per (A) row, and the summaries at top
 level).  Near-term (NT SUM) rows, (B), the L3 legacy columns (LB, PG_L3, PGb, MP) and
 the L3h axis rows stay on the C6c W.
+
+Treatment (B), fault tolerant (C5k): every FT price of (B) 11 walk / 11 flagsq / 20 / 28
+uses the C5k FT pair term of analysis/c5ki (Clifford+T negations and sign lookup in S,
+FT tree search) at dE_tol = 0.3: per-step census = L3 census + (2 C(N,2) - floor(N/2))
+x (C5k - baseline per pair term), read from c5ki.json and checked there against the
+assembled steps at N = 3, 4 (11, 20 modes).  flagsq differs from walk only in the kinetic
+layer, so it takes the same pair-term change.  The pre-C5k FT values (C10g / L2d FT pair
+terms) are kept in "B_FT_preC5k" (per (B) row, and the summaries / A28 comparison at
+top level).  NT SUM and the L3 legacy columns of (B) are unchanged (C5k is FT only; the
+NT pair terms stay C10h's).  Top-level "A_FT_C6cW" summaries compare C6c-W (A) with
+pre-C5k (B) (both pre-adoption).
 """
 import glob
 import json
@@ -117,6 +128,41 @@ def ft_shared(ft, grid, N):
     if "depth2" in ft:
         out["depth2"] = ft["depth2"] + d["depth2_const"]
     return out
+def c5k_change():
+    """C5k: FT per-pair-term change (C5k - baseline) at dE_tol = 0.3 from analysis/c5ki/c5ki.json,
+    checked against c5ki's assembled FT steps (baseline and C5k per-step census)."""
+    C = json.load(open(os.path.join(AN, "c5ki", "c5ki.json")))
+    out = {}
+    for g, lab in (("z3-flux", "11"), ("z4-flux", "20"), ("z3-full", "28")):
+        pr = C[f"pair_{g}_0.3"]
+        name = min(pr, key=lambda k: pr[k]["price"])  # c5ki final_ft
+        assert name == "C5k", (g, name)
+        out[lab] = {k: int(pr[name][k] - pr["baseline"][k]) for k in FTK} | {
+            "variant": name, "price_ratio_per_pair": pr[name]["price"] / pr["baseline"]["price"]}
+        for N in (3, 4):
+            st = C.get(f"step_{g}_N{N}_0.3")
+            if st:
+                P = 2 * (N * (N - 1) // 2) - N // 2
+                assert all(st["final"]["per_step"][k] - st["baseline"]["per_step"][k] == P * out[lab][k]
+                           for k in FTK), (g, N)
+                out[lab].setdefault("checked_steps_N", []).append(N)
+    return out
+
+
+C5K = c5k_change()
+
+
+def ft_c5k(ft, grid, N):
+    """(B) FT per-step census with the C5k pair term (grid '11', '20' or '28')."""
+    d = C5K[grid]
+    P = 2 * (N * (N - 1) // 2) - N // 2
+    out = dict(ft)
+    for k in FTK:
+        out[k] = ft[k] + P * d[k]
+        assert out[k] >= 0, (grid, N, k)
+    return out
+
+
 KEYMAP = {"(A) 11": "A11", "(A) 20": "A20", "(B) 11 walk": "B11", "(B) 11 flagsq": "B11q",
           "(B) 20": "B20", "(B) 28": "B28"}
 
@@ -211,7 +257,7 @@ def main():
         if "single" not in ft:
             ft.update({k: ft["units_ii"] * v for k, v in split.items()})
         isA = t["case"].startswith("(A)")
-        ft_head = ft_shared(ft, t["case"].split()[1], t["N"]) if isA else ft
+        ft_head = (ft_shared if isA else ft_c5k)(ft, t["case"].split()[1], t["N"])
         prepT = ext[t["N"]]["antisym"]["T"]
         f = F[(t["case"], t["N"], t["eps"])]
         row = dict(case=t["case"], N=t["N"], eps=t["eps"], n_steps=t["n_steps"],
@@ -237,11 +283,15 @@ def main():
         if isA:
             row["ft_W"] = "shared W (l3i); legacy LB / PG_L3 / PGb / MP: C6c W"
             row["A_FT_C6cW"] = ft_part(ft, t, prepT, n2s)
+        else:
+            row["ft_pair"] = "C5k (c5ki); legacy LB / PG_L3 / PGb / MP and NT SUM: pre-C5k"
+            row["B_FT_preC5k"] = ft_part(ft, t, prepT, n2s)
         rows.append(row)
 
     pick_all = {(r["case"], r["N"], r["eps"]): r for r in rows}
-    a28 = A28_rows(T, ext, kmax, CORR["(A) 11"], CORR["(B) 28"], pick_all, shared=True)
-    a28_old = A28_rows(T, ext, kmax, CORR["(A) 11"], CORR["(B) 28"], pick_all, shared=False)
+    a28 = A28_rows(T, ext, kmax, CORR["(A) 11"], CORR["(B) 28"], pick_all, shared=True, b_c5k=True)
+    a28_old = A28_rows(T, ext, kmax, CORR["(A) 11"], CORR["(B) 28"], pick_all, shared=False, b_c5k=False)
+    a28_preB = A28_rows(T, ext, kmax, CORR["(A) 11"], CORR["(B) 28"], pick_all, shared=True, b_c5k=False)
     okeys = ("T_exact", "single", "general", "nondiag", "zeta9", "units_ii", "ft_depth2_step")
     for r, o in zip(a28["rows"], a28_old["rows"]):
         assert (r["N"], r["eps"], r["n_steps_Kmax"]) == (o["N"], o["eps"], o["n_steps_Kmax"])
@@ -271,11 +321,15 @@ def main():
     kcols = [f"Teq_{m}_{g}_Kmax" for m, g in MODELS]
     Ns_all = sorted({r["N"] for r in rows})
 
-    def summary(old):
-        """(A)/(B) ratios and crossings; old = True prices (A) with the C6c W (A_FT_C6cW)."""
+    def summary(a_old, b_old):
+        """(A)/(B) ratios and crossings; a_old prices (A) with the C6c W (A_FT_C6cW),
+        b_old prices (B) with the pre-C5k pair term (B_FT_preC5k)."""
         def v(case, N, c, eps=1e-3):
             r = pick[(case, N, eps)]
-            return r["A_FT_C6cW"][c] if old and "A_FT_C6cW" in r and c in r["A_FT_C6cW"] else r[c]
+            for flag, key in ((a_old, "A_FT_C6cW"), (b_old, "B_FT_preC5k")):
+                if flag and key in r and c in r[key]:
+                    return r[key][c]
+            return r[c]
         S = {}
         S["A_over_B11walk_N4_eps1e3"] = {c: v("(A) 11", 4, c) / v("(B) 11 walk", 4, c) for c in cols}
         # crossover: first N at which (B) 11 walk exceeds (A) 11 (eps 1e-3, L3 step counts)
@@ -300,13 +354,16 @@ def main():
         S["crossing_Kmax_first_N_A_below_B"] = cr
         return S
 
-    S = summary(False)
-    S_old = summary(True)
+    S = summary(False, False)
+    S_old = summary(True, True)    # pre-L3i2 / pre-C5k (as committed under A_FT_C6cW)
+    S_preB = summary(False, True)  # shared-W (A) vs pre-C5k (B): the headline before C5k
     ratio, cross = S["A_over_B11walk_N4_eps1e3"], S["crossover_N_eps1e3"]
     ratio_kmax, ratio_kmax_vsN = S["A_over_B11walk_N4_eps1e3_Kmax"], S["A_over_B11walk_vsN_CDmeas_Kmax"]
     ratio_kraw, ratio_kraw_vsN = S["A_over_B11walk_N4_eps1e3_Kraw"], S["A_over_B11walk_vsN_CDmeas_Kraw"]
     ratio_axis = {f"Teq_{m}_{g}": ax[("(A) 11", "axis", 4, 1e-3)][f"Teq_{m}_{g}"]
                   / pick[("(B) 11 walk", 4, 1e-3)][f"Teq_{m}_{g}"] for m, g in MODELS}
+    ratio_axis_preB = {f"Teq_{m}_{g}": ax[("(A) 11", "axis", 4, 1e-3)][f"Teq_{m}_{g}"]
+                       / pick[("(B) 11 walk", 4, 1e-3)]["B_FT_preC5k"][f"Teq_{m}_{g}"] for m, g in MODELS}
     # per-gate reference at 1e-10
     ref = {}
     for m, g in MODELS:
@@ -327,7 +384,13 @@ def main():
                                 "L3 legacy columns (LB, PG_L3, PGb, MP) and the axis rows stay on the C6c W."),
              A_FT_C6cW=dict(S_old, A28={k: a28_old[k] for k in ("compare", "crossing", "ratio_A28_over_B28_large_N")},
                             note="(A) FT priced with the C6c W (the pre-L3i2 headline); per-row values in rows[i]['A_FT_C6cW'] "
-                                 "and A28.rows[i]['A_FT_C6cW']"))
+                                 "and A28.rows[i]['A_FT_C6cW']; (B) pre-C5k"),
+             C5k=dict(per_pair_term_change=C5K, source="analysis/c5ki/c5ki.json (pair_<grid>_0.3: C5k - baseline)",
+                      note="(B) FT census = L3 census + (2 C(N,2) - floor(N/2)) x change, for (B) 11 walk / flagsq / "
+                           "20 / 28. NT SUM and the L3 legacy columns stay pre-C5k."),
+             B_FT_preC5k=dict(S_preB, Aaxis_over_B11walk_N4_eps1e3=ratio_axis_preB, A28={k: a28_preB[k] for k in ("compare", "crossing", "ratio_A28_over_B28_large_N")},
+                              note="(B) FT priced with the pre-C5k pair term (C10g / L2d), (A) with the shared W: "
+                                   "the headline before C5k; per-row values in rows[i]['B_FT_preC5k']"))
     json.dump(R, open(OUT, "w"), indent=1)
 
     print("T per gate at eps = 1e-10 (diagonal: 2 R_Z at eps/2; arbitrary: 3 reflections at eps/3)")
@@ -377,29 +440,41 @@ def main():
         print(f"{'case':12s} " + " ".join(f"{c[4:]:>22s}" for c in hc) + "  NT SUM")
         for case in ("(B) 11 walk", "(A) 11", "(A) 20", "(B) 20", "(A) 28", "(B) 28"):
             r = a28p[(4, eps)] if case == "(A) 28" else pick[(case, 4, eps)]
-            old = r.get("A_FT_C6cW", {})
-            print(f"{case:12s} " + " ".join(f"{r[c]:10.2e}" + (f" (C6c {old[c]:8.2e})" if c in old else " " * 15) for c in hc)
+            old = r.get("A_FT_C6cW") or r.get("B_FT_preC5k") or {}
+            tag = "C6c" if "A_FT_C6cW" in r else "pre"
+            print(f"{case:12s} " + " ".join(f"{r[c]:10.2e}" + (f" ({tag} {old[c]:8.2e})" if c in old else " " * 15) for c in hc)
                   + f"  {r['nt_sum_Kmax']:.2e}")
-    print("\n(A)/(B) vs N, eps 1e-3, CD meas, Kmax: shared W [C6c W]")
+    print("\n(A)/(B) vs N, eps 1e-3, CD meas, Kmax: shared W / C5k {shared W / pre-C5k} [C6c W / pre-C5k]")
     a28r = {c["N"]: c["ratio_CD_meas"] for c in a28["compare"] if c["eps"] == 1e-3}
     a28o = {c["N"]: c["ratio_CD_meas"] for c in a28_old["compare"] if c["eps"] == 1e-3}
-    for lab, new_, old_ in (("11", ratio_kmax_vsN, S_old["A_over_B11walk_vsN_CDmeas_Kmax"]),
-                            ("20", S["A20_over_B20_vsN_CDmeas_Kmax"], S_old["A20_over_B20_vsN_CDmeas_Kmax"]),
-                            ("28", a28r, a28o)):
-        print(f"  {lab}: " + ", ".join(f"{N}: {new_[N]:.2f} [{old_[N]:.2f}]" for N in Ns_all))
+    a28p = {c["N"]: c["ratio_CD_meas"] for c in a28_preB["compare"] if c["eps"] == 1e-3}
+    for lab, new_, pre_, old_ in (("11", ratio_kmax_vsN, S_preB["A_over_B11walk_vsN_CDmeas_Kmax"],
+                                   S_old["A_over_B11walk_vsN_CDmeas_Kmax"]),
+                                  ("20", S["A20_over_B20_vsN_CDmeas_Kmax"], S_preB["A20_over_B20_vsN_CDmeas_Kmax"],
+                                   S_old["A20_over_B20_vsN_CDmeas_Kmax"]),
+                                  ("28", a28r, a28p, a28o)):
+        print(f"  {lab}: " + ", ".join(f"{N}: {new_[N]:.2f} {{{pre_[N]:.2f}}} [{old_[N]:.2f}]" for N in Ns_all))
     print("first N (L3 grid) with (A) < (B):", S["crossing_Kmax_first_N_A_below_B"])
-    print("  [C6c W:", S_old["crossing_Kmax_first_N_A_below_B"], "]")
+    print("  {pre-C5k:", S_preB["crossing_Kmax_first_N_A_below_B"], "}")
+    print("  [C6c W / pre-C5k:", S_old["crossing_Kmax_first_N_A_below_B"], "]")
     print("(A) 28 crossings (N <= 400):", a28["crossing"])
-    print("  [C6c W:", a28_old["crossing"], "]")
+    print("  {pre-C5k:", a28_preB["crossing"], "}")
+    print("  [C6c W / pre-C5k:", a28_old["crossing"], "]")
+    print("(A) 28 / (B) 28 at large N:", a28["ratio_A28_over_B28_large_N"])
+    print("\nC5k per-pair-term FT change (C5k - baseline, dE_tol 0.3):")
+    for g, d in C5K.items():
+        print(f"  {g}: " + ", ".join(f"{k} {d[k]:+d}" for k in FTK) + f", price ratio {d['price_ratio_per_pair']:.3f},"
+              f" checked on steps N = {d.get('checked_steps_N')}")
 
 
-def A28_rows(T, ext, kmax, corr, corrB, pick, shared=True):
+def A28_rows(T, ext, kmax, corr, corrB, pick, shared=True, b_c5k=True):
     """(A) on the 28-mode full grid: per-step census from analysis/l3e7c (exact law
     a N + b C(N,2) + c), K from l3e7 at N = 4 (x K11(N)/K11(4) x 1.1 elsewhere, kmax),
     compiled-census ratios of (A) 11 (assumption, as for (A) 20).  Rows at L3's N and
     both eps; (B) 28 compared from the main rows; crossings scanned on N = 2..400 with
     the (B) 28 per-pair / per-register law of L3.  shared: FT census with the L3i
-    shared W (NT unchanged); False gives the C6c-W FT values."""
+    shared W (NT unchanged); False gives the C6c-W FT values.  b_c5k: (B) 28 FT census
+    with the C5k pair term (ft_c5k); False gives the pre-C5k values."""
     E = json.load(open(os.path.join(AN, "l3e7c", "l3e7c.json")))
     law = E["law"]
     LB = T["L3b"]["lawB_per_pair_per_register"]["28 0.3"]
@@ -411,9 +486,10 @@ def A28_rows(T, ext, kmax, corr, corrB, pick, shared=True):
         d = {k: round(v["a"] * N + v["b"] * c2(N) + v["c"]) for k, v in law[mode].items()}  # exact integer law
         return ft_shared(d, "28", N) if (shared and mode == "ft") else d
 
-    def b28(N, mode):
+    def b28(N, mode, c5k=False):
         P = 2 * c2(N) - N // 2
-        return {k: P * x + N * y for k, (x, y) in LB[mode].items()}
+        d = {k: P * x + N * y for k, (x, y) in LB[mode].items()}
+        return ft_c5k(d, "28", N) if (c5k and mode == "ft") else d
 
     def prep(N):  # C9d antisymmetrizer (as analysis/l3 antisym, register length 5)
         return {"sum": c2(N) * (27 * 5 + 1) + 3 * ((N - 2) ** 2 // 4), "T": 75 * 5 * c2(N)}
@@ -427,7 +503,7 @@ def A28_rows(T, ext, kmax, corr, corrB, pick, shared=True):
         if case == "(A) 28":
             ft, nt, K, cr = a28(N, "ft"), a28(N, "nt")["sum"], kmax("(A) 28", N, kind), corr
         else:
-            ft, nt, K, cr = b28(N, "ft"), b28(N, "nt")["sum"], kmax("(B) 28", N, kind), corrB
+            ft, nt, K, cr = b28(N, "ft", b_c5k), b28(N, "nt")["sum"], kmax("(B) 28", N, kind), corrB
         n = math.ceil(6 * math.sqrt(K / eps))
         p = price(ft, n, prep(N)["T"], eps, model, gad, cr if census else None)
         return dict(K=K, n=n, nt=n * nt + prep(N)["sum"], step=p["step"], total=p["total"], delta=p["delta"])
@@ -456,6 +532,8 @@ def A28_rows(T, ext, kmax, corr, corrB, pick, shared=True):
                 row.update({key: r["K"], f"n_steps_{tag}": r["n"], f"nt_sum_{tag}": r["nt"]})
             rows.append(row)
             b = pick[("(B) 28", N, eps)]
+            if not b_c5k:
+                b = dict(b, **b["B_FT_preC5k"])
             c = dict(N=N, eps=eps, n_A28=row["n_steps_Kmax"], n_B28=b["n_steps_Kmax"],
                      nt_A28=row["nt_sum_Kmax"], nt_B28=b["nt_sum_Kmax"], ratio_nt=row["nt_sum_Kmax"] / b["nt_sum_Kmax"])
             for m, g in MODELS:
@@ -475,7 +553,7 @@ def A28_rows(T, ext, kmax, corr, corrB, pick, shared=True):
     cross = {
         "per_step_NT_SUM": first(lambda N: a28(N, "nt")["sum"] < b28(N, "nt")["sum"]),
         "per_step_CD_meas_delta1e-10": first(lambda N: price(a28(N, "ft"), 1, 0, 1e-10, "CD", "meas", corr)["step"]
-                                         < price(b28(N, "ft"), 1, 0, 1e-10, "CD", "meas", corrB)["step"]),
+                                         < price(b28(N, "ft", b_c5k), 1, 0, 1e-10, "CD", "meas", corrB)["step"]),
     }
     for eps in (1e-2, 1e-3):
         cross[f"total_NT_SUM_eps{eps:.0e}"] = first(
@@ -491,7 +569,7 @@ def A28_rows(T, ext, kmax, corr, corrB, pick, shared=True):
         for eps in (1e-2, 1e-3)} for N in (64, 128, 256, 400)}
     return dict(rows=rows, compare=comp, crossing=cross, ratio_A28_over_B28_large_N=large, census_corr=corr,
                 law_source="analysis/l3e7c/l3e7c.json", K_source="l3e7 (A) 28 N = 4: pf 1163 / raw 1276; "
-                "N != 4: x K11_A(N)/K11_A(4) x 1.1",
+                "N != 4: x K11_A(N)/K11_A(4) x 1.1", ft_pair_B28="C5k (c5ki)" if b_c5k else "pre-C5k (L2d)",
                 census_corr_note="(A) 11 compiled-census ratios (l3j, N = 4), as for (A) 20 (assumption)",
                 ft_W="shared W (l3i): census law + N x l3i per-register change" if shared else "C6c W")
 

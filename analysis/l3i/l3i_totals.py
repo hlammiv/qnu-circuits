@@ -6,7 +6,9 @@ and analysis/l3cd/l3cd.json (rows, step counts, compiled-census ratios).  The
 step counts, K, prep and pricing rules are those of l3cd (its price()); only the
 per-step FT census changes, by N x (per-register change).  Since L3i2, l3cd's
 headline (A) FT values are the shared-W ones; the C6c-W values it keeps under
-"A_FT_C6cW" are the default here, and both are asserted.  Writes l3i.json (with
+"A_FT_C6cW" are the default here, and both are asserted.  The (A)/(B) ratios
+here use the pre-C5k (B) values l3cd keeps under "B_FT_preC5k" (as when L3i ran);
+l3cd's headline (B) FT values are C5k's since the C5k adoption.  Writes l3i.json (with
 the sweep / step / verify parts).
 
   python3 analysis/l3i/l3i_totals.py > analysis/l3i/l3i_totals.out
@@ -96,6 +98,7 @@ def main():
         bcase = {"11": "(B) 11 walk", "20": "(B) 20", "28": "(B) 28"}[g]
         b = Bpick.get((bcase, N, eps))
         if b is not None:
+            b = b.get("B_FT_preC5k", b)
             row["B_case"] = bcase
             row["Teq_CD_meas_B"] = b["Teq_CD_meas_Kmax"]
             row["A_over_B_default"] = row["Teq_CD_meas_default"] / b["Teq_CD_meas_Kmax"]

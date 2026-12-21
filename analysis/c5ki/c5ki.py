@@ -141,9 +141,14 @@ L3CD = _l3cd()
 L3J = json.load(open(os.path.join(AN, "l3cd", "l3cd.json")))
 
 
+def pre_c5k(r):
+    """An l3cd (B) row with its FT values before the C5k adoption (kept there under B_FT_preC5k)."""
+    return dict(r, **r.get("B_FT_preC5k", {}))
+
+
 def grid_delta(g):
     r = [x for x in L3J["rows"] if x["case"] == L3CASE[g] and x["N"] == 4 and x["eps"] == 1e-3][0]
-    return r["delta_CD_meas"]
+    return pre_c5k(r)["delta_CD_meas"]
 
 
 def price(c, g):
@@ -550,6 +555,7 @@ def sec_totals():
         for r in L3J["rows"]:
             if r["case"] != L3CASE[g] or r["eps"] != 1e-3:
                 continue
+            r = pre_c5k(r)
             N = r["N"]
             npair = 2 * (N * (N - 1) // 2) - N // 2
             ft0 = dict(T=r["T_exact"], single=r["single"], general=r["general"],

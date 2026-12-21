@@ -72,7 +72,8 @@ p("\n## part 1: random states (12 per N), late = [500, 1000]; median [min, max]"
 mus = sorted({r["mu"] for r in get(chain=False)})
 for H in ("A", "F"):
     for q, lab in (("mode", "S_mode(x1) / shell"), ("fk", "S_FK / shell"), ("drift", "S_mode late − [100,200] (nats)"),
-                   ("fkdrift", "S_FK late − [100,200]"), ("haar", "S_mode(x1) / Haar")):
+                   ("fkdrift", "S_FK late − [100,200]"), ("haar", "S_mode(x1) / Haar"),
+                   ("fkhaar", "S_FK / Haar")):
         p(f"\n### {H}: {lab}")
         Nr = sorted({r["N"] for r in get(H=H, chain=False)})
         p("| μ | " + " | ".join(f"N = {N}" for N in Nr) + " |")
@@ -91,6 +92,9 @@ for H in ("A", "F"):
                     v = [r["mode_wlate"]["x1"] - r["mode_w100"]["x1"] for r in rr]
                 elif q == "fkdrift":
                     v = [r["fk_wlate"]["S"] - r["fk_w100"]["S"] for r in rr]
+                elif q == "fkhaar":
+                    ref = (lambda r: r["haar"]["fk_S"]) if H != "F" else (lambda r: r["haar_fwd"]["fk_S"])
+                    v = [r["fk_wlate"]["S"] / ref(r) for r in rr]
                 else:
                     ref = (lambda r: r["haar"]["mode_x1"]) if H != "F" else (lambda r: r["haar_fwd"]["mode_x1"])
                     v = [r["mode_wlate"]["x1"] / ref(r) for r in rr]

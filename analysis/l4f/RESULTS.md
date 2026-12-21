@@ -1,4 +1,4 @@
-# L4f: flavor | momentum entanglement, random states at four μ, (B) at N = 8
+# L4f: flavor | momentum entanglement, random states at four μ and N = 4–7, (B) at N = 8
 
 ![l4f](l4f.png)
 
@@ -6,8 +6,8 @@
 - *(a) S_FK(t), N = 8, μ = 0.3. Solid: e/μ; dashed: all e. Lines: Haar in the sector, N log 3 (the ceiling), and the (A) energy shell for e/μ.*
 - *(b) Late S_FK minus its t = 0 value vs N. Solid: e/μ; dashed: all e. Dotted: the room left below Haar.*
 - *(c) Late S_FK / energy shell vs N for e/μ (solid), e/μ/τ (dash-dot) and all e (dashed).*
-- *(a′) Part 1: 12 random mixed-flavor Slater states at N = 6, late S_mode / shell vs μ (median and range). Filled: (A); open: F (only 4 states at μ = 0.05).*
-- *(b′) Part 1: S_mode / shell vs tμ for the 12 random states under (A), N = 6. Line: median; band: range.*
+- *(a′) Part 1: 12 random mixed-flavor Slater states per (N, μ), N = 4–7, late S_mode / shell vs μ (median and range; markers by N, slightly offset in μ). Filled: (A); open: F. The F, N = 4, μ = 1 range runs off-scale to 8.1 (forward shell collapses, see Part 1).*
+- *(b′) Part 1: S_mode / shell vs tμ for the 12 random states under (A), N = 7. Line: median; band: range.*
 - *(c′) Part 2: N = 8 chain states. Bars: late S_mode / own shell. Ticks: the same over t ∈ [100, 200].*
 
 ## Answer first
@@ -25,11 +25,13 @@
 - **Single-flavor states stay nearly unentangled across flavor | momentum (part 3).**
   - All e and (e+μ)/√2 start at S_FK = 0 (they sit entirely in the symmetric irrep λ = (N)). Under F and B0 (N ≥ 5) and B03 (N = 6, 7) they stay at ≤ 0.6 nats; the exception is B03 (e+μ)/√2 at N = 8 (1.56).
   - Under (A) they reach 1.25–2.3 nats at N = 4–7, falling to 0.9 / 1.5 at N = 8. The fraction of the shell falls from 0.47 to 0.10 (all e, N = 4 → 8). This is the l4x Pauli-blocking / flavor-symmetric bottleneck again, now in a measure that only the vacuum term can move.
-- **Random mixed-flavor states thermalize at every μ (part 1, N = 6, 12 states per μ, t = 1000).**
-  - (A): late S_mode / shell has median 0.97 / 0.98 / 0.99 / 0.99 at μ = 0.05 / 0.1 / 0.3 / 1.0 (range 0.84–1.02).
-  - Drift from [100, 200] to [500, 1000] is median 0.14 nats at μ = 0.05 and 0.05–0.08 at μ ≥ 0.1. So small μ is slower, but it gets there by t = 1000.
-  - The approach collapses in tμ until tμ ≈ 1 (Fig. b′); after that the vacuum-driven tail sets the pace.
-  - F: 0.96–1.00 of its forward-space shell.
+- **Random mixed-flavor states thermalize at every μ for N ≥ 5 (part 1, N = 4–7, 12 states per (N, μ), t = 1000).**
+  - (A): late S_mode / shell has median 0.93–1.00 at N = 5–7 over μ = 0.05–1.0. At N = 7 it is flat in μ (0.95–0.97) with the tightest spread (0.92–1.00).
+  - N = 4 is the exception at small μ: 0.87 at μ = 0.05 and 0.91 at μ = 0.1 (0.75 / 0.86 of Haar). Its drift there is only 0.02 nats, so it has converged below the shell. This is a small-N effect, not slow dynamics.
+  - Small μ is slower. The S_mode drift from [100, 200] to [500, 1000] is median 0.10–0.14 nats at μ = 0.05 for N = 5–7, against 0.02–0.10 at μ ≥ 0.1.
+  - F: 0.95–1.00 of its forward-space shell at μ ≤ 0.3 for every N, and 0.94–0.95 of forward Haar at N = 5–7 for every μ. At μ = 1, small N, the forward shell is unreliable for S_mode as well (N = 4 median 1.32).
+  - The approach collapses in tμ until tμ ≈ 1 (Fig. b′, N = 7); after that the vacuum-driven tail sets the pace.
+  - S_FK: use Haar as the reference. Late S_FK / Haar is flat in μ: (A) 0.78–0.88 at N = 4, 0.89–0.91 at N = 5 and 0.95–0.96 at N = 6, 7; F 0.95–0.98. Against the shell, the ratio climbs to 1.64 (A) and 2.39 (F) at N = 4, μ = 1, which is the reference artifact.
 - **(B) at N = 8 (part 2).**
   - **B03 recovers most of (A)** for mixed-flavor states: late S_mode is 5.99 vs 6.68 for e/μ and 6.09 vs 6.78 for e/μ/τ. That is 0.86–0.87 of Haar (0.91–0.92 of its own shell), against 0.96–0.97 for (A). One-body S is within 0.1 of (A).
   - **B0 is the forward model plus a little.** Its one-body observables equal F's exactly (S = 3.17, S_K = log 8 = 2.08). Its S_mode is 0.4–0.5 nats above F's for e/μ and e/μ/τ and identical to F's for the single-flavor states.
@@ -51,11 +53,11 @@ From the `qnu-circuits` root; there is no change to `qnu/`. The scripts reuse `.
 - `check_fk.py`: `check` (vs brute force), `frozen` (dm² = 0), `cost N`.
 - `jobs.txt`: the planned queue, run as 3 single-thread jobs at a time. What ran:
   - chain states (ee, emu, coh, emt), μ = 0.3, t = 1000, N = 2–8, for A, B03, B0 and F (28 runs, all with the shell);
-  - random states (l4x set `rand:1:k`, k = 0–2, 4 states each), N = 6, t = 1000, μ ∈ {0.05, 0.1, 0.3, 1.0}: (A) at all four μ, F at μ = 0.1, 0.3, 1.0 and one sector at 0.05.
-  - **Not run:** the queue was stopped externally after these jobs. Random N = 4, 5, the other two F sectors at μ = 0.05, and random N = 7 (A at μ = 0.1, 0.3, 1.0) did not run. Every job that started finished.
+  - random states (l4x set `rand:1:k`, k = 0–2, 4 states each), N = 4–7, t = 1000, μ ∈ {0.05, 0.1, 0.3, 1.0}, (A) and F, all with the shell (96 runs).
+  - The first queue was stopped externally after the N = 6 random runs, with two F sectors at μ = 0.05 missing. A second pass (L4f2, the last block of `jobs.txt`) ran those two, N = 4, 5, and N = 7 for (A) and F at all four μ (74 runs, all finished).
 - **Cost** on the shared machine (load 15–22 during the N = 8 runs), 1 thread per job:
   - N = 8, four states, t = 1000, with shell: A 4.7 h, B03 3.6 h, F 2.4 h, B0 about 2.6 h.
-  - N = 7: A 51 min. N = 6 random: 1–10 min per job.
+  - N = 7: A 51 min (chain). N = 7 random (load 6–7): A 3–36 min, F 2–18 min per job; N ≤ 6 random: 1–10 min per job.
   - S_FK itself is cheap: Schur basis 4 s and about 2 s per state per time at N = 8 (7–8% of each run; ≤ 1.5 GB per job).
 
 ## Setup
@@ -117,22 +119,46 @@ From the `qnu-circuits` root; there is no change to `qnu/`. The scripts reuse `.
   - Under F and B, single-flavor states saturate early (t₅₀ ≈ 1.4–4) at a tiny value. That is a small fast wiggle, not thermalization.
 - **(e+μ)/√2** behaves like all e (S_FK ≤ 2.3 under (A), ≤ 0.6 under F). B03 at N = 8 is an exception at 1.56, above (A)'s 1.45, from a slow late rise.
 
-### Part 1: random mixed-flavor states, N = 6, t = 1000
+### Part 1: random mixed-flavor states, N = 4–7, t = 1000
 
-| (A), median [min, max] over 12 states | μ = 0.05 | 0.1 | 0.3 | 1.0 |
+Median [min, max] over 12 states per cell (`tables.out` has every table).
+
+| (A): late S_mode / shell | N = 4 | 5 | 6 | 7 |
 |---|---|---|---|---|
-| late S_mode / shell | 0.97 [0.84, 1.00] | 0.98 [0.90, 1.02] | 0.99 [0.91, 1.01] | 0.99 [0.91, 1.02] |
-| late S_mode / Haar | 0.93 [0.70, 0.97] | 0.96 [0.79, 0.98] | 0.97 [0.86, 0.98] | 0.97 [0.87, 0.99] |
-| S_mode drift, [100, 200] → late (nats) | 0.14 | 0.05 | 0.05 | 0.08 |
-| late S_FK / shell | 0.97 | 0.98 | 1.01 | 1.11 |
-| S_FK drift (nats) | 0.08 | 0.07 | 0.10 | 0.17 |
-| F: late S_mode / forward shell | 0.97 (4 states) | 0.96 | 0.98 | 1.00 |
+| μ = 0.05 | 0.87 [0.63, 1.05] | 0.93 [0.79, 0.96] | 0.97 [0.84, 1.00] | 0.95 [0.92, 1.00] |
+| 0.1 | 0.91 [0.81, 1.00] | 0.96 [0.86, 0.99] | 0.98 [0.90, 1.02] | 0.96 [0.92, 1.00] |
+| 0.3 | 0.97 [0.86, 1.00] | 0.98 [0.91, 0.99] | 0.99 [0.91, 1.01] | 0.97 [0.92, 1.00] |
+| 1.0 | 1.03 [0.94, 1.19] | 1.00 [0.94, 1.02] | 0.99 [0.91, 1.02] | 0.97 [0.92, 1.00] |
 
-- The l4x result (median 0.96–0.97 of the shell at t = 200, μ = 0.3) holds to t = 1000 and at μ = 0.05–1.0. Thermalization of mixed-flavor states is not specific to μ = 0.3.
-- The lowest states (0.84 at μ = 0.05) are the same two states at every μ (r1_0 and r2_1). Their ratio rises with μ (0.84 → 0.91).
-- **S_FK / shell > 1 at μ = 1.0 is a reference artifact, not over-thermalization.**
-  - At large μ the narrow window (σ = 0.1) picks few eigenstates of the pair term inside each λ block, and the pair term acts on momentum only. So the shell's in-irrep S_FK collapses: the median shell value goes 2.57 → 1.90 from μ = 0.05 to 1.0, and 1.60 → 0.13 for the forward shell. The evolved states keep 2.4–2.5.
-  - Against Haar, late S_FK is 0.95–0.97 at μ = 1.0. The energy shell is not the right reference for S_FK when σ is narrow compared with the vacuum term's effect.
+| F: late S_mode / forward shell | N = 4 | 5 | 6 | 7 |
+|---|---|---|---|---|
+| μ = 0.05 | 0.95 [0.74, 1.09] | 0.97 [0.85, 1.00] | 0.97 [0.95, 1.03] | 0.96 [0.87, 1.01] |
+| 0.1 | 0.95 [0.80, 1.06] | 0.97 [0.81, 1.00] | 0.96 [0.91, 1.02] | 0.96 [0.88, 1.00] |
+| 0.3 | 1.00 [0.84, 1.20] | 0.99 [0.81, 1.05] | 0.98 [0.87, 1.04] | 0.96 [0.88, 1.01] |
+| 1.0 | 1.32 [0.76, 8.06] | 1.07 [0.89, 1.32] | 1.00 [0.89, 1.20] | 0.98 [0.93, 1.06] |
+
+| median over 12 states | N = 4 | 5 | 6 | 7 |
+|---|---|---|---|---|
+| (A) S_mode / Haar, μ = 0.05 → 1.0 | 0.75 → 0.93 | 0.86 → 0.95 | 0.93 → 0.97 | 0.94 → 0.96 |
+| F S_mode / forward Haar, all μ | 0.89–0.93 | 0.93–0.94 | 0.94–0.95 | 0.94 |
+| (A) S_mode drift (nats), μ = 0.05 / 0.1 / 0.3 / 1.0 | 0.02 / 0.02 / 0.02 / 0.03 | 0.10 / 0.03 / 0.07 / 0.08 | 0.14 / 0.05 / 0.05 / 0.08 | 0.11 / 0.04 / 0.07 / 0.10 |
+| F S_mode drift (nats), all μ | 0.00–0.05 | 0.03–0.07 | 0.01–0.05 | 0.02–0.04 |
+| (A) S_FK / Haar, all μ | 0.78–0.88 | 0.89–0.91 | 0.95–0.96 | 0.95 |
+| F S_FK / forward Haar, all μ | 0.98 | 0.95–0.96 | 0.97–0.98 | 0.97–0.98 |
+| (A) S_FK / shell, μ = 0.05 → 1.0 | 0.91 → 1.64 | 0.93 → 1.34 | 0.97 → 1.11 | 0.96 → 1.05 |
+| (A) S_FK drift (nats), μ = 0.05 → 1.0 | 0.02 → 0.06 | 0.08 → 0.13 | 0.08 → 0.17 | 0.07 → 0.21 |
+
+Drift is late minus the [100, 200] mean.
+
+- The l4x result (median 0.96–0.97 of the shell at t = 200, μ = 0.3) holds to t = 1000 at μ = 0.05–1.0 and N = 5–7. Thermalization of mixed-flavor states is not specific to μ = 0.3 or to N = 6.
+- **N = 4 at small μ falls short and stays short.** The median is 0.87 of the shell at μ = 0.05, with one state at 0.63, and the drift is ~0.02 nats. It looks like a finite-size limit of the small 4-particle sector, not slow dynamics. By N = 5 the shortfall is 0.93, and by N = 6, 7 it is gone.
+- **The spread shrinks with N.** At N = 7 every (A) state is within 0.92–1.00 of the shell at every μ, and the median does not depend on μ (0.95–0.97). At N = 6 the lowest states (0.84 at μ = 0.05) are the same two states at every μ (r1_0 and r2_1), and their ratio rises with μ (0.84 → 0.91).
+- **Small μ is slower.** At μ = 0.05 the S_mode drift past t = 200 is 0.10–0.14 nats for N = 5–7, against 0.03–0.10 at μ ≥ 0.1. Under F the drift is ≤ 0.07 at every μ and N.
+- **S_FK / shell > 1 at large μ is a reference artifact, not over-thermalization.**
+  - At large μ the narrow window (σ = 0.1) picks few eigenstates of the pair term inside each λ block, and the pair term acts on momentum only. So the shell's in-irrep S_FK collapses. At N = 6 the median shell value goes 2.57 → 1.90 from μ = 0.05 to 1.0, and 1.60 → 0.13 for the forward shell, while the evolved states keep 2.4–2.5.
+  - The artifact is worse at small N (fewer eigenstates in the window): (A) S_FK / shell is 1.64 at N = 4, 1.34 at N = 5, 1.11 at N = 6 and 1.05 at N = 7 (μ = 1). Under F it is 1.35–2.39 at μ = 1.
+  - At N = 4, 5 and μ = 1 the forward shell is unreliable for S_mode under F as well (median 1.32 and 1.07; one N = 4 state at 8.1).
+  - Against Haar, late S_FK is flat in μ at every N (table). Haar is the bound to quote for S_FK at μ ≳ 0.3, and for F at small N.
 
 ### Part 2: (B) at N = 8, μ = 0.3, t = 1000
 
@@ -156,10 +182,10 @@ From the `qnu-circuits` root; there is no change to `qnu/`. The scripts reuse `.
 ## Caveats
 
 - **Grid.** 11 modes only. Single-flavor results are Pauli-blocked as in l4x, and N = 8 fills 8 of 11 orbitals of one flavor.
-- **Part 1** is at N = 6 only (the queue was stopped before N = 4, 5 and 7). F at μ = 0.05 has 4 states.
+- **Part 1** has 12 states per (N, μ) from one random set (`rand:1`). N = 8 random states were not run.
 - **Energy shell.** 2 samples, σ = 0.1. It respects N, Z and E but not the extra conservation laws: flavor SU(3) up to the vacuum term, Σ|z| for B0, and the forward space only for F.
-  - For S_FK the shell is unreliable at μ ≥ 0.3 under F and at μ = 1 under (A) (see Part 1). Use Haar as the bound there.
+  - For S_FK the shell is unreliable at μ ≥ 0.3 under F and at μ = 1 under (A), and more so at small N (see Part 1). For S_mode under F it is unreliable at N = 4, 5, μ = 1. Use Haar as the bound there.
   - The F rows in Fig. (c) use the forward shell and are affected the same way at N = 3–5.
 - **S_FK includes the statistics part.** Σ p_λ log d_λ (3.2–3.8 nats at N = 8) is not "physical" entanglement in the sense of mode entanglement. The in-irrep part is the cleaner measure of genuine flavor–momentum correlation, and it is stored separately (`fk_*` keys `H`, `stat`, `inn`).
 - **t₅₀(S_FK)** comes from a grid of 2 (t ≤ 20) and 10 (t > 20), and is coarse.
-- **One μ (0.3) for the chain S_FK scan.** μ-dependence of S_FK comes only from the random states at N = 6.
+- **One μ (0.3) for the chain S_FK scan.** μ-dependence of S_FK comes only from the random states (N = 4–7).

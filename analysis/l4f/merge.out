@@ -1,7 +1,31 @@
 g11_A_N2_mu0.3_t1000_chain.json wall 1s fk 0s norm 8.9e-15
 g11_A_N3_mu0.3_t1000_chain.json wall 2s fk 0s norm 1.1e-13
+g11_A_N4_mu0.05_t1000_rand-1-0.json wall 3s fk 0s norm 7.5e-14
+g11_A_N4_mu0.05_t1000_rand-1-1.json wall 7s fk 0s norm 8.0e-14
+g11_A_N4_mu0.05_t1000_rand-1-2.json wall 3s fk 0s norm 8.0e-14
+g11_A_N4_mu0.1_t1000_rand-1-0.json wall 4s fk 0s norm 6.3e-14
+g11_A_N4_mu0.1_t1000_rand-1-1.json wall 7s fk 0s norm 5.4e-14
+g11_A_N4_mu0.1_t1000_rand-1-2.json wall 4s fk 0s norm 1.1e-13
 g11_A_N4_mu0.3_t1000_chain.json wall 8s fk 0s norm 6.6e-14
+g11_A_N4_mu0.3_t1000_rand-1-0.json wall 4s fk 0s norm 1.7e-13
+g11_A_N4_mu0.3_t1000_rand-1-1.json wall 9s fk 0s norm 8.7e-14
+g11_A_N4_mu0.3_t1000_rand-1-2.json wall 4s fk 0s norm 2.2e-13
+g11_A_N4_mu1.0_t1000_rand-1-0.json wall 6s fk 0s norm 2.7e-13
+g11_A_N4_mu1.0_t1000_rand-1-1.json wall 12s fk 0s norm 2.6e-13
+g11_A_N4_mu1.0_t1000_rand-1-2.json wall 6s fk 0s norm 6.4e-13
+g11_A_N5_mu0.05_t1000_rand-1-0.json wall 20s fk 1s norm 1.1e-14
+g11_A_N5_mu0.05_t1000_rand-1-1.json wall 15s fk 1s norm 9.0e-14
+g11_A_N5_mu0.05_t1000_rand-1-2.json wall 14s fk 1s norm 4.1e-14
+g11_A_N5_mu0.1_t1000_rand-1-0.json wall 20s fk 1s norm 5.9e-14
+g11_A_N5_mu0.1_t1000_rand-1-1.json wall 15s fk 1s norm 7.2e-14
+g11_A_N5_mu0.1_t1000_rand-1-2.json wall 15s fk 1s norm 3.0e-14
 g11_A_N5_mu0.3_t1000_chain.json wall 34s fk 1s norm 2.0e-13
+g11_A_N5_mu0.3_t1000_rand-1-0.json wall 27s fk 1s norm 3.7e-13
+g11_A_N5_mu0.3_t1000_rand-1-1.json wall 20s fk 1s norm 4.6e-14
+g11_A_N5_mu0.3_t1000_rand-1-2.json wall 17s fk 1s norm 2.5e-13
+g11_A_N5_mu1.0_t1000_rand-1-0.json wall 47s fk 1s norm 3.3e-13
+g11_A_N5_mu1.0_t1000_rand-1-1.json wall 32s fk 1s norm 8.2e-13
+g11_A_N5_mu1.0_t1000_rand-1-2.json wall 24s fk 1s norm 6.8e-13
 g11_A_N6_mu0.05_t1000_rand-1-0.json wall 79s fk 6s norm 6.2e-14
 g11_A_N6_mu0.05_t1000_rand-1-1.json wall 170s fk 8s norm 1.0e-13
 g11_A_N6_mu0.05_t1000_rand-1-2.json wall 114s fk 6s norm 6.9e-14
@@ -15,7 +39,19 @@ g11_A_N6_mu0.3_t1000_rand-1-2.json wall 181s fk 7s norm 5.4e-13
 g11_A_N6_mu1.0_t1000_rand-1-0.json wall 239s fk 6s norm 1.9e-13
 g11_A_N6_mu1.0_t1000_rand-1-1.json wall 584s fk 8s norm 7.2e-13
 g11_A_N6_mu1.0_t1000_rand-1-2.json wall 344s fk 7s norm 4.4e-13
+g11_A_N7_mu0.05_t1000_rand-1-0.json wall 485s fk 61s norm 2.2e-13
+g11_A_N7_mu0.05_t1000_rand-1-1.json wall 755s fk 74s norm 2.7e-13
+g11_A_N7_mu0.05_t1000_rand-1-2.json wall 155s fk 34s norm 1.6e-13
+g11_A_N7_mu0.1_t1000_rand-1-0.json wall 548s fk 63s norm 4.8e-13
+g11_A_N7_mu0.1_t1000_rand-1-1.json wall 821s fk 74s norm 8.2e-14
+g11_A_N7_mu0.1_t1000_rand-1-2.json wall 171s fk 34s norm 1.2e-13
 g11_A_N7_mu0.3_t1000_chain.json wall 3041s fk 98s norm 2.0e-13
+g11_A_N7_mu0.3_t1000_rand-1-0.json wall 807s fk 64s norm 7.8e-13
+g11_A_N7_mu0.3_t1000_rand-1-1.json wall 1178s fk 76s norm 7.7e-13
+g11_A_N7_mu0.3_t1000_rand-1-2.json wall 239s fk 35s norm 9.3e-13
+g11_A_N7_mu1.0_t1000_rand-1-0.json wall 1462s fk 59s norm 3.2e-13
+g11_A_N7_mu1.0_t1000_rand-1-1.json wall 2185s fk 71s norm 6.8e-13
+g11_A_N7_mu1.0_t1000_rand-1-2.json wall 427s fk 33s norm 4.4e-13
 g11_A_N8_mu0.3_t1000_chain.json wall 17682s fk 1161s norm 1.1e-12
 g11_B03_N2_mu0.3_t1000_chain.json wall 1s fk 0s norm 3.0e-14
 g11_B03_N3_mu0.3_t1000_chain.json wall 1s fk 0s norm 3.2e-14
@@ -33,9 +69,35 @@ g11_B0_N7_mu0.3_t1000_chain.json wall 1262s fk 91s norm 7.0e-13
 g11_B0_N8_mu0.3_t1000_chain.json wall 9058s fk 1174s norm 1.1e-12
 g11_F_N2_mu0.3_t1000_chain.json wall 1s fk 0s norm 3.8e-14
 g11_F_N3_mu0.3_t1000_chain.json wall 1s fk 0s norm 3.3e-14
+g11_F_N4_mu0.05_t1000_rand-1-0.json wall 3s fk 0s norm 2.5e-14
+g11_F_N4_mu0.05_t1000_rand-1-1.json wall 5s fk 0s norm 6.7e-14
+g11_F_N4_mu0.05_t1000_rand-1-2.json wall 3s fk 0s norm 8.3e-15
+g11_F_N4_mu0.1_t1000_rand-1-0.json wall 3s fk 0s norm 2.8e-14
+g11_F_N4_mu0.1_t1000_rand-1-1.json wall 6s fk 0s norm 6.9e-14
+g11_F_N4_mu0.1_t1000_rand-1-2.json wall 3s fk 0s norm 1.3e-13
 g11_F_N4_mu0.3_t1000_chain.json wall 6s fk 0s norm 1.5e-13
+g11_F_N4_mu0.3_t1000_rand-1-0.json wall 3s fk 0s norm 2.1e-14
+g11_F_N4_mu0.3_t1000_rand-1-1.json wall 6s fk 0s norm 4.2e-14
+g11_F_N4_mu0.3_t1000_rand-1-2.json wall 3s fk 0s norm 3.9e-13
+g11_F_N4_mu1.0_t1000_rand-1-0.json wall 4s fk 0s norm 1.2e-13
+g11_F_N4_mu1.0_t1000_rand-1-1.json wall 7s fk 0s norm 4.2e-13
+g11_F_N4_mu1.0_t1000_rand-1-2.json wall 4s fk 0s norm 7.6e-13
+g11_F_N5_mu0.05_t1000_rand-1-0.json wall 13s fk 1s norm 1.6e-14
+g11_F_N5_mu0.05_t1000_rand-1-1.json wall 10s fk 1s norm 2.5e-14
+g11_F_N5_mu0.05_t1000_rand-1-2.json wall 11s fk 1s norm 5.4e-14
+g11_F_N5_mu0.1_t1000_rand-1-0.json wall 13s fk 1s norm 2.4e-14
+g11_F_N5_mu0.1_t1000_rand-1-1.json wall 11s fk 1s norm 8.1e-14
+g11_F_N5_mu0.1_t1000_rand-1-2.json wall 12s fk 1s norm 3.8e-14
 g11_F_N5_mu0.3_t1000_chain.json wall 21s fk 1s norm 4.3e-14
+g11_F_N5_mu0.3_t1000_rand-1-0.json wall 15s fk 1s norm 5.9e-14
+g11_F_N5_mu0.3_t1000_rand-1-1.json wall 12s fk 1s norm 2.6e-13
+g11_F_N5_mu0.3_t1000_rand-1-2.json wall 13s fk 1s norm 3.0e-13
+g11_F_N5_mu1.0_t1000_rand-1-0.json wall 22s fk 1s norm 6.7e-13
+g11_F_N5_mu1.0_t1000_rand-1-1.json wall 16s fk 1s norm 9.0e-13
+g11_F_N5_mu1.0_t1000_rand-1-2.json wall 15s fk 1s norm 3.8e-13
 g11_F_N6_mu0.05_t1000_rand-1-0.json wall 56s fk 6s norm 1.4e-14
+g11_F_N6_mu0.05_t1000_rand-1-1.json wall 91s fk 7s norm 1.1e-13
+g11_F_N6_mu0.05_t1000_rand-1-2.json wall 59s fk 6s norm 3.6e-15
 g11_F_N6_mu0.1_t1000_rand-1-0.json wall 51s fk 6s norm 1.3e-13
 g11_F_N6_mu0.1_t1000_rand-1-1.json wall 139s fk 9s norm 2.3e-13
 g11_F_N6_mu0.1_t1000_rand-1-2.json wall 91s fk 7s norm 5.8e-14
@@ -46,7 +108,19 @@ g11_F_N6_mu0.3_t1000_rand-1-2.json wall 111s fk 7s norm 5.3e-13
 g11_F_N6_mu1.0_t1000_rand-1-0.json wall 93s fk 5s norm 1.0e-12
 g11_F_N6_mu1.0_t1000_rand-1-1.json wall 266s fk 8s norm 1.4e-13
 g11_F_N6_mu1.0_t1000_rand-1-2.json wall 161s fk 7s norm 1.1e-13
+g11_F_N7_mu0.05_t1000_rand-1-0.json wall 338s fk 63s norm 2.3e-13
+g11_F_N7_mu0.05_t1000_rand-1-1.json wall 455s fk 74s norm 5.7e-14
+g11_F_N7_mu0.05_t1000_rand-1-2.json wall 109s fk 33s norm 1.1e-14
+g11_F_N7_mu0.1_t1000_rand-1-0.json wall 361s fk 65s norm 4.7e-13
+g11_F_N7_mu0.1_t1000_rand-1-1.json wall 490s fk 75s norm 2.5e-13
+g11_F_N7_mu0.1_t1000_rand-1-2.json wall 124s fk 35s norm 4.6e-13
 g11_F_N7_mu0.3_t1000_chain.json wall 1207s fk 90s norm 3.5e-13
+g11_F_N7_mu0.3_t1000_rand-1-0.json wall 429s fk 65s norm 4.3e-13
+g11_F_N7_mu0.3_t1000_rand-1-1.json wall 686s fk 79s norm 7.6e-13
+g11_F_N7_mu0.3_t1000_rand-1-2.json wall 141s fk 35s norm 3.0e-13
+g11_F_N7_mu1.0_t1000_rand-1-0.json wall 659s fk 60s norm 2.8e-13
+g11_F_N7_mu1.0_t1000_rand-1-1.json wall 1069s fk 73s norm 1.7e-13
+g11_F_N7_mu1.0_t1000_rand-1-2.json wall 222s fk 34s norm 1.0e-13
 g11_F_N8_mu0.3_t1000_chain.json wall 8478s fk 1114s norm 1.7e-13
 A 2 0.3 1000.0 ee S_FK0 0.000 late 0.641 (H 0.44 stat 0.00 in 0.20) haar 1.628 shell 1.173 mode 0.783/2.072/1.154 S 1.476 t50fk 10.0
 A 2 0.3 1000.0 emu S_FK0 0.693 late 0.816 (H 0.69 stat 0.00 in 0.13) haar 1.628 shell 1.065 mode 0.699/2.072/1.064 S 1.392 t50fk 12.0
@@ -56,14 +130,110 @@ A 3 0.3 1000.0 ee S_FK0 0.000 late 1.436 (H 0.46 stat 0.12 in 0.85) haar 2.977 s
 A 3 0.3 1000.0 emu S_FK0 1.099 late 2.157 (H 0.68 stat 0.46 in 1.02) haar 2.977 shell 2.14 mode 1.996/2.595/2.221 S 2.736 t50fk 14.0
 A 3 0.3 1000.0 coh S_FK0 0.000 late 1.809 (H 0.58 stat 0.18 in 1.05) haar 2.977 shell 2.021 mode 1.998/2.595/2.426 S 2.771 t50fk 14.0
 A 3 0.3 1000.0 emt S_FK0 1.792 late 2.407 (H 0.84 stat 0.47 in 1.09) haar 2.977 shell 2.081 mode 1.978/2.595/2.262 S 2.773 t50fk 14.0
+A 4 0.05 1000.0 r0_0 S_FK0 2.588 late 3.155 (H 1.10 stat 0.83 in 1.22) haar 4.108 shell 3.863 mode 2.461/3.331/3.133 S 2.796 t50fk 70.0
+A 4 0.05 1000.0 r0_1 S_FK0 2.467 late 3.049 (H 1.15 stat 0.84 in 1.05) haar 4.108 shell 3.729 mode 1.766/3.331/2.796 S 2.643 t50fk 30.0
+A 4 0.05 1000.0 r0_2 S_FK0 2.442 late 3.135 (H 1.15 stat 0.82 in 1.16) haar 4.108 shell 3.538 mode 2.131/3.331/2.592 S 2.753 t50fk 14.0
+A 4 0.05 1000.0 r0_3 S_FK0 2.740 late 3.108 (H 1.21 stat 0.82 in 1.07) haar 4.108 shell 2.742 mode 2.159/3.331/2.063 S 2.743 t50fk 50.0
+A 4 0.05 1000.0 r1_0 S_FK0 2.136 late 3.568 (H 1.17 stat 0.88 in 1.52) haar 4.234 shell 3.862 mode 3.176/4.031/3.314 S 3.068 t50fk 18.0
+A 4 0.05 1000.0 r1_1 S_FK0 2.639 late 3.678 (H 1.14 stat 0.80 in 1.73) haar 4.234 shell 3.957 mode 3.481/4.031/3.803 S 3.207 t50fk 70.0
+A 4 0.05 1000.0 r1_2 S_FK0 2.687 late 3.230 (H 1.18 stat 0.90 in 1.15) haar 4.234 shell 3.711 mode 2.452/4.031/3.049 S 2.705 t50fk 30.0
+A 4 0.05 1000.0 r1_3 S_FK0 2.470 late 3.338 (H 1.14 stat 0.84 in 1.36) haar 4.234 shell 3.986 mode 2.536/4.031/3.728 S 3.013 t50fk 50.0
+A 4 0.05 1000.0 r2_0 S_FK0 2.426 late 3.722 (H 1.16 stat 0.87 in 1.70) haar 4.130 shell 3.848 mode 2.470/2.658/2.575 S 3.094 t50fk 10.8
+A 4 0.05 1000.0 r2_1 S_FK0 2.415 late 3.331 (H 1.06 stat 0.84 in 1.43) haar 4.130 shell 3.74 mode 2.228/2.658/2.576 S 2.938 t50fk 14.0
+A 4 0.05 1000.0 r2_2 S_FK0 2.639 late 3.459 (H 1.14 stat 0.87 in 1.45) haar 4.130 shell 3.677 mode 2.240/2.658/2.535 S 2.950 t50fk 30.0
+A 4 0.05 1000.0 r2_3 S_FK0 2.496 late 3.219 (H 1.09 stat 0.87 in 1.25) haar 4.130 shell 2.942 mode 2.021/2.658/2.19 S 2.734 t50fk 18.0
+A 4 0.1 1000.0 r0_0 S_FK0 2.588 late 3.342 (H 1.18 stat 0.83 in 1.33) haar 4.108 shell 3.848 mode 2.882/3.331/3.175 S 2.966 t50fk 40.0
+A 4 0.1 1000.0 r0_1 S_FK0 2.467 late 3.349 (H 1.15 stat 0.88 in 1.32) haar 4.108 shell 3.697 mode 2.331/3.331/2.888 S 2.841 t50fk 30.0
+A 4 0.1 1000.0 r0_2 S_FK0 2.442 late 3.179 (H 1.14 stat 0.79 in 1.24) haar 4.108 shell 3.444 mode 2.356/3.331/2.789 S 2.898 t50fk 20.0
+A 4 0.1 1000.0 r0_3 S_FK0 2.740 late 3.304 (H 1.19 stat 0.84 in 1.28) haar 4.108 shell 2.871 mode 2.367/3.331/2.73 S 2.878 t50fk 50.0
+A 4 0.1 1000.0 r1_0 S_FK0 2.136 late 3.702 (H 1.19 stat 0.83 in 1.69) haar 4.234 shell 3.802 mode 3.475/4.031/3.519 S 3.216 t50fk 16.0
+A 4 0.1 1000.0 r1_1 S_FK0 2.639 late 3.800 (H 1.14 stat 0.82 in 1.83) haar 4.234 shell 3.833 mode 3.683/4.031/3.879 S 3.315 t50fk 40.0
+A 4 0.1 1000.0 r1_2 S_FK0 2.687 late 3.389 (H 1.19 stat 0.90 in 1.30) haar 4.234 shell 3.765 mode 2.777/4.031/3.268 S 2.877 t50fk 20.0
+A 4 0.1 1000.0 r1_3 S_FK0 2.470 late 3.688 (H 1.19 stat 0.84 in 1.67) haar 4.234 shell 3.913 mode 3.318/4.031/3.816 S 3.300 t50fk 30.0
+A 4 0.1 1000.0 r2_0 S_FK0 2.426 late 3.740 (H 1.11 stat 0.88 in 1.75) haar 4.130 shell 3.602 mode 2.526/2.658/2.601 S 3.136 t50fk 12.0
+A 4 0.1 1000.0 r2_1 S_FK0 2.415 late 3.518 (H 1.06 stat 0.86 in 1.60) haar 4.130 shell 3.623 mode 2.404/2.658/2.576 S 3.063 t50fk 18.0
+A 4 0.1 1000.0 r2_2 S_FK0 2.639 late 3.520 (H 1.13 stat 0.84 in 1.54) haar 4.130 shell 3.588 mode 2.341/2.658/2.551 S 3.047 t50fk 16.0
+A 4 0.1 1000.0 r2_3 S_FK0 2.496 late 3.378 (H 1.05 stat 0.85 in 1.47) haar 4.130 shell 2.468 mode 2.275/2.658/2.282 S 2.943 t50fk 30.0
 A 4 0.3 1000.0 ee S_FK0 0.000 late 1.710 (H 0.47 stat 0.19 in 1.05) haar 4.235 shell 3.642 mode 2.472/3.713/3.574 S 2.791 t50fk 20.0
 A 4 0.3 1000.0 emu S_FK0 1.792 late 3.767 (H 1.17 stat 0.87 in 1.73) haar 4.235 shell 3.64 mode 3.414/3.713/3.389 S 3.249 t50fk 18.0
 A 4 0.3 1000.0 coh S_FK0 0.000 late 2.051 (H 0.59 stat 0.26 in 1.20) haar 4.235 shell 3.542 mode 2.765/3.713/3.664 S 2.969 t50fk 12.0
 A 4 0.3 1000.0 emt S_FK0 2.485 late 3.726 (H 1.21 stat 0.92 in 1.60) haar 4.235 shell 3.666 mode 3.283/3.713/3.352 S 3.196 t50fk 14.0
+A 4 0.3 1000.0 r0_0 S_FK0 2.588 late 3.470 (H 1.13 stat 0.85 in 1.48) haar 4.108 shell 3.584 mode 3.091/3.331/3.235 S 3.079 t50fk 30.0
+A 4 0.3 1000.0 r0_1 S_FK0 2.467 late 3.476 (H 1.21 stat 0.85 in 1.41) haar 4.108 shell 3.569 mode 2.735/3.331/3.169 S 2.989 t50fk 12.0
+A 4 0.3 1000.0 r0_2 S_FK0 2.442 late 3.397 (H 1.15 stat 0.78 in 1.47) haar 4.108 shell 2.611 mode 2.777/3.331/2.964 S 3.060 t50fk 30.0
+A 4 0.3 1000.0 r0_3 S_FK0 2.740 late 3.447 (H 1.19 stat 0.85 in 1.41) haar 4.108 shell 2.496 mode 2.689/3.331/2.678 S 3.031 t50fk 40.0
+A 4 0.3 1000.0 r1_0 S_FK0 2.136 late 3.778 (H 1.23 stat 0.76 in 1.79) haar 4.234 shell 3.492 mode 3.762/4.031/3.829 S 3.331 t50fk 20.0
+A 4 0.3 1000.0 r1_1 S_FK0 2.639 late 3.789 (H 1.18 stat 0.82 in 1.78) haar 4.234 shell 3.465 mode 3.773/4.031/3.874 S 3.336 t50fk 40.0
+A 4 0.3 1000.0 r1_2 S_FK0 2.687 late 3.621 (H 1.19 stat 0.90 in 1.53) haar 4.234 shell 3.612 mode 3.270/4.031/3.707 S 3.117 t50fk 30.0
+A 4 0.3 1000.0 r1_3 S_FK0 2.470 late 3.890 (H 1.15 stat 0.83 in 1.90) haar 4.234 shell 3.486 mode 3.733/4.031/3.767 S 3.394 t50fk 30.0
+A 4 0.3 1000.0 r2_0 S_FK0 2.426 late 3.739 (H 1.17 stat 0.85 in 1.72) haar 4.130 shell 2.975 mode 2.534/2.658/2.591 S 3.170 t50fk 16.0
+A 4 0.3 1000.0 r2_1 S_FK0 2.415 late 3.640 (H 0.95 stat 0.89 in 1.80) haar 4.130 shell 3.008 mode 2.513/2.658/2.562 S 3.146 t50fk 30.0
+A 4 0.3 1000.0 r2_2 S_FK0 2.639 late 3.647 (H 1.10 stat 0.86 in 1.69) haar 4.130 shell 3.003 mode 2.428/2.658/2.569 S 3.110 t50fk 18.0
+A 4 0.3 1000.0 r2_3 S_FK0 2.496 late 3.562 (H 1.04 stat 0.87 in 1.66) haar 4.130 shell 2.106 mode 2.462/2.658/2.543 S 3.084 t50fk 30.0
+A 4 1.0 1000.0 r0_0 S_FK0 2.588 late 3.548 (H 1.14 stat 0.83 in 1.58) haar 4.108 shell 2.599 mode 3.109/3.331/3.069 S 3.101 t50fk 40.0
+A 4 1.0 1000.0 r0_1 S_FK0 2.467 late 3.584 (H 1.16 stat 0.85 in 1.57) haar 4.108 shell 2.852 mode 2.984/3.331/3.159 S 3.075 t50fk 20.0
+A 4 1.0 1000.0 r0_2 S_FK0 2.442 late 3.396 (H 1.13 stat 0.78 in 1.49) haar 4.108 shell 1.506 mode 2.794/3.331/2.639 S 3.075 t50fk 30.0
+A 4 1.0 1000.0 r0_3 S_FK0 2.740 late 3.478 (H 1.21 stat 0.85 in 1.42) haar 4.108 shell 1.263 mode 2.764/3.331/2.395 S 3.070 t50fk 40.0
+A 4 1.0 1000.0 r1_0 S_FK0 2.136 late 3.752 (H 1.22 stat 0.73 in 1.80) haar 4.234 shell 2.628 mode 3.802/4.031/3.638 S 3.357 t50fk 30.0
+A 4 1.0 1000.0 r1_1 S_FK0 2.639 late 3.807 (H 1.17 stat 0.83 in 1.81) haar 4.234 shell 2.485 mode 3.841/4.031/3.595 S 3.355 t50fk 50.0
+A 4 1.0 1000.0 r1_2 S_FK0 2.687 late 3.740 (H 1.19 stat 0.88 in 1.67) haar 4.234 shell 2.824 mode 3.558/4.031/3.602 S 3.249 t50fk 30.0
+A 4 1.0 1000.0 r1_3 S_FK0 2.470 late 3.796 (H 1.21 stat 0.79 in 1.80) haar 4.234 shell 2.158 mode 3.578/4.031/3.163 S 3.383 t50fk 30.0
+A 4 1.0 1000.0 r2_0 S_FK0 2.426 late 3.764 (H 1.16 stat 0.84 in 1.76) haar 4.130 shell 2.261 mode 2.554/2.658/2.557 S 3.178 t50fk 30.0
+A 4 1.0 1000.0 r2_1 S_FK0 2.415 late 3.643 (H 0.97 stat 0.88 in 1.80) haar 4.130 shell 2.169 mode 2.503/2.658/2.562 S 3.150 t50fk 30.0
+A 4 1.0 1000.0 r2_2 S_FK0 2.639 late 3.627 (H 1.13 stat 0.82 in 1.68) haar 4.130 shell 2.236 mode 2.441/2.658/2.532 S 3.119 t50fk 30.0
+A 4 1.0 1000.0 r2_3 S_FK0 2.496 late 3.688 (H 1.06 stat 0.85 in 1.78) haar 4.130 shell 1.23 mode 2.526/2.658/2.127 S 3.156 t50fk 30.0
+A 5 0.05 1000.0 r0_0 S_FK0 3.620 late 4.736 (H 1.35 stat 1.42 in 1.97) haar 5.348 shell 4.811 mode 3.692/4.368/3.876 S 3.114 t50fk 50.0
+A 5 0.05 1000.0 r0_1 S_FK0 3.430 late 4.859 (H 1.39 stat 1.44 in 2.03) haar 5.348 shell 5.166 mode 3.769/4.368/4.226 S 3.203 t50fk 14.0
+A 5 0.05 1000.0 r0_2 S_FK0 3.657 late 4.781 (H 1.37 stat 1.42 in 1.99) haar 5.348 shell 5.157 mode 3.916/4.368/4.212 S 3.228 t50fk 60.0
+A 5 0.05 1000.0 r0_3 S_FK0 3.661 late 4.367 (H 1.36 stat 1.37 in 1.63) haar 5.348 shell 5.202 mode 3.432/4.368/4.245 S 3.074 t50fk 50.0
+A 5 0.05 1000.0 r1_0 S_FK0 3.834 late 4.703 (H 1.43 stat 1.45 in 1.83) haar 5.312 shell 5.046 mode 3.478/4.214/3.902 S 3.090 t50fk 50.0
+A 5 0.05 1000.0 r1_1 S_FK0 3.887 late 4.929 (H 1.41 stat 1.50 in 2.02) haar 5.312 shell 5.065 mode 3.776/4.214/3.913 S 3.151 t50fk 30.0
+A 5 0.05 1000.0 r1_2 S_FK0 3.287 late 4.733 (H 1.46 stat 1.35 in 1.92) haar 5.312 shell 5.072 mode 3.747/4.214/4.037 S 3.186 t50fk 30.0
+A 5 0.05 1000.0 r1_3 S_FK0 3.664 late 4.719 (H 1.36 stat 1.49 in 1.87) haar 5.312 shell 5.073 mode 3.618/4.214/3.913 S 3.090 t50fk 20.0
+A 5 0.05 1000.0 r2_0 S_FK0 3.974 late 4.510 (H 1.39 stat 1.45 in 1.67) haar 5.217 shell 4.898 mode 2.277/2.678/2.585 S 2.977 t50fk 60.0
+A 5 0.05 1000.0 r2_1 S_FK0 3.707 late 4.738 (H 1.41 stat 1.50 in 1.83) haar 5.217 shell 4.843 mode 2.446/2.678/2.602 S 3.042 t50fk 16.0
+A 5 0.05 1000.0 r2_2 S_FK0 3.557 late 4.372 (H 1.38 stat 1.42 in 1.57) haar 5.217 shell 4.879 mode 2.047/2.678/2.589 S 2.915 t50fk 14.0
+A 5 0.05 1000.0 r2_3 S_FK0 3.283 late 4.648 (H 1.43 stat 1.39 in 1.82) haar 5.217 shell 4.828 mode 2.458/2.678/2.557 S 3.068 t50fk 18.0
+A 5 0.1 1000.0 r0_0 S_FK0 3.620 late 4.768 (H 1.32 stat 1.41 in 2.04) haar 5.348 shell 4.697 mode 3.913/4.368/4.057 S 3.219 t50fk 50.0
+A 5 0.1 1000.0 r0_1 S_FK0 3.430 late 5.025 (H 1.41 stat 1.43 in 2.19) haar 5.348 shell 5.069 mode 4.112/4.368/4.29 S 3.317 t50fk 16.0
+A 5 0.1 1000.0 r0_2 S_FK0 3.657 late 4.952 (H 1.34 stat 1.46 in 2.15) haar 5.348 shell 5.066 mode 4.150/4.368/4.271 S 3.303 t50fk 50.0
+A 5 0.1 1000.0 r0_3 S_FK0 3.661 late 4.476 (H 1.36 stat 1.39 in 1.73) haar 5.348 shell 5.119 mode 3.686/4.368/4.304 S 3.154 t50fk 50.0
+A 5 0.1 1000.0 r1_0 S_FK0 3.834 late 4.974 (H 1.45 stat 1.47 in 2.05) haar 5.312 shell 5.0 mode 4.013/4.214/4.092 S 3.252 t50fk 40.0
+A 5 0.1 1000.0 r1_1 S_FK0 3.887 late 5.018 (H 1.40 stat 1.52 in 2.10) haar 5.312 shell 5.005 mode 3.967/4.214/4.073 S 3.221 t50fk 30.0
+A 5 0.1 1000.0 r1_2 S_FK0 3.287 late 4.654 (H 1.43 stat 1.29 in 1.93) haar 5.312 shell 4.918 mode 3.815/4.214/4.038 S 3.206 t50fk 40.0
+A 5 0.1 1000.0 r1_3 S_FK0 3.664 late 4.766 (H 1.36 stat 1.49 in 1.91) haar 5.312 shell 4.954 mode 3.790/4.214/4.013 S 3.158 t50fk 14.0
+A 5 0.1 1000.0 r2_0 S_FK0 3.974 late 4.601 (H 1.43 stat 1.43 in 1.75) haar 5.217 shell 4.778 mode 2.396/2.678/2.624 S 3.035 t50fk 60.0
+A 5 0.1 1000.0 r2_1 S_FK0 3.707 late 4.811 (H 1.43 stat 1.49 in 1.89) haar 5.217 shell 4.803 mode 2.518/2.678/2.613 S 3.102 t50fk 14.0
+A 5 0.1 1000.0 r2_2 S_FK0 3.557 late 4.764 (H 1.40 stat 1.48 in 1.88) haar 5.217 shell 4.852 mode 2.475/2.678/2.631 S 3.116 t50fk 20.0
+A 5 0.1 1000.0 r2_3 S_FK0 3.283 late 4.677 (H 1.34 stat 1.39 in 1.95) haar 5.217 shell 4.651 mode 2.544/2.678/2.581 S 3.118 t50fk 18.0
 A 5 0.3 1000.0 ee S_FK0 0.000 late 1.401 (H 0.38 stat 0.14 in 0.88) haar 5.379 shell 4.91 mode 2.370/4.426/4.284 S 2.833 t50fk 40.0
 A 5 0.3 1000.0 emu S_FK0 2.303 late 4.775 (H 1.37 stat 1.50 in 1.91) haar 5.379 shell 4.833 mode 3.915/4.426/4.158 S 3.268 t50fk 20.0
 A 5 0.3 1000.0 coh S_FK0 0.000 late 2.269 (H 0.74 stat 0.37 in 1.16) haar 5.379 shell 4.884 mode 2.974/4.426/4.276 S 3.057 t50fk 40.0
 A 5 0.3 1000.0 emt S_FK0 3.401 late 4.989 (H 1.42 stat 1.56 in 2.01) haar 5.379 shell 4.877 mode 4.023/4.426/4.165 S 3.313 t50fk 16.0
+A 5 0.3 1000.0 r0_0 S_FK0 3.620 late 4.824 (H 1.33 stat 1.40 in 2.10) haar 5.348 shell 4.519 mode 4.071/4.368/4.191 S 3.283 t50fk 50.0
+A 5 0.3 1000.0 r0_1 S_FK0 3.430 late 5.019 (H 1.42 stat 1.36 in 2.24) haar 5.348 shell 4.739 mode 4.209/4.368/4.28 S 3.345 t50fk 30.0
+A 5 0.3 1000.0 r0_2 S_FK0 3.657 late 4.967 (H 1.30 stat 1.45 in 2.22) haar 5.348 shell 4.644 mode 4.193/4.368/4.253 S 3.323 t50fk 60.0
+A 5 0.3 1000.0 r0_3 S_FK0 3.661 late 4.524 (H 1.34 stat 1.40 in 1.79) haar 5.348 shell 4.698 mode 3.869/4.368/4.26 S 3.204 t50fk 50.0
+A 5 0.3 1000.0 r1_0 S_FK0 3.834 late 5.048 (H 1.40 stat 1.46 in 2.19) haar 5.312 shell 4.711 mode 4.104/4.214/4.138 S 3.285 t50fk 50.0
+A 5 0.3 1000.0 r1_1 S_FK0 3.887 late 5.065 (H 1.43 stat 1.50 in 2.14) haar 5.312 shell 4.623 mode 4.104/4.214/4.14 S 3.273 t50fk 30.0
+A 5 0.3 1000.0 r1_2 S_FK0 3.287 late 4.801 (H 1.38 stat 1.32 in 2.10) haar 5.312 shell 4.459 mode 3.954/4.214/4.084 S 3.248 t50fk 40.0
+A 5 0.3 1000.0 r1_3 S_FK0 3.664 late 4.825 (H 1.35 stat 1.49 in 1.99) haar 5.312 shell 4.613 mode 3.940/4.214/4.065 S 3.218 t50fk 18.0
+A 5 0.3 1000.0 r2_0 S_FK0 3.974 late 4.687 (H 1.43 stat 1.43 in 1.82) haar 5.217 shell 3.995 mode 2.487/2.678/2.598 S 3.093 t50fk 60.0
+A 5 0.3 1000.0 r2_1 S_FK0 3.707 late 4.883 (H 1.41 stat 1.46 in 2.01) haar 5.217 shell 4.469 mode 2.588/2.678/2.628 S 3.147 t50fk 20.0
+A 5 0.3 1000.0 r2_2 S_FK0 3.557 late 4.655 (H 1.43 stat 1.42 in 1.80) haar 5.217 shell 4.516 mode 2.466/2.678/2.67 S 3.112 t50fk 30.0
+A 5 0.3 1000.0 r2_3 S_FK0 3.283 late 4.720 (H 1.36 stat 1.34 in 2.02) haar 5.217 shell 4.213 mode 2.607/2.678/2.657 S 3.158 t50fk 30.0
+A 5 1.0 1000.0 r0_0 S_FK0 3.620 late 4.825 (H 1.32 stat 1.40 in 2.11) haar 5.348 shell 3.606 mode 4.129/4.368/4.147 S 3.299 t50fk 60.0
+A 5 1.0 1000.0 r0_1 S_FK0 3.430 late 4.935 (H 1.41 stat 1.35 in 2.18) haar 5.348 shell 3.805 mode 4.173/4.368/4.147 S 3.335 t50fk 40.0
+A 5 1.0 1000.0 r0_2 S_FK0 3.657 late 4.935 (H 1.26 stat 1.45 in 2.22) haar 5.348 shell 3.79 mode 4.197/4.368/4.139 S 3.324 t50fk 70.0
+A 5 1.0 1000.0 r0_3 S_FK0 3.661 late 4.483 (H 1.32 stat 1.41 in 1.75) haar 5.348 shell 3.728 mode 3.876/4.368/4.134 S 3.208 t50fk 60.0
+A 5 1.0 1000.0 r1_0 S_FK0 3.834 late 5.048 (H 1.37 stat 1.46 in 2.22) haar 5.312 shell 3.685 mode 4.099/4.214/4.031 S 3.286 t50fk 60.0
+A 5 1.0 1000.0 r1_1 S_FK0 3.887 late 5.037 (H 1.41 stat 1.50 in 2.12) haar 5.312 shell 3.785 mode 4.123/4.214/4.071 S 3.279 t50fk 40.0
+A 5 1.0 1000.0 r1_2 S_FK0 3.287 late 4.760 (H 1.34 stat 1.28 in 2.14) haar 5.312 shell 3.556 mode 3.933/4.214/3.922 S 3.253 t50fk 50.0
+A 5 1.0 1000.0 r1_3 S_FK0 3.664 late 4.759 (H 1.29 stat 1.46 in 2.01) haar 5.312 shell 3.999 mode 3.924/4.214/4.069 S 3.222 t50fk 30.0
+A 5 1.0 1000.0 r2_0 S_FK0 3.974 late 4.679 (H 1.44 stat 1.43 in 1.81) haar 5.217 shell 3.155 mode 2.498/2.678/2.552 S 3.101 t50fk 70.0
+A 5 1.0 1000.0 r2_1 S_FK0 3.707 late 4.880 (H 1.35 stat 1.45 in 2.08) haar 5.217 shell 3.587 mode 2.614/2.678/2.632 S 3.159 t50fk 30.0
+A 5 1.0 1000.0 r2_2 S_FK0 3.557 late 4.676 (H 1.39 stat 1.41 in 1.88) haar 5.217 shell 3.31 mode 2.499/2.678/2.629 S 3.125 t50fk 40.0
+A 5 1.0 1000.0 r2_3 S_FK0 3.283 late 4.691 (H 1.34 stat 1.32 in 2.03) haar 5.217 shell 3.404 mode 2.609/2.678/2.576 S 3.163 t50fk 40.0
 A 6 0.05 1000.0 r0_0 S_FK0 4.939 late 6.104 (H 1.60 stat 2.19 in 2.31) haar 6.440 shell 6.246 mode 4.243/4.511/4.343 S 3.234 t50fk 40.0
 A 6 0.05 1000.0 r0_1 S_FK0 4.995 late 6.145 (H 1.63 stat 2.12 in 2.40) haar 6.440 shell 6.269 mode 4.361/4.511/4.439 S 3.283 t50fk 30.0
 A 6 0.05 1000.0 r0_2 S_FK0 4.557 late 6.164 (H 1.68 stat 2.00 in 2.48) haar 6.440 shell 6.317 mode 4.369/4.511/4.427 S 3.303 t50fk 40.0
@@ -116,10 +286,58 @@ A 6 1.0 1000.0 r2_0 S_FK0 4.963 late 6.072 (H 1.61 stat 2.07 in 2.39) haar 6.484
 A 6 1.0 1000.0 r2_1 S_FK0 4.663 late 5.582 (H 1.54 stat 2.05 in 1.99) haar 6.484 shell 5.687 mode 4.696/5.375/5.163 S 3.250 t50fk 40.0
 A 6 1.0 1000.0 r2_2 S_FK0 4.836 late 6.140 (H 1.59 stat 2.05 in 2.50) haar 6.484 shell 5.482 mode 5.174/5.375/5.236 S 3.386 t50fk 60.0
 A 6 1.0 1000.0 r2_3 S_FK0 5.196 late 6.367 (H 1.64 stat 2.12 in 2.61) haar 6.484 shell 5.649 mode 5.295/5.375/5.21 S 3.400 t50fk 50.0
+A 7 0.05 1000.0 r0_0 S_FK0 5.305 late 6.847 (H 1.85 stat 2.64 in 2.36) haar 7.578 shell 7.529 mode 5.318/5.871/5.793 S 3.313 t50fk 40.0
+A 7 0.05 1000.0 r0_1 S_FK0 6.572 late 7.503 (H 1.78 stat 2.93 in 2.79) haar 7.578 shell 7.542 mode 5.798/5.871/5.784 S 3.411 t50fk 20.0
+A 7 0.05 1000.0 r0_2 S_FK0 6.088 late 7.265 (H 1.84 stat 2.76 in 2.66) haar 7.578 shell 7.526 mode 5.475/5.871/5.683 S 3.352 t50fk 40.0
+A 7 0.05 1000.0 r0_3 S_FK0 6.243 late 7.356 (H 1.82 stat 2.83 in 2.70) haar 7.578 shell 7.532 mode 5.593/5.871/5.708 S 3.363 t50fk 50.0
+A 7 0.05 1000.0 r1_0 S_FK0 6.049 late 7.345 (H 1.83 stat 2.83 in 2.69) haar 7.603 shell 7.577 mode 6.088/6.336/6.177 S 3.437 t50fk 50.0
+A 7 0.05 1000.0 r1_1 S_FK0 5.448 late 7.085 (H 1.81 stat 2.80 in 2.48) haar 7.603 shell 7.562 mode 5.908/6.336/6.192 S 3.396 t50fk 20.0
+A 7 0.05 1000.0 r1_2 S_FK0 6.560 late 7.208 (H 1.80 stat 2.81 in 2.60) haar 7.603 shell 7.579 mode 5.872/6.336/6.164 S 3.391 t50fk 40.0
+A 7 0.05 1000.0 r1_3 S_FK0 5.986 late 7.096 (H 1.80 stat 2.87 in 2.43) haar 7.603 shell 7.51 mode 5.789/6.336/6.086 S 3.391 t50fk 40.0
+A 7 0.05 1000.0 r2_0 S_FK0 6.453 late 7.094 (H 1.80 stat 2.88 in 2.42) haar 7.461 shell 7.363 mode 4.225/4.482/4.425 S 3.212 t50fk 30.0
+A 7 0.05 1000.0 r2_1 S_FK0 6.339 late 7.021 (H 1.77 stat 2.90 in 2.35) haar 7.461 shell 7.351 mode 4.210/4.482/4.438 S 3.203 t50fk 18.0
+A 7 0.05 1000.0 r2_2 S_FK0 6.031 late 7.363 (H 1.78 stat 2.95 in 2.62) haar 7.461 shell 7.378 mode 4.402/4.482/4.414 S 3.260 t50fk 30.0
+A 7 0.05 1000.0 r2_3 S_FK0 6.337 late 6.875 (H 1.80 stat 2.83 in 2.25) haar 7.461 shell 7.345 mode 4.104/4.482/4.431 S 3.175 t50fk 30.0
+A 7 0.1 1000.0 r0_0 S_FK0 5.305 late 6.843 (H 1.87 stat 2.60 in 2.37) haar 7.578 shell 7.496 mode 5.359/5.871/5.822 S 3.317 t50fk 40.0
+A 7 0.1 1000.0 r0_1 S_FK0 6.572 late 7.515 (H 1.79 stat 2.93 in 2.79) haar 7.578 shell 7.503 mode 5.831/5.871/5.825 S 3.412 t50fk 18.0
+A 7 0.1 1000.0 r0_2 S_FK0 6.088 late 7.333 (H 1.83 stat 2.77 in 2.73) haar 7.578 shell 7.501 mode 5.636/5.871/5.766 S 3.375 t50fk 40.0
+A 7 0.1 1000.0 r0_3 S_FK0 6.243 late 7.379 (H 1.83 stat 2.80 in 2.74) haar 7.578 shell 7.505 mode 5.674/5.871/5.763 S 3.378 t50fk 50.0
+A 7 0.1 1000.0 r1_0 S_FK0 6.049 late 7.350 (H 1.84 stat 2.82 in 2.69) haar 7.603 shell 7.554 mode 6.144/6.336/6.233 S 3.438 t50fk 40.0
+A 7 0.1 1000.0 r1_1 S_FK0 5.448 late 7.091 (H 1.82 stat 2.79 in 2.48) haar 7.603 shell 7.537 mode 5.954/6.336/6.243 S 3.397 t50fk 30.0
+A 7 0.1 1000.0 r1_2 S_FK0 6.560 late 7.232 (H 1.80 stat 2.81 in 2.62) haar 7.603 shell 7.553 mode 5.998/6.336/6.214 S 3.407 t50fk 40.0
+A 7 0.1 1000.0 r1_3 S_FK0 5.986 late 7.126 (H 1.80 stat 2.88 in 2.45) haar 7.603 shell 7.491 mode 5.955/6.336/6.196 S 3.402 t50fk 30.0
+A 7 0.1 1000.0 r2_0 S_FK0 6.453 late 7.132 (H 1.79 stat 2.87 in 2.46) haar 7.461 shell 7.293 mode 4.287/4.482/4.452 S 3.222 t50fk 30.0
+A 7 0.1 1000.0 r2_1 S_FK0 6.339 late 7.055 (H 1.78 stat 2.89 in 2.39) haar 7.461 shell 7.287 mode 4.271/4.482/4.461 S 3.213 t50fk 18.0
+A 7 0.1 1000.0 r2_2 S_FK0 6.031 late 7.383 (H 1.80 stat 2.93 in 2.65) haar 7.461 shell 7.3 mode 4.442/4.482/4.448 S 3.268 t50fk 30.0
+A 7 0.1 1000.0 r2_3 S_FK0 6.337 late 6.909 (H 1.80 stat 2.83 in 2.28) haar 7.461 shell 7.293 mode 4.160/4.482/4.458 S 3.185 t50fk 20.0
 A 7 0.3 1000.0 ee S_FK0 0.000 late 1.249 (H 0.27 stat 0.12 in 0.86) haar 7.616 shell 7.381 mode 2.163/6.180/5.983 S 2.900 t50fk 70.0
 A 7 0.3 1000.0 emu S_FK0 3.555 late 7.032 (H 1.80 stat 2.82 in 2.41) haar 7.616 shell 7.206 mode 5.481/6.180/5.705 S 3.375 t50fk 30.0
 A 7 0.3 1000.0 coh S_FK0 0.000 late 2.109 (H 0.68 stat 0.40 in 1.02) haar 7.616 shell 7.415 mode 3.074/6.180/6.027 S 3.117 t50fk 70.0
 A 7 0.3 1000.0 emt S_FK0 5.347 late 7.215 (H 1.77 stat 2.99 in 2.45) haar 7.616 shell 7.223 mode 5.686/6.180/5.731 S 3.409 t50fk 18.0
+A 7 0.3 1000.0 r0_0 S_FK0 5.305 late 6.864 (H 1.85 stat 2.57 in 2.44) haar 7.578 shell 7.382 mode 5.375/5.871/5.825 S 3.318 t50fk 60.0
+A 7 0.3 1000.0 r0_1 S_FK0 6.572 late 7.524 (H 1.80 stat 2.92 in 2.81) haar 7.578 shell 7.375 mode 5.839/5.871/5.822 S 3.412 t50fk 30.0
+A 7 0.3 1000.0 r0_2 S_FK0 6.088 late 7.343 (H 1.83 stat 2.78 in 2.74) haar 7.578 shell 7.373 mode 5.685/5.871/5.823 S 3.384 t50fk 60.0
+A 7 0.3 1000.0 r0_3 S_FK0 6.243 late 7.373 (H 1.84 stat 2.79 in 2.75) haar 7.578 shell 7.342 mode 5.708/5.871/5.804 S 3.386 t50fk 60.0
+A 7 0.3 1000.0 r1_0 S_FK0 6.049 late 7.357 (H 1.84 stat 2.81 in 2.71) haar 7.603 shell 7.451 mode 6.165/6.336/6.266 S 3.439 t50fk 50.0
+A 7 0.3 1000.0 r1_1 S_FK0 5.448 late 7.085 (H 1.84 stat 2.74 in 2.50) haar 7.603 shell 7.434 mode 5.962/6.336/6.269 S 3.396 t50fk 40.0
+A 7 0.3 1000.0 r1_2 S_FK0 6.560 late 7.233 (H 1.80 stat 2.83 in 2.61) haar 7.603 shell 7.437 mode 6.052/6.336/6.263 S 3.414 t50fk 40.0
+A 7 0.3 1000.0 r1_3 S_FK0 5.986 late 7.137 (H 1.82 stat 2.85 in 2.47) haar 7.603 shell 7.406 mode 6.005/6.336/6.255 S 3.406 t50fk 30.0
+A 7 0.3 1000.0 r2_0 S_FK0 6.453 late 7.145 (H 1.80 stat 2.87 in 2.47) haar 7.461 shell 7.058 mode 4.301/4.482/4.449 S 3.224 t50fk 30.0
+A 7 0.3 1000.0 r2_1 S_FK0 6.339 late 7.068 (H 1.78 stat 2.87 in 2.42) haar 7.461 shell 7.053 mode 4.287/4.482/4.445 S 3.214 t50fk 30.0
+A 7 0.3 1000.0 r2_2 S_FK0 6.031 late 7.371 (H 1.83 stat 2.86 in 2.68) haar 7.461 shell 7.044 mode 4.432/4.482/4.461 S 3.269 t50fk 40.0
+A 7 0.3 1000.0 r2_3 S_FK0 6.337 late 6.915 (H 1.81 stat 2.83 in 2.28) haar 7.461 shell 7.06 mode 4.174/4.482/4.458 S 3.188 t50fk 30.0
+A 7 1.0 1000.0 r0_0 S_FK0 5.305 late 6.818 (H 1.82 stat 2.49 in 2.51) haar 7.578 shell 6.994 mode 5.343/5.871/5.828 S 3.317 t50fk 90.0
+A 7 1.0 1000.0 r0_1 S_FK0 6.572 late 7.515 (H 1.81 stat 2.91 in 2.80) haar 7.578 shell 7.015 mode 5.836/5.871/5.817 S 3.411 t50fk 60.0
+A 7 1.0 1000.0 r0_2 S_FK0 6.088 late 7.321 (H 1.81 stat 2.78 in 2.74) haar 7.578 shell 6.991 mode 5.688/5.871/5.829 S 3.385 t50fk 80.0
+A 7 1.0 1000.0 r0_3 S_FK0 6.243 late 7.345 (H 1.82 stat 2.78 in 2.74) haar 7.578 shell 6.948 mode 5.707/5.871/5.814 S 3.388 t50fk 80.0
+A 7 1.0 1000.0 r1_0 S_FK0 6.049 late 7.324 (H 1.86 stat 2.73 in 2.73) haar 7.603 shell 7.094 mode 6.146/6.336/6.267 S 3.439 t50fk 60.0
+A 7 1.0 1000.0 r1_1 S_FK0 5.448 late 7.026 (H 1.83 stat 2.64 in 2.56) haar 7.603 shell 7.127 mode 5.921/6.336/6.265 S 3.394 t50fk 70.0
+A 7 1.0 1000.0 r1_2 S_FK0 6.560 late 7.202 (H 1.80 stat 2.86 in 2.54) haar 7.603 shell 7.107 mode 6.060/6.336/6.267 S 3.414 t50fk 50.0
+A 7 1.0 1000.0 r1_3 S_FK0 5.986 late 7.142 (H 1.82 stat 2.79 in 2.52) haar 7.603 shell 7.133 mode 6.005/6.336/6.262 S 3.407 t50fk 60.0
+A 7 1.0 1000.0 r2_0 S_FK0 6.453 late 7.146 (H 1.79 stat 2.86 in 2.49) haar 7.461 shell 6.536 mode 4.302/4.482/4.438 S 3.224 t50fk 50.0
+A 7 1.0 1000.0 r2_1 S_FK0 6.339 late 7.061 (H 1.78 stat 2.85 in 2.43) haar 7.461 shell 6.514 mode 4.286/4.482/4.426 S 3.214 t50fk 50.0
+A 7 1.0 1000.0 r2_2 S_FK0 6.031 late 7.295 (H 1.81 stat 2.78 in 2.71) haar 7.461 shell 6.597 mode 4.409/4.482/4.447 S 3.267 t50fk 60.0
+A 7 1.0 1000.0 r2_3 S_FK0 6.337 late 6.902 (H 1.82 stat 2.83 in 2.26) haar 7.461 shell 6.519 mode 4.175/4.482/4.434 S 3.188 t50fk 50.0
 A 8 0.3 1000.0 ee S_FK0 0.000 late 0.883 (H 0.29 stat 0.14 in 0.45) haar 8.690 shell 8.584 mode 1.483/6.960/6.897 S 2.696 t50fk 100.0
 A 8 0.3 1000.0 emu S_FK0 4.248 late 8.426 (H 1.97 stat 3.70 in 2.76) haar 8.690 shell 8.445 mode 6.682/6.960/6.716 S 3.442 t50fk 40.0
 A 8 0.3 1000.0 coh S_FK0 0.000 late 1.451 (H 0.57 stat 0.35 in 0.53) haar 8.690 shell 8.589 mode 2.347/6.960/6.903 S 2.957 t50fk 80.0
@@ -188,18 +406,122 @@ F 3 0.3 1000.0 ee S_FK0 0.000 late 0.114 (H 0.10 stat 0.01 in 0.00) haar 2.977 s
 F 3 0.3 1000.0 emu S_FK0 1.099 late 1.539 (H 0.56 stat 0.53 in 0.45) haar 2.977 shell 1.51 mode 0.895/2.595/0.942 S 1.984 t50fk 14.0
 F 3 0.3 1000.0 coh S_FK0 0.000 late 0.239 (H 0.20 stat 0.04 in 0.00) haar 2.977 shell 1.019 mode 0.612/2.595/0.952 S 1.715 t50fk 4.0
 F 3 0.3 1000.0 emt S_FK0 1.792 late 1.752 (H 0.86 stat 0.46 in 0.43) haar 2.977 shell 1.428 mode 0.918/2.595/1.003 S 1.996 t50fk None
+F 4 0.05 1000.0 r0_0 S_FK0 2.588 late 2.571 (H 1.09 stat 0.84 in 0.65) haar 4.108 shell 2.662 mode 1.415/3.331/1.634 S 2.298 t50fk None
+F 4 0.05 1000.0 r0_1 S_FK0 2.467 late 2.690 (H 1.16 stat 0.84 in 0.69) haar 4.108 shell 2.697 mode 0.939/3.331/1.039 S 2.379 t50fk 2.4
+F 4 0.05 1000.0 r0_2 S_FK0 2.442 late 2.564 (H 1.15 stat 0.77 in 0.64) haar 4.108 shell 2.642 mode 0.981/3.331/0.993 S 2.370 t50fk 3.6
+F 4 0.05 1000.0 r0_3 S_FK0 2.740 late 2.704 (H 1.20 stat 0.84 in 0.66) haar 4.108 shell 2.227 mode 0.964/3.331/1.066 S 2.307 t50fk None
+F 4 0.05 1000.0 r1_0 S_FK0 2.136 late 2.600 (H 1.10 stat 0.81 in 0.69) haar 4.234 shell 2.622 mode 1.640/4.031/1.561 S 2.410 t50fk 10.8
+F 4 0.05 1000.0 r1_1 S_FK0 2.639 late 2.579 (H 1.12 stat 0.82 in 0.63) haar 4.234 shell 2.664 mode 1.492/4.031/1.719 S 2.348 t50fk None
+F 4 0.05 1000.0 r1_2 S_FK0 2.687 late 2.755 (H 1.14 stat 0.91 in 0.70) haar 4.234 shell 2.602 mode 1.465/4.031/1.533 S 2.314 t50fk 40.0
+F 4 0.05 1000.0 r1_3 S_FK0 2.470 late 2.616 (H 1.13 stat 0.81 in 0.67) haar 4.234 shell 2.588 mode 1.026/4.031/0.938 S 2.373 t50fk 8.4
+F 4 0.05 1000.0 r2_0 S_FK0 2.426 late 2.764 (H 1.19 stat 0.87 in 0.70) haar 4.130 shell 2.532 mode 0.997/2.658/0.977 S 2.379 t50fk 4.8
+F 4 0.05 1000.0 r2_1 S_FK0 2.415 late 2.534 (H 0.98 stat 0.87 in 0.69) haar 4.130 shell 2.798 mode 0.948/2.658/1.015 S 2.347 t50fk 110.0
+F 4 0.05 1000.0 r2_2 S_FK0 2.639 late 2.663 (H 1.06 stat 0.88 in 0.72) haar 4.130 shell 2.383 mode 0.784/2.658/1.058 S 2.282 t50fk 1.2
+F 4 0.05 1000.0 r2_3 S_FK0 2.496 late 2.556 (H 1.01 stat 0.85 in 0.69) haar 4.130 shell 2.379 mode 1.043/2.658/0.994 S 2.410 t50fk 2.4
+F 4 0.1 1000.0 r0_0 S_FK0 2.588 late 2.603 (H 1.11 stat 0.84 in 0.65) haar 4.108 shell 2.634 mode 1.419/3.331/1.64 S 2.305 t50fk None
+F 4 0.1 1000.0 r0_1 S_FK0 2.467 late 2.649 (H 1.15 stat 0.83 in 0.67) haar 4.108 shell 2.611 mode 1.011/3.331/1.035 S 2.397 t50fk 1.8
+F 4 0.1 1000.0 r0_2 S_FK0 2.442 late 2.519 (H 1.13 stat 0.77 in 0.61) haar 4.108 shell 2.589 mode 0.987/3.331/1.04 S 2.379 t50fk 1.8
+F 4 0.1 1000.0 r0_3 S_FK0 2.740 late 2.728 (H 1.21 stat 0.84 in 0.68) haar 4.108 shell 2.124 mode 0.958/3.331/1.039 S 2.296 t50fk None
+F 4 0.1 1000.0 r1_0 S_FK0 2.136 late 2.494 (H 1.09 stat 0.77 in 0.64) haar 4.234 shell 2.411 mode 1.633/4.031/1.591 S 2.416 t50fk 10.0
+F 4 0.1 1000.0 r1_1 S_FK0 2.639 late 2.632 (H 1.16 stat 0.83 in 0.64) haar 4.234 shell 2.536 mode 1.533/4.031/1.666 S 2.358 t50fk None
+F 4 0.1 1000.0 r1_2 S_FK0 2.687 late 2.788 (H 1.14 stat 0.92 in 0.73) haar 4.234 shell 2.633 mode 1.517/4.031/1.591 S 2.339 t50fk 20.0
+F 4 0.1 1000.0 r1_3 S_FK0 2.470 late 2.565 (H 1.16 stat 0.78 in 0.63) haar 4.234 shell 2.524 mode 1.037/4.031/1.008 S 2.386 t50fk 30.0
+F 4 0.1 1000.0 r2_0 S_FK0 2.426 late 2.753 (H 1.16 stat 0.88 in 0.71) haar 4.130 shell 2.457 mode 1.012/2.658/1.027 S 2.380 t50fk 4.2
+F 4 0.1 1000.0 r2_1 S_FK0 2.415 late 2.461 (H 0.98 stat 0.85 in 0.63) haar 4.130 shell 2.625 mode 0.944/2.658/1.02 S 2.353 t50fk 8.0
+F 4 0.1 1000.0 r2_2 S_FK0 2.639 late 2.699 (H 1.09 stat 0.88 in 0.72) haar 4.130 shell 2.284 mode 0.834/2.658/1.038 S 2.304 t50fk 1.2
+F 4 0.1 1000.0 r2_3 S_FK0 2.496 late 2.532 (H 1.00 stat 0.85 in 0.68) haar 4.130 shell 2.244 mode 1.035/2.658/0.98 S 2.406 t50fk 1.2
 F 4 0.3 1000.0 ee S_FK0 0.000 late 0.302 (H 0.23 stat 0.07 in 0.01) haar 4.235 shell 2.144 mode 0.787/3.713/1.514 S 2.015 t50fk 4.0
 F 4 0.3 1000.0 emu S_FK0 1.792 late 2.584 (H 1.02 stat 0.90 in 0.67) haar 4.235 shell 2.466 mode 1.622/3.713/1.614 S 2.387 t50fk 8.0
 F 4 0.3 1000.0 coh S_FK0 0.000 late 0.605 (H 0.41 stat 0.16 in 0.04) haar 4.235 shell 1.72 mode 0.937/3.713/1.39 S 2.097 t50fk 4.0
 F 4 0.3 1000.0 emt S_FK0 2.485 late 2.754 (H 1.20 stat 0.96 in 0.60) haar 4.235 shell 2.253 mode 1.570/3.713/1.578 S 2.383 t50fk 6.0
+F 4 0.3 1000.0 r0_0 S_FK0 2.588 late 2.570 (H 1.10 stat 0.84 in 0.62) haar 4.108 shell 2.401 mode 1.379/3.331/1.602 S 2.298 t50fk None
+F 4 0.3 1000.0 r0_1 S_FK0 2.467 late 2.634 (H 1.17 stat 0.83 in 0.63) haar 4.108 shell 2.473 mode 1.040/3.331/1.039 S 2.426 t50fk 1.4
+F 4 0.3 1000.0 r0_2 S_FK0 2.442 late 2.481 (H 1.12 stat 0.77 in 0.58) haar 4.108 shell 1.908 mode 0.841/3.331/1.001 S 2.238 t50fk 1.0
+F 4 0.3 1000.0 r0_3 S_FK0 2.740 late 2.739 (H 1.21 stat 0.85 in 0.69) haar 4.108 shell 1.25 mode 0.952/3.331/0.805 S 2.290 t50fk None
+F 4 0.3 1000.0 r1_0 S_FK0 2.136 late 2.425 (H 1.11 stat 0.72 in 0.59) haar 4.234 shell 1.999 mode 1.574/4.031/1.623 S 2.399 t50fk 30.0
+F 4 0.3 1000.0 r1_1 S_FK0 2.639 late 2.673 (H 1.18 stat 0.84 in 0.66) haar 4.234 shell 1.711 mode 1.519/4.031/1.268 S 2.353 t50fk 120.0
+F 4 0.3 1000.0 r1_2 S_FK0 2.687 late 2.777 (H 1.17 stat 0.90 in 0.71) haar 4.234 shell 2.548 mode 1.533/4.031/1.623 S 2.368 t50fk 40.0
+F 4 0.3 1000.0 r1_3 S_FK0 2.470 late 2.565 (H 1.16 stat 0.77 in 0.63) haar 4.234 shell 1.621 mode 1.036/4.031/1.041 S 2.398 t50fk 12.0
+F 4 0.3 1000.0 r2_0 S_FK0 2.426 late 2.707 (H 1.17 stat 0.86 in 0.69) haar 4.130 shell 1.891 mode 1.004/2.658/0.972 S 2.385 t50fk 4.0
+F 4 0.3 1000.0 r2_1 S_FK0 2.415 late 2.440 (H 0.97 stat 0.85 in 0.62) haar 4.130 shell 1.061 mode 0.940/2.658/0.915 S 2.344 t50fk 8.0
+F 4 0.3 1000.0 r2_2 S_FK0 2.639 late 2.703 (H 1.13 stat 0.86 in 0.71) haar 4.130 shell 1.625 mode 0.904/2.658/1.035 S 2.326 t50fk 1.2
+F 4 0.3 1000.0 r2_3 S_FK0 2.496 late 2.594 (H 1.01 stat 0.85 in 0.74) haar 4.130 shell 2.041 mode 1.023/2.658/1.006 S 2.400 t50fk 340.0
+F 4 1.0 1000.0 r0_0 S_FK0 2.588 late 2.576 (H 1.11 stat 0.84 in 0.62) haar 4.108 shell 1.422 mode 1.361/3.331/0.169 S 2.296 t50fk None
+F 4 1.0 1000.0 r0_1 S_FK0 2.467 late 2.595 (H 1.09 stat 0.86 in 0.65) haar 4.108 shell 2.173 mode 1.032/3.331/0.947 S 2.418 t50fk 20.0
+F 4 1.0 1000.0 r0_2 S_FK0 2.442 late 2.500 (H 1.12 stat 0.78 in 0.60) haar 4.108 shell 1.012 mode 0.783/3.331/1.033 S 2.175 t50fk 160.0
+F 4 1.0 1000.0 r0_3 S_FK0 2.740 late 2.738 (H 1.20 stat 0.85 in 0.69) haar 4.108 shell 1.1 mode 0.953/3.331/1.079 S 2.290 t50fk None
+F 4 1.0 1000.0 r1_0 S_FK0 2.136 late 2.409 (H 1.13 stat 0.71 in 0.58) haar 4.234 shell 1.541 mode 1.528/4.031/1.482 S 2.364 t50fk 30.0
+F 4 1.0 1000.0 r1_1 S_FK0 2.639 late 2.700 (H 1.19 stat 0.83 in 0.67) haar 4.234 shell 0.72 mode 1.475/4.031/0.31 S 2.325 t50fk 110.0
+F 4 1.0 1000.0 r1_2 S_FK0 2.687 late 2.756 (H 1.17 stat 0.88 in 0.70) haar 4.234 shell 1.411 mode 1.538/4.031/1.674 S 2.371 t50fk 50.0
+F 4 1.0 1000.0 r1_3 S_FK0 2.470 late 2.627 (H 1.20 stat 0.78 in 0.65) haar 4.234 shell 1.099 mode 1.021/4.031/0.568 S 2.399 t50fk 20.0
+F 4 1.0 1000.0 r2_0 S_FK0 2.426 late 2.617 (H 1.16 stat 0.84 in 0.62) haar 4.130 shell 1.099 mode 1.019/2.658/0.692 S 2.389 t50fk 50.0
+F 4 1.0 1000.0 r2_1 S_FK0 2.415 late 2.428 (H 0.97 stat 0.84 in 0.62) haar 4.130 shell 0.694 mode 0.912/2.658/0.702 S 2.330 t50fk None
+F 4 1.0 1000.0 r2_2 S_FK0 2.639 late 2.697 (H 1.14 stat 0.85 in 0.70) haar 4.130 shell 0.708 mode 0.925/2.658/0.693 S 2.318 t50fk 60.0
+F 4 1.0 1000.0 r2_3 S_FK0 2.496 late 2.573 (H 1.03 stat 0.84 in 0.70) haar 4.130 shell 1.264 mode 1.021/2.658/0.669 S 2.407 t50fk 430.0
+F 5 0.05 1000.0 r0_0 S_FK0 3.620 late 3.838 (H 1.34 stat 1.41 in 1.09) haar 5.348 shell 3.572 mode 1.872/4.368/1.95 S 2.631 t50fk 40.0
+F 5 0.05 1000.0 r0_1 S_FK0 3.430 late 3.951 (H 1.39 stat 1.43 in 1.14) haar 5.348 shell 4.086 mode 1.915/4.368/1.981 S 2.655 t50fk 8.4
+F 5 0.05 1000.0 r0_2 S_FK0 3.657 late 3.726 (H 1.23 stat 1.36 in 1.13) haar 5.348 shell 3.675 mode 1.889/4.368/1.958 S 2.636 t50fk 180.0
+F 5 0.05 1000.0 r0_3 S_FK0 3.661 late 3.739 (H 1.32 stat 1.37 in 1.04) haar 5.348 shell 3.453 mode 1.565/4.368/1.841 S 2.514 t50fk 50.0
+F 5 0.05 1000.0 r1_0 S_FK0 3.834 late 4.081 (H 1.44 stat 1.47 in 1.17) haar 5.312 shell 3.924 mode 1.954/4.214/1.961 S 2.670 t50fk 6.0
+F 5 0.05 1000.0 r1_1 S_FK0 3.887 late 4.127 (H 1.43 stat 1.51 in 1.18) haar 5.312 shell 3.848 mode 1.918/4.214/2.016 S 2.662 t50fk 80.0
+F 5 0.05 1000.0 r1_2 S_FK0 3.287 late 3.586 (H 1.33 stat 1.24 in 1.02) haar 5.312 shell 3.505 mode 1.945/4.214/1.943 S 2.667 t50fk 3.6
+F 5 0.05 1000.0 r1_3 S_FK0 3.664 late 3.866 (H 1.35 stat 1.41 in 1.10) haar 5.312 shell 3.887 mode 1.747/4.214/1.97 S 2.595 t50fk 7.2
+F 5 0.05 1000.0 r2_0 S_FK0 3.974 late 3.839 (H 1.39 stat 1.35 in 1.09) haar 5.217 shell 4.049 mode 0.982/2.678/1.076 S 2.617 t50fk None
+F 5 0.05 1000.0 r2_1 S_FK0 3.707 late 3.950 (H 1.37 stat 1.42 in 1.16) haar 5.217 shell 4.072 mode 1.042/2.678/1.079 S 2.666 t50fk 30.0
+F 5 0.05 1000.0 r2_2 S_FK0 3.557 late 3.961 (H 1.41 stat 1.41 in 1.14) haar 5.217 shell 3.829 mode 1.061/2.678/1.08 S 2.657 t50fk 10.8
+F 5 0.05 1000.0 r2_3 S_FK0 3.283 late 3.868 (H 1.35 stat 1.37 in 1.15) haar 5.217 shell 3.881 mode 1.058/2.678/1.071 S 2.670 t50fk 4.8
+F 5 0.1 1000.0 r0_0 S_FK0 3.620 late 3.805 (H 1.32 stat 1.40 in 1.09) haar 5.348 shell 3.306 mode 1.851/4.368/1.94 S 2.629 t50fk 50.0
+F 5 0.1 1000.0 r0_1 S_FK0 3.430 late 3.908 (H 1.40 stat 1.40 in 1.10) haar 5.348 shell 3.896 mode 1.934/4.368/1.991 S 2.670 t50fk 8.0
+F 5 0.1 1000.0 r0_2 S_FK0 3.657 late 3.736 (H 1.21 stat 1.41 in 1.12) haar 5.348 shell 3.483 mode 1.847/4.368/1.927 S 2.617 t50fk 240.0
+F 5 0.1 1000.0 r0_3 S_FK0 3.661 late 3.741 (H 1.30 stat 1.39 in 1.05) haar 5.348 shell 3.391 mode 1.551/4.368/1.91 S 2.505 t50fk 50.0
+F 5 0.1 1000.0 r1_0 S_FK0 3.834 late 4.049 (H 1.43 stat 1.44 in 1.18) haar 5.312 shell 3.813 mode 1.965/4.214/1.976 S 2.674 t50fk 4.8
+F 5 0.1 1000.0 r1_1 S_FK0 3.887 late 4.064 (H 1.43 stat 1.51 in 1.12) haar 5.312 shell 3.88 mode 1.920/4.214/1.965 S 2.661 t50fk 110.0
+F 5 0.1 1000.0 r1_2 S_FK0 3.287 late 3.557 (H 1.29 stat 1.25 in 1.02) haar 5.312 shell 3.371 mode 1.941/4.214/1.982 S 2.669 t50fk 3.0
+F 5 0.1 1000.0 r1_3 S_FK0 3.664 late 3.838 (H 1.30 stat 1.41 in 1.13) haar 5.312 shell 3.714 mode 1.750/4.214/2.01 S 2.602 t50fk 6.0
+F 5 0.1 1000.0 r2_0 S_FK0 3.974 late 3.910 (H 1.41 stat 1.39 in 1.11) haar 5.217 shell 3.817 mode 0.954/2.678/1.073 S 2.606 t50fk None
+F 5 0.1 1000.0 r2_1 S_FK0 3.707 late 3.890 (H 1.32 stat 1.42 in 1.15) haar 5.217 shell 3.993 mode 1.065/2.678/1.072 S 2.673 t50fk 12.0
+F 5 0.1 1000.0 r2_2 S_FK0 3.557 late 3.897 (H 1.40 stat 1.40 in 1.10) haar 5.217 shell 3.809 mode 1.053/2.678/1.055 S 2.657 t50fk 14.0
+F 5 0.1 1000.0 r2_3 S_FK0 3.283 late 3.764 (H 1.33 stat 1.37 in 1.07) haar 5.217 shell 3.554 mode 1.058/2.678/1.063 S 2.669 t50fk 3.6
 F 5 0.3 1000.0 ee S_FK0 0.000 late 0.286 (H 0.20 stat 0.07 in 0.01) haar 5.379 shell 3.348 mode 0.900/4.426/1.998 S 2.222 t50fk 4.0
 F 5 0.3 1000.0 emu S_FK0 2.303 late 3.536 (H 1.13 stat 1.45 in 0.96) haar 5.379 shell 3.737 mode 1.892/4.426/1.947 S 2.641 t50fk 10.0
 F 5 0.3 1000.0 coh S_FK0 0.000 late 0.588 (H 0.38 stat 0.17 in 0.04) haar 5.379 shell 2.326 mode 1.161/4.426/1.669 S 2.399 t50fk 4.0
 F 5 0.3 1000.0 emt S_FK0 3.401 late 4.162 (H 1.43 stat 1.56 in 1.17) haar 5.379 shell 3.811 mode 1.965/4.426/1.987 S 2.681 t50fk 10.0
+F 5 0.3 1000.0 r0_0 S_FK0 3.620 late 3.772 (H 1.31 stat 1.39 in 1.07) haar 5.348 shell 2.594 mode 1.824/4.368/1.933 S 2.626 t50fk 110.0
+F 5 0.3 1000.0 r0_1 S_FK0 3.430 late 3.760 (H 1.39 stat 1.35 in 1.02) haar 5.348 shell 3.062 mode 1.926/4.368/1.924 S 2.672 t50fk 10.0
+F 5 0.3 1000.0 r0_2 S_FK0 3.657 late 3.775 (H 1.21 stat 1.43 in 1.13) haar 5.348 shell 2.909 mode 1.845/4.368/1.913 S 2.615 t50fk 260.0
+F 5 0.3 1000.0 r0_3 S_FK0 3.661 late 3.761 (H 1.33 stat 1.42 in 1.01) haar 5.348 shell 2.978 mode 1.541/4.368/1.899 S 2.504 t50fk 80.0
+F 5 0.3 1000.0 r1_0 S_FK0 3.834 late 3.980 (H 1.39 stat 1.42 in 1.16) haar 5.312 shell 3.503 mode 1.976/4.214/1.941 S 2.675 t50fk 90.0
+F 5 0.3 1000.0 r1_1 S_FK0 3.887 late 4.001 (H 1.41 stat 1.51 in 1.09) haar 5.312 shell 3.177 mode 1.913/4.214/1.827 S 2.658 t50fk 90.0
+F 5 0.3 1000.0 r1_2 S_FK0 3.287 late 3.608 (H 1.29 stat 1.26 in 1.06) haar 5.312 shell 2.809 mode 1.932/4.214/1.92 S 2.662 t50fk 80.0
+F 5 0.3 1000.0 r1_3 S_FK0 3.664 late 3.865 (H 1.27 stat 1.43 in 1.16) haar 5.312 shell 3.49 mode 1.798/4.214/2.019 S 2.610 t50fk 30.0
+F 5 0.3 1000.0 r2_0 S_FK0 3.974 late 3.954 (H 1.42 stat 1.41 in 1.12) haar 5.217 shell 3.098 mode 0.970/2.678/1.027 S 2.619 t50fk None
+F 5 0.3 1000.0 r2_1 S_FK0 3.707 late 3.874 (H 1.31 stat 1.43 in 1.13) haar 5.217 shell 3.527 mode 1.061/2.678/1.057 S 2.672 t50fk 18.0
+F 5 0.3 1000.0 r2_2 S_FK0 3.557 late 3.854 (H 1.39 stat 1.39 in 1.08) haar 5.217 shell 3.159 mode 1.045/2.678/1.066 S 2.655 t50fk 30.0
+F 5 0.3 1000.0 r2_3 S_FK0 3.283 late 3.700 (H 1.33 stat 1.33 in 1.04) haar 5.217 shell 3.019 mode 1.060/2.678/1.061 S 2.671 t50fk 20.0
+F 5 1.0 1000.0 r0_0 S_FK0 3.620 late 3.769 (H 1.30 stat 1.40 in 1.07) haar 5.348 shell 2.22 mode 1.803/4.368/1.657 S 2.618 t50fk 100.0
+F 5 1.0 1000.0 r0_1 S_FK0 3.430 late 3.708 (H 1.37 stat 1.33 in 1.01) haar 5.348 shell 1.712 mode 1.903/4.368/1.439 S 2.670 t50fk 20.0
+F 5 1.0 1000.0 r0_2 S_FK0 3.657 late 3.792 (H 1.22 stat 1.44 in 1.12) haar 5.348 shell 2.381 mode 1.852/4.368/1.926 S 2.623 t50fk 230.0
+F 5 1.0 1000.0 r0_3 S_FK0 3.661 late 3.760 (H 1.34 stat 1.43 in 0.99) haar 5.348 shell 1.644 mode 1.567/4.368/1.595 S 2.509 t50fk 70.0
+F 5 1.0 1000.0 r1_0 S_FK0 3.834 late 3.982 (H 1.37 stat 1.43 in 1.18) haar 5.312 shell 2.154 mode 1.975/4.214/1.534 S 2.677 t50fk 50.0
+F 5 1.0 1000.0 r1_1 S_FK0 3.887 late 3.995 (H 1.40 stat 1.51 in 1.09) haar 5.312 shell 1.635 mode 1.915/4.214/1.727 S 2.660 t50fk 100.0
+F 5 1.0 1000.0 r1_2 S_FK0 3.287 late 3.620 (H 1.29 stat 1.27 in 1.06) haar 5.312 shell 2.473 mode 1.877/4.214/1.988 S 2.631 t50fk 80.0
+F 5 1.0 1000.0 r1_3 S_FK0 3.664 late 3.864 (H 1.27 stat 1.45 in 1.15) haar 5.312 shell 2.828 mode 1.810/4.214/1.901 S 2.613 t50fk 80.0
+F 5 1.0 1000.0 r2_0 S_FK0 3.974 late 3.990 (H 1.44 stat 1.43 in 1.13) haar 5.217 shell 2.527 mode 0.966/2.678/1.08 S 2.615 t50fk None
+F 5 1.0 1000.0 r2_1 S_FK0 3.707 late 3.895 (H 1.31 stat 1.44 in 1.14) haar 5.217 shell 2.459 mode 1.068/2.678/1.008 S 2.672 t50fk 30.0
+F 5 1.0 1000.0 r2_2 S_FK0 3.557 late 3.819 (H 1.36 stat 1.39 in 1.07) haar 5.217 shell 1.911 mode 1.044/2.678/0.962 S 2.657 t50fk 60.0
+F 5 1.0 1000.0 r2_3 S_FK0 3.283 late 3.636 (H 1.33 stat 1.32 in 0.99) haar 5.217 shell 1.617 mode 1.051/2.678/0.815 S 2.665 t50fk 40.0
 F 6 0.05 1000.0 r0_0 S_FK0 4.939 late 5.248 (H 1.56 stat 2.02 in 1.67) haar 6.440 shell 5.142 mode 2.083/4.511/2.104 S 2.856 t50fk 60.0
 F 6 0.05 1000.0 r0_1 S_FK0 4.995 late 5.381 (H 1.62 stat 2.13 in 1.62) haar 6.440 shell 5.101 mode 2.034/4.511/2.115 S 2.852 t50fk 40.0
 F 6 0.05 1000.0 r0_2 S_FK0 4.557 late 4.922 (H 1.61 stat 1.83 in 1.48) haar 6.440 shell 5.258 mode 2.019/4.511/2.115 S 2.849 t50fk 30.0
 F 6 0.05 1000.0 r0_3 S_FK0 5.070 late 5.370 (H 1.62 stat 2.09 in 1.66) haar 6.440 shell 5.371 mode 2.100/4.511/2.135 S 2.863 t50fk 4.8
+F 6 0.05 1000.0 r1_0 S_FK0 4.817 late 4.971 (H 1.61 stat 1.91 in 1.45) haar 6.517 shell 5.342 mode 1.934/5.633/2.028 S 2.766 t50fk 20.0
+F 6 0.05 1000.0 r1_1 S_FK0 5.333 late 5.353 (H 1.57 stat 2.10 in 1.67) haar 6.517 shell 5.405 mode 2.629/5.633/2.626 S 2.844 t50fk None
+F 6 0.05 1000.0 r1_2 S_FK0 5.183 late 5.448 (H 1.61 stat 2.19 in 1.65) haar 6.517 shell 5.408 mode 1.984/5.633/2.014 S 2.848 t50fk 50.0
+F 6 0.05 1000.0 r1_3 S_FK0 5.101 late 5.325 (H 1.61 stat 2.11 in 1.61) haar 6.517 shell 5.259 mode 2.040/5.633/2.125 S 2.846 t50fk 110.0
+F 6 0.05 1000.0 r2_0 S_FK0 4.963 late 5.291 (H 1.57 stat 2.12 in 1.60) haar 6.484 shell 5.445 mode 1.914/5.375/1.966 S 2.814 t50fk 60.0
+F 6 0.05 1000.0 r2_1 S_FK0 4.663 late 5.002 (H 1.54 stat 2.00 in 1.45) haar 6.484 shell 5.38 mode 1.775/5.375/1.867 S 2.750 t50fk 8.4
+F 6 0.05 1000.0 r2_2 S_FK0 4.836 late 5.251 (H 1.55 stat 2.05 in 1.65) haar 6.484 shell 5.285 mode 2.626/5.375/2.697 S 2.847 t50fk 16.0
+F 6 0.05 1000.0 r2_3 S_FK0 5.196 late 5.301 (H 1.61 stat 2.02 in 1.67) haar 6.484 shell 5.334 mode 2.715/5.375/2.635 S 2.871 t50fk 2.4
 F 6 0.1 1000.0 r0_0 S_FK0 4.939 late 5.213 (H 1.53 stat 2.04 in 1.65) haar 6.440 shell 5.063 mode 2.087/4.511/2.132 S 2.860 t50fk 70.0
 F 6 0.1 1000.0 r0_1 S_FK0 4.995 late 5.326 (H 1.61 stat 2.14 in 1.58) haar 6.440 shell 5.093 mode 2.018/4.511/2.101 S 2.851 t50fk 60.0
 F 6 0.1 1000.0 r0_2 S_FK0 4.557 late 4.917 (H 1.61 stat 1.83 in 1.48) haar 6.440 shell 5.073 mode 2.041/4.511/2.121 S 2.860 t50fk 40.0
@@ -240,10 +562,58 @@ F 6 1.0 1000.0 r2_0 S_FK0 4.963 late 5.172 (H 1.58 stat 2.07 in 1.52) haar 6.484
 F 6 1.0 1000.0 r2_1 S_FK0 4.663 late 4.919 (H 1.48 stat 2.00 in 1.43) haar 6.484 shell 4.326 mode 1.837/5.375/2.075 S 2.746 t50fk 50.0
 F 6 1.0 1000.0 r2_2 S_FK0 4.836 late 5.155 (H 1.53 stat 2.04 in 1.59) haar 6.484 shell 4.045 mode 2.620/5.375/2.384 S 2.848 t50fk 40.0
 F 6 1.0 1000.0 r2_3 S_FK0 5.196 late 5.384 (H 1.63 stat 2.09 in 1.67) haar 6.484 shell 3.897 mode 2.738/5.375/2.547 S 2.876 t50fk 60.0
+F 7 0.05 1000.0 r0_0 S_FK0 5.305 late 5.946 (H 1.74 stat 2.39 in 1.82) haar 7.578 shell 6.706 mode 2.688/5.871/3.082 S 2.939 t50fk 30.0
+F 7 0.05 1000.0 r0_1 S_FK0 6.572 late 6.867 (H 1.80 stat 2.87 in 2.19) haar 7.578 shell 6.726 mode 3.092/5.871/3.075 S 3.037 t50fk 3.6
+F 7 0.05 1000.0 r0_2 S_FK0 6.088 late 6.597 (H 1.81 stat 2.70 in 2.09) haar 7.578 shell 6.759 mode 2.992/5.871/3.088 S 3.009 t50fk 50.0
+F 7 0.05 1000.0 r0_3 S_FK0 6.243 late 6.722 (H 1.83 stat 2.79 in 2.11) haar 7.578 shell 6.822 mode 3.012/5.871/3.06 S 3.017 t50fk 60.0
+F 7 0.05 1000.0 r1_0 S_FK0 6.049 late 6.336 (H 1.78 stat 2.56 in 1.99) haar 7.603 shell 6.204 mode 2.825/6.336/2.824 S 2.999 t50fk 70.0
+F 7 0.05 1000.0 r1_1 S_FK0 5.448 late 6.393 (H 1.81 stat 2.65 in 1.93) haar 7.603 shell 6.73 mode 2.855/6.336/3.061 S 2.971 t50fk 18.0
+F 7 0.05 1000.0 r1_2 S_FK0 6.560 late 6.693 (H 1.80 stat 2.86 in 2.04) haar 7.603 shell 6.769 mode 2.878/6.336/3.024 S 2.988 t50fk 50.0
+F 7 0.05 1000.0 r1_3 S_FK0 5.986 late 6.554 (H 1.80 stat 2.78 in 1.97) haar 7.603 shell 6.808 mode 2.876/6.336/3.018 S 2.980 t50fk 20.0
+F 7 0.05 1000.0 r2_0 S_FK0 6.453 late 6.681 (H 1.79 stat 2.83 in 2.07) haar 7.461 shell 6.807 mode 2.088/4.482/2.156 S 2.993 t50fk 50.0
+F 7 0.05 1000.0 r2_1 S_FK0 6.339 late 6.637 (H 1.78 stat 2.84 in 2.02) haar 7.461 shell 6.772 mode 2.065/4.482/2.15 S 2.983 t50fk 30.0
+F 7 0.05 1000.0 r2_2 S_FK0 6.031 late 6.779 (H 1.79 stat 2.80 in 2.19) haar 7.461 shell 6.744 mode 2.168/4.482/2.17 S 3.040 t50fk 30.0
+F 7 0.05 1000.0 r2_3 S_FK0 6.337 late 6.497 (H 1.80 stat 2.77 in 1.92) haar 7.461 shell 6.772 mode 2.021/4.482/2.142 S 2.959 t50fk 40.0
+F 7 0.1 1000.0 r0_0 S_FK0 5.305 late 5.922 (H 1.74 stat 2.38 in 1.80) haar 7.578 shell 6.56 mode 2.711/5.871/3.09 S 2.943 t50fk 30.0
+F 7 0.1 1000.0 r0_1 S_FK0 6.572 late 6.863 (H 1.81 stat 2.87 in 2.18) haar 7.578 shell 6.691 mode 3.096/5.871/3.089 S 3.038 t50fk 4.8
+F 7 0.1 1000.0 r0_2 S_FK0 6.088 late 6.614 (H 1.80 stat 2.74 in 2.08) haar 7.578 shell 6.592 mode 2.984/5.871/3.098 S 3.010 t50fk 40.0
+F 7 0.1 1000.0 r0_3 S_FK0 6.243 late 6.695 (H 1.82 stat 2.78 in 2.09) haar 7.578 shell 6.61 mode 3.006/5.871/3.066 S 3.016 t50fk 80.0
+F 7 0.1 1000.0 r1_0 S_FK0 6.049 late 6.379 (H 1.79 stat 2.58 in 2.00) haar 7.603 shell 6.097 mode 2.910/6.336/2.944 S 3.010 t50fk 50.0
+F 7 0.1 1000.0 r1_1 S_FK0 5.448 late 6.309 (H 1.82 stat 2.61 in 1.87) haar 7.603 shell 6.719 mode 2.843/6.336/3.08 S 2.970 t50fk 20.0
+F 7 0.1 1000.0 r1_2 S_FK0 6.560 late 6.684 (H 1.80 stat 2.88 in 2.00) haar 7.603 shell 6.636 mode 2.867/6.336/3.065 S 2.987 t50fk 80.0
+F 7 0.1 1000.0 r1_3 S_FK0 5.986 late 6.531 (H 1.78 stat 2.78 in 1.97) haar 7.603 shell 6.724 mode 2.864/6.336/3.041 S 2.982 t50fk 16.0
+F 7 0.1 1000.0 r2_0 S_FK0 6.453 late 6.686 (H 1.79 stat 2.84 in 2.06) haar 7.461 shell 6.656 mode 2.075/4.482/2.162 S 2.994 t50fk 30.0
+F 7 0.1 1000.0 r2_1 S_FK0 6.339 late 6.618 (H 1.78 stat 2.85 in 1.99) haar 7.461 shell 6.585 mode 2.058/4.482/2.162 S 2.984 t50fk 20.0
+F 7 0.1 1000.0 r2_2 S_FK0 6.031 late 6.724 (H 1.80 stat 2.78 in 2.15) haar 7.461 shell 6.618 mode 2.165/4.482/2.167 S 3.040 t50fk 20.0
+F 7 0.1 1000.0 r2_3 S_FK0 6.337 late 6.510 (H 1.81 stat 2.80 in 1.90) haar 7.461 shell 6.682 mode 2.016/4.482/2.156 S 2.960 t50fk 30.0
 F 7 0.3 1000.0 ee S_FK0 0.000 late 0.165 (H 0.11 stat 0.04 in 0.01) haar 7.616 shell 4.574 mode 0.764/6.180/2.633 S 2.394 t50fk 4.0
 F 7 0.3 1000.0 emu S_FK0 3.555 late 5.710 (H 1.53 stat 2.59 in 1.58) haar 7.616 shell 6.353 mode 2.753/6.180/2.978 S 3.008 t50fk 16.0
 F 7 0.3 1000.0 coh S_FK0 0.000 late 0.357 (H 0.22 stat 0.10 in 0.03) haar 7.616 shell 3.04 mode 1.364/6.180/2.198 S 2.705 t50fk 4.0
 F 7 0.3 1000.0 emt S_FK0 5.347 late 6.062 (H 1.80 stat 3.00 in 1.27) haar 7.616 shell 6.4 mode 2.790/6.180/3.03 S 3.021 t50fk 12.0
+F 7 0.3 1000.0 r0_0 S_FK0 5.305 late 5.932 (H 1.74 stat 2.42 in 1.78) haar 7.578 shell 5.824 mode 2.704/5.871/3.077 S 2.939 t50fk 40.0
+F 7 0.3 1000.0 r0_1 S_FK0 6.572 late 6.857 (H 1.83 stat 2.88 in 2.15) haar 7.578 shell 5.925 mode 3.089/5.871/3.073 S 3.037 t50fk 30.0
+F 7 0.3 1000.0 r0_2 S_FK0 6.088 late 6.604 (H 1.77 stat 2.77 in 2.06) haar 7.578 shell 5.5 mode 2.979/5.871/3.074 S 3.010 t50fk 40.0
+F 7 0.3 1000.0 r0_3 S_FK0 6.243 late 6.669 (H 1.82 stat 2.77 in 2.08) haar 7.578 shell 5.896 mode 2.983/5.871/3.055 S 3.012 t50fk 120.0
+F 7 0.3 1000.0 r1_0 S_FK0 6.049 late 6.429 (H 1.81 stat 2.64 in 1.98) haar 7.603 shell 5.672 mode 2.947/6.336/3.012 S 3.011 t50fk 40.0
+F 7 0.3 1000.0 r1_1 S_FK0 5.448 late 6.110 (H 1.79 stat 2.55 in 1.76) haar 7.603 shell 6.162 mode 2.815/6.336/3.083 S 2.967 t50fk 40.0
+F 7 0.3 1000.0 r1_2 S_FK0 6.560 late 6.679 (H 1.79 stat 2.89 in 2.00) haar 7.603 shell 5.93 mode 2.863/6.336/3.072 S 2.986 t50fk 150.0
+F 7 0.3 1000.0 r1_3 S_FK0 5.986 late 6.471 (H 1.79 stat 2.76 in 1.92) haar 7.603 shell 6.06 mode 2.826/6.336/2.993 S 2.981 t50fk 20.0
+F 7 0.3 1000.0 r2_0 S_FK0 6.453 late 6.690 (H 1.80 stat 2.84 in 2.05) haar 7.461 shell 5.667 mode 2.071/4.482/2.14 S 2.995 t50fk 40.0
+F 7 0.3 1000.0 r2_1 S_FK0 6.339 late 6.590 (H 1.78 stat 2.84 in 1.97) haar 7.461 shell 5.712 mode 2.052/4.482/2.163 S 2.985 t50fk 40.0
+F 7 0.3 1000.0 r2_2 S_FK0 6.031 late 6.627 (H 1.78 stat 2.75 in 2.10) haar 7.461 shell 6.065 mode 2.164/4.482/2.16 S 3.039 t50fk 40.0
+F 7 0.3 1000.0 r2_3 S_FK0 6.337 late 6.497 (H 1.82 stat 2.83 in 1.85) haar 7.461 shell 5.828 mode 2.005/4.482/2.152 S 2.959 t50fk 30.0
+F 7 1.0 1000.0 r0_0 S_FK0 5.305 late 5.946 (H 1.73 stat 2.43 in 1.79) haar 7.578 shell 4.499 mode 2.716/5.871/2.916 S 2.941 t50fk 50.0
+F 7 1.0 1000.0 r0_1 S_FK0 6.572 late 6.868 (H 1.81 stat 2.90 in 2.16) haar 7.578 shell 4.864 mode 3.083/5.871/2.906 S 3.037 t50fk 40.0
+F 7 1.0 1000.0 r0_2 S_FK0 6.088 late 6.584 (H 1.77 stat 2.77 in 2.04) haar 7.578 shell 4.07 mode 2.966/5.871/2.945 S 3.009 t50fk 60.0
+F 7 1.0 1000.0 r0_3 S_FK0 6.243 late 6.660 (H 1.81 stat 2.78 in 2.07) haar 7.578 shell 4.695 mode 2.975/5.871/3.022 S 3.010 t50fk 120.0
+F 7 1.0 1000.0 r1_0 S_FK0 6.049 late 6.479 (H 1.83 stat 2.68 in 1.97) haar 7.603 shell 4.729 mode 2.951/6.336/2.867 S 3.011 t50fk 40.0
+F 7 1.0 1000.0 r1_1 S_FK0 5.448 late 6.053 (H 1.77 stat 2.54 in 1.75) haar 7.603 shell 5.351 mode 2.786/6.336/2.868 S 2.963 t50fk 50.0
+F 7 1.0 1000.0 r1_2 S_FK0 6.560 late 6.660 (H 1.80 stat 2.89 in 1.97) haar 7.603 shell 5.236 mode 2.855/6.336/3.05 S 2.985 t50fk 190.0
+F 7 1.0 1000.0 r1_3 S_FK0 5.986 late 6.434 (H 1.80 stat 2.73 in 1.90) haar 7.603 shell 5.503 mode 2.807/6.336/2.93 S 2.980 t50fk 30.0
+F 7 1.0 1000.0 r2_0 S_FK0 6.453 late 6.687 (H 1.79 stat 2.85 in 2.05) haar 7.461 shell 4.861 mode 2.056/4.482/2.086 S 2.994 t50fk 50.0
+F 7 1.0 1000.0 r2_1 S_FK0 6.339 late 6.562 (H 1.77 stat 2.84 in 1.94) haar 7.461 shell 4.192 mode 2.048/4.482/2.111 S 2.985 t50fk 50.0
+F 7 1.0 1000.0 r2_2 S_FK0 6.031 late 6.581 (H 1.77 stat 2.73 in 2.07) haar 7.461 shell 5.077 mode 2.165/4.482/2.129 S 3.039 t50fk 40.0
+F 7 1.0 1000.0 r2_3 S_FK0 6.337 late 6.495 (H 1.82 stat 2.83 in 1.85) haar 7.461 shell 5.072 mode 1.995/4.482/2.128 S 2.959 t50fk 60.0
 F 8 0.3 1000.0 ee S_FK0 0.000 late 0.069 (H 0.05 stat 0.02 in 0.00) haar 8.690 shell 3.876 mode 0.414/6.960/2.849 S 2.303 t50fk 1.4
 F 8 0.3 1000.0 emu S_FK0 4.248 late 6.897 (H 1.86 stat 3.20 in 1.84) haar 8.690 shell 7.692 mode 3.510/6.960/3.767 S 3.169 t50fk 30.0
 F 8 0.3 1000.0 coh S_FK0 0.000 late 0.157 (H 0.10 stat 0.04 in 0.01) haar 8.690 shell 2.874 mode 1.075/6.960/2.21 S 2.675 t50fk 1.4

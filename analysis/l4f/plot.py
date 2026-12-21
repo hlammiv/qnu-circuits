@@ -95,6 +95,7 @@ a.legend(fontsize=7, loc="lower left")
 # (d) part 1: random states, late S_mode / shell vs mu, A (filled) and F (open), per N
 a = ax[1, 0]
 mus = sorted({r["mu"] for r in sel(rows, chain=False)})
+YCLIP = (0.55, 1.35)
 for H in ("A", "F"):
     for N in sorted({r["N"] for r in sel(rows, H=H, chain=False)}):
         xs, med, lo, hi = [], [], [], []
@@ -102,15 +103,21 @@ for H in ("A", "F"):
             v = [r["mode_wlate"]["x1"] / r["shell"]["mode_x1"] for r in sel(rows, H=H, N=N, mu=mu, chain=False)
                  if "shell" in r]
             if v:
-                xs.append(mu * (1.06 if H == "F" else 0.94)); med.append(np.median(v)); lo.append(min(v)); hi.append(max(v))
+                xs.append(mu * (1.12 if H == "F" else 0.89) * 1.025 ** (N - 5.5))
+                med.append(np.median(v)); lo.append(min(v)); hi.append(max(v))
         if not xs:
             continue
         a.errorbar(xs, med, yerr=[np.array(med) - lo, np.array(hi) - med], marker=NMK.get(N, "o"), color=COL[H],
-                   mfc=COL[H] if H == "A" else "white", ms=5, lw=1, capsize=2, label=f"{H}, N = {N}")
+                   mfc=COL[H] if H == "A" else "white", ms=4, lw=0.9, capsize=1.5, label=f"{H}, N = {N}")
+        for x, h in zip(xs, hi):
+            if h > YCLIP[1]:
+                a.annotate(f"↑{h:.1f}", (x, YCLIP[1]), xytext=(0, -9), textcoords="offset points",
+                           fontsize=6, color=COL[H], ha="center")
+a.set_ylim(*YCLIP)
 a.axhline(1, color=INK2, lw=0.8)
 a.set_xscale("log"); a.set_xlabel("μ"); a.set_ylabel("late S_mode / energy shell")
 title(a, "(a′) random mixed-flavor states (12 per N, μ), t ∈ [500, 1000]: median, range")
-a.legend(fontsize=7, ncol=2, loc="lower right")
+a.legend(fontsize=7, ncol=2, loc="lower left")
 
 # (e) part 1: approach in time, median S_mode / shell vs t, (A), per mu, largest random N
 a = ax[1, 1]

@@ -85,7 +85,7 @@ From the `qnu-circuits` root; there is no change to `qnu/`. The scripts reuse `.
 - **Consistency with l4 / l4x (same grid, states and step schedule):**
   - (A) e/μ at N = 8 gives S_mode 6.43 over [100, 200] and 6.68 over [500, 1000], the same as l4 and l4x.
   - F's one-body S stays at log N in S_K.
-  - B0 equals F in every one-body quantity for N ≥ 5.
+  - B0 equals F in every one-body quantity for N ≥ 6 (not at N = 5; l4.json).
   - The norm deviation is ≤ 1.1e-12 in every run (`merge.out`).
 
 ## Findings

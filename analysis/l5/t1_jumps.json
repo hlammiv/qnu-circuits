@@ -1,0 +1,88 @@
+{
+ "rows": [
+  {
+   "fam": "T1",
+   "scale": 0.001,
+   "shots": 2000,
+   "mean_jump_j1": 0.15,
+   "jumps_per_shot_at_s1": 150.0,
+   "poisson_se_at_s1": 8.660254037844386
+  },
+  {
+   "fam": "T1",
+   "scale": 0.003,
+   "shots": 2000,
+   "mean_jump_j1": 0.4,
+   "jumps_per_shot_at_s1": 133.33333333333334,
+   "poisson_se_at_s1": 4.714045207910317
+  },
+  {
+   "fam": "T1",
+   "scale": 0.01,
+   "shots": 2000,
+   "mean_jump_j1": 1.17,
+   "jumps_per_shot_at_s1": 116.99999999999999,
+   "poisson_se_at_s1": 2.418677324489565
+  },
+  {
+   "fam": "T1",
+   "scale": 0.03,
+   "shots": 2000,
+   "mean_jump_j1": 3.12,
+   "jumps_per_shot_at_s1": 104.00000000000001,
+   "poisson_se_at_s1": 1.3165611772087666
+  },
+  {
+   "fam": "all",
+   "scale": 0.0001,
+   "shots": 2000,
+   "mean_jump_j1": 0.015,
+   "jumps_per_shot_at_s1": 150.0,
+   "poisson_se_at_s1": 27.386127875258307
+  },
+  {
+   "fam": "all",
+   "scale": 0.0003,
+   "shots": 2000,
+   "mean_jump_j1": 0.05,
+   "jumps_per_shot_at_s1": 166.66666666666669,
+   "poisson_se_at_s1": 16.666666666666668
+  },
+  {
+   "fam": "all",
+   "scale": 0.001,
+   "shots": 2000,
+   "mean_jump_j1": 0.16,
+   "jumps_per_shot_at_s1": 160.0,
+   "poisson_se_at_s1": 8.94427190999916
+  },
+  {
+   "fam": "all",
+   "scale": 0.003,
+   "shots": 2000,
+   "mean_jump_j1": 0.28,
+   "jumps_per_shot_at_s1": 93.33333333333334,
+   "poisson_se_at_s1": 3.944053188733078
+  },
+  {
+   "fam": "all",
+   "scale": 0.01,
+   "shots": 2000,
+   "mean_jump_j1": 1.21,
+   "jumps_per_shot_at_s1": 121.0,
+   "poisson_se_at_s1": 2.4596747752497685
+  }
+ ],
+ "T1_only_range": [
+  104.00000000000001,
+  150.0
+ ],
+ "T1_only_weakest": {
+  "fam": "T1",
+  "scale": 0.001,
+  "shots": 2000,
+  "mean_jump_j1": 0.15,
+  "jumps_per_shot_at_s1": 150.0,
+  "poisson_se_at_s1": 8.660254037844386
+ }
+}

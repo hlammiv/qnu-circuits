@@ -47,8 +47,15 @@ Ns = np.array([r["N"] for r in rows])
 DELTA = 1e-10
 
 
+DV = json.load(open(os.path.join(HERE, "derived.json")))   # derived.py: (B) NT steps with the C10h pair terms
+BNT = {"B11": "B11_nt", "B20": "B20_nt"}
+
+
 def series(key, q, mode):
     y = np.array([r[f"{key}_{mode}"][q] for r in rows], float)
+    if mode == "nt" and q == "sum" and key in BNT:   # C10h (B) pair terms (L3's are C10g)
+        fb = {d["N"]: d[BNT[key]] for d in DV["forward_baseline"]["rows"]}
+        y = np.array([fb[r["N"]] for r in rows], float)
     meas = np.array([r[f"{key}_{mode}"].get("kind") == "measured" for r in rows])
     return y, meas
 
@@ -156,13 +163,14 @@ style(ax)
 
 # (d) ratio to the forward baseline
 ax = axs[1, 1]
-ax.plot(Ns, [r["ratio_B11_over_qutrit"] for r in tr], "o-", color=COL["B11"], lw=2, ms=4,
+fbr = DV["forward_baseline"]["rows"]   # C10h (B) steps (derived.py)
+ax.plot(Ns, [r["ratio_B11_over_qutrit"] for r in fbr], "o-", color=COL["B11"], lw=2, ms=4,
         label="(B) 11 SUM / Turro qutrit CX")
-ax.plot(Ns, [r["ratio_B20_over_qutrit"] for r in tr], "o-", color=COL["B20"], lw=2, ms=4,
+ax.plot(Ns, [r["ratio_B20_over_qutrit"] for r in fbr], "o-", color=COL["B20"], lw=2, ms=4,
         label="(B) 20 SUM / Turro qutrit CX")
 ax.plot(Ns, [r["ratio_A11_over_qutrit"] for r in tr], "o-", color=COL["A11"], lw=2, ms=4,
         label="(A) 11 SUM / Turro qutrit CX")
-ax.plot(Ns, [r["ratio_B11_over_qubitCNOT"] for r in tr], "s--", color=COL["B11"], lw=1.5, ms=4,
+ax.plot(Ns, [r["ratio_B11_over_qubitCNOT"] for r in fbr], "s--", color=COL["B11"], lw=1.5, ms=4,
         label="(B) 11 SUM / Turro qubit CNOT")
 yB, _ = teq("B11")
 ax.plot(Ns, yB / np.array([r["ft_units"] / 2 * TURRO_RZ * CD.per_factor("CD", "meas", DELTA)[0] for r in tr]),

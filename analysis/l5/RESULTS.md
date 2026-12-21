@@ -141,7 +141,7 @@ Smallest useful circuit: N = 2 on 11 modes, (B) pairwise with dE_tol = None (exa
 | 4 modes, (B) | 18 | 292 | 200 | 119 μs | 146 / 44 μs |
 
 - **Verdict: not feasible on current qutrit hardware**, not even 1 step.
-  - Prep + 1 step is about 1100 two-qutrit gates and about 520 μs. At p₂ ≈ 3e-2 that is about 30 gate errors, and with T1 ≈ 60 μs about 100 decays, per shot.
+  - Prep + 1 step is about 1100 two-qutrit gates and about 520 μs. At p₂ ≈ 3e-2 that is about 30 gate errors, and with T1 ≈ 60 μs about 100-150 decays (t1_jumps.json), per shot.
   - The surviving signal (about e^-120 per step) cannot be recovered by any mitigation: DR and PS need F ≳ 0.1, with shot cost ≈ 2/F.
   - The 4-mode grid (292 SUM per step, 119 μs) relaxes the requirement only by about 3×.
 - **What would be needed** for N = 2, 11 modes, with PS mitigation and about 1e4 shots:
@@ -168,3 +168,7 @@ Smallest useful circuit: N = 2 on 11 modes, (B) pairwise with dE_tol = None (exa
   - `qnu/noise.py` (new, opt-in): `NoiseModel`, `TrajectorySim`, `readout_inverse`, `richardson`, `decoherence_renorm`;
   - `tests/test_noise.py`.
 - Cost: about 9 CPU-hours (3 threads) for the L5b sweep, dominated by the high-noise runs, where noisy supports reach about 1e6 rows per 100 trajectories.
+
+## T1 decays per shot (`t1_jumps.py`)
+
+`t1_jumps.json` divides the stored mean T1 jump count of prep + 1 step (`l5b/<fam>/<s>/steps[j=1]/mean_jump`) by the noise scale s. T1-only runs: 150 / 133 / 117 / 104 at s = 1e-3 / 3e-3 / 1e-2 / 3e-2 (the ratio falls as excited levels deplete), so about 100-150 decays per shot at s = 1.

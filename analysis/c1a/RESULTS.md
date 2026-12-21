@@ -98,3 +98,9 @@ The walk length is optimal for this construction (exact BFS). It is **not** show
 - **CC-X count.** Can the count of 9 be lowered? Options are a different real lift of φ, which moves Fourier weight onto control-only lines, or a borrowed ancilla (C0a.1/C0a.2). Not explored.
 - **Gate set.** Only SUM-type two-qutrit gates are counted. On hardware whose native gate is, e.g., a CZ-type gate, SUM costs extra single-qutrit dressing but no extra entanglers.
 - **C1d.** Checks against the embedding/leakage tooling of `qnu` are not done. The adder acts on bare registers only.
+
+## ftmbu adder laws for general n (`ftmbu_laws.py`)
+
+`python3 analysis/c1a/ftmbu_laws.py > analysis/c1a/ftmbu_laws.out` builds the `qnu.ftmbu` forward adder for n = 3..7 (n_a = n and n_a = 2), checks it against our ripple adder on 200 sampled inputs each (≤ 3.3e-14), and counts T on both measurement branches (`ftmbu_laws.json`).
+- n_a = n: exact carries 48n − 96 T, MBU 24n − 42 T, n − 1 ancillas, and the C1 exact adder 72n − 144 T, for every n = 3..7.
+- n_a = 2 (pair-term addend): equal to the laws at n = 3 only (48 / 30 T); fewer T for n ≥ 4.

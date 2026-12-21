@@ -1,0 +1,546 @@
+{
+ "k_controls": 4,
+ "thetas": [
+  0.83,
+  1.37,
+  2.4
+ ],
+ "values": [
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   2,
+   0,
+   1
+  ],
+  [
+   2,
+   2,
+   2,
+   2
+  ],
+  [
+   0,
+   1,
+   2,
+   0
+  ],
+  [
+   1,
+   1,
+   0,
+   2
+  ]
+ ],
+ "rows": [
+  {
+   "method": "anc_native",
+   "theta": 0.83,
+   "values": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "ancillas": 2,
+   "max_abs_err": 3.786018213710796e-15,
+   "leak": 0.0,
+   "sum": 40,
+   "T": 24,
+   "rotations": 13
+  },
+  {
+   "method": "anc_native",
+   "theta": 0.83,
+   "values": [
+    1,
+    2,
+    0,
+    1
+   ],
+   "ancillas": 2,
+   "max_abs_err": 3.786018213710796e-15,
+   "leak": 0.0,
+   "sum": 40,
+   "T": 24,
+   "rotations": 13
+  },
+  {
+   "method": "anc_native",
+   "theta": 0.83,
+   "values": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "ancillas": 2,
+   "max_abs_err": 3.786018213710796e-15,
+   "leak": 0.0,
+   "sum": 40,
+   "T": 24,
+   "rotations": 13
+  },
+  {
+   "method": "anc_native",
+   "theta": 0.83,
+   "values": [
+    0,
+    1,
+    2,
+    0
+   ],
+   "ancillas": 2,
+   "max_abs_err": 3.786018213710796e-15,
+   "leak": 0.0,
+   "sum": 40,
+   "T": 24,
+   "rotations": 13
+  },
+  {
+   "method": "anc_native",
+   "theta": 0.83,
+   "values": [
+    1,
+    1,
+    0,
+    2
+   ],
+   "ancillas": 2,
+   "max_abs_err": 3.786018213710796e-15,
+   "leak": 0.0,
+   "sum": 40,
+   "T": 24,
+   "rotations": 13
+  },
+  {
+   "method": "anc_native",
+   "theta": 1.37,
+   "values": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "ancillas": 2,
+   "max_abs_err": 3.779035277798302e-15,
+   "leak": 0.0,
+   "sum": 40,
+   "T": 24,
+   "rotations": 13
+  },
+  {
+   "method": "anc_native",
+   "theta": 1.37,
+   "values": [
+    1,
+    2,
+    0,
+    1
+   ],
+   "ancillas": 2,
+   "max_abs_err": 3.779035277798302e-15,
+   "leak": 0.0,
+   "sum": 40,
+   "T": 24,
+   "rotations": 13
+  },
+  {
+   "method": "anc_native",
+   "theta": 1.37,
+   "values": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "ancillas": 2,
+   "max_abs_err": 3.779035277798302e-15,
+   "leak": 0.0,
+   "sum": 40,
+   "T": 24,
+   "rotations": 13
+  },
+  {
+   "method": "anc_native",
+   "theta": 1.37,
+   "values": [
+    0,
+    1,
+    2,
+    0
+   ],
+   "ancillas": 2,
+   "max_abs_err": 3.779035277798302e-15,
+   "leak": 0.0,
+   "sum": 40,
+   "T": 24,
+   "rotations": 13
+  },
+  {
+   "method": "anc_native",
+   "theta": 1.37,
+   "values": [
+    1,
+    1,
+    0,
+    2
+   ],
+   "ancillas": 2,
+   "max_abs_err": 3.779035277798302e-15,
+   "leak": 0.0,
+   "sum": 40,
+   "T": 24,
+   "rotations": 13
+  },
+  {
+   "method": "anc_native",
+   "theta": 2.4,
+   "values": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "ancillas": 2,
+   "max_abs_err": 3.556946027720699e-15,
+   "leak": 0.0,
+   "sum": 40,
+   "T": 24,
+   "rotations": 13
+  },
+  {
+   "method": "anc_native",
+   "theta": 2.4,
+   "values": [
+    1,
+    2,
+    0,
+    1
+   ],
+   "ancillas": 2,
+   "max_abs_err": 3.556946027720699e-15,
+   "leak": 0.0,
+   "sum": 40,
+   "T": 24,
+   "rotations": 13
+  },
+  {
+   "method": "anc_native",
+   "theta": 2.4,
+   "values": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "ancillas": 2,
+   "max_abs_err": 3.556946027720699e-15,
+   "leak": 0.0,
+   "sum": 40,
+   "T": 24,
+   "rotations": 13
+  },
+  {
+   "method": "anc_native",
+   "theta": 2.4,
+   "values": [
+    0,
+    1,
+    2,
+    0
+   ],
+   "ancillas": 2,
+   "max_abs_err": 3.556946027720699e-15,
+   "leak": 0.0,
+   "sum": 40,
+   "T": 24,
+   "rotations": 13
+  },
+  {
+   "method": "anc_native",
+   "theta": 2.4,
+   "values": [
+    1,
+    1,
+    0,
+    2
+   ],
+   "ancillas": 2,
+   "max_abs_err": 3.556946027720699e-15,
+   "leak": 0.0,
+   "sum": 40,
+   "T": 24,
+   "rotations": 13
+  },
+  {
+   "method": "anc_ft",
+   "theta": 0.83,
+   "values": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "ancillas": 4,
+   "max_abs_err": 7.552943083578062e-15,
+   "leak": 0.0,
+   "sum": 52,
+   "T": 48,
+   "rotations": 1
+  },
+  {
+   "method": "anc_ft",
+   "theta": 0.83,
+   "values": [
+    1,
+    2,
+    0,
+    1
+   ],
+   "ancillas": 4,
+   "max_abs_err": 7.552943083578062e-15,
+   "leak": 0.0,
+   "sum": 52,
+   "T": 48,
+   "rotations": 1
+  },
+  {
+   "method": "anc_ft",
+   "theta": 0.83,
+   "values": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "ancillas": 4,
+   "max_abs_err": 7.552943083578062e-15,
+   "leak": 0.0,
+   "sum": 52,
+   "T": 48,
+   "rotations": 1
+  },
+  {
+   "method": "anc_ft",
+   "theta": 0.83,
+   "values": [
+    0,
+    1,
+    2,
+    0
+   ],
+   "ancillas": 4,
+   "max_abs_err": 7.552943083578062e-15,
+   "leak": 0.0,
+   "sum": 52,
+   "T": 48,
+   "rotations": 1
+  },
+  {
+   "method": "anc_ft",
+   "theta": 0.83,
+   "values": [
+    1,
+    1,
+    0,
+    2
+   ],
+   "ancillas": 4,
+   "max_abs_err": 7.552943083578062e-15,
+   "leak": 0.0,
+   "sum": 52,
+   "T": 48,
+   "rotations": 1
+  },
+  {
+   "method": "anc_ft",
+   "theta": 1.37,
+   "values": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "ancillas": 4,
+   "max_abs_err": 7.552943083578062e-15,
+   "leak": 0.0,
+   "sum": 52,
+   "T": 48,
+   "rotations": 1
+  },
+  {
+   "method": "anc_ft",
+   "theta": 1.37,
+   "values": [
+    1,
+    2,
+    0,
+    1
+   ],
+   "ancillas": 4,
+   "max_abs_err": 7.552943083578062e-15,
+   "leak": 0.0,
+   "sum": 52,
+   "T": 48,
+   "rotations": 1
+  },
+  {
+   "method": "anc_ft",
+   "theta": 1.37,
+   "values": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "ancillas": 4,
+   "max_abs_err": 7.552943083578062e-15,
+   "leak": 0.0,
+   "sum": 52,
+   "T": 48,
+   "rotations": 1
+  },
+  {
+   "method": "anc_ft",
+   "theta": 1.37,
+   "values": [
+    0,
+    1,
+    2,
+    0
+   ],
+   "ancillas": 4,
+   "max_abs_err": 7.552943083578062e-15,
+   "leak": 0.0,
+   "sum": 52,
+   "T": 48,
+   "rotations": 1
+  },
+  {
+   "method": "anc_ft",
+   "theta": 1.37,
+   "values": [
+    1,
+    1,
+    0,
+    2
+   ],
+   "ancillas": 4,
+   "max_abs_err": 7.552943083578062e-15,
+   "leak": 0.0,
+   "sum": 52,
+   "T": 48,
+   "rotations": 1
+  },
+  {
+   "method": "anc_ft",
+   "theta": 2.4,
+   "values": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "ancillas": 4,
+   "max_abs_err": 7.552943083578062e-15,
+   "leak": 0.0,
+   "sum": 52,
+   "T": 48,
+   "rotations": 1
+  },
+  {
+   "method": "anc_ft",
+   "theta": 2.4,
+   "values": [
+    1,
+    2,
+    0,
+    1
+   ],
+   "ancillas": 4,
+   "max_abs_err": 7.552943083578062e-15,
+   "leak": 0.0,
+   "sum": 52,
+   "T": 48,
+   "rotations": 1
+  },
+  {
+   "method": "anc_ft",
+   "theta": 2.4,
+   "values": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "ancillas": 4,
+   "max_abs_err": 7.552943083578062e-15,
+   "leak": 0.0,
+   "sum": 52,
+   "T": 48,
+   "rotations": 1
+  },
+  {
+   "method": "anc_ft",
+   "theta": 2.4,
+   "values": [
+    0,
+    1,
+    2,
+    0
+   ],
+   "ancillas": 4,
+   "max_abs_err": 7.552943083578062e-15,
+   "leak": 0.0,
+   "sum": 52,
+   "T": 48,
+   "rotations": 1
+  },
+  {
+   "method": "anc_ft",
+   "theta": 2.4,
+   "values": [
+    1,
+    1,
+    0,
+    2
+   ],
+   "ancillas": 4,
+   "max_abs_err": 7.552943083578062e-15,
+   "leak": 0.0,
+   "sum": 52,
+   "T": 48,
+   "rotations": 1
+  }
+ ],
+ "summary": {
+  "anc_native": {
+   "max_abs_err": 3.786018213710796e-15,
+   "max_leak": 0.0,
+   "sum": [
+    40
+   ],
+   "T": [
+    24
+   ],
+   "n_cases": 15
+  },
+  "anc_ft": {
+   "max_abs_err": 7.552943083578062e-15,
+   "max_leak": 0.0,
+   "sum": [
+    52
+   ],
+   "T": [
+    48
+   ],
+   "n_cases": 15
+  }
+ }
+}

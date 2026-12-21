@@ -1,0 +1,2 @@
+anc_native: 15 cases (theta x v), max |M - target| 3.79e-15, max leak 0.0e+00, SUM [40], T [24]
+anc_ft: 15 cases (theta x v), max |M - target| 7.55e-15, max leak 0.0e+00, SUM [52], T [48]

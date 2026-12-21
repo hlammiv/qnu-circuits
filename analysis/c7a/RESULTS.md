@@ -181,3 +181,9 @@ partners are momentum-changing (non-forward) partners per state.}\label{tab:c7a}
 verticals: recommended $\Delta E_{\rm tol}=0.3,1$.}\label{fig:c7a}
 \end{figure}
 ```
+
+## Sliding window and exact-shell partners (`window_partners.py`)
+
+`window_partners.json` / `.out`:
+- A sliding window (keep G[D', D] iff |E_D' − E_D| ≤ dE) is not positive semidefinite: the first negative eigenvalue on a 0.05-step dE scan appears at dE = 0.45 / 0.25 / 0.05 on 11 / 28 / 35 modes (min eigenvalue −0.08 / −0.14 / −0.15 of the largest λ_Z). The gap partition is block diagonal in classes, hence PSD.
+- Exact-shell (dE_tol = 0) non-forward partners per pair state: 0.165 on 11 modes, of which 0.132 (80%) are z_y → −z_y reflections and the rest have zero weight (|f|² product 0); 28 modes 0.663 (31% y-, 25% x-reflections, 42% other square symmetries); 35 modes 0.255 (54% y-reflections).

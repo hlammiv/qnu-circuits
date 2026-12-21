@@ -152,3 +152,7 @@ Multiplexed, with one reference control and a label register of L qutrits carryi
 - **Ancilla counts.** anc_ft uses k ancillas for k controls. They could be traded for T-count by Bennett-style early uncompute; this is not explored.
 - **Z → class lookup.** For fused near-term multiplexing it is not built; it is C7b territory.
 - **Connectivity.** All counts assume all-to-all SUM connectivity.
+
+## Drawn controlled gate check (`ctrl_check.py`)
+
+`ctrl_check.json`: the k = 4 controlled flavor gate (`anc_native`, the notes' drawing: 40 SUM, 2 ancillas; and `anc_ft`: 52 SUM, 48 T) against `controlled_flavor_target` on all 3^6 data inputs, for 5 reference patterns v and 3 angles: max error 3.8e-15 (`anc_native`) and 7.6e-15 (`anc_ft`), leak 0.

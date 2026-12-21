@@ -149,7 +149,7 @@ Scripts (from the `qnu-circuits` root; no change to `qnu/`):
 
 **3. (B) sits between, and where depends on μ and the state.**
 - **B0 = H^(K)** adds almost nothing to the forward model for these states.
-  - For N ≥ 5 its one-body observables equal F's exactly (S_K stays log N). Its on-shell non-forward hops are z_y-reflection pairs among already occupied modes.
+  - For N ≥ 6 its one-body observables equal F's exactly (at N = 5 they differ by up to 0.12 nats) (S_K stays log N). Its on-shell non-forward hops are z_y-reflection pairs among already occupied modes.
   - Its mode entropy is only 0.1–0.5 nats above F's.
   - At N = 3, 4 it does move S_K (to 1.5–1.7).
   - This confirms on the dynamics the c7a census statement (0.17 non-forward partners per state).

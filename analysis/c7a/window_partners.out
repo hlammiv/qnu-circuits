@@ -1,0 +1,15 @@
+## (1) sliding window: min eigenvalue of G o W over blocks / max lambda_Z
+
+| grid | any negative | first negative dE | min over scan |
+|---|---|---|---|
+| 11 | True | 0.45 | -7.917e-02 |
+| 28 | True | 0.25 | -1.369e-01 |
+| 35 | True | 0.05 | -1.543e-01 |
+
+## (2) exact-shell (dE_tol = 0) non-forward partners per pair state
+
+| grid | total | y refl | x refl | other D4 | accidental | y refl frac (nonzero weight) |
+|---|---|---|---|---|---|---|
+| 11 | 0.1653 | 0.1322 | 0.0000 | 0.0000 | 0.0331 | 0.800 (1.000) |
+| 28 | 0.6633 | 0.2041 | 0.1633 | 0.2755 | 0.0204 | 0.308 (0.317) |
+| 35 | 0.2547 | 0.1371 | 0.0000 | 0.0522 | 0.0653 | 0.538 (0.636) |

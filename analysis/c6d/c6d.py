@@ -541,8 +541,9 @@ def totals(laws, tro):
                 out[f"Teq_{m}_{g}_{name}"] = LC.price(ft, n, prepT, eps, m, g)["total"]
                 out[f"Teq_{m}_{g}_{name}_compiled"] = LC.price(ft, n, prepT, eps, m, g, corr)["total"]
             out[f"step_Teq_CD_meas_1e-10_{name}"] = LC.price(ft, 1, 0, 1e-10 * 1, "CD", "meas")["step"]
-        # sanity: the cyclic totals reproduce l3cd (same law, same K, same pricing)
-        out["cyc_vs_l3cd_CDmeas_compiled"] = out["Teq_CD_meas_cyc_compiled"] / r["Teq_CD_meas_Kmax"]
+        # sanity: the cyclic totals reproduce l3cd (same law, same K, same pricing); C6c-W (A),
+        # kept by l3cd under A_FT_C6cW since its L3i2 adoption
+        out["cyc_vs_l3cd_CDmeas_compiled"] = out["Teq_CD_meas_cyc_compiled"] / r.get("A_FT_C6cW", r)["Teq_CD_meas_Kmax"]
         for k in ("nt_sum_total", "Teq_CD_meas", "Teq_CD_meas_compiled", "Teq_CR_meas"):
             if k.endswith("_compiled"):
                 out[f"ratio_{k}"] = out[f"{k[:-9]}_p99_compiled"] / out[f"{k[:-9]}_cyc_compiled"]

@@ -18,10 +18,10 @@
   - (B) 11: 492 → 142 / 231.
   - (B) 20: 925 → 202 / 318.
   - (B) 28: 1942 → 840 / 954.
-- **Totals (Clifford+D measured, N = 4, ε = 10⁻³):**
-  - (A) 11: 6.4e8 → 4.0e8 (mean) / 4.7e8 (Haar).
-  - (B) 11: 2.9e8 → 8.0e7 / 1.3e8.
-  - (A)/(B) on 11 modes is 2.2× with the max, and grows to 5.0× (mean) and 3.5× (Haar).
+- **Totals (Clifford+D measured, N = 4, ε = 10⁻³; (B) with C5k2, (A) with L3i2):**
+  - (A) 11: 3.6e8 → 2.3e8 (mean) / 2.6e8 (Haar).
+  - (B) 11: 2.3e8 → 6.2e7 / 1.0e8.
+  - (A)/(B) on 11 modes is 1.6× with the max, and grows to 3.6× (mean) and 2.6× (Haar).
   - The (A)/(B) crossover moves from N ≈ 11 (max) to N ≈ 16–24 (mean), and stays at N ≈ 8–12 (Haar).
   - So averaging does not help (A) relative to (B). The (B) max comes from a few percent of the states (panel b).
 - **Z-measured (A) barely changes the max.**
@@ -97,23 +97,23 @@ Ratios are to the max over the same set. "Haar" is the dimension-weighted sector
 - **What changes.** Only the step count changes. The per-step gates, the compiled census and the synthesis δ follow l3cd. δ = ε / (n × rotations), so fewer steps also loosen δ slightly.
 - Full rows are in `l3e4.json` (`reprice_rows`: `n_*`, `Teq_{CD,CR}_{meas,unit}_{max,mean,haar,Zend}`, `nt_sum_*`).
 
-T-equivalents to t = 6, Clifford+D measured, ε = 10⁻³ (* = ratio measured at that N):
+T-equivalents to t = 6, Clifford+D measured, ε = 10⁻³ ((B) with C5k2, (A) with L3i2; * = ratio measured at that N):
 
 | case | N | n max | T max | n mean | T mean | n Haar | T Haar |
 |---|---|---|---|---|---|---|---|
-| (A) 11 | 3 | 279 | 4.2e8 | 151* | 2.2e8 | 182* | 2.7e8 |
-| (A) 11 | 4 | 295 | 6.4e8 | 187* | 4.0e8 | 217* | 4.7e8 |
-| (A) 11 | 5 | 320 | 9.5e8 | 215* | 6.3e8 | 247* | 7.2e8 |
-| (A) 11 | 8 | 404 | 2.4e9 | 272 | 1.6e9 | 312 | 1.8e9 |
-| (A) 11 | 16 | 572 | 1.0e10 | 384 | 6.8e9 | 441 | 7.8e9 |
-| (B) 11 walk | 3 | 268 | 7.6e7 | 84* | 2.3e7 | 139* | 3.8e7 |
-| (B) 11 walk | 4 | 492 | 2.9e8 | 142* | 8.0e7 | 231* | 1.3e8 |
-| (B) 11 walk | 5 | 449 | 4.9e8 | 191* | 2.0e8 | 282* | 3.0e8 |
-| (B) 11 walk | 8 | 466 | 1.5e9 | 227* | 7.2e8 | 395* | 1.3e9 |
-| (B) 11 walk | 16 | 814 | 1.3e10 | 422 | 6.4e9 | 688 | 1.1e10 |
-| (B) 20 | 4 | 925 | 2.4e9 | 202* | 4.9e8 | 318* | 7.9e8 |
-| (B) 28 | 4 | 1942 | 7.9e9 | 840* | 3.3e9 | 954* | 3.8e9 |
-| (A) 20 | 4 | 628 | 5.3e9 | 398 | 3.3e9 | 462 | 3.9e9 |
+| (A) 11 | 3 | 279 | 2.2e8 | 151* | 1.2e8 | 182* | 1.4e8 |
+| (A) 11 | 4 | 295 | 3.6e8 | 187* | 2.3e8 | 217* | 2.6e8 |
+| (A) 11 | 5 | 320 | 5.6e8 | 215* | 3.7e8 | 247* | 4.3e8 |
+| (A) 11 | 8 | 404 | 1.6e9 | 272 | 1.0e9 | 312 | 1.2e9 |
+| (A) 11 | 16 | 572 | 7.8e9 | 384 | 5.1e9 | 441 | 5.9e9 |
+| (B) 11 walk | 3 | 268 | 5.9e7 | 84* | 1.8e7 | 139* | 3.0e7 |
+| (B) 11 walk | 4 | 492 | 2.3e8 | 142* | 6.2e7 | 231* | 1.0e8 |
+| (B) 11 walk | 5 | 449 | 3.8e8 | 191* | 1.6e8 | 282* | 2.3e8 |
+| (B) 11 walk | 8 | 466 | 1.2e9 | 227* | 5.6e8 | 395* | 9.9e8 |
+| (B) 11 walk | 16 | 814 | 9.9e9 | 422 | 5.0e9 | 688 | 8.3e9 |
+| (B) 20 | 4 | 925 | 1.8e9 | 202* | 3.6e8 | 318* | 5.8e8 |
+| (B) 28 | 4 | 1942 | 6.5e9 | 840* | 2.7e9 | 954* | 3.1e9 |
+| (A) 20 | 4 | 628 | 2.6e9 | 398 | 1.6e9 | 462 | 1.9e9 |
 
 (A) 11 / (B) 11 walk, Clifford+D measured, ε = 10⁻³:
 

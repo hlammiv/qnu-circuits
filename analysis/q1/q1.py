@@ -839,6 +839,10 @@ def sec_price(R):
     for eps in (1e-2, 1e-3):
         row = [r for r in L3CD["rows"] if r["case"] == "(B) 11 walk" and r["N"] == N and r["eps"] == eps][0]
         n = row["n_steps"]
+        # the step compiled here is the pre-C5k (B) step: price the qutrit side with l3cd's
+        # B_FT_preC5k values (its headline (B) FT has the C5k2 pair term since its adoption)
+        hd = dict(step_CD_meas=row["step_CD_meas"], Teq_CD_meas=row["Teq_CD_meas"])
+        row = dict(row, **row.get("B_FT_preC5k", {}))
         q = st["ft"]["per_step"]
         nrot, nT = q["rot"], q["T"]
         d = eps / (n * nrot)
@@ -857,6 +861,8 @@ def sec_price(R):
         rec["qutrit_total_CD_meas_steps"] = n * row["step_CD_meas"]
         rec["ratio_RS_over_CDmeas"] = rec["qubit_step_RS"] / row["step_CD_meas"]
         rec["ratio_RUS_over_CDmeas"] = rec["qubit_step_RUS"] / row["step_CD_meas"]
+        rec["l3cd_headline_C5k2_step_CD_meas"] = hd["step_CD_meas"]
+        rec["l3cd_headline_C5k2_total_CD_meas_incl_prep"] = hd["Teq_CD_meas"]
         pr[str(eps)] = rec
     turro = [r for r in L3["L3d"]["rows"] if r["N"] == N][0] if isinstance(L3.get("L3d"), dict) \
         and "rows" in L3["L3d"] else None

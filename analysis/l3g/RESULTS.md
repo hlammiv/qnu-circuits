@@ -20,7 +20,7 @@ No new circuit designs. The pieces are the C10g wrapped-label pair terms and the
   - NT: depth₂ (ASAP over entanglers, SWAP = 3).
   - FT, exact T-depth: T gates only.
   - FT, T-depth with synthesis: T = 1, ζ₉ (D₄) = 4, single or general diagonal = 2 T_RZ, non-diagonal = 3 T_refl.
-  - T_RZ and T_refl are l3cd's Clifford+D (measured) values at l3cd's δ for each (N, ε). Parallel and serial use the same δ, because the rotation count does not change.
+  - T_RZ and T_refl are l3cd's Clifford+D (measured) values at l3cd's δ for each (N, ε), from its `B_FT_preC5k` values: the pieces here are the pre-C5k pair terms (l3cd's headline: (B) with C5k2, (A) with L3i2). Parallel and serial use the same δ, because the rotation count does not change.
   - Each synthesized gate's T-depth is taken equal to its T count (a serial sequence on one qutrit).
 - **Width.**
   - NT: 5N + max(B · n_sh, antisymmetrizer ancillas), with n_sh = 6 (11 modes) or 7 (20 modes) per block.

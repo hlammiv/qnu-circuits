@@ -444,6 +444,9 @@ def sec_model(R):
             ftres = {}
             for eps in EPS:
                 c = cd[(CASE[gl], N, eps)]
+                # the pieces are the C10g (pre-C5k) pair terms: use l3cd's B_FT_preC5k values
+                # (its headline (B) FT has the C5k2 pair term since its adoption)
+                c = dict(c, **c.get("B_FT_preC5k", {}))
                 t_rz, t_ref = c["Trz_CD_meas"], c["Tref_CD_meas"]
                 ws = synth_weights(t_rz, t_ref)
                 met = [ws, {C_T: 1.0}, "d2"]

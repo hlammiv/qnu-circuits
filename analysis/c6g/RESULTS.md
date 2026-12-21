@@ -2,19 +2,20 @@
 
 ![c6g](c6g.png)
 
-*(a) Block-encoding normalisation α vs N (lines, from the exact λ tables), with the exact half-range ‖H − c‖ of H on the fermionic sector (circles, 11 modes N = 2–4, 28 modes N = 2). (b) T-equivalents to t = 6 of block encoding + QSP divided by the Trotter total of `analysis/l3cd` (Clifford+D measured, phase-fixed max-over-states K, compiled census). Solid ε = 1e-3, dashed 1e-2. μ = 0.3, dm21 = 0.3, dm31 = 1.0, ΔE_tol = 0.3 for (B).*
+*(a) Block-encoding normalisation α vs N (lines, from the exact λ tables), with the exact half-range ‖H − c‖ of H on the fermionic sector (circles, 11 modes N = 2–4, 28 modes N = 2). (b) T-equivalents to t = 6 of block encoding + QSP divided by the Trotter total of `analysis/l3cd` (Clifford+D measured, phase-fixed max-over-states K, compiled census). Trotter side: (B) with C5k2, (A) with L3i2. Solid ε = 1e-3, dashed 1e-2. μ = 0.3, dm21 = 0.3, dm31 = 1.0, ΔE_tol = 0.3 for (B).*
 
 ## Answer
 
 - **On paper, block encoding + QSP beats our order-2 Trotter circuits in FT cost for every case and N we have (N = 2–32).** To t = 6 with Clifford+D measured pricing:
-  - ε = 1e-3: 4.5–110x cheaper on 11 modes, 12–500x on 28 modes.
-  - ε = 1e-2: 1.4–33x cheaper on 11 modes, 3.7–150x on 28 modes.
-  - The smallest gain is (B) 11 at N = 2, ε = 1e-2: 0.69x the Trotter cost.
+  - Trotter totals: (B) with C5k2, (A) with L3i2 (current l3cd headline).
+  - ε = 1e-3: 3.6–83x cheaper on 11 modes, 9.6–310x on 28 modes.
+  - ε = 1e-2: 1.15–25x cheaper on 11 modes, 3.1–100x on 28 modes.
+  - The smallest gain is (B) 11 at N = 2, ε = 1e-2: 0.87x the Trotter cost.
 - **N = 4 headline (ε = 1e-3, T-eq):**
-  - (B) 11: 1.15e7 vs 2.93e8 (25x cheaper).
-  - (A) 11: 1.74e7 vs 6.44e8 (37x).
-  - (B) 28: 1.59e8 vs 7.88e9 (50x).
-  - (A) 28: 5.7e8 vs 1.08e11 (190x).
+  - (B) 11: 1.15e7 vs 2.27e8 (20x cheaper).
+  - (A) 11: 1.74e7 vs 3.63e8 (21x).
+  - (B) 28: 1.59e8 vs 6.49e9 (41x).
+  - (A) 28: 5.7e8 vs 7.54e10 (130x).
 - **Why it wins.** Each walk step applies one pair-term block encoding, which costs about one of our Trotter pair terms. So the comparison is the number of pair-term applications:
   - BE: Q ≈ 2αt ≈ 12 C(N,2) μλ_max.
   - Trotter: n · 2C(N,2), with n = 6√(K/ε).
@@ -84,27 +85,27 @@ A naive LCU over the Z blocks (Σ_B 2μλ_B per pair) would be 12x ((A) 11) to 9
 - From N = 3 on it overshoots the true norm by about 2x and rising: the triangle inequality over pairs ignores Pauli blocking and the fermionic sign structure.
 - An encoding that exploits this (for example a second-quantized or sector-aware one) could cut Q by up to that factor. Not attempted here.
 
-## Costs to t = 6 (Clifford+D measured T-eq; Trotter = l3cd `Teq_CD_meas_Kmax`)
+## Costs to t = 6 (Clifford+D measured T-eq; Trotter = l3cd `Teq_CD_meas_Kmax`, (B) with C5k2, (A) with L3i2)
 
 Q = BE walk steps; n = Trotter order-2 steps (L3cd K). Full table (N = 2–32, also Clifford+D unitary) in `c6g.out` / `c6g.json` (`tables`).
 
 | case | N | ε | α | Q | n | BE T-eq | Trotter T-eq | BE / Trotter | BE SUM | Trotter SUM |
 |---|---|---|---|---|---|---|---|---|---|---|
-| (B) 11 | 4 | 1e-2 | 13.8 | 186 | 156 | 9.7e6 | 7.9e7 | 0.12 | 2.8e5 | 6.5e5 |
-| (B) 11 | 4 | 1e-3 | 13.8 | 194 | 492 | 1.15e7 | 2.93e8 | 0.039 | 3.0e5 | 2.0e6 |
-| (B) 11 | 8 | 1e-3 | 52.9 | 678 | 466 | 4.3e7 | 1.52e9 | 0.028 | 1.6e6 | 1.0e7 |
-| (B) 11 | 16 | 1e-3 | 207 | 2550 | 814 | 1.76e8 | 1.27e10 | 0.014 | 1.1e7 | 7.8e7 |
-| (B) 11 | 32 | 1e-3 | 818 | 9924 | 1150 | 7.5e8 | 8.1e10 | 0.009 | 7.8e7 | 4.6e8 |
-| (A) 11 | 4 | 1e-2 | 18.7 | 246 | 94 | 1.48e7 | 1.77e8 | 0.084 | 3.9e5 | 2.7e6 |
-| (A) 11 | 4 | 1e-3 | 18.7 | 256 | 295 | 1.74e7 | 6.44e8 | 0.027 | 4.1e5 | 8.6e6 |
-| (A) 11 | 16 | 1e-3 | 305 | 3740 | 572 | 2.95e8 | 1.02e10 | 0.029 | 1.6e7 | 9.4e7 |
-| (A) 11 | 32 | 1e-3 | 1225 | 14822 | 808 | 1.28e9 | 4.9e10 | 0.026 | 1.2e8 | 3.7e8 |
-| (B) 28 | 4 | 1e-2 | 33.1 | 424 | 614 | 1.39e8 | 2.16e9 | 0.064 | 1.4e6 | 1.3e7 |
-| (B) 28 | 4 | 1e-3 | 33.1 | 434 | 1942 | 1.59e8 | 7.88e9 | 0.020 | 1.5e6 | 4.2e7 |
-| (B) 28 | 16 | 1e-3 | 593 | 7216 | 3367 | 2.99e9 | 3.59e11 | 0.008 | 4.4e7 | 1.7e9 |
-| (A) 28 | 4 | 1e-2 | 105 | 1300 | 2047 | 5.1e8 | 3.03e10 | 0.017 | 4.2e6 | 7.2e8 |
-| (A) 28 | 4 | 1e-3 | 105 | 1316 | 6471 | 5.7e8 | 1.08e11 | 0.005 | 4.2e6 | 2.3e9 |
-| (A) 28 | 16 | 1e-3 | 2033 | 24544 | 13159 | 1.20e10 | 1.43e12 | 0.008 | 1.5e8 | 2.1e10 |
+| (B) 11 | 4 | 1e-2 | 13.8 | 186 | 156 | 9.7e6 | 6.1e7 | 0.16 | 2.8e5 | 6.5e5 |
+| (B) 11 | 4 | 1e-3 | 13.8 | 194 | 492 | 1.15e7 | 2.27e8 | 0.050 | 3.0e5 | 2.0e6 |
+| (B) 11 | 8 | 1e-3 | 52.9 | 678 | 466 | 4.3e7 | 1.17e9 | 0.037 | 1.6e6 | 1.0e7 |
+| (B) 11 | 16 | 1e-3 | 207 | 2550 | 814 | 1.76e8 | 9.86e9 | 0.018 | 1.1e7 | 7.8e7 |
+| (B) 11 | 32 | 1e-3 | 818 | 9924 | 1150 | 7.5e8 | 6.2e10 | 0.012 | 7.8e7 | 4.6e8 |
+| (A) 11 | 4 | 1e-2 | 18.7 | 246 | 94 | 1.48e7 | 9.95e7 | 0.15 | 3.9e5 | 2.7e6 |
+| (A) 11 | 4 | 1e-3 | 18.7 | 256 | 295 | 1.74e7 | 3.63e8 | 0.048 | 4.1e5 | 8.6e6 |
+| (A) 11 | 16 | 1e-3 | 305 | 3740 | 572 | 2.95e8 | 7.78e9 | 0.038 | 1.6e7 | 9.4e7 |
+| (A) 11 | 32 | 1e-3 | 1225 | 14822 | 808 | 1.28e9 | 4.18e10 | 0.031 | 1.2e8 | 3.7e8 |
+| (B) 28 | 4 | 1e-2 | 33.1 | 424 | 614 | 1.39e8 | 1.78e9 | 0.078 | 1.4e6 | 1.3e7 |
+| (B) 28 | 4 | 1e-3 | 33.1 | 434 | 1942 | 1.59e8 | 6.49e9 | 0.024 | 1.5e6 | 4.2e7 |
+| (B) 28 | 16 | 1e-3 | 593 | 7216 | 3367 | 2.99e9 | 2.95e11 | 0.010 | 4.4e7 | 1.7e9 |
+| (A) 28 | 4 | 1e-2 | 105 | 1300 | 2047 | 5.1e8 | 2.12e10 | 0.024 | 4.2e6 | 7.2e8 |
+| (A) 28 | 4 | 1e-3 | 105 | 1316 | 6471 | 5.7e8 | 7.54e10 | 0.008 | 4.2e6 | 2.3e9 |
+| (A) 28 | 16 | 1e-3 | 2033 | 24544 | 13159 | 1.20e10 | 1.14e12 | 0.010 | 1.5e8 | 2.1e10 |
 
 - **Per query** at N = 4, Clifford+D measured, δ ≈ 1e-8 (11 modes) and 2–8e-10 (28 modes):
   - (B) 11: 5.9e4 T-eq. One Trotter (B) pair term costs 5.95e4 T-eq in the l3cd total.
@@ -115,7 +116,7 @@ Q = BE walk steps; n = Trotter order-2 steps (L3cd K). Full table (N = 2–32, a
 - **Scaling.**
   - BE: Q ∝ N² (α ∝ C(N,2)), with an O(N) per-query swap overhead (about 9% of the query at N = 32 on 11 modes). So the BE cost is ∝ N² up to N ~ 100 and N³ beyond.
   - Trotter: ∝ N^2.5 (n ∝ √K, K ∝ N; C(N,2) pair terms per step).
-  - So (B)'s BE gain grows like √N. (A) 11's gain is flat at about 35x (ε = 1e-3), because the collective Trotter step is O(N) per neutrino while α is O(N²).
+  - So (B)'s BE gain grows like √N. (A) 11's gain is flat at about 20–33x (ε = 1e-3), because the collective Trotter step is O(N) per neutrino while α is O(N²).
 - **Width (qutrits).** BE needs 5N + 10 (work slots) + 6 (pair-term scratch) + 2⌈log₃N⌉ (index) + 3 (type, BE and QSP ancillas).
   - That is 43 vs 26 ((B) Trotter, serial) at N = 4, and 187 vs 177 at N = 32.
   - It is narrower than the (A) collective step (8N) from N ≥ 8.

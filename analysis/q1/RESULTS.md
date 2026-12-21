@@ -69,6 +69,7 @@ Scripts (run from the `qnu-circuits` root):
   - RUS: 9.2 + 3.82 log₁₀(1/δ) = 40.9 T per rotation.
 - Qutrit: `analysis/l3cd` with the same ε and n. δ = 5.7e-9 in Frobenius norm. Clifford+D measured costs 114 T per R_Z and 124 T per reflection, plus 4 T per ζ9.
 - Prep (antisymmetrizer) is excluded on both sides. The qutrit total including prep is 2.06e7 (l3cd).
+- The step compiled here has the pre-C5k pair term, so the qutrit side uses l3cd's `B_FT_preC5k` values. The l3cd headline (B) step ((B) with C5k2, (A) with L3i2) is a different, cheaper circuit: 2.57e5 T-eq per step (CD meas., ε = 1e-3), 1.57e7 to t = 6 including prep. It has not been compiled to qubits; against it the RS / RUS qubit numbers above would read 1.15 / 0.63.
 
 ## Comparison with the forward-scattering circuits (Turro et al.)
 

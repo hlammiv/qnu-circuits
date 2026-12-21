@@ -201,3 +201,74 @@ def test_point_N2_all_inputs(m11, mode):
 def test_point_N3_all_momenta(m11, mode):
     r = TW.verify_point(_tw(m11), P, 0.9, 3, mode)
     assert r["n_inputs"] == 1331 and r["max_err"] < 1e-12 and r["max_leak"] < 1e-14
+
+
+# ----------------------------------------------------------------------------
+# C6d: product twirls Z_L1 x Z_L2 (opt-in, build_twirl(product=...))
+# ----------------------------------------------------------------------------
+def test_product_twirl_reconstruction(m11):
+    """Z_9 x Z_9 on 11 modes (81 points): exact reconstruction of G and of
+    H_nunu on A; the default twirl is unchanged."""
+    tw = TW.build_twirl(m11, product=(9, 9))
+    assert (tw.L, tw.L_inner, tw.L_outer, tw.n_groups) == (81, 9, 9, 243)
+    r = TW.check_reconstruction(tw, P)
+    assert r["max_err_G"] < 1e-12 and r["max_err_H_antisym"] < 1e-12
+    d = _tw(m11)
+    assert (d.L, d.L_inner, d.L_outer, d.a_out) == (28, 28, 1, None)
+    assert np.allclose(d.T(5), np.exp(2j * np.pi * 5 * d.ell / 28))
+
+
+def test_product_twirl_T_layers_exact(m11):
+    """Every T phase of the Z_9 x Z_9 twirl is Clifford or a single T gate."""
+    from qnu import resources as R
+    tw = TW.build_twirl(m11, product=(9, 9))
+    L = TW.make_layout(2, 2, 3)
+    for C in (TW._T_layer(tw, L, -1), TW.T_layer_outer(tw, L, -1), TW.T_layer_outer(tw, L, +1)):
+        kinds = {R.classify_1q(op.U)["kind"] for op in C.ops}
+        assert kinds <= {"clifford", "T"}
+    cyc = {R.classify_1q(op.U)["kind"] for op in TW._T_layer(_tw(m11), L, -1).ops}
+    assert "approx" in cyc
+
+
+@pytest.mark.parametrize("order", [1, 2])
+def test_product_twirl_step_small_grid(order):
+    """Z_3 x Z_3 on the 4-mode grid (9 points, all T phases Clifford): the
+    first-order step circuit and the assembled circuit (orders 1, 2) equal the
+    classical collective product of the same twirl; no leak."""
+    from qnu import assembly as AY
+    tw = TW.build_twirl(M4, product=(3, 3))
+    assert tw.L == 9
+    r = TW.check_reconstruction(tw, P)
+    assert r["max_err_G"] < 1e-12
+    N, dt, n_sp = 3, 0.3, 12
+    if order == 1:
+        Q = EV.antisym_isometry_N(n_sp, N)
+        psi = Q[:, [0, 33, 101]].toarray()
+        C, L, _ = TW.collective_step_circuit(tw, P, dt, N, "nt", kinetic=True, mass_basis=True)
+        out, leak = TW.simulate_states(C, tw, L, psi)
+        U1 = np.kron(P.U, np.eye(len(M4)))
+
+        def conj(x, U):
+            return EV._one_body(x.reshape((n_sp,) * N + (x.shape[1],)), U, N).reshape(x.shape)
+
+        ref = conj(EV.trotter_evolve_collective(M4, P, N, conj(psi, U1), dt, 1, 1, twirl=tw),
+                   U1.conj().T)
+        assert np.abs(out - ref).max() < 1e-12 and leak.max() < 1e-14
+    P3 = HM.Params(mu=0.3, dm21=0.3, dm31=1.0)
+    asm = AY.build_assembly(M4, P3, N, dt, order=order, mode="nt", tw=tw)
+    orbs = [(0, 1, 2), (0, 5, 10), (3, 4, 9)]
+    res = AY.run_evolution(asm, 2, rows0=AY.sorted_rows(asm, orbs))
+    psi0 = np.stack([AY.slater_state(o, n_sp) for o in orbs], 1)
+    for j in (1, 2):
+        ref = EV.trotter_evolve_collective(M4, P3, N, psi0, dt * j, j, order, twirl=tw)
+        assert np.abs(res["states"][j] - ref).max() < 1e-11 and res["leak"][j].max() < 1e-13
+    with pytest.raises(NotImplementedError):
+        AY.build_assembly(M4, P3, N, dt, order=order, tw=tw, ordering="gk")
+
+
+def test_product_twirl_point_11_sampled(m11):
+    """One point of the Z_9 x Z_9 twirl on 11 modes (T_1 = inner generator)
+    vs the exact group exponentials, FT gates."""
+    tw = TW.build_twirl(m11, product=(9, 9))
+    r = TW.verify_point(tw, P, 0.9, 2, "ft", n_inputs=30, seed=5)
+    assert r["max_err"] < 1e-12 and r["max_leak"] < 1e-14

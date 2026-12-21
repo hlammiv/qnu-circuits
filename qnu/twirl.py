@@ -44,6 +44,13 @@ Z.  All three optimal lattices are cyclic, so :func:`find_label` (exhaustive
 over a in Z_L^2) finds them.  No additive twirl of fewer points exists; any
 twirl needs at least (number of non-null Z) terms (rank bound).
 
+Product twirls (C6d, opt-in, ``build_twirl(product=(L1, L2))``): the twirl group
+Z_L1 x Z_L2 with labels (a1 . p mod L1, a2 . p mod L2).  Point k is the character
+(k mod L1, k // L1); consecutive points differ by the inner generator T_1, and the
+outer one (:func:`T_layer_outer`) follows every L1-th point.  Z_9 x Z_9 (81 points
+on 11 modes) makes every T phase Clifford or a single T gate; on the larger grids
+no exponent-9 lattice avoids the Z differences (analysis/c6d).
+
 Treatment (B), dE_tol = 0: the classes are the level sets of
 (Z, c(p) + c(q)) with |p| = sum_s c_s(p) sqrt(s) (squarefree s; the sqrt(s)
 are linearly independent over Q), so l(p) = a . (p, c(p)) is additive and the
@@ -106,7 +113,8 @@ __all__ = [
     "synth_isometry", "WData", "build_W", "W_circuit", "RegLayout", "make_layout",
     "point_pieces", "point_circuit", "point_target_apply", "phys_rows_N", "decode_rows",
     "verify_circuit", "verify_point", "simulate_states", "Dh_layer", "collective_step_circuit",
-    "merge_1q", "census", "count_point", "sink_diagonals",
+    "merge_1q", "census", "count_point", "sink_diagonals", "find_label_product",
+    "T_layer_outer", "outer_after",
 ]
 
 #: pair coefficients of the three groups in their own product basis:
@@ -241,6 +249,27 @@ def find_label(modes, dE_tol=None, *, L=None, Ls=None, seed: int = 0, tries: int
     raise RuntimeError("no injective additive label found in the searched range")
 
 
+def find_label_product(modes, L1: int, L2: int) -> tuple:
+    """C6d (opt-in): labels for a twirl over the product group Z_L1 x Z_L2.
+    Exhaustive over (a1, a2) in Z_L1^2 x Z_L2^2 (lexicographic, deterministic):
+    the first pair with (labs @ a1 mod L1, labs @ a2 mod L2) injective on the
+    non-null Z.  With L1 = L2 = 9 every T_k is a product of single-trit phases
+    in 2 pi / 9 units (exact Clifford+T), at the price of 81 points.  Treatment
+    (A) only.  Returns (a1, a2)."""
+    _, labs = nonnull_labels(modes)
+    A1 = np.array(list(itertools.product(range(L1), repeat=2)), dtype=np.int64)
+    A2 = np.array(list(itertools.product(range(L2), repeat=2)), dtype=np.int64)
+    V1 = (A1 @ labs.T) % L1                     # (L1^2, n)
+    V2 = (A2 @ labs.T) % L2
+    for i in range(len(A1)):
+        V = V1[i][None, :] * L2 + V2            # combined label in Z_{L1 L2}
+        V = np.sort(V, axis=1)
+        ok = np.all(np.diff(V, axis=1) > 0, axis=1)
+        if ok.any():
+            return A1[i], A2[int(np.argmax(ok))]
+    raise RuntimeError(f"no injective label on Z_{L1} x Z_{L2}")
+
+
 # ----------------------------------------------------------------------------
 # the twirl and its groups
 # ----------------------------------------------------------------------------
@@ -262,6 +291,9 @@ class Twirl:
     chat: np.ndarray
     shat: np.ndarray
     n_labels: int
+    a_out: np.ndarray | None = None
+    L_in: int = 0
+    ell_out: np.ndarray | None = None
 
     @property
     def M(self) -> int:
@@ -275,9 +307,24 @@ class Twirl:
     def n_groups(self) -> int:
         return N_GROUPS * self.L
 
+    @property
+    def L_inner(self) -> int:
+        """Order of the generator T_1 applied between consecutive points
+        (L for a cyclic twirl; L_in for a product twirl, C6d)."""
+        return self.L_in or self.L
+
+    @property
+    def L_outer(self) -> int:
+        """Order of the outer generator of a product twirl (1 if cyclic)."""
+        return self.L // self.L_inner
+
     def T(self, k: int) -> np.ndarray:
-        """Diagonal of T_k on the M modes."""
-        return np.exp(2j * np.pi * k * self.ell / self.L)
+        """Diagonal of T_k on the M modes.  Product twirl (C6d): point k is the
+        character (k mod L_in, k // L_in) of Z_{L_in} x Z_{L_outer}."""
+        if self.a_out is None:
+            return np.exp(2j * np.pi * k * self.ell / self.L)
+        ki, ko = k % self.L_in, k // self.L_in
+        return np.exp(2j * np.pi * (ki * self.ell / self.L_in + ko * self.ell_out / self.L_outer))
 
     def Dh(self) -> np.ndarray:
         return np.exp(1j * self.half)
@@ -308,17 +355,37 @@ class Twirl:
                 yield k, g, self.columns(k, g, frame), PHI[g]
 
 
-def build_twirl(modes, dE_tol=None, *, a=None, L=None, **kw) -> Twirl:
+def build_twirl(modes, dE_tol=None, *, a=None, L=None, product=None, **kw) -> Twirl:
     """Twirl for a grid: label search (:func:`find_label`, keywords passed on)
-    unless ``a`` and ``L`` are given, and the half-angle real basis."""
+    unless ``a`` and ``L`` are given, and the half-angle real basis.
+    ``product=(L1, L2)`` (C6d, opt-in, treatment (A)): twirl over
+    Z_L1 x Z_L2 (:func:`find_label_product`), L = L1 L2 points; consecutive
+    points differ by the inner generator T_1, and every L1-th point also by
+    the outer one (:func:`T_layer_outer`)."""
     grid.check_modes(modes)
     feat, labs = nonnull_labels(modes, dE_tol)
+    a_out = ell_out = None
+    L_in = 0
+    if product is not None:
+        if dE_tol is not None:
+            raise ValueError("product twirls are implemented for treatment (A) only")
+        L1, L2 = map(int, product)
+        if a is None:
+            a, a_out = find_label_product(modes, L1, L2)
+        else:
+            a, a_out = a
+        a_out = np.asarray(a_out, dtype=np.int64)
+        L, L_in = L1 * L2, L1
+        ell_out = feat @ a_out
+        V = ((labs @ np.asarray(a, dtype=np.int64)) % L1) * L2 + (labs @ a_out) % L2
+        if len(set(V.tolist())) != len(V):
+            raise ValueError("product label not injective")
     if a is None:
         a, L = find_label(modes, dE_tol, L=L, **kw)
     a = np.asarray(a, dtype=np.int64)
     ell = feat @ a
     V = (labs @ a) % L
-    if len(set(V.tolist())) != len(V):
+    if product is None and len(set(V.tolist())) != len(V):
         raise ValueError("label not injective mod L")
     phi = np.array([Wt.azimuth(z) for z in modes])
     u = np.exp(1j * phi)
@@ -329,7 +396,8 @@ def build_twirl(modes, dE_tol=None, *, a=None, L=None, **kw) -> Twirl:
     ch = c / np.linalg.norm(c)
     s2 = s - (ch @ s) * ch
     sh = s2 / np.linalg.norm(s2)
-    return Twirl(list(map(tuple, modes)), dE_tol, a, int(L), ell, det, half, ch, sh, len(labs))
+    return Twirl(list(map(tuple, modes)), dE_tol, a, int(L), ell, det, half, ch, sh, len(labs),
+                 a_out=a_out, L_in=L_in, ell_out=ell_out)
 
 
 def mom_G(modes, dE_tol=None, *, allow_large: bool = False) -> np.ndarray:
@@ -928,21 +996,37 @@ def _pair_layer(fw: Sequence[int], g: int, angle: float, k, pairs: str = "pairwi
     return C
 
 
-def _T_layer(tw: Twirl, L: RegLayout, sign: int = -1) -> Circuit:
+def _T_layer(tw: Twirl, L: RegLayout, sign: int = -1, outer: bool = False) -> Circuit:
     """T_1^{sign} on every register: single-trit phases 2 pi a_c 3^j b / L
-    (balanced digit b; fixed angles)."""
+    (balanced digit b; fixed angles).  Product twirl (C6d): the inner
+    generator (a, L_in), or with ``outer`` the outer one (a_out, L_outer)."""
     C = Circuit(L.k)
     n = L.n
+    a, mod = (tw.a_out, tw.L_outer) if outer else (tw.a, tw.L_inner)
     for r in range(L.N):
         mom = L.mom(r)
         for c in range(2):
             for j in range(n):
-                th = sign * 2 * np.pi * int(tw.a[c]) * 3 ** j / tw.L
+                th = sign * 2 * np.pi * int(a[c]) * 3 ** j / mod
                 ph = np.array([0.0, th, -th])
                 if np.max(np.abs(np.angle(np.exp(1j * ph)))) < 1e-13:
                     continue
                 C.gate(qs.phase(ph), [mom[c * n + j]], label="fix:T")
     return C
+
+
+def T_layer_outer(tw: Twirl, L: RegLayout, sign: int = -1) -> Circuit:
+    """C6d: the outer generator T_out^{sign} of a product twirl on every
+    register (inserted after every L_in-th point, :func:`outer_after`)."""
+    if tw.a_out is None:
+        raise ValueError("cyclic twirl: no outer generator")
+    return _T_layer(tw, L, sign, outer=True)
+
+
+def outer_after(tw: Twirl, m: int) -> bool:
+    """True if the outer generator follows point m (0-based, step order) of a
+    product twirl: then point m + 1 is the character (0, (m + 1) / L_in)."""
+    return tw.a_out is not None and (m + 1) % tw.L_inner == 0
 
 
 def point_pieces(tw: Twirl, params: HM.Params, dt: float, N: int, mode: str = "nt", *,
@@ -1064,7 +1148,7 @@ def point_target_apply(tw: Twirl, params: HM.Params, dt: float, N: int, psi: np.
         T = T * np.exp(-1j * ang * E).reshape(E.shape + (1,) * len(batch))
         T = _axis_apply(T, R, N)
     if with_T:
-        d = np.tile(np.exp(-2j * np.pi * tw.ell / tw.L), 3)
+        d = np.tile(np.exp(-2j * np.pi * tw.ell / tw.L_inner), 3)
         T = _axis_apply(T, np.diag(d), N)
     return T.reshape(psi.shape)
 
@@ -1217,8 +1301,11 @@ def collective_step_circuit(tw: Twirl, params: HM.Params, dt: float, N: int,
                                      wires=L.regs[r], k=L.k, mass_basis=mass_basis))
     if frame == "phys":
         C.extend(Dh_layer(tw, L, -1))
-    for _ in range(tw.L):
+    Tout = T_layer_outer(tw, L, -1) if tw.a_out is not None else None
+    for m in range(tw.L):
         C.extend(P)
+        if outer_after(tw, m):
+            C.extend(Tout)
     if frame == "phys":
         C.extend(Dh_layer(tw, L, +1))
     return C, L, Wd
@@ -1406,8 +1493,11 @@ def count_point(tw: Twirl, params: HM.Params, dt: float, N: int, mode: str = "nt
     step, pp = None, None
     if with_step:
         S = Circuit(L.k)
-        for _ in range(tw.L):
+        Tout = T_layer_outer(tw, L, -1) if tw.a_out is not None else None
+        for m in range(tw.L):
             S.extend(C)
+            if outer_after(tw, m):
+                S.extend(Tout)
         step = census(merge_1q(S) if merge else S)
         pp = {key: v / tw.L for key, v in step.items() if isinstance(v, (int, float))
               and not isinstance(v, bool)}

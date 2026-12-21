@@ -266,14 +266,23 @@ class Assembly:
                 for _ in range(reps):
                     C.extend(b[name])
             return C
+        # product twirl (C6d): the outer generator after every L_in-th point
+        # (forward), undone before the mirrored point (backward)
+        tout, tin = self.bodies.get("Tout^dag"), self.bodies.get("Tout")
         if self.order == 1:
-            for _ in range(self.tw.L):
+            for m in range(self.tw.L):
                 C.extend(self.bodies["point"])
+                if tout is not None and TW.outer_after(self.tw, m):
+                    C.extend(tout)
             return C
-        for _ in range(self.tw.L - 1):
+        for m in range(self.tw.L - 1):
             C.extend(self.bodies["fwd"])
+            if tout is not None and TW.outer_after(self.tw, m):
+                C.extend(tout)
         C.extend(self.bodies["mid"])
-        for _ in range(self.tw.L - 1):
+        for m in reversed(range(self.tw.L - 1)):
+            if tin is not None and TW.outer_after(self.tw, m):
+                C.extend(tin)
             C.extend(self.bodies["bwd"])
         return C
 
@@ -333,6 +342,8 @@ def build_assembly(modes, params: HM.Params, N: int, dt: float, *, order: int = 
     if kinetic_design != "walk":
         raise NotImplementedError("only the ancilla-free walk kinetic design fits the pool")
     tw = TW.build_twirl(modes) if tw is None else tw
+    if tw.a_out is not None and ordering != "kg":
+        raise NotImplementedError("product twirls (C6d) are assembled in ordering 'kg' only")
     Wd = TW.build_W(tw, mode) if Wd is None else Wd
     n = grid.n_trits_needed(tw.modes)
     L = TW.make_layout(N, n, max(Wd.n_anc, 2 * n - 1))
@@ -346,6 +357,9 @@ def build_assembly(modes, params: HM.Params, N: int, dt: float, *, order: int = 
     if fuse:
         from . import twirl_opt as TO
         bodies = {name: TO.fuse_sums(B) for name, B in bodies.items()}
+    if tw.a_out is not None:                      # C6d product twirl (opt-in via tw)
+        bodies["Tout^dag"] = TW.T_layer_outer(tw, L, -1)
+        bodies["Tout"] = TW.T_layer_outer(tw, L, +1)
     npt = tw.L if ordering == "kg" else TW.N_GROUPS * tw.L
     return Assembly(tw, params, N, mode, order, dt, L, Wd, spec, prep, fin, fout,
                     kin_full, kin_half, bodies, kinetic_design,

@@ -1,0 +1,18 @@
+{
+ "sum": 65538,
+ "depth2": 17093,
+ "T": 51480,
+ "t_depth": 12540,
+ "zeta9": 4840,
+ "single": 2004,
+ "general": 932,
+ "nondiag": 9464,
+ "units_ii": 22796,
+ "rot": 2228,
+ "fix": 15012,
+ "qutrits": 32,
+ "L": 28,
+ "points": 55,
+ "s": 34.6,
+ "rss_gb": 0.09
+}

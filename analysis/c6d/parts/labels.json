@@ -1,0 +1,303 @@
+{
+ "z2-flux": {
+  "M": 4,
+  "n_nonnull": 5,
+  "L_cyclic": 6,
+  "smallest_pow3_index": 9,
+  "pow3_quotients": {
+   "9": [
+    [
+     1,
+     9
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "27": [
+    [
+     1,
+     27
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   "81": [
+    [
+     1,
+     81
+    ],
+    [
+     3,
+     27
+    ],
+    [
+     9,
+     9
+    ]
+   ]
+  },
+  "exact_index": 9,
+  "exact_quotient": [
+   3,
+   3
+  ],
+  "ratio_points": 1.5,
+  "max_abs_Z": [
+   3,
+   1
+  ],
+  "s": 0.0,
+  "label": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "L_product": 9,
+  "recon_err_G": 1.112089366797571e-16
+ },
+ "z2-full": {
+  "M": 12,
+  "n_nonnull": 33,
+  "L_cyclic": 35,
+  "smallest_pow3_index": 81,
+  "pow3_quotients": {
+   "81": [
+    [
+     1,
+     81
+    ],
+    [
+     3,
+     27
+    ],
+    [
+     9,
+     9
+    ]
+   ]
+  },
+  "exact_index": 81,
+  "exact_quotient": [
+   9,
+   9
+  ],
+  "ratio_points": 2.3142857142857145,
+  "max_abs_Z": [
+   3,
+   3
+  ],
+  "s": 0.0,
+  "label": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "L_product": 81,
+  "recon_err_G": 5.652332851261591e-15
+ },
+ "z3-flux": {
+  "M": 11,
+  "n_nonnull": 27,
+  "L_cyclic": 28,
+  "smallest_pow3_index": 81,
+  "pow3_quotients": {
+   "81": [
+    [
+     1,
+     81
+    ],
+    [
+     3,
+     27
+    ],
+    [
+     9,
+     9
+    ]
+   ]
+  },
+  "exact_index": 81,
+  "exact_quotient": [
+   9,
+   9
+  ],
+  "ratio_points": 2.892857142857143,
+  "max_abs_Z": [
+   5,
+   4
+  ],
+  "s": 0.0,
+  "label": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "L_product": 81,
+  "recon_err_G": 3.552877692896172e-15
+ },
+ "z3-full": {
+  "M": 28,
+  "n_nonnull": 93,
+  "L_cyclic": 105,
+  "smallest_pow3_index": 243,
+  "pow3_quotients": {
+   "243": [
+    [
+     1,
+     243
+    ],
+    [
+     3,
+     81
+    ],
+    [
+     9,
+     27
+    ]
+   ]
+  },
+  "exact_index": null,
+  "exact_quotient": null,
+  "ratio_points": null,
+  "max_abs_Z": [
+   5,
+   5
+  ],
+  "s": 0.1
+ },
+ "z4-flux": {
+  "M": 20,
+  "n_nonnull": 57,
+  "L_cyclic": 66,
+  "smallest_pow3_index": 81,
+  "pow3_quotients": {
+   "81": [
+    [
+     1,
+     81
+    ],
+    [
+     3,
+     27
+    ]
+   ]
+  },
+  "exact_index": null,
+  "exact_quotient": null,
+  "ratio_points": null,
+  "max_abs_Z": [
+   7,
+   6
+  ],
+  "s": 0.0
+ },
+ "z4-full": {
+  "M": 48,
+  "n_nonnull": 165,
+  "L_cyclic": 183,
+  "smallest_pow3_index": 243,
+  "pow3_quotients": {
+   "243": [
+    [
+     1,
+     243
+    ],
+    [
+     3,
+     81
+    ]
+   ]
+  },
+  "exact_index": null,
+  "exact_quotient": null,
+  "ratio_points": null,
+  "max_abs_Z": [
+   7,
+   7
+  ],
+  "s": 0.1
+ },
+ "z5-flux": {
+  "M": 35,
+  "n_nonnull": 113,
+  "L_cyclic": 125,
+  "smallest_pow3_index": 243,
+  "pow3_quotients": {
+   "243": [
+    [
+     1,
+     243
+    ],
+    [
+     3,
+     81
+    ],
+    [
+     9,
+     27
+    ]
+   ]
+  },
+  "exact_index": null,
+  "exact_quotient": null,
+  "ratio_points": null,
+  "max_abs_Z": [
+   9,
+   8
+  ],
+  "s": 0.0
+ },
+ "z5-full": {
+  "M": 80,
+  "n_nonnull": 293,
+  "L_cyclic": 323,
+  "smallest_pow3_index": 729,
+  "pow3_quotients": {
+   "729": [
+    [
+     1,
+     729
+    ],
+    [
+     3,
+     243
+    ],
+    [
+     9,
+     81
+    ],
+    [
+     27,
+     27
+    ]
+   ]
+  },
+  "exact_index": null,
+  "exact_quotient": null,
+  "ratio_points": null,
+  "max_abs_Z": [
+   9,
+   9
+  ],
+  "s": 0.3
+ }
+}

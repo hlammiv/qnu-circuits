@@ -1,0 +1,267 @@
+[
+ {
+  "N": 256,
+  "w": 6,
+  "count_nt_g0": {
+   "sum": 62086,
+   "depth2": 57616,
+   "T": 3072,
+   "t_depth": 3072,
+   "zeta9": 46728,
+   "single": 72,
+   "general": 0,
+   "nondiag": 0
+  },
+  "count_nt_g1": {
+   "sum": 29507,
+   "depth2": 27271,
+   "T": 0,
+   "t_depth": 0,
+   "zeta9": 23364,
+   "single": 36,
+   "general": 0,
+   "nondiag": 0
+  },
+  "count_ft_g0": {
+   "sum": 106954,
+   "depth2": 96411,
+   "T": 51324,
+   "t_depth": 47429,
+   "zeta9": 0,
+   "single": 72,
+   "general": 0,
+   "nondiag": 0
+  },
+  "count_ft_g1": {
+   "sum": 52709,
+   "depth2": 47441,
+   "T": 24894,
+   "t_depth": 22947,
+   "zeta9": 0,
+   "single": 36,
+   "general": 0,
+   "nondiag": 0
+  },
+  "checked_against_c6h": true
+ },
+ {
+  "N": 300,
+  "w": 6,
+  "count_nt_g0": {
+   "sum": 74582,
+   "depth2": 69232,
+   "T": 3600,
+   "t_depth": 3600,
+   "zeta9": 56232,
+   "single": 72,
+   "general": 0,
+   "nondiag": 0
+  },
+  "count_nt_g1": {
+   "sum": 35491,
+   "depth2": 32815,
+   "T": 0,
+   "t_depth": 0,
+   "zeta9": 28116,
+   "single": 36,
+   "general": 0,
+   "nondiag": 0
+  },
+  "count_ft_g0": {
+   "sum": 128514,
+   "depth2": 115859,
+   "T": 61620,
+   "t_depth": 56933,
+   "zeta9": 0,
+   "single": 72,
+   "general": 0,
+   "nondiag": 0
+  },
+  "count_ft_g1": {
+   "sum": 63357,
+   "depth2": 57033,
+   "T": 29910,
+   "t_depth": 27567,
+   "zeta9": 0,
+   "single": 36,
+   "general": 0,
+   "nondiag": 0
+  }
+ },
+ {
+  "N": 364,
+  "w": 6,
+  "count_nt_g0": {
+   "sum": 92758,
+   "depth2": 86128,
+   "T": 4368,
+   "t_depth": 4368,
+   "zeta9": 70056,
+   "single": 72,
+   "general": 0,
+   "nondiag": 0
+  },
+  "count_nt_g1": {
+   "sum": 44195,
+   "depth2": 40879,
+   "T": 0,
+   "t_depth": 0,
+   "zeta9": 35028,
+   "single": 36,
+   "general": 0,
+   "nondiag": 0
+  },
+  "count_ft_g0": {
+   "sum": 159874,
+   "depth2": 144147,
+   "T": 76596,
+   "t_depth": 70757,
+   "zeta9": 0,
+   "single": 72,
+   "general": 0,
+   "nondiag": 0
+  },
+  "count_ft_g1": {
+   "sum": 78845,
+   "depth2": 70985,
+   "T": 37206,
+   "t_depth": 34287,
+   "zeta9": 0,
+   "single": 36,
+   "general": 0,
+   "nondiag": 0
+  }
+ },
+ {
+  "N": 365,
+  "w": 7,
+  "count_nt_g0": {
+   "sum": 93138,
+   "depth2": 86454,
+   "T": 4380,
+   "t_depth": 4380,
+   "zeta9": 70320,
+   "single": 98,
+   "general": 0,
+   "nondiag": 0
+  },
+  "count_nt_g1": {
+   "sum": 44379,
+   "depth2": 41036,
+   "T": 0,
+   "t_depth": 0,
+   "zeta9": 35160,
+   "single": 49,
+   "general": 0,
+   "nondiag": 0
+  },
+  "count_ft_g0": {
+   "sum": 160504,
+   "depth2": 144689,
+   "T": 76878,
+   "t_depth": 71017,
+   "zeta9": 0,
+   "single": 98,
+   "general": 0,
+   "nondiag": 0
+  },
+  "count_ft_g1": {
+   "sum": 79157,
+   "depth2": 71253,
+   "T": 37344,
+   "t_depth": 34414,
+   "zeta9": 0,
+   "single": 49,
+   "general": 0,
+   "nondiag": 0
+  }
+ },
+ {
+  "N": 380,
+  "w": 7,
+  "count_nt_g0": {
+   "sum": 98298,
+   "depth2": 91254,
+   "T": 4560,
+   "t_depth": 4560,
+   "zeta9": 74280,
+   "single": 98,
+   "general": 0,
+   "nondiag": 0
+  },
+  "count_nt_g1": {
+   "sum": 46869,
+   "depth2": 43346,
+   "T": 0,
+   "t_depth": 0,
+   "zeta9": 37140,
+   "single": 49,
+   "general": 0,
+   "nondiag": 0
+  },
+  "count_ft_g0": {
+   "sum": 169414,
+   "depth2": 152729,
+   "T": 81108,
+   "t_depth": 74917,
+   "zeta9": 0,
+   "single": 98,
+   "general": 0,
+   "nondiag": 0
+  },
+  "count_ft_g1": {
+   "sum": 83567,
+   "depth2": 75228,
+   "T": 39414,
+   "t_depth": 36319,
+   "zeta9": 0,
+   "single": 49,
+   "general": 0,
+   "nondiag": 0
+  }
+ },
+ {
+  "N": 400,
+  "w": 7,
+  "count_nt_g0": {
+   "sum": 105178,
+   "depth2": 97654,
+   "T": 4800,
+   "t_depth": 4800,
+   "zeta9": 79560,
+   "single": 98,
+   "general": 0,
+   "nondiag": 0
+  },
+  "count_nt_g1": {
+   "sum": 50189,
+   "depth2": 46426,
+   "T": 0,
+   "t_depth": 0,
+   "zeta9": 39780,
+   "single": 49,
+   "general": 0,
+   "nondiag": 0
+  },
+  "count_ft_g0": {
+   "sum": 181294,
+   "depth2": 163449,
+   "T": 86748,
+   "t_depth": 80117,
+   "zeta9": 0,
+   "single": 98,
+   "general": 0,
+   "nondiag": 0
+  },
+  "count_ft_g1": {
+   "sum": 89447,
+   "depth2": 80528,
+   "T": 42174,
+   "t_depth": 38859,
+   "zeta9": 0,
+   "single": 49,
+   "general": 0,
+   "nondiag": 0
+  }
+ }
+]

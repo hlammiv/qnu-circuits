@@ -54,7 +54,12 @@ a.grid(alpha=0.25)
 # (b) T-equivalents to t = 6, eps = 1e-3, Clifford+D measured, phase-fixed K, compiled census
 cmp = [c for c in CD["A28"]["compare"] if c["eps"] == 1e-3]
 N = [c["N"] for c in cmp]
-b.plot(N, [c["Teq_CD_meas_A28"] for c in cmp], "o-", color=COL["A"], lw=2, ms=5, label="(A) 28 modes")
+b.plot(N, [c["Teq_CD_meas_A28"] for c in cmp], "o-", color=COL["A"], lw=2, ms=5, label="(A) 28 modes, count layers")
+pw = CD.get("A_FT_pairwise_L3i2", {}).get("A28", {}).get("compare")
+if pw:   # l3cd keeps the pairwise-layer (A) under A_FT_pairwise_L3i2 since the C6h adoption
+    pw = [c for c in pw if c["eps"] == 1e-3]
+    b.plot([c["N"] for c in pw], [c["Teq_CD_meas_A28"] for c in pw], "o:", color=COL["A"], lw=1.2, ms=3,
+           label="(A) 28 modes, pairwise layers")
 b.plot(N, [c["Teq_CD_meas_B28"] for c in cmp], "s-", color=COL["B"], lw=2, ms=5, label="(B) 28 modes")
 r11 = {(r["case"], r["N"]): r["Teq_CD_meas_Kmax"] for r in CD["rows"] if r["eps"] == 1e-3}
 b.plot(N, [r11[("(A) 11", n)] for n in N], "--", color=COL["A"], lw=1, label="(A) 11 modes")

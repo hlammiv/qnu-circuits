@@ -2,13 +2,100 @@
 
 ![l3cd](l3cd.png)
 
-*(a) T per synthesized gate vs. its precision. Bands span measured to unitary gadgets. (b) T-equivalents to t = 6 on 11 modes at ε = 1e-3 vs. N, for (A) and (B); the band is Clifford+D measured to unitary. (A) Clifford+D / Clifford+R use the shared W with the L3i2 junctions, (B) Clifford+D / Clifford+R the C5k2 pair term; the built-PG lines are still the C6c W / pre-C5k pair term.*
+*(a) T per synthesized gate vs. its precision. Bands span measured to unitary gadgets. (b) T-equivalents to t = 6 on 11 modes at ε = 1e-3 vs. N, for (A) and (B); the band is Clifford+D measured to unitary. (A) Clifford+D / Clifford+R use the shared W with the L3i2 junctions and the C6h count-register pair layers, (B) Clifford+D / Clifford+R the C5k2 pair term; the built-PG lines are still the C6c W / pre-C5k pair term.*
 
-Scripts (from the `qnu-circuits` root): `l3cd.py` (seconds) writes `l3cd.json` and `l3cd.out`; `plot.py` draws the figure; `plot_resources.py` redraws L3's four-panel resources figure (`resources.png/pdf`, used in the notes) with the FT panels priced by Clifford+D. There are no new circuits: the per-step census by gate kind comes from `analysis/l3` (and `analysis/l3h` for the axis W).
+Scripts (from the `qnu-circuits` root): `l3cd.py` (seconds) writes `l3cd.json` and `l3cd.out`; `plot.py` draws the figure; `plot_resources.py` redraws L3's four-panel resources figure (`resources.png/pdf`, used in the notes) with the FT panels priced by Clifford+D. `count_layers.py` (server, about 20 min) builds the count-layer censuses beyond c6h's table (`count_layers.json`). There are no new circuits: the per-step census by gate kind comes from `analysis/l3` (and `analysis/l3h` for the axis W).
 
 > **Update (L3j, L3e6, L3e3):** the totals table below uses L3's step counts and the model census. The notes and figures use (i) the max-over-states phase-fixed Trotter constant (`*_Kmax`; raw in `*_Kraw`): `analysis/l3e6` for (A), the leading-order δt → 0 value of `analysis/l3e3` for (B) on 11 modes (every state, N = 3–9), and on 20 / 28 modes K(4) × K11(N)/K11(4) × 1.1 for N ≠ 4 (the margin from `analysis/l3e7`) and (ii) the compiled census from `analysis/l3j` (`census_corr`): R_Z per diagonal 0.85-0.92 of the 2-per-diagonal model, reflections per non-diagonal 0.36 ((A): mostly one reflection) and 0.61-0.68 ((B)) of the 3-per-gate model, plus one leftover zeta9 phase per one-R_Z diagonal. `*_modelcensus` keeps the old census. At N = 4, eps = 1e-3: (B) 11 2.9e8, (A) 11 6.4e8, (A)/(B) = 2.2x.
 
 > **(A) 28 (L3e7c):** `l3cd.json` key `A28` holds the (A) 28-mode rows (census law from `analysis/l3e7c`, K = 1163 / 1276 from `analysis/l3e7`, (A) 11 compiled-census ratios), the comparison with (B) 28 and the crossings. N = 4, eps = 1e-3, Clifford+D measured: (A) 28 1.08e11 T-eq, 13.7x (B) 28; no crossing up to N = 400. All other keys are unchanged. See `analysis/l3e7c/RESULTS.md`.
+
+> **Fix: the (A) 20 fault-tolerant census was wrong at every N except 3.** L3's (A) 20 FT census has only units_ii, T and ζ₉ at N ≠ 3. l3cd split units_ii into single / general / non-diagonal by the N = 3 ratios at every N. That split is right only at N = 3, because the kinds grow differently: single-level diagonals grow as C(N, 2) (790 per pair per step), while general and non-diagonal gates grow as N. At N = 32 the split gave 34k single-level diagonals instead of 392k and 440k non-diagonal gates instead of 327k. The compiled census prices a non-diagonal gate at about 1.1 reflections and a diagonal at 2 R_Z, so the old totals were too low, increasingly so with N. C6h found this (`analysis/c6h`, side finding).
+>
+> - **Fix.** The (A) 20 census is now the exact law a N + b C(N, 2) per kind, through the measured `analysis/l3i/parts/step2_20_conf12_N2` / `N3` censuses (`step2_law()`). The "default" (C6c W) law plus N × the L3i2 change is asserted equal to the "shared" law. T and ζ₉ are asserted equal to L3's at every N. The new key `A20_census_fix` holds the law at L3's N.
+> - **(A) 11 and (A) 28 are unaffected.** L3's (A) 11 census (every kind) and the l3e7c (A) 28 law are asserted equal to the same law through their own step2 censuses.
+> - (A) 20 pairwise shared-W (L3i2) totals, Clifford+D measured, max-state K, ε = 1e-3, old → new:
+>   - N = 2: 1.21e9 → 1.12e9 (×0.93; L3's extrapolated units_ii at N = 2 was also off the measured census).
+>   - N = 3: 1.89e9 (unchanged).
+>   - N = 4: 2.63e9 → **2.82e9 (×1.07)**.
+>   - N = 5, 6: ×1.14, ×1.21.
+>   - N = 8: 8.56e9 → 1.14e10 (×1.33).
+>   - N = 12, 16, 24: ×1.56, ×1.75, ×2.07.
+>   - N = 32: 1.11e11 → **2.57e11 (×2.32)**.
+>   - ε = 1e-2: 7.29e8 → 7.80e8 at N = 4, 3.11e10 → 7.20e10 at N = 32.
+> - These are C6h's numbers (`analysis/c6h` totals now asserts its pairwise (A) 20 equal to l3cd at every N).
+> - Pairwise (A) 20 / (B) 20 (C5k2), N = 2, 3, 4, 5, 6, 8, 12, 16, 24, 32: 11.7, 3.9, **1.59**, 1.42, 1.22, 1.18, 0.73, 0.63, 0.55, 0.50 (was 12.7, 3.9, 1.48, 1.25, 1.01, 0.89, 0.47, 0.36, 0.26, 0.22).
+>   - (A) became cheaper from N = 12 under every compiler and both ε (was 6–8, depending on compiler and ε). Log-interpolated ≈ 9.2 (was ≈ 6.1).
+>   - Raw K: still from N = 6. Model census: from N = 16.
+> - The corrected pairwise values are in `A_FT_pairwise_L3i2`. That key, and the `B_FT_C5k` summaries (pairwise (A) vs C5k (B)), carry the fix.
+> - **Not changed:** the frozen blocks `A_FT_L3i` and `A_FT_C6cW` keep their values as committed, so their (A) 20 entries at N ≠ 3 still carry the N = 3 split. `analysis/l3i` reads them and reproduces byte for byte.
+> - The (A) 20 numbers quoted in the older blocks below (N ≠ 3) have the same error.
+> - `plot_resources.py` had the same split for its (A) 20 FT panel and now uses `step2_law()` too.
+
+> **(A) fault tolerant now uses the C6h count-register pair layers (C6h adoption).** Every FT price of (A) 11 / 20 / 28 uses the shared-W (L3i2) step with every pair layer (D1, D1′, D2, D3) replaced by the count-register layer of `analysis/c6h` (`qnu/countpair.py`). These are `Teq_*`, `step_*`, `delta_*`, the census fields, the (A) side of `A28`, and the headline ratios and crossings.
+>
+> - **Census law.** FT census = pairwise shared-W census − pair layers + count layers (`ft_count()`). The c6h census check confirms it exactly at N = 2, 3, 4 on 11 modes.
+>   - Per order-2 step there are 2L layers of type g = 0 and 4L − 1 of type g = 1, 2, with L = 28 / 66 / 105 twirl points on 11 / 20 / 28 modes.
+>   - The counter width is w = the smallest with (3^w − 1)/2 ≥ N.
+>   - Layer censuses come from `analysis/c6h/parts/layer_census.json` (built for N ≤ 256). For the (A) 28 crossings and large-N ratios, the new `count_layers.py` built count layers at N = 300, 364, 365, 380, 400 (server, 18 min) into `count_layers.json`, and rebuilt N = 256 identical to c6h.
+>   - The pairwise layer is exactly C(N, 2) × its N = 2 census.
+>   - The count layer is exactly linear in N within one width w. This is asserted on every width band, and interpolation stays inside a band.
+> - **Compiled census.** The l3j ratios of (A) 11 apply to the whole step, count layers included, as C6h did. The count layers' rotations are single-level diagonals on the counters, priced like W's diagonals. This is an assumption, as for the junctions.
+>   - `*_modelcensus` keeps the model census. On it the count layer gains less: ×0.89 (11) and ×0.93 (20) at N = 4, ×0.28 and ×0.39 at N = 32. The compiled census gives ×0.80 / ×0.86 and ×0.16 / ×0.23.
+> - **Unchanged.** Near term (NT SUM stays pairwise: count layers pay there only from N ≈ 80) is unchanged. So are all (B) values, K and step counts, the L3 legacy columns, the axis rows, and the `A_FT_L3i` / `A_FT_C6cW` / `B_FT_preC5k` / `C5k` / `C5k2` blocks. All were checked key by key against the previous file.
+> - **Kept.** The pairwise shared-W (L3i2) FT values (with the (A) 20 fix) are in `A_FT_pairwise_L3i2`:
+>   - per (A) row and per `A28` row (equal to the previous headline except (A) 20);
+>   - at top level, the summaries and the `A28` compare / crossings / large-N ratios vs C5k2 (B).
+>   - The top-level `B_FT_C5k` summaries now pair C5k (B) with the pairwise (A).
+>   - New key `count_pair`: per-step ratios, crossing, law and sources.
+> - `A28.rows[i]["ft_depth2_step"]` takes the same layer substitution (layers serial; an estimate): 1.79e5 → 2.63e5 at N = 4. Count layers are deeper than they are expensive.
+> - Readers:
+>   - `l3i_totals.py`, `l3i2.py totals`, `c5k2.py totals` / `merge`, `c6d.py fit`, `q1.py price` and `l3g.py model` were rerun and their outputs are byte-identical. `c5ki.json` is unchanged (it reads the (B) rows only).
+>   - `c6g.py tables` and `l3e4/summary.py` track the headline. They were rerun and their RESULTS updated.
+>   - `c6h.py totals` now reads l3cd's pairwise (A) from `A_FT_pairwise_L3i2` and asserts its count totals equal to the l3cd headline. Its outputs change only in `Teq_pairwise_l3cd` of the 20-mode rows (now the fixed value).
+> - Figures redrawn: `l3cd.png` (b), `resources.png` (b), (c), and `analysis/l3e7c` panel (b), which now also shows pairwise (A) 28 dotted.
+>
+> N = 4, T-eq to t = 6, Kmax, compiled census ((A): pairwise L3i2 in brackets, (A) 20 with the fix; (B) C5k2, unchanged):
+>
+> | case | ε | CD meas | CD unit | CR meas | CR unit | raw K (CD meas) | model census (CD meas) |
+> |---|---|---|---|---|---|---|---|
+> | (B) 11 walk | 1e-3 | **2.27e8** | 3.46e8 | 7.18e8 | 1.26e9 | 2.55e8 | 2.83e8 |
+> | (A) 11 | 1e-3 | **2.91e8** [3.63e8] | 4.36e8 [5.47e8] | 8.39e8 [1.08e9] | 1.45e9 [1.87e9] | 3.81e8 [4.75e8] | 6.96e8 [7.83e8] |
+> | (A) 20 | 1e-3 | **2.42e9** [2.82e9] | 3.61e9 [4.22e9] | 6.92e9 [8.23e9] | 1.20e10 [1.43e10] | 2.81e9 [3.27e9] | 6.04e9 [6.52e9] |
+> | (B) 20 | 1e-3 | **1.77e9** | 2.70e9 | 5.64e9 | 9.87e9 | 1.96e9 | 2.00e9 |
+> | (A) 28 | 1e-3 | **6.80e10** [7.54e10] | 1.02e11 [1.13e11] | 1.97e11 [2.21e11] | 3.41e11 [3.83e11] | 7.14e10 [7.91e10] | 1.76e11 [1.85e11] |
+> | (B) 28 | 1e-3 | **6.49e9** | 9.88e9 | 2.07e10 | 3.62e10 | 6.93e9 | 7.33e9 |
+> | (A) 11 | 1e-2 | **8.02e7** [9.95e7] | 1.20e8 [1.50e8] | 2.27e8 [2.92e8] | 3.92e8 [5.06e8] | 1.04e8 [1.30e8] | 1.91e8 [2.15e8] |
+> | (A) 20 | 1e-2 | **6.73e8** [7.80e8] | 1.00e9 [1.17e9] | 1.89e9 [2.25e9] | 3.26e9 [3.89e9] | 7.83e8 [9.07e8] | 1.67e9 [1.81e9] |
+> | (A) 28 | 1e-2 | **1.92e10** [2.12e10] | 2.86e10 [3.17e10] | 5.46e10 [6.13e10] | 9.44e10 [1.06e11] | 2.01e10 [2.22e10] | 4.95e10 [5.20e10] |
+>
+> - **(A) totals, count / pairwise** (ε = 1e-3, CD meas, Kmax), N = 2, 3, 4, 5, 6, 8, 12, 16, 24, 32:
+>   - 11 modes: 1.29, 0.98, **0.80**, 0.83, 0.71, 0.55, 0.38, 0.32, 0.21, 0.16. That is 3.63e8 → 2.91e8 at N = 4 and 4.18e10 → 6.63e9 at N = 32.
+>   - 20 modes: 1.18, 0.99, **0.86**, 0.88, 0.78, 0.65, 0.49, 0.42, 0.30, 0.23. That is 2.82e9 → 2.42e9 at N = 4 and 2.57e11 → 5.88e10 at N = 32.
+>   - These reproduce C6h's totals.
+> - **Per step** (δ = 1e-10 per factor, CD meas, compiled census; `count_pair`), count / pairwise:
+>   - 0.81 / 0.87 / 0.91 at N = 4 (11 / 20 / 28 modes).
+>   - 0.17 / 0.25 / 0.34 at N = 32.
+>   - 0.01 / 0.02 / 0.04 at N = 400.
+>   - The count layer is cheaper from N = 3 on every grid; it is 1.11–1.28 at N = 2.
+> - **(A)/(B) vs N** (ε = 1e-3, CD meas, Kmax) at N = 2, 3, 4, 5, 6, 8, 12, 16, 24, 32 (pairwise L3i2 (A), fixed, in brackets):
+>   - 11 modes: 13.1, 3.7, **1.28**, 1.24, 0.93, 0.73, 0.33, 0.25, 0.15, 0.11 [10.2, 3.7, 1.60, 1.48, 1.31, 1.33, 0.87, 0.79, 0.71, 0.67].
+>     - (A) is cheaper from **N = 6** on L3's grid (was 12), at both ε and under every compiler. Log-interpolated ≈ 5.7 (was ≈ 10.5).
+>     - At N = 4: Clifford+D unit 1.26, Clifford+R 1.17 (unit 1.16).
+>     - Raw K: 1.49 at N = 4, from N = 6 (log-interpolated ≈ 5.3).
+>     - Model census: 2.46 at N = 4, from N = 12 (was 16; log-interpolated ≈ 9.5).
+>     - At L3's step counts ((A)/(B) not Kmax), (A) is now cheaper from N = 24 (was never by N = 32).
+>   - 20 modes: 13.9, 3.8, **1.37**, 1.25, 0.95, 0.77, 0.36, 0.26, 0.16, 0.12 [11.7, 3.9, 1.59, 1.42, 1.22, 1.18, 0.73, 0.63, 0.55, 0.50].
+>     - (A) is cheaper from **N = 6** (pairwise: 12), at both ε and under every compiler. Log-interpolated ≈ 5.8 (pairwise ≈ 9.2).
+>     - At N = 4: Clifford+D unit 1.34, Clifford+R 1.23 (unit 1.21).
+>     - Raw K: 1.43, from N = 6 (≈ 5.1).
+>     - Model census: 3.02, from N = 12 (≈ 10.6).
+>   - 28 modes: 103, 29, **10.5**, 9.2, 7.1, 5.8, 2.75, 2.01, 1.24, **0.89** [92, 29, 11.6, 10.1, 8.5, 7.9, 4.6, 3.9, 3.2, 2.83].
+>     - (A) 28 now **wins at large N**: the first N with (A) < (B) is N = 29 (Clifford+D meas and unit, ε = 1e-3), 30 at ε = 1e-2, 27 under Clifford+R, and 20 with raw K. Pairwise (A) never crosses up to N = 400.
+>     - The ratio is 0.42, 0.20, 0.098, 0.062 at N = 64, 128, 256, 400 (pairwise: 2.35, 2.12, 2.01, 1.97).
+>     - At N = 4: Clifford+D unit 10.3, Clifford+R 9.5, raw K 10.3.
+>     - Per step (δ = 1e-10, CD meas), (A) 28 is cheaper than (B) 28 from **N = 9** (pairwise: 15).
+>     - NT is unchanged: per step from N = 74, no total crossing to N = 400; NT ratio 4.2 / 2.1 at N = 64 / 400.
 
 > **(B) fault tolerant now uses the C5k2 pair term (C5k2 adoption).** `c5k2_change()` reads the C5k2 pair terms of `analysis/c5ki/c5k2.py` at ΔE_tol = 0.3 (`c5k2.json` `summary` census minus the `c5ki.json` baseline; asserted equal to the C5k change plus `c5k2.json`'s per-pair C5k2 − C5k in `totals`). Every FT price of (B) 11 walk / 11 flagsq / 20 / 28 (`Teq_*`, `step_*`, `delta_*`, the census fields, the (B) 28 side of `A28`, the headline ratios and crossings) uses per-step census = L3 census + (2 C(N,2) − ⌊N/2⌋) × (C5k2 − baseline). flagsq takes the walk change, as for C5k.
 >

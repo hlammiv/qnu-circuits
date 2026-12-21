@@ -1,7 +1,8 @@
 """Resources figure with the L3cd pricing (Clifford+D synthesis).  Same panels
 as analysis/l3/plot.py, with the FT panels re-priced: Clifford+D, measured
 gadgets (band: unitary gadgets); (A) FT with the shared W of analysis/l3i
-(l3cd.ft_shared, the L3i2 junctions; NT panels keep the C6c W); (B) FT with the C5k2 pair term of
+(l3cd.ft_shared, the L3i2 junctions) and the count-register pair layers of analysis/c6h
+(l3cd.ft_count); NT panels keep the C6c W and pairwise layers; (B) FT with the C5k2 pair term of
 analysis/c5ki/c5k2.py (l3cd.ft_c5k2; NT panels keep the pre-C5k pair terms).  Reads ../l3/l3.json and l3cd.py's rules;
 writes resources.png / .pdf.
 
@@ -44,8 +45,6 @@ def style(ax):
 rows = T["L3b"]["rows"]
 Ns = np.array([r["N"] for r in rows])
 DELTA = 1e-10
-a20 = [r for r in T["L3a"] if r["case"].startswith("(A) 20") and r["N"] == 3][0]
-SPLIT = {k: a20[f"ft_{k}"] / a20["ft_units_ii"] for k in ("single", "general", "nondiag")}
 
 
 def series(key, q, mode):
@@ -56,10 +55,11 @@ def series(key, q, mode):
 
 def ft_of(r, key):
     ft = dict(r[f"{key}_ft"])
-    if "single" not in ft:
-        ft.update({k: ft["units_ii"] * v for k, v in SPLIT.items()})
-    if key in ("A11", "A20"):  # (A) fault tolerant: shared W (L3i2 junctions)
-        ft = CD.ft_shared(ft, key[1:], r["N"])
+    if "single" not in ft:  # (A) 20: every kind from the step2 law (l3cd census fix)
+        assert key == "A20", key
+        ft.update(CD.step2_law("20", "default", r["N"]))
+    if key in ("A11", "A20"):  # (A) fault tolerant: shared W (L3i2 junctions), count-register pair layers (C6h)
+        ft = CD.ft_count(CD.ft_shared(ft, key[1:], r["N"]), key[1:], r["N"])
     else:  # (B) fault tolerant: C5k2 pair term (flagsq: same pair term as walk)
         ft = CD.ft_c5k2(ft, key[1:3], r["N"])
     return ft

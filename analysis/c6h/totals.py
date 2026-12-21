@@ -118,7 +118,7 @@ CASE_G = {"(A) 11": "11", "(A) 20": "20", "(A) 28": "28"}
 def ft_census_A(case, N):
     """Headline (shared-W, L3i2) FT step census of (A) at N: exact law a N + b C(N, 2) through
     the measured analysis/l3i/parts/step2_<grid>_<conf>_N2 / N3 censuses (every kind measured;
-    l3cd's (A) 20 rows split units_ii by the N = 3 kind ratios at N != 3)."""
+    l3cd's (A) 20 rows used to split units_ii by the N = 3 kind ratios at N != 3; fixed there since)."""
     g = CASE_G[case]
     v = {n: json.load(open(os.path.join(AN, "l3i", "parts", f"step2_{g}_{SW2[g]}_N{n}.json")))["shared"]
          for n in (2, 3)}
@@ -194,15 +194,17 @@ def section_A(lay):
             prepT = EXT[N]["antisym"]["T"]
             n = r["n_steps_Kmax"]
             p0 = LCD.price(ftp, n, prepT, eps, "CD", "meas", CORR[case])["total"]
-            if g == "11" or N == 3:
-                assert abs(p0 / r["Teq_CD_meas_Kmax"] - 1) < 1e-9, (case, N, eps, p0, r["Teq_CD_meas_Kmax"])
+            rp = r.get("A_FT_pairwise_L3i2", r)   # l3cd pairwise shared-W (A) (its headline is the count layer since C6h)
+            assert abs(p0 / rp["Teq_CD_meas_Kmax"] - 1) < 1e-9, (case, N, eps, p0, rp["Teq_CD_meas_Kmax"])
             p1 = LCD.price(ftc, n, prepT, eps, "CD", "meas", CORR[case])["total"]
+            if "A_FT_pairwise_L3i2" in r:
+                assert abs(p1 / r["Teq_CD_meas_Kmax"] - 1) < 1e-9, (case, N, eps, p1, r["Teq_CD_meas_Kmax"])
             ntp = r["nt_sum_Kmax"]
             nts = EXT[N]["antisym"]["sum"]
             nt_pw = (ntp - nts) / n
             nt_c = nt_pw - pair_part(lay, N, "nt", Lt, "pair")["sum"] + pair_part(lay, N, "nt", Lt, "count")["sum"]
             b = B[(N, eps)]["Teq_CD_meas_Kmax"]
-            rows.append(dict(N=N, eps=eps, n_steps=n, Teq_pairwise=p0, Teq_pairwise_l3cd=r["Teq_CD_meas_Kmax"], Teq_count=p1, ratio=p1 / p0,
+            rows.append(dict(N=N, eps=eps, n_steps=n, Teq_pairwise=p0, Teq_pairwise_l3cd=rp["Teq_CD_meas_Kmax"], Teq_count=p1, ratio=p1 / p0,
                              Teq_B=b, A_over_B_pairwise=p0 / b, A_over_B_count=p1 / b,
                              nt_total_pairwise=ntp, nt_total_count=n * nt_c + nts))
         tot[g] = rows

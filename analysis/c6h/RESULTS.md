@@ -89,7 +89,8 @@
 | 16 | 7.78e9 | 2.49e9 | 5.14e10 | 2.14e10 |
 | 32 | 4.18e10 | 6.63e9 | 2.57e11 | 5.88e10 |
 
-- **Side finding:** the 20-mode pairwise numbers here use the measured shared-W step censuses at N = 2 and 3 (law a N + b C(N, 2) for every kind). l3cd's (A) 20 rows split the units by the N = 3 kind ratios, so they agree only at N = 3. They are low by 7% at N = 4 and by 2.3× at N = 32. l3cd should be updated the same way.
+- **Side finding:** the 20-mode pairwise numbers here use the measured shared-W step censuses at N = 2 and 3 (law a N + b C(N, 2) for every kind). l3cd's (A) 20 rows split the units by the N = 3 kind ratios, so they agree only at N = 3. They were low by 7% at N = 4 and by 2.3× at N = 32. **Fixed in l3cd** (`A20_census_fix`); `Teq_pairwise_l3cd` in `c6h.json` now equals `Teq_pairwise` on 20 modes too.
+- **Adopted in l3cd:** the count layer is l3cd's headline FT (A) on 11 / 20 / 28 modes (the pairwise values are kept there under `A_FT_pairwise_L3i2`; NT stays pairwise). `totals.py` reads the pairwise (A) from that key and asserts its count totals equal to the l3cd headline. With count layers, (A) 28 beats (B) 28 from N = 29 (ε = 1e-3, Clifford+D measured; see `analysis/l3cd/RESULTS.md`).
 
 ## 2. (B) at ΔE_tol = 0 as a collective step
 

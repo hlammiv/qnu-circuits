@@ -18,11 +18,11 @@
   - (B) 11: 492 → 142 / 231.
   - (B) 20: 925 → 202 / 318.
   - (B) 28: 1942 → 840 / 954.
-- **Totals (Clifford+D measured, N = 4, ε = 10⁻³; (B) with C5k2, (A) with L3i2):**
-  - (A) 11: 3.6e8 → 2.3e8 (mean) / 2.6e8 (Haar).
+- **Totals (Clifford+D measured, N = 4, ε = 10⁻³; (B) with C5k2, (A) with L3i2 and the C6h count-register pair layers):**
+  - (A) 11: 2.9e8 → 1.8e8 (mean) / 2.1e8 (Haar).
   - (B) 11: 2.3e8 → 6.2e7 / 1.0e8.
-  - (A)/(B) on 11 modes is 1.6× with the max, and grows to 3.6× (mean) and 2.6× (Haar).
-  - The (A)/(B) crossover moves from N ≈ 11 (max) to N ≈ 16–24 (mean), and stays at N ≈ 8–12 (Haar).
+  - (A)/(B) on 11 modes is 1.3× with the max, and grows to 2.9× (mean) and 2.0× (Haar).
+  - The (A)/(B) crossover moves from N ≈ 6 (max) to N ≈ 8–12 (mean), and stays at N ≈ 6 (Haar).
   - So averaging does not help (A) relative to (B). The (B) max comes from a few percent of the states (panel b).
 - **Z-measured (A) barely changes the max.**
   - Measuring Z once at t = 6 and post-selecting lowers the max-over-states K_pf by 0.2–3%: 2.15 → 2.13, 2.41 → 2.38, 2.83 → 2.80 at N = 3–5 on 11 modes; 10.9 → 10.7 on 20 modes; 1163 → 1161 on 28 modes.
@@ -97,15 +97,15 @@ Ratios are to the max over the same set. "Haar" is the dimension-weighted sector
 - **What changes.** Only the step count changes. The per-step gates, the compiled census and the synthesis δ follow l3cd. δ = ε / (n × rotations), so fewer steps also loosen δ slightly.
 - Full rows are in `l3e4.json` (`reprice_rows`: `n_*`, `Teq_{CD,CR}_{meas,unit}_{max,mean,haar,Zend}`, `nt_sum_*`).
 
-T-equivalents to t = 6, Clifford+D measured, ε = 10⁻³ ((B) with C5k2, (A) with L3i2; * = ratio measured at that N):
+T-equivalents to t = 6, Clifford+D measured, ε = 10⁻³ ((B) with C5k2, (A) with L3i2 and count layers; * = ratio measured at that N):
 
 | case | N | n max | T max | n mean | T mean | n Haar | T Haar |
 |---|---|---|---|---|---|---|---|
-| (A) 11 | 3 | 279 | 2.2e8 | 151* | 1.2e8 | 182* | 1.4e8 |
-| (A) 11 | 4 | 295 | 3.6e8 | 187* | 2.3e8 | 217* | 2.6e8 |
-| (A) 11 | 5 | 320 | 5.6e8 | 215* | 3.7e8 | 247* | 4.3e8 |
-| (A) 11 | 8 | 404 | 1.6e9 | 272 | 1.0e9 | 312 | 1.2e9 |
-| (A) 11 | 16 | 572 | 7.8e9 | 384 | 5.1e9 | 441 | 5.9e9 |
+| (A) 11 | 3 | 279 | 2.2e8 | 151* | 1.1e8 | 182* | 1.4e8 |
+| (A) 11 | 4 | 295 | 2.9e8 | 187* | 1.8e8 | 217* | 2.1e8 |
+| (A) 11 | 5 | 320 | 4.7e8 | 215* | 3.1e8 | 247* | 3.6e8 |
+| (A) 11 | 8 | 404 | 8.6e8 | 272 | 5.7e8 | 312 | 6.6e8 |
+| (A) 11 | 16 | 572 | 2.5e9 | 384 | 1.6e9 | 441 | 1.9e9 |
 | (B) 11 walk | 3 | 268 | 5.9e7 | 84* | 1.8e7 | 139* | 3.0e7 |
 | (B) 11 walk | 4 | 492 | 2.3e8 | 142* | 6.2e7 | 231* | 1.0e8 |
 | (B) 11 walk | 5 | 449 | 3.8e8 | 191* | 1.6e8 | 282* | 2.3e8 |
@@ -113,15 +113,15 @@ T-equivalents to t = 6, Clifford+D measured, ε = 10⁻³ ((B) with C5k2, (A) wi
 | (B) 11 walk | 16 | 814 | 9.9e9 | 422 | 5.0e9 | 688 | 8.3e9 |
 | (B) 20 | 4 | 925 | 1.8e9 | 202* | 3.6e8 | 318* | 5.8e8 |
 | (B) 28 | 4 | 1942 | 6.5e9 | 840* | 2.7e9 | 954* | 3.1e9 |
-| (A) 20 | 4 | 628 | 2.6e9 | 398 | 1.6e9 | 462 | 1.9e9 |
+| (A) 20 | 4 | 628 | 2.4e9 | 398 | 1.5e9 | 462 | 1.8e9 |
 
 (A) 11 / (B) 11 walk, Clifford+D measured, ε = 10⁻³:
 
 | N | 2 | 3 | 4 | 5 | 6 | 8 | 12 | 16 | 24 | 32 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| max (l3cd) | 16.4 | 5.5 | 2.2 | 2.0 | 1.6 | 1.6 | 0.94 | 0.80 | 0.67 | 0.61 |
-| mean | 21.6 | 9.8 | 5.0 | 3.1 | 2.3 | 2.2 | 1.23 | 1.05 | 0.88 | 0.80 |
-| Haar | 14.9 | 7.0 | 3.5 | 2.4 | 1.8 | 1.4 | 0.86 | 0.73 | 0.61 | 0.55 |
+| max (l3cd) | 13.1 | 3.7 | 1.28 | 1.24 | 0.93 | 0.73 | 0.33 | 0.25 | 0.15 | 0.11 |
+| mean | 17.2 | 6.5 | 2.9 | 2.0 | 1.32 | 1.03 | 0.44 | 0.33 | 0.20 | 0.14 |
+| Haar | 11.9 | 4.7 | 2.05 | 1.54 | 0.99 | 0.67 | 0.30 | 0.23 | 0.14 | 0.10 |
 
 - Beyond N = 9 (B) on 11 modes has no all-e average (N ≤ 11). The 0.27 / 0.72 held there are assumptions, as is (A)'s 0.45 / 0.60 beyond N = 5.
 

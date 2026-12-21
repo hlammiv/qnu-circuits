@@ -42,26 +42,26 @@ Z projected every step (parts/zproj):
   20 N4: {'n': 1, 'exhaustive': False, 'max_K_step': 11.087739035659638, 'max_state': '1,-3;1,3;2,-3;2,3', 'mean_K_step': 11.087739035659638, 'min_p_keep': 0.9692558133374324, 'ratio_step_over_pf_max': 1.0166655351027443, 'ratio_step_over_Zend_per_state_median': 1.0352031916744304, 'check_noproj_vs_l3e6_maxreldev': None, 'check_Kend_vs_formula_maxreldev': None}
 
 Re-priced totals (Clifford+D measured, T-eq to t = 6), eps = 1e-3; * = ratio measured at this (grid, N)
-  (A) 11       N= 2 K    2.15 n    279 T 1.25e+08 | mean  x0.451 n    187 T 8.23e+07 | haar  x0.596 n    215 T 9.51e+07 | Zend  x0.991 n    277 T 1.24e+08
-  (A) 11       N= 3 K    2.15 n    279 T 2.22e+08 | mean* x0.294 n    151 T 1.17e+08 | haar* x0.423 n    182 T 1.42e+08 | Zend* x0.991 n    277 T 2.20e+08
-  (A) 11       N= 4 K    2.41 n    295 T 3.63e+08 | mean* x0.401 n    187 T 2.26e+08 | haar* x0.540 n    217 T 2.64e+08 | Zend* x0.989 n    293 T 3.60e+08
-  (A) 11       N= 5 K    2.83 n    320 T 5.61e+08 | mean* x0.451 n    215 T 3.71e+08 | haar* x0.596 n    247 T 4.29e+08 | Zend* x0.988 n    318 T 5.57e+08
-  (A) 11       N= 6 K    3.04 n    332 T 7.84e+08 | mean  x0.451 n    223 T 5.18e+08 | haar  x0.596 n    256 T 5.98e+08 | Zend* x0.973 n    327 T 7.72e+08
-  (A) 11       N= 8 K    4.53 n    404 T 1.56e+09 | mean  x0.451 n    272 T 1.04e+09 | haar  x0.596 n    312 T 1.19e+09 | Zend  x0.991 n    403 T 1.56e+09
-  (A) 11       N=12 K    6.80 n    495 T 3.95e+09 | mean  x0.451 n    333 T 2.61e+09 | haar  x0.596 n    382 T 3.02e+09 | Zend  x0.991 n    493 T 3.93e+09
-  (A) 11       N=16 K    9.06 n    572 T 7.78e+09 | mean  x0.451 n    384 T 5.14e+09 | haar  x0.596 n    441 T 5.94e+09 | Zend  x0.991 n    569 T 7.73e+09
-  (A) 11       N=24 K   13.60 n    700 T 2.07e+10 | mean  x0.451 n    470 T 1.37e+10 | haar  x0.596 n    540 T 1.58e+10 | Zend  x0.991 n    697 T 2.06e+10
-  (A) 11       N=32 K   18.13 n    808 T 4.18e+10 | mean  x0.451 n    543 T 2.77e+10 | haar  x0.596 n    624 T 3.20e+10 | Zend  x0.991 n    805 T 4.17e+10
-  (A) 20       N= 2 K   10.72 n    622 T 1.21e+09 | mean  x0.451 n    418 T 8.01e+08 | haar  x0.596 n    480 T 9.25e+08 | Zend  x0.989 n    618 T 1.20e+09
-  (A) 20       N= 3 K   10.72 n    622 T 1.89e+09 | mean  x0.294 n    337 T 9.99e+08 | haar  x0.423 n    405 T 1.21e+09 | Zend* x0.989 n    618 T 1.87e+09
-  (A) 20       N= 4 K   10.93 n    628 T 2.63e+09 | mean  x0.401 n    398 T 1.64e+09 | haar  x0.540 n    462 T 1.91e+09 | Zend* x0.982 n    622 T 2.60e+09
-  (A) 20       N= 5 K   14.13 n    714 T 3.87e+09 | mean  x0.451 n    480 T 2.56e+09 | haar  x0.596 n    551 T 2.96e+09 | Zend  x0.989 n    710 T 3.84e+09
-  (A) 20       N= 6 K   15.18 n    740 T 4.95e+09 | mean  x0.451 n    497 T 3.28e+09 | haar  x0.596 n    571 T 3.79e+09 | Zend  x0.989 n    736 T 4.93e+09
-  (A) 20       N= 8 K   22.60 n    903 T 8.56e+09 | mean  x0.451 n    606 T 5.67e+09 | haar  x0.596 n    697 T 6.55e+09 | Zend  x0.989 n    897 T 8.50e+09
-  (A) 20       N=12 K   33.90 n   1105 T 1.74e+10 | mean  x0.451 n    743 T 1.15e+10 | haar  x0.596 n    853 T 1.33e+10 | Zend  x0.989 n   1099 T 1.73e+10
-  (A) 20       N=16 K   45.21 n   1276 T 2.93e+10 | mean  x0.451 n    857 T 1.94e+10 | haar  x0.596 n    985 T 2.24e+10 | Zend  x0.989 n   1269 T 2.91e+10
-  (A) 20       N=24 K   67.81 n   1563 T 6.29e+10 | mean  x0.451 n   1050 T 4.17e+10 | haar  x0.596 n   1206 T 4.82e+10 | Zend  x0.989 n   1554 T 6.26e+10
-  (A) 20       N=32 K   90.41 n   1805 T 1.11e+11 | mean  x0.451 n   1212 T 7.35e+10 | haar  x0.596 n   1393 T 8.48e+10 | Zend  x0.989 n   1794 T 1.10e+11
+  (A) 11       N= 2 K    2.15 n    279 T 1.61e+08 | mean  x0.451 n    187 T 1.06e+08 | haar  x0.596 n    215 T 1.23e+08 | Zend  x0.991 n    277 T 1.60e+08
+  (A) 11       N= 3 K    2.15 n    279 T 2.17e+08 | mean* x0.294 n    151 T 1.15e+08 | haar* x0.423 n    182 T 1.39e+08 | Zend* x0.991 n    277 T 2.16e+08
+  (A) 11       N= 4 K    2.41 n    295 T 2.91e+08 | mean* x0.401 n    187 T 1.81e+08 | haar* x0.540 n    217 T 2.12e+08 | Zend* x0.989 n    293 T 2.89e+08
+  (A) 11       N= 5 K    2.83 n    320 T 4.68e+08 | mean* x0.451 n    215 T 3.10e+08 | haar* x0.596 n    247 T 3.58e+08 | Zend* x0.988 n    318 T 4.65e+08
+  (A) 11       N= 6 K    3.04 n    332 T 5.58e+08 | mean  x0.451 n    223 T 3.69e+08 | haar  x0.596 n    256 T 4.26e+08 | Zend* x0.973 n    327 T 5.49e+08
+  (A) 11       N= 8 K    4.53 n    404 T 8.61e+08 | mean  x0.451 n    272 T 5.71e+08 | haar  x0.596 n    312 T 6.58e+08 | Zend  x0.991 n    403 T 8.58e+08
+  (A) 11       N=12 K    6.80 n    495 T 1.50e+09 | mean  x0.451 n    333 T 9.96e+08 | haar  x0.596 n    382 T 1.15e+09 | Zend  x0.991 n    493 T 1.50e+09
+  (A) 11       N=16 K    9.06 n    572 T 2.49e+09 | mean  x0.451 n    384 T 1.65e+09 | haar  x0.596 n    441 T 1.90e+09 | Zend  x0.991 n    569 T 2.48e+09
+  (A) 11       N=24 K   13.60 n    700 T 4.39e+09 | mean  x0.451 n    470 T 2.91e+09 | haar  x0.596 n    540 T 3.35e+09 | Zend  x0.991 n    697 T 4.37e+09
+  (A) 11       N=32 K   18.13 n    808 T 6.63e+09 | mean  x0.451 n    543 T 4.40e+09 | haar  x0.596 n    624 T 5.07e+09 | Zend  x0.991 n    805 T 6.60e+09
+  (A) 20       N= 2 K   10.72 n    622 T 1.33e+09 | mean  x0.451 n    418 T 8.78e+08 | haar  x0.596 n    480 T 1.01e+09 | Zend  x0.989 n    618 T 1.32e+09
+  (A) 20       N= 3 K   10.72 n    622 T 1.86e+09 | mean  x0.294 n    337 T 9.85e+08 | haar  x0.423 n    405 T 1.19e+09 | Zend* x0.989 n    618 T 1.85e+09
+  (A) 20       N= 4 K   10.93 n    628 T 2.42e+09 | mean  x0.401 n    398 T 1.51e+09 | haar  x0.540 n    462 T 1.76e+09 | Zend* x0.982 n    622 T 2.40e+09
+  (A) 20       N= 5 K   14.13 n    714 T 3.88e+09 | mean  x0.451 n    480 T 2.57e+09 | haar  x0.596 n    551 T 2.96e+09 | Zend  x0.989 n    710 T 3.85e+09
+  (A) 20       N= 6 K   15.18 n    740 T 4.69e+09 | mean  x0.451 n    497 T 3.10e+09 | haar  x0.596 n    571 T 3.58e+09 | Zend  x0.989 n    736 T 4.66e+09
+  (A) 20       N= 8 K   22.60 n    903 T 7.40e+09 | mean  x0.451 n    606 T 4.90e+09 | haar  x0.596 n    697 T 5.66e+09 | Zend  x0.989 n    897 T 7.35e+09
+  (A) 20       N=12 K   33.90 n   1105 T 1.32e+10 | mean  x0.451 n    743 T 8.76e+09 | haar  x0.596 n    853 T 1.01e+10 | Zend  x0.989 n   1099 T 1.31e+10
+  (A) 20       N=16 K   45.21 n   1276 T 2.14e+10 | mean  x0.451 n    857 T 1.42e+10 | haar  x0.596 n    985 T 1.64e+10 | Zend  x0.989 n   1269 T 2.13e+10
+  (A) 20       N=24 K   67.81 n   1563 T 3.85e+10 | mean  x0.451 n   1050 T 2.55e+10 | haar  x0.596 n   1206 T 2.95e+10 | Zend  x0.989 n   1554 T 3.83e+10
+  (A) 20       N=32 K   90.41 n   1805 T 5.88e+10 | mean  x0.451 n   1212 T 3.90e+10 | haar  x0.596 n   1393 T 4.50e+10 | Zend  x0.989 n   1794 T 5.84e+10
   (B) 11 walk  N= 2 K    1.99 n    268 T 1.23e+07 | mean  x0.268 n    139 T 6.15e+06 | haar  x0.716 n    227 T 1.03e+07
   (B) 11 walk  N= 3 K    1.99 n    268 T 5.94e+07 | mean* x0.098 n     84 T 1.76e+07 | haar* x0.266 n    139 T 2.98e+07
   (B) 11 walk  N= 4 K    6.72 n    492 T 2.27e+08 | mean* x0.082 n    142 T 6.20e+07 | haar* x0.220 n    231 T 1.03e+08
@@ -93,7 +93,7 @@ Re-priced totals (Clifford+D measured, T-eq to t = 6), eps = 1e-3; * = ratio mea
   (B) 28       N=24 K  472.16 n   4123 T 8.71e+11 | mean  x0.187 n   1782 T 3.66e+11 | haar  x0.241 n   2025 T 4.18e+11
   (B) 28       N=32 K  629.55 n   4761 T 1.86e+12 | mean  x0.187 n   2058 T 7.83e+11 | haar  x0.241 n   2338 T 8.94e+11
 (A) 11 / (B) 11 walk, CD meas, eps 1e-3:
-  max: N=2: 10.17, N=3: 3.74, N=4: 1.60, N=5: 1.48, N=6: 1.31, N=8: 1.33, N=12: 0.87, N=16: 0.79, N=24: 0.71, N=32: 0.67
-  mean: N=2: 13.37, N=3: 6.66, N=4: 3.64, N=5: 2.40, N=6: 1.86, N=8: 1.87, N=12: 1.15, N=16: 1.03, N=24: 0.93, N=32: 0.88
-  haar: N=2: 9.23, N=3: 4.77, N=4: 2.55, N=5: 1.84, N=6: 1.40, N=8: 1.21, N=12: 0.80, N=16: 0.72, N=24: 0.64, N=32: 0.61
-  Zend_A_vs_max_B: N=2: 10.09, N=3: 3.71, N=4: 1.58, N=5: 1.48, N=6: 1.29, N=8: 1.33, N=12: 0.87, N=16: 0.78, N=24: 0.71, N=32: 0.67
+  max: N=2: 13.11, N=3: 3.66, N=4: 1.28, N=5: 1.24, N=6: 0.93, N=8: 0.73, N=12: 0.33, N=16: 0.25, N=24: 0.15, N=32: 0.11
+  mean: N=2: 17.23, N=3: 6.53, N=4: 2.92, N=5: 2.00, N=6: 1.32, N=8: 1.03, N=12: 0.44, N=16: 0.33, N=24: 0.20, N=32: 0.14
+  haar: N=2: 11.90, N=3: 4.67, N=4: 2.05, N=5: 1.54, N=6: 0.99, N=8: 0.67, N=12: 0.30, N=16: 0.23, N=24: 0.14, N=32: 0.10
+  Zend_A_vs_max_B: N=2: 13.01, N=3: 3.64, N=4: 1.27, N=5: 1.23, N=6: 0.92, N=8: 0.73, N=12: 0.33, N=16: 0.25, N=24: 0.15, N=32: 0.11

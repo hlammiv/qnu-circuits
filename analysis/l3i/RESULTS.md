@@ -19,6 +19,8 @@
   | 28 modes | **0.79x** | 17976 → 14150 | 652 → 28 | 146718 → 201966 |
 
   The price ratios are for N = 3. The changes per register are exact and linear in N (N = 2 and 3 agree). The C(N,2) pair terms do not change.
+> **Superseded:** these totals were a projection before adoption; current totals are in `analysis/l3cd` (FT (A) now also uses the C6h count layers, FT (B) the C5k2 pair term). The 20-mode values at N ≠ 3 here also use the N = 3 gate-kind split that l3cd has since replaced by the exact per-kind law (pairwise (A) 20 is 7 % higher at N = 4, 2.3× at N = 32). The junction circuits and per-register changes above are correct and remain l3cd inputs.
+
 - **Totals to t = 6** (ε = 1e-3, Clifford+D measured, compiled census, same step counts as l3cd):
 
   | grid | N = 2 | 3 | 4 | 8 | 16 | 32 |
@@ -77,6 +79,8 @@
   | 11, l3i → L3i2 | +4512 → **+1290** | −480 → **−588** | −216 → −216 | −836 → **−1186** | +3136 → **−772** |
   | 20, l3i → L3i2 | +7068 → **−4998** | −2178 → **−2598** | −390 → −390 | −4360 → **−5588** | +2942 → **−10722** |
   | 28, l3i → L3i2 | +55248 → **+30120** | −2076 → **−2954** | −624 → −624 | −3826 → **−5884** | +52654 → **+24670** |
+
+> **Superseded:** as for the l3i totals above; current totals are in `analysis/l3cd`, and the 20-mode values at N ≠ 3 here use the old N = 3 gate-kind split. The L3i2 junctions and per-register changes are correct and are l3cd's input.
 
 - **Totals to t = 6** (ε = 1e-3, Clifford+D measured, compiled census, l3cd's `price()` with the same step counts; ratio to the C6c W, l3i → L3i2):
 

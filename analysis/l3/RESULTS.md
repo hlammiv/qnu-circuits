@@ -75,6 +75,8 @@ Scripts (from the `qnu-circuits` root):
 
 Only the pair-phase layer (334 single-level rotations and 9 × 55 + 6 SUM per C(N,2)) is quadratic.
 
+> **Superseded:** the (A) 20 formula below splits gate kinds with N = 3 ratios at every N; `analysis/l3cd` now uses the exact per-kind a·N + b·C(N,2) law fitted to the measured L3i2 steps at N = 2, 3 (7 % higher at N = 4, 2.3× at N = 32). Current totals are in l3cd.
+
 **(A), 20 modes** (formula, labelled): NT SUM = 33563 N + 1185 C(N,2) and FT T = 76242 N. These are calibrated on the N = 3 step and the C10f point fit.
 
 **(B).** A step has 2C(N,2) − ⌊N/2⌋ pair terms (5 and 10 measured at N = 3, 4) plus N kinetic layers. Per pair term / per register, solved from N = 3, 4:

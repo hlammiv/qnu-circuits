@@ -77,6 +77,8 @@ The L3 inputs are read from `analysis/l3/l3.json`: per-step census, step counts 
 
 N = 4, ε = 1e-3:
 
+> **Superseded:** historical pricing; current totals are in `analysis/l3cd`. The (A) 20 row uses L3's formula with the N = 3 gate-kind split (exact per-kind law in l3cd).
+
 | case | LB | PG (L3) | PGb/unit | **PGb/kind5** | PGb/kind4 | MP | kind5 / L3-PG |
 |---|---|---|---|---|---|---|---|
 | (A) 11 | 5.5e8 | 6.9e9 | 2.3e9 | **5.3e9** | 4.3e9 | 6.3e10 | 0.77 |

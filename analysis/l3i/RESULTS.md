@@ -4,9 +4,9 @@
 
 *(a) FT price of one junction per register (T-eq, Clifford+D measured, δ = 1e-10, model census: 2 R_Z per diagonal, 3 reflections per non-diagonal gate) for every junction of the forward sweep. Solid: shared W (physical-code frames). Dashed: the block W, T†, W† it replaces, with the default W. Dotted: the C6c-style two-row junction in the W frame (11 modes). (b) Total T-eq to t = 6 at ε = 1e-3, shared W over default, against N. Same step counts (phase-fixed K_max), prep and pricing as `analysis/l3cd`. Solid: compiled-census ratios of (A) 11 (l3j); dashed: model census.*
 
-> **Adopted (L3i2):** the shared W is now the headline FT pricing of (A) 11 / 20 / 28 in `analysis/l3cd` (`l3cd.json`; the C6c-W values are kept under `A_FT_C6cW`). Near term keeps the C6c W. `l3i_totals.py` now reads the C6c-W default from `A_FT_C6cW` and also asserts that l3cd's headline equals the shared-W totals here; its outputs are unchanged. Since the C5k adoption l3cd's (B) FT values are C5k's; the (A)/(B) ratios here use the pre-C5k (B) values (`B_FT_preC5k`), so `l3i.json` is unchanged.
+> **Adopted (L3i2):** the shared W is now the headline FT pricing of (A) 11 / 20 / 28 in `analysis/l3cd` (`l3cd.json`; the C6c-W values are kept under `A_FT_C6cW`). Near term keeps the C6c W. `l3i_totals.py` now reads the C6c-W default from `A_FT_C6cW` and also asserts that l3cd's l3i shared-W values (headline until the L3i2 adoption, now kept under `A_FT_L3i`) equal the shared-W totals here; its outputs are unchanged. Since the C5k adoption l3cd's (B) FT values are C5k's; the (A)/(B) ratios here use the pre-C5k (B) values (`B_FT_preC5k`), so `l3i.json` is unchanged.
 
-> **L3i2 search (not yet in l3cd):** a beam search over the junction eliminations cuts the junction price by a further 26% / 22% / 15% (11 / 20 / 28 modes); see [L3i2](#l3i2-better-junction-search). The numbers in "Answer" below are the l3i search that l3cd uses now.
+> **L3i2 adopted in l3cd:** the beam-search junctions (conf10 / conf12 / conf1, [L3i2](#l3i2-better-junction-search)) are now l3cd's headline FT (A) pricing, ×0.84 / 0.83 / 0.88 on the (A) totals at N = 4 (11 / 20 / 28); l3i's values are kept there under `A_FT_L3i`. The numbers in "Answer" below are the l3i search.
 
 ## Answer
 
@@ -106,9 +106,9 @@
 - **Files:**
   - `l3i2.py`: sections `pairs`, `sweep`, `step`, `verify`, `totals`. It reuses l3i's pricing, body and verifier, and `qnu/` is not changed.
   - `parts/pairs2_*.json`, `parts/sweep2_*.json`, `parts/step2_*.json`, `parts/verify2_*.json`.
-  - `l3i2.json` and `l3i2_totals.out`, from `python3 analysis/l3i/l3i2.py totals --use='{"11": "conf10", "20": "conf12", "28": "conf1"}'`. It reads l3cd and does not change it, and it asserts that l3cd's headline equals the l3i totals.
+  - `l3i2.json` and `l3i2_totals.out`, from `python3 analysis/l3i/l3i2.py totals --use='{"11": "conf10", "20": "conf12", "28": "conf1"}'`. It reads l3cd and does not change it, and it asserts that l3cd's `A_FT_L3i` values equal the l3i totals (rerun after the adoption: outputs byte-identical).
   - Run as in the `l3i2.py` docstring, e.g. `sweep --grid=28 --pair=auto --runs=8 --beams=4 --width=40 --expand=6 --wseeds=16`. Junction pickles go to `scratch/`, which is not kept.
-  - Not yet folded into `analysis/l3cd`. To adopt it, swap the per-register change above for l3i's in l3cd's `shared_w_change()` (`parts/step2_*` in place of `parts/step_*`).
+  - Folded into `analysis/l3cd`: its `shared_w_change()` reads `parts/step2_*` (pairs `SW2_USE`); see the L3i2 block of `analysis/l3cd/RESULTS.md`.
 
 ## Construction
 

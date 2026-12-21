@@ -4,9 +4,9 @@ Reads parts/step_<grid>_<W>_N<N>.json (per-step census change of the assembled
 order-2 step, shared W minus the C6c default; per register, checked linear in N)
 and analysis/l3cd/l3cd.json (rows, step counts, compiled-census ratios).  The
 step counts, K, prep and pricing rules are those of l3cd (its price()); only the
-per-step FT census changes, by N x (per-register change).  Since L3i2, l3cd's
-headline (A) FT values are the shared-W ones; the C6c-W values it keeps under
-"A_FT_C6cW" are the default here, and both are asserted.  The (A)/(B) ratios
+per-step FT census changes, by N x (per-register change).  l3cd keeps the L3i
+shared-W (A) FT values under "A_FT_L3i" (its headline is L3i2's since the L3i2
+adoption) and the C6c-W values under "A_FT_C6cW" (the default here); both are asserted.  The (A)/(B) ratios
 here use the pre-C5k (B) values l3cd keeps under "B_FT_preC5k" (as when L3i ran);
 l3cd's headline (B) FT values are C5k's since the C5k adoption.  Writes l3i.json (with
 the sweep / step / verify parts).
@@ -74,7 +74,7 @@ def main():
         if g not in per_reg:
             continue
         N, eps = r["N"], r["eps"]
-        head, r = r, r["A_FT_C6cW"]  # l3cd headline = shared W; C6c-W values kept there
+        head, r = r, r["A_FT_C6cW"]  # C6c-W values kept by l3cd; L3i shared-W ones under A_FT_L3i
         ft = {"T": r["T_exact"], "zeta9": r["zeta9"], "single": r["single"], "general": r["general"],
               "nondiag": r["nondiag"]}
         d = per_reg[g]
@@ -88,7 +88,7 @@ def main():
                 ref = r[f"Teq_{m}_{gd}_Kmax{tag}"]
                 assert abs(old / ref - 1) < 1e-9, (g, N, eps, m, gd, tag, old, ref)
                 new = CD.price(ft2, n, pT, eps, m, gd, cr)["total"]
-                assert abs(new / head[f"Teq_{m}_{gd}_Kmax{tag}"] - 1) < 1e-9, (g, N, eps, m, gd, tag)
+                assert abs(new / head["A_FT_L3i"][f"Teq_{m}_{gd}_Kmax{tag}"] - 1) < 1e-9, (g, N, eps, m, gd, tag)
                 row[f"Teq_{m}_{gd}{tag}_default"] = old
                 row[f"Teq_{m}_{gd}{tag}_shared"] = new
                 row[f"ratio_{m}_{gd}{tag}"] = new / old

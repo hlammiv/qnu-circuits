@@ -1,7 +1,7 @@
 """Resources figure with the L3cd pricing (Clifford+D synthesis).  Same panels
 as analysis/l3/plot.py, with the FT panels re-priced: Clifford+D, measured
 gadgets (band: unitary gadgets); (A) FT with the shared W of analysis/l3i
-(l3cd.ft_shared; NT panels keep the C6c W); (B) FT with the C5k pair term of
+(l3cd.ft_shared, the L3i2 junctions; NT panels keep the C6c W); (B) FT with the C5k pair term of
 analysis/c5ki (l3cd.ft_c5k; NT panels keep the pre-C5k pair terms).  Reads ../l3/l3.json and l3cd.py's rules;
 writes resources.png / .pdf.
 
@@ -58,7 +58,7 @@ def ft_of(r, key):
     ft = dict(r[f"{key}_ft"])
     if "single" not in ft:
         ft.update({k: ft["units_ii"] * v for k, v in SPLIT.items()})
-    if key in ("A11", "A20"):  # (A) fault tolerant: shared W (L3i)
+    if key in ("A11", "A20"):  # (A) fault tolerant: shared W (L3i2 junctions)
         ft = CD.ft_shared(ft, key[1:], r["N"])
     else:  # (B) fault tolerant: C5k pair term (flagsq: same pair term as walk)
         ft = CD.ft_c5k(ft, key[1:3], r["N"])

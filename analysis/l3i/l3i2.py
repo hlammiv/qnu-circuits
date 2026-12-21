@@ -533,8 +533,8 @@ def verify_section():
 
 # ----------------------------------------------------------------------------- totals
 def totals_section():
-    """l3i_totals logic on the step2 parts (l3cd read only).  The l3cd headline is
-    the l3i shared W; the default is its A_FT_C6cW values."""
+    """l3i_totals logic on the step2 parts (l3cd read only).  l3i: the l3cd values kept
+    under A_FT_L3i (its headline before the L3i2 adoption); the default is its A_FT_C6cW values."""
     spec2 = importlib.util.spec_from_file_location("l3cd", os.path.join(AN, "l3cd", "l3cd.py"))
     CD = importlib.util.module_from_spec(spec2)
     spec2.loader.exec_module(CD)
@@ -586,7 +586,7 @@ def totals_section():
             p0 = CD.price(ft, n, pT, eps, "CD", "meas", cr)["total"]
             p1 = CD.price(ft1, n, pT, eps, "CD", "meas", cr)["total"]
             p2 = CD.price(ft2, n, pT, eps, "CD", "meas", cr)["total"]
-            assert abs(p1 / r[f"Teq_CD_meas_Kmax{tag}"] - 1) < 1e-9, (g, N, eps, tag)
+            assert abs(p1 / r.get("A_FT_L3i", r)[f"Teq_CD_meas_Kmax{tag}"] - 1) < 1e-9, (g, N, eps, tag)
             row[f"Teq{tag}_C6cW"], row[f"Teq{tag}_l3i"], row[f"Teq{tag}_l3i2"] = p0, p1, p2
             row[f"ratio{tag}_l3i"], row[f"ratio{tag}_l3i2"], row[f"l3i2_over_l3i{tag}"] = p1 / p0, p2 / p0, p2 / p1
             row[f"step_ratio{tag}_l3i"] = TT.step_teq(ft1, cr) / TT.step_teq(ft, cr)

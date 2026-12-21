@@ -162,6 +162,7 @@ Totals to t = 6 at ε = 1e-3:
 
 ## C5k2: wider search, and classical tree levels without V gates
 
+- **Adopted in `analysis/l3cd`:** its (B) FT rows now use C5k2 at ΔE_tol = 0.3 (C5k kept under `B_FT_C5k`); the totals below are now the l3cd headline.
 - **The wider search alone does not pay.** On 28 modes (0.3) it found 300 993 T-eq against C5k's 302 648 (0.995). The setup:
   - K = 8 distinct candidates per layer (C5k used 4);
   - candidate tables rebuilt with the 1e-11 exactness filter applied before pricing;

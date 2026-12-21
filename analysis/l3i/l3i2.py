@@ -534,7 +534,8 @@ def verify_section():
 # ----------------------------------------------------------------------------- totals
 def totals_section():
     """l3i_totals logic on the step2 parts (l3cd read only).  l3i: the l3cd values kept
-    under A_FT_L3i (its headline before the L3i2 adoption); the default is its A_FT_C6cW values."""
+    under A_FT_L3i (its headline before the L3i2 adoption); the default is its A_FT_C6cW values.
+    (A)/(B) uses the C5k (B) values l3cd keeps under B_FT_C5k (its headline when L3i2 ran)."""
     spec2 = importlib.util.spec_from_file_location("l3cd", os.path.join(AN, "l3cd", "l3cd.py"))
     CD = importlib.util.module_from_spec(spec2)
     spec2.loader.exec_module(CD)
@@ -593,6 +594,7 @@ def totals_section():
             row[f"step_ratio{tag}_l3i2"] = TT.step_teq(ft2, cr) / TT.step_teq(ft, cr)
         b = Bpick.get(({"11": "(B) 11 walk", "20": "(B) 20", "28": "(B) 28"}[g], N, eps))
         if b is not None:
+            b = b.get("B_FT_C5k", b)  # C5k (B), the l3cd headline when L3i2 ran (C5k2 since its adoption)
             row["A_over_B_l3i"] = row["Teq_l3i"] / b["Teq_CD_meas_Kmax"]
             row["A_over_B_l3i2"] = row["Teq_l3i2"] / b["Teq_CD_meas_Kmax"]
         rows.append(row)

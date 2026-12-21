@@ -29,8 +29,9 @@ Sections
            evaluation cache; sweeps until nothing changes.
   pair     the best descent spec rebuilt, checked on all physical columns
            (t = 0.37), FT and NT census, pieces.
-  totals   L3cd totals (whose (B) FT rows already use C5k) re-priced with the
-           per-pair-term change C5k2 - C5k (as c5ki 'totals').
+  totals   L3cd totals with the C5k pair term (l3cd's B_FT_C5k values; its headline
+           since the C5k2 adoption is C5k2) re-priced with the per-pair-term change
+           C5k2 - C5k (as c5ki 'totals').
   merge    parts2/*.json -> c5k2.json.
 Bulky outputs in parts2/ (not committed).
 """
@@ -272,8 +273,8 @@ def final(g, dE):
 
 
 def sec_totals():
-    """L3cd rows (committed l3cd.json: the headline (B) FT rows already carry the
-    C5k pair term) re-priced with the per-pair-term change C5k2 - C5k; the
+    """L3cd rows with the C5k pair term (the l3cd headline when C5k2 ran, kept there under
+    B_FT_C5k since the C5k2 adoption) re-priced with the per-pair-term change C5k2 - C5k; the
     pre-C5k totals (B_FT_preC5k) are quoted for the ratio against the baseline."""
     rows = []
     for g in C.GRIDS:
@@ -285,6 +286,7 @@ def sec_totals():
         for r in C.L3J["rows"]:
             if r["case"] != C.L3CASE[g] or r["eps"] != 1e-3:
                 continue
+            r = dict(r, **r.get("B_FT_C5k", {}))
             N = r["N"]
             npair = 2 * (N * (N - 1) // 2) - N // 2
             ft0 = dict(T=r["T_exact"], single=r["single"], general=r["general"],

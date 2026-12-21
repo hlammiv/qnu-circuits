@@ -2,13 +2,56 @@
 
 ![l3cd](l3cd.png)
 
-*(a) T per synthesized gate vs. its precision. Bands span measured to unitary gadgets. (b) T-equivalents to t = 6 on 11 modes at ε = 1e-3 vs. N, for (A) and (B); the band is Clifford+D measured to unitary. (A) Clifford+D / Clifford+R use the shared W with the L3i2 junctions, (B) Clifford+D / Clifford+R the C5k pair term of C5k; the built-PG lines are still the C6c W / pre-C5k pair term.*
+*(a) T per synthesized gate vs. its precision. Bands span measured to unitary gadgets. (b) T-equivalents to t = 6 on 11 modes at ε = 1e-3 vs. N, for (A) and (B); the band is Clifford+D measured to unitary. (A) Clifford+D / Clifford+R use the shared W with the L3i2 junctions, (B) Clifford+D / Clifford+R the C5k2 pair term; the built-PG lines are still the C6c W / pre-C5k pair term.*
 
 Scripts (from the `qnu-circuits` root): `l3cd.py` (seconds) writes `l3cd.json` and `l3cd.out`; `plot.py` draws the figure; `plot_resources.py` redraws L3's four-panel resources figure (`resources.png/pdf`, used in the notes) with the FT panels priced by Clifford+D. There are no new circuits: the per-step census by gate kind comes from `analysis/l3` (and `analysis/l3h` for the axis W).
 
 > **Update (L3j, L3e6, L3e3):** the totals table below uses L3's step counts and the model census. The notes and figures use (i) the max-over-states phase-fixed Trotter constant (`*_Kmax`; raw in `*_Kraw`): `analysis/l3e6` for (A), the leading-order δt → 0 value of `analysis/l3e3` for (B) on 11 modes (every state, N = 3–9), and on 20 / 28 modes K(4) × K11(N)/K11(4) × 1.1 for N ≠ 4 (the margin from `analysis/l3e7`) and (ii) the compiled census from `analysis/l3j` (`census_corr`): R_Z per diagonal 0.85-0.92 of the 2-per-diagonal model, reflections per non-diagonal 0.36 ((A): mostly one reflection) and 0.61-0.68 ((B)) of the 3-per-gate model, plus one leftover zeta9 phase per one-R_Z diagonal. `*_modelcensus` keeps the old census. At N = 4, eps = 1e-3: (B) 11 2.9e8, (A) 11 6.4e8, (A)/(B) = 2.2x.
 
 > **(A) 28 (L3e7c):** `l3cd.json` key `A28` holds the (A) 28-mode rows (census law from `analysis/l3e7c`, K = 1163 / 1276 from `analysis/l3e7`, (A) 11 compiled-census ratios), the comparison with (B) 28 and the crossings. N = 4, eps = 1e-3, Clifford+D measured: (A) 28 1.08e11 T-eq, 13.7x (B) 28; no crossing up to N = 400. All other keys are unchanged. See `analysis/l3e7c/RESULTS.md`.
+
+> **(B) fault tolerant now uses the C5k2 pair term (C5k2 adoption).** `c5k2_change()` reads the C5k2 pair terms of `analysis/c5ki/c5k2.py` at ΔE_tol = 0.3 (`c5k2.json` `summary` census minus the `c5ki.json` baseline; asserted equal to the C5k change plus `c5k2.json`'s per-pair C5k2 − C5k in `totals`). Every FT price of (B) 11 walk / 11 flagsq / 20 / 28 (`Teq_*`, `step_*`, `delta_*`, the census fields, the (B) 28 side of `A28`, the headline ratios and crossings) uses per-step census = L3 census + (2 C(N,2) − ⌊N/2⌋) × (C5k2 − baseline). flagsq takes the walk change, as for C5k.
+>
+> - Per pair term, C5k2 − baseline (T / single / general / non-diagonal / ζ₉): 11 modes +238 / −8 / −26 / −21 / −26; 20 modes +520 / −12 / −175 / −54 / +3; 28 modes +1064 / +15 / −217 / −47 / −27. C5k2 − C5k is +138 / +2 / +4 / −11 / −14, +408 / −1 / +12 / −36 / −37, +828 / −5 / −33 / −15 / −39.
+> - The (B) totals reproduce `c5k2.json` `totals` exactly (CD meas / unit, CR meas, all N): ×0.971 / 0.959 / 0.957 of C5k (11 / 20 / 28), flat in N. flagsq ×0.950 (compiled census does not apply to it).
+> - Unchanged, checked key by key against the previous file: near term, K and step counts, the L3 legacy columns, all (A) values, `A28.rows`, the axis rows, and the `A_FT_L3i` / `A_FT_C6cW` / `B_FT_preC5k` / `C5k` blocks. `A_FT_L3i` still compares the L3i W with C5k (B).
+> - The C5k values are kept in `B_FT_C5k`: per (B) row, and at top level the summaries, the axis ratio and the `A28` compare / crossings / large-N ratios with the L3i2 (A). All are equal to the previous file's headline. New key `C5k2` holds the per-pair change.
+> - Readers: `analysis/l3i/l3i2.py totals` reads its (A)/(B) from `B_FT_C5k` and `analysis/c5ki/c5k2.py totals` its C5k rows from `B_FT_C5k`. `l3i_totals.py` and `c5ki.py` read `B_FT_preC5k`, unchanged. Rerun, `l3i.json`, `l3i_totals.out`, `l3i2.json`, `l3i2_totals.out`, `c5k2.json` (and its `parts2/totals.json`) are byte-identical. `c5ki.json` has no parts to rerun from; the values `c5ki.py` reads (`B_FT_preC5k` rows, `census_corr`) are identical.
+> - `l3cd.png` (b), `resources.png` (FT panels, `l3cd.ft_c5k2`) and `analysis/l3e7c` panel (b) are redrawn.
+>
+> N = 4, T-eq to t = 6, Kmax ((B): C5k in brackets; (A) unchanged, as in the L3i2 block):
+>
+> | case | ε | CD meas | CD unit | CR meas | CR unit | raw K (CD meas) | model census (CD meas) |
+> |---|---|---|---|---|---|---|---|
+> | (B) 11 walk | 1e-3 | **2.27e8** [2.34e8] | 3.46e8 [3.57e8] | 7.18e8 [7.38e8] | 1.26e9 [1.29e9] | 2.55e8 [2.63e8] | 2.83e8 [2.98e8] |
+> | (A) 11 | 1e-3 | **3.63e8** | 5.47e8 | 1.08e9 | 1.87e9 | 4.75e8 | 7.83e8 |
+> | (A) 20 | 1e-3 | **2.63e9** | 3.93e9 | 7.61e9 | 1.32e10 | 3.05e9 | 6.38e9 |
+> | (B) 20 | 1e-3 | **1.77e9** [1.85e9] | 2.70e9 [2.82e9] | 5.64e9 [5.87e9] | 9.87e9 [1.03e10] | 1.96e9 [2.04e9] | 2.00e9 [2.12e9] |
+> | (A) 28 | 1e-3 | **7.54e10** | 1.13e11 | 2.21e11 | 3.83e11 | 7.91e10 | 1.85e11 |
+> | (B) 28 | 1e-3 | **6.49e9** [6.78e9] | 9.88e9 [1.03e10] | 2.07e10 [2.16e10] | 3.62e10 [3.79e10] | 6.93e9 [7.24e9] | 7.33e9 [7.68e9] |
+> | (B) 11 walk | 1e-2 | **6.11e7** [6.30e7] | 9.29e7 [9.60e7] | 1.92e8 [1.97e8] | 3.36e8 [3.45e8] | 6.85e7 [7.06e7] | 7.62e7 [8.03e7] |
+> | (B) 20 | 1e-2 | **4.82e8** [5.03e8] | 7.33e8 [7.66e8] | 1.53e9 [1.59e9] | 2.68e9 [2.79e9] | 5.32e8 [5.55e8] | 5.43e8 [5.77e8] |
+> | (B) 28 | 1e-2 | **1.78e9** [1.86e9] | 2.70e9 [2.83e9] | 5.65e9 [5.90e9] | 9.88e9 [1.03e10] | 1.90e9 [1.98e9] | 2.00e9 [2.10e9] |
+>
+> (B) 11 flagsq (model census), N = 4, ε = 1e-3, CD meas: 2.84e8 [2.99e8].
+>
+> - (A)/(B) vs N (ε = 1e-3, CD meas, Kmax) at N = 2, 3, 4, 5, 6, 8, 12, 16, 24, 32 (C5k (B) in brackets):
+>   - 11 modes: 10.2, 3.7, **1.60**, 1.48, 1.31, 1.33, 0.87, 0.79, 0.71, 0.67 [9.9, 3.6, 1.55, 1.44, 1.27, 1.29, 0.85, 0.77, 0.69, 0.65].
+>     - (A) is cheaper from N = 12 on L3's N grid (unchanged, both ε, every compiler). Log-interpolated (log ratio vs log N), the crossing moves from N ≈ 10.2 to N ≈ 10.5.
+>     - At N = 4: Clifford+D unit 1.58, Clifford+R 1.50 (unit 1.49).
+>     - Raw K: 1.86 at N = 4; crossing from N = 6 (unchanged), log-interpolated ≈ 5.9 (was ≈ 5.8).
+>     - Model census: from N = 16 (unchanged), log-interpolated ≈ 15.8 (was ≈ 14.5).
+>   - 20 modes: 12.7, 3.9, **1.48**, 1.25, 1.01, 0.89, 0.47, 0.36, 0.26, 0.22 [12.2, 3.7, 1.42, 1.20, 0.97, 0.85, 0.45, 0.35, 0.25, 0.21].
+>     - Under Clifford+D measured (A) is cheaper from N = 8 on L3's grid, at both ε (was 6; N = 6 is now 1.01). Log-interpolated ≈ 6.1 (was ≈ 5.8).
+>     - Clifford+D unit: from N = 6 at ε = 1e-3, from 8 at 1e-2. Clifford+R: from N = 6 (unchanged).
+>     - At N = 4: Clifford+D unit 1.46, Clifford+R 1.35 (unit 1.34).
+>     - Raw K: 1.56 at N = 4; from N = 6 (unchanged), log-interpolated ≈ 5.1 (was ≈ 5.0).
+>     - Model census: from N = 16 (was 12), log-interpolated ≈ 12.3 (was ≈ 11.7).
+>   - 28 modes: 92, 29, **11.6**, 10.1, 8.4, 7.9, 4.6, 3.9, 3.2, 2.83 [88, 28, 11.1, 9.7, 8.1, 7.6, 4.4, 3.7, 3.0, 2.70].
+>     - 2.35, 2.12, 2.01, 1.97 at N = 64, 128, 256, 400 (was 2.25, 2.03, 1.92, 1.89).
+>     - Still no crossing to N = 400 (any model, either ε, raw K).
+>     - Per step (δ = 1e-10, CD meas), (A) 28 is cheaper from N = 15 (was 14). NT is unchanged (N = 74).
+>     - At N = 4: Clifford+D unit 11.4, Clifford+R 10.7 (unit 10.6), raw K 11.4.
 
 > **(A) fault tolerant now uses the L3i2 junctions (L3i2 adoption).** `shared_w_change()` reads the beam-search steps of `analysis/l3i/l3i2.py` (`parts/step2_<grid>_<conf>_N<N>.json`, pairs conf10 / conf12 / conf1 for 11 / 20 / 28, `SW2_USE`) in place of l3i's `parts/step_*.json`. Per-register change per order-2 step vs the C6c W (l3i in brackets): 11 modes T +1290 [+4512], ζ₉ −588 [−480], general −216 [−216], non-diagonal −1186 [−836]; 20 modes −4998 [+7068], −2598 [−2178], −390 [−390], −5588 [−4360]; 28 modes +30120 [+55248], −2954 [−2076], −624 [−624], −5884 [−3826]; still exactly linear in N (from N = 2, 3), depth2 a constant. Every FT price of (A) 11 / 20 / 28 (`Teq_*`, `step_*`, `delta_*`, the census fields, the (A) side of `A28`, the headline ratios and crossings, `shared_W`) changes; the totals reproduce `analysis/l3i/l3i2_totals.out` exactly. Near term, all (B) values (C5k, unchanged), K and step counts, the L3 legacy columns, the axis rows, and the `A_FT_C6cW` / `B_FT_preC5k` blocks are unchanged (checked key by key against the previous file; `B_FT_preC5k` keeps the l3i shared-W (A), the headline when C5k was adopted; only its note text was edited). The l3i shared-W FT values are kept in `A_FT_L3i` (per (A) row and per `A28` row; at top level the summaries and the `A28` compare / crossings / large-N ratios vs C5k (B), i.e. the previous headline, plus l3i's per-register change), all equal to the previous file's headline. `l3i_totals.py` and `l3i2.py totals` now assert against `A_FT_L3i`; rerun, their outputs are byte-identical. `l3cd.png` (b), `resources.png` (b), (c) and `analysis/l3e7c` panel (b) are redrawn.
 >

@@ -4,6 +4,8 @@
 
 *(a) FT price of one junction per register (T-eq, Clifford+D measured, δ = 1e-10, model census: 2 R_Z per diagonal, 3 reflections per non-diagonal gate) for every junction of the forward sweep. Solid: shared W (physical-code frames). Dashed: the block W, T†, W† it replaces, with the default W. Dotted: the C6c-style two-row junction in the W frame (11 modes). (b) Total T-eq to t = 6 at ε = 1e-3, shared W over default, against N. Same step counts (phase-fixed K_max), prep and pricing as `analysis/l3cd`. Solid: compiled-census ratios of (A) 11 (l3j); dashed: model census.*
 
+> **Adopted (L3i2):** the shared W is now the headline FT pricing of (A) 11 / 20 / 28 in `analysis/l3cd` (`l3cd.json`; the C6c-W values are kept under `A_FT_C6cW`). Near term keeps the C6c W. `l3i_totals.py` now reads the C6c-W default from `A_FT_C6cW` and also asserts that l3cd's headline equals the shared-W totals here; its outputs are unchanged.
+
 ## Answer
 
 - **Sharing W pays in the FT circuit.** Each block W, T†, W† between two twirl points becomes one junction G_k. FT cost per order-2 step, Clifford+D measured at δ = 1e-10:

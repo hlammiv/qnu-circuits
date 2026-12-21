@@ -4,8 +4,10 @@ Reads parts/step_<grid>_<W>_N<N>.json (per-step census change of the assembled
 order-2 step, shared W minus the C6c default; per register, checked linear in N)
 and analysis/l3cd/l3cd.json (rows, step counts, compiled-census ratios).  The
 step counts, K, prep and pricing rules are those of l3cd (its price()); only the
-per-step FT census changes, by N x (per-register change).  l3cd's own outputs are
-not touched.  Writes l3i.json (with the sweep / step / verify parts).
+per-step FT census changes, by N x (per-register change).  Since L3i2, l3cd's
+headline (A) FT values are the shared-W ones; the C6c-W values it keeps under
+"A_FT_C6cW" are the default here, and both are asserted.  Writes l3i.json (with
+the sweep / step / verify parts).
 
   python3 analysis/l3i/l3i_totals.py > analysis/l3i/l3i_totals.out
 """
@@ -70,11 +72,12 @@ def main():
         if g not in per_reg:
             continue
         N, eps = r["N"], r["eps"]
+        head, r = r, r["A_FT_C6cW"]  # l3cd headline = shared W; C6c-W values kept there
         ft = {"T": r["T_exact"], "zeta9": r["zeta9"], "single": r["single"], "general": r["general"],
               "nondiag": r["nondiag"]}
         d = per_reg[g]
         ft2 = {k: ft[k] + N * d[k] for k in FTK}
-        n = r["n_steps_Kmax"]
+        n = head["n_steps_Kmax"]
         pT = prepT[N] if g != "28" else 75 * 5 * C2(N)
         row = dict(case=f"(A) {g}", N=N, eps=eps, n_steps=n, census_default=ft, census_shared=ft2)
         for m, gd in CD.MODELS:
@@ -83,6 +86,7 @@ def main():
                 ref = r[f"Teq_{m}_{gd}_Kmax{tag}"]
                 assert abs(old / ref - 1) < 1e-9, (g, N, eps, m, gd, tag, old, ref)
                 new = CD.price(ft2, n, pT, eps, m, gd, cr)["total"]
+                assert abs(new / head[f"Teq_{m}_{gd}_Kmax{tag}"] - 1) < 1e-9, (g, N, eps, m, gd, tag)
                 row[f"Teq_{m}_{gd}{tag}_default"] = old
                 row[f"Teq_{m}_{gd}{tag}_shared"] = new
                 row[f"ratio_{m}_{gd}{tag}"] = new / old

@@ -1,6 +1,7 @@
 """Resources figure with the L3cd pricing (Clifford+D synthesis).  Same panels
 as analysis/l3/plot.py, with the FT panels re-priced: Clifford+D, measured
-gadgets (band: unitary gadgets).  Reads ../l3/l3.json and l3cd.py's rules;
+gadgets (band: unitary gadgets); (A) FT with the shared W of analysis/l3i
+(l3cd.ft_shared; NT panels keep the C6c W).  Reads ../l3/l3.json and l3cd.py's rules;
 writes resources.png / .pdf.
 
   python3 analysis/l3cd/plot_resources.py
@@ -56,6 +57,8 @@ def ft_of(r, key):
     ft = dict(r[f"{key}_ft"])
     if "single" not in ft:
         ft.update({k: ft["units_ii"] * v for k, v in SPLIT.items()})
+    if key in ("A11", "A20"):  # (A) fault tolerant: shared W (L3i)
+        ft = CD.ft_shared(ft, key[1:], r["N"])
     return ft
 
 

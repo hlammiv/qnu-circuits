@@ -6,8 +6,8 @@ T per gate at eps = 1e-10 (diagonal: 2 R_Z at eps/2; arbitrary: 3 reflections at
 
 N = 4, eps = 1e-3: T-equivalents to t = 6
 case                    LB      PG_L3        PGb    CD_meas    CD_unit    CR_meas    CR_unit         MP  delta(CD_meas) nondiag share
-(A) 11            5.50e+08   6.88e+09   5.30e+09   1.09e+09   1.67e+09   3.30e+09   5.77e+09   6.34e+10  1.3e-10 0.83
-(A) 20            2.32e+09   2.84e+10   2.46e+10   4.56e+09   6.96e+09   1.37e+10   2.39e+10   2.64e+11  3.4e-11 0.91
+(A) 11            5.50e+08   6.88e+09   5.30e+09   7.14e+08   1.09e+09   2.14e+09   3.73e+09   6.34e+10  2.0e-10 0.81
+(A) 20            2.32e+09   2.84e+10   2.46e+10   2.65e+09   4.03e+09   7.88e+09   1.37e+10   2.64e+11  5.8e-11 0.89
 (B) 11 walk       2.91e+07   3.73e+08   1.23e+08   4.49e+07   6.85e+07   1.41e+08   2.47e+08   3.59e+09  2.7e-09 0.28
 (B) 11 flagsq     2.88e+07   3.68e+08   1.23e+08   4.50e+07   6.86e+07   1.41e+08   2.48e+08   3.54e+09  2.7e-09 0.28
 (B) 20            1.28e+08   1.74e+09   4.30e+08   1.85e+08   2.82e+08   5.88e+08   1.03e+09   1.60e+10  6.9e-10 0.17
@@ -15,8 +15,8 @@ case                    LB      PG_L3        PGb    CD_meas    CD_unit    CR_mea
 
 N = 16, eps = 1e-3: T-equivalents to t = 6
 case                    LB      PG_L3        PGb    CD_meas    CD_unit    CR_meas    CR_unit         MP  delta(CD_meas) nondiag share
-(A) 11            6.86e+09   8.80e+10   5.80e+10   1.49e+10   2.27e+10   4.61e+10   8.05e+10   8.16e+11  1.1e-11 0.57
-(A) 20            2.43e+10   3.06e+11   2.62e+11   4.84e+10   7.39e+10   1.46e+11   2.55e+11   2.83e+12  3.5e-12 0.92
+(A) 11            6.86e+09   8.80e+10   5.80e+10   1.13e+10   1.72e+10   3.50e+10   6.11e+10   8.16e+11  1.4e-11 0.48
+(A) 20            2.43e+10   3.06e+11   2.62e+11   3.06e+10   4.66e+10   9.19e+10   1.60e+11   2.83e+12  5.5e-12 0.90
 (B) 11 walk       3.48e+09   4.76e+10   1.49e+10   5.34e+09   8.15e+09   1.69e+10   2.95e+10   4.31e+11  2.8e-11 0.29
 (B) 11 flagsq     3.47e+09   4.52e+10   1.49e+10   5.35e+09   8.15e+09   1.69e+10   2.95e+10   4.30e+11  2.8e-11 0.29
 (B) 20            1.53e+10   2.10e+11   5.19e+10   2.20e+10   3.36e+10   7.01e+10   1.23e+11   1.92e+12  7.0e-12 0.17
@@ -27,20 +27,20 @@ case                    LB      PG_L3        PGb    CD_meas    CD_unit    CR_mea
   N=3 CD_meas 6.60e+08 CD_unit 9.88e+08 CR_meas 2.05e+09 CR_unit 3.57e+09
   N=4 CD_meas 1.07e+09 CD_unit 1.60e+09 CR_meas 3.34e+09 CR_unit 5.81e+09
 
-(A) 11 / (B) 11 walk, N = 4, eps = 1e-3: {'LB': 18.9, 'PG_L3': 18.5, 'PGb': 43.1, 'CD_meas': 24.4, 'CD_unit': 24.4, 'CR_meas': 23.4, 'CR_unit': 23.4, 'MP': 17.6}
+(A) 11 / (B) 11 walk, N = 4, eps = 1e-3: {'LB': 18.9, 'PG_L3': 18.5, 'PGb': 43.1, 'CD_meas': 15.9, 'CD_unit': 15.9, 'CR_meas': 15.1, 'CR_unit': 15.1, 'MP': 17.6}
 (A) 11 axis / (B) 11 walk: {'CD_meas': 23.8, 'CD_unit': 23.4, 'CR_meas': 23.6, 'CR_unit': 23.5}
 
 max-over-states K (l3e6 (A), l3e3 LO (B) 11; pf headline, raw footnote):
-  (A) 11       N= 3 K 1.012 -> pf 2.150 raw 2.960  steps 191 -> 279 / 327  CD_meas 6.77e+08 -> 4.18e+08 / 4.93e+08
-  (A) 11       N= 4 K 1.330 -> pf 2.411 raw 4.045  steps 219 -> 295 / 382  CD_meas 1.09e+09 -> 6.44e+08 / 8.42e+08
-  (A) 11       N= 5 K 2.358 -> pf 2.832 raw 4.719  steps 292 -> 320 / 413  CD_meas 1.93e+09 -> 9.48e+08 / 1.24e+09
-  (A) 11       N= 8 K 1.887 -> pf 4.532 raw 7.551  steps 261 -> 404 / 522  CD_meas 3.11e+09 -> 2.37e+09 / 3.10e+09
-  (A) 11       N=16 K 6.114 -> pf 9.064 raw 15.102  steps 470 -> 572 / 738  CD_meas 1.49e+10 -> 1.02e+10 / 1.33e+10
-  (A) 20       N= 3 K 1.012 -> pf 10.724 raw 11.758  steps 191 -> 622 / 651  CD_meas 2.90e+09 -> 3.84e+09 / 4.03e+09
-  (A) 20       N= 4 K 1.330 -> pf 10.931 raw 14.608  steps 219 -> 628 / 726  CD_meas 4.56e+09 -> 5.29e+09 / 6.15e+09
-  (A) 20       N= 5 K 2.358 -> pf 14.127 raw 18.746  steps 292 -> 714 / 822  CD_meas 7.84e+09 -> 7.70e+09 / 8.91e+09
-  (A) 20       N= 8 K 1.887 -> pf 22.603 raw 29.993  steps 261 -> 903 / 1040  CD_meas 1.18e+10 -> 1.65e+10 / 1.91e+10
-  (A) 20       N=16 K 6.114 -> pf 45.206 raw 59.987  steps 470 -> 1276 / 1470  CD_meas 4.84e+10 -> 5.27e+10 / 6.10e+10
+  (A) 11       N= 3 K 1.012 -> pf 2.150 raw 2.960  steps 191 -> 279 / 327  CD_meas 4.33e+08 -> 2.70e+08 / 3.18e+08
+  (A) 11       N= 4 K 1.330 -> pf 2.411 raw 4.045  steps 219 -> 295 / 382  CD_meas 7.14e+08 -> 4.31e+08 / 5.64e+08
+  (A) 11       N= 5 K 2.358 -> pf 2.832 raw 4.719  steps 292 -> 320 / 413  CD_meas 1.28e+09 -> 6.56e+08 / 8.55e+08
+  (A) 11       N= 8 K 1.887 -> pf 4.532 raw 7.551  steps 261 -> 404 / 522  CD_meas 2.17e+09 -> 1.76e+09 / 2.30e+09
+  (A) 11       N=16 K 6.114 -> pf 9.064 raw 15.102  steps 470 -> 572 / 738  CD_meas 1.13e+10 -> 8.37e+09 / 1.09e+10
+  (A) 20       N= 3 K 1.012 -> pf 10.724 raw 11.758  steps 191 -> 622 / 651  CD_meas 1.67e+09 -> 2.29e+09 / 2.40e+09
+  (A) 20       N= 4 K 1.330 -> pf 10.931 raw 14.608  steps 219 -> 628 / 726  CD_meas 2.65e+09 -> 3.18e+09 / 3.69e+09
+  (A) 20       N= 5 K 2.358 -> pf 14.127 raw 18.746  steps 292 -> 714 / 822  CD_meas 4.60e+09 -> 4.66e+09 / 5.39e+09
+  (A) 20       N= 8 K 1.887 -> pf 22.603 raw 29.993  steps 261 -> 903 / 1040  CD_meas 7.06e+09 -> 1.02e+10 / 1.18e+10
+  (A) 20       N=16 K 6.114 -> pf 45.206 raw 59.987  steps 470 -> 1276 / 1470  CD_meas 3.06e+10 -> 3.41e+10 / 3.95e+10
   (B) 11 walk  N= 3 K 0.103 -> pf 1.990 raw 2.337  steps 61 -> 268 / 291  CD_meas 2.06e+07 -> 7.62e+07 / 8.30e+07
   (B) 11 walk  N= 4 K 0.115 -> pf 6.720 raw 8.370  steps 65 -> 492 / 549  CD_meas 4.49e+07 -> 2.93e+08 / 3.28e+08
   (B) 11 walk  N= 5 K 0.657 -> pf 5.590 raw 10.672  steps 154 -> 449 / 620  CD_meas 2.03e+08 -> 4.87e+08 / 6.82e+08
@@ -60,31 +60,63 @@ max-over-states K (l3e6 (A), l3e3 LO (B) 11; pf headline, raw footnote):
   NT SUM, N=4, eps 1e-2, (B) 11 walk : 8.80e+04 -> 6.49e+05 / 7.23e+05
   NT SUM, N=4, eps 1e-2, (B) 20      : 3.16e+05 -> 4.19e+06 / 4.61e+06
   NT SUM, N=4, eps 1e-2, (B) 28      : 4.51e+05 -> 1.32e+07 / 1.40e+07
-(A) 11 / (B) 11 walk, N = 4, eps 1e-3, Kmax: {'CD_meas_Kmax': 2.2, 'CD_unit_Kmax': 2.2, 'CR_meas_Kmax': 2.1, 'CR_unit_Kmax': 2.1}
-vs N (CD meas, Kmax): {2: 16.4, 3: 5.48, 4: 2.2, 5: 1.95, 6: 1.64, 8: 1.56, 12: 0.94, 16: 0.8, 24: 0.67, 32: 0.61}
-raw: N = 4 {'CD_meas_Kraw': 2.6, 'CD_unit_Kraw': 2.6, 'CR_meas_Kraw': 2.4, 'CR_unit_Kraw': 2.4} vs N {2: 17.74, 3: 5.93, 4: 2.57, 5: 1.81, 6: 1.22, 8: 0.88, 12: 0.7, 16: 0.59, 24: 0.5, 32: 0.45}
+(A) 11 / (B) 11 walk, N = 4, eps 1e-3, Kmax: {'CD_meas_Kmax': 1.5, 'CD_unit_Kmax': 1.5, 'CR_meas_Kmax': 1.4, 'CR_unit_Kmax': 1.4}
+vs N (CD meas, Kmax): {2: 10.13, 3: 3.54, 4: 1.47, 5: 1.35, 6: 1.17, 8: 1.16, 12: 0.74, 16: 0.66, 24: 0.58, 32: 0.54}
+raw: N = 4 {'CD_meas_Kraw': 1.7, 'CD_unit_Kraw': 1.7, 'CR_meas_Kraw': 1.6, 'CR_unit_Kraw': 1.6} vs N {2: 10.96, 3: 3.83, 4: 1.72, 5: 1.25, 6: 0.87, 8: 0.66, 12: 0.55, 16: 0.49, 24: 0.43, 32: 0.4}
 first N with (B) > (A) (eps 1e-3, N grid of L3): {'LB': None, 'PG_L3': None, 'PGb': None, 'CD_meas': None, 'CD_unit': None, 'CR_meas': None, 'CR_unit': None, 'MP': None}
 
 (A) 28 (l3e7c census law, l3e7 K, compiled-census ratios of (A) 11) vs (B) 28, Kmax:
-  N= 2 eps=1e-02 n 2027/351  NT SUM 3.48e+08/7.74e+05  CD meas 1.34e+10/1.13e+08 = 118.93  CR meas ratio 109.30
-  N= 2 eps=1e-03 n 6410/1109  NT SUM 1.10e+09/2.44e+06  CD meas 4.78e+10/4.19e+08 = 114.24  CR meas ratio 105.99
-  N= 3 eps=1e-02 n 2027/351  NT SUM 5.28e+08/3.78e+06  CD meas 2.13e+10/5.85e+08 = 36.45  CR meas ratio 33.67
-  N= 3 eps=1e-03 n 6410/1109  NT SUM 1.67e+09/1.19e+07  CD meas 7.61e+10/2.15e+09 = 35.37  CR meas ratio 32.96
-  N= 4 eps=1e-02 n 2047/614  NT SUM 7.18e+08/1.32e+07  CD meas 3.03e+10/2.16e+09 = 14.07  CR meas ratio 13.05
-  N= 4 eps=1e-03 n 6471/1942  NT SUM 2.27e+09/4.16e+07  CD meas 1.08e+11/7.88e+09 = 13.72  CR meas ratio 12.84
-  N= 5 eps=1e-02 n 2327/588  NT SUM 1.03e+09/2.26e+07  CD meas 4.55e+10/3.80e+09 = 12.00  CR meas ratio 11.18
-  N= 5 eps=1e-03 n 7356/1858  NT SUM 3.26e+09/7.15e+07  CD meas 1.62e+11/1.38e+10 = 11.74  CR meas ratio 11.03
-  N= 6 eps=1e-02 n 2412/612  NT SUM 1.30e+09/3.53e+07  CD meas 5.95e+10/6.03e+09 = 9.86  CR meas ratio 9.22
-  N= 6 eps=1e-03 n 7627/1935  NT SUM 4.10e+09/1.12e+08  CD meas 2.12e+11/2.19e+10 = 9.66  CR meas ratio 9.10
-  N= 8 eps=1e-02 n 2943/610  NT SUM 2.15e+09/6.77e+07  CD meas 1.06e+11/1.19e+10 = 8.95  CR meas ratio 8.42
-  N= 8 eps=1e-03 n 9305/1929  NT SUM 6.81e+09/2.14e+08  CD meas 3.77e+11/4.30e+10 = 8.78  CR meas ratio 8.32
-  N=12 eps=1e-02 n 3604/922  NT SUM 4.12e+09/2.48e+08  CD meas 2.29e+11/4.58e+10 = 5.00  CR meas ratio 4.75
-  N=12 eps=1e-03 n 11396/2916  NT SUM 1.30e+10/7.83e+08  CD meas 8.12e+11/1.65e+11 = 4.93  CR meas ratio 4.71
-  N=16 eps=1e-02 n 4162/1065  NT SUM 6.60e+09/5.26e+08  CD meas 4.04e+11/1.00e+11 = 4.03  CR meas ratio 3.86
-  N=16 eps=1e-03 n 13159/3367  NT SUM 2.09e+10/1.66e+09  CD meas 1.43e+12/3.59e+11 = 3.99  CR meas ratio 3.84
-  N=24 eps=1e-02 n 5097/1304  NT SUM 1.30e+10/1.50e+09  CD meas 9.33e+11/2.97e+11 = 3.14  CR meas ratio 3.04
-  N=24 eps=1e-03 n 16117/4123  NT SUM 4.12e+10/4.74e+09  CD meas 3.30e+12/1.06e+12 = 3.12  CR meas ratio 3.02
-  N=32 eps=1e-02 n 5885/1506  NT SUM 2.15e+10/3.13e+09  CD meas 1.73e+12/6.36e+11 = 2.72  CR meas ratio 2.65
-  N=32 eps=1e-03 n 18610/4761  NT SUM 6.80e+10/9.89e+09  CD meas 6.12e+12/2.26e+12 = 2.70  CR meas ratio 2.64
-  crossings: {'per_step_NT_SUM': 74, 'per_step_CD_meas_delta1e-10': 16, 'total_NT_SUM_eps1e-02': None, 'total_CD_meas_eps1e-02': None, 'total_CD_unit_eps1e-02': None, 'total_CR_meas_eps1e-02': None, 'total_CR_unit_eps1e-02': None, 'total_CD_meas_Kraw_eps1e-02': None, 'total_NT_SUM_eps1e-03': None, 'total_CD_meas_eps1e-03': None, 'total_CD_unit_eps1e-03': None, 'total_CR_meas_eps1e-03': None, 'total_CR_unit_eps1e-03': None, 'total_CD_meas_Kraw_eps1e-03': None}
-  (A) 28 / (B) 28 at large N: {64: {'eps1e-02': {'CD_meas': 2.12578441215245, 'NT_SUM': 4.239197480384792}, 'eps1e-03': {'CD_meas': 2.117519675748004, 'NT_SUM': 4.240636928214865}}, 128: {'eps1e-02': {'CD_meas': 1.8420970988853536, 'NT_SUM': 2.9722956160772824}, 'eps1e-03': {'CD_meas': 1.837305738247428, 'NT_SUM': 2.972110408680031}}, 256: {'eps1e-02': {'CD_meas': 1.7030746208367655, 'NT_SUM': 2.3486304885071143}, 'eps1e-03': {'CD_meas': 1.700582128090301, 'NT_SUM': 2.3489612242936806}}, 400: {'eps1e-02': {'CD_meas': 1.653957968435941, 'NT_SUM': 2.1263778172851744}, 'eps1e-03': {'CD_meas': 1.651952023869868, 'NT_SUM': 2.1264727845036955}}}
+  N= 2 eps=1e-02 n 2027/351  NT SUM 3.48e+08/7.74e+05  CD meas 1.04e+10/1.13e+08 = 92.84  CR meas ratio 83.09
+  N= 2 eps=1e-03 n 6410/1109  NT SUM 1.10e+09/2.44e+06  CD meas 3.72e+10/4.19e+08 = 88.90  CR meas ratio 80.56
+  N= 3 eps=1e-02 n 2027/351  NT SUM 5.28e+08/3.78e+06  CD meas 1.68e+10/5.85e+08 = 28.78  CR meas ratio 25.97
+  N= 3 eps=1e-03 n 6410/1109  NT SUM 1.67e+09/1.19e+07  CD meas 6.00e+10/2.15e+09 = 27.85  CR meas ratio 25.42
+  N= 4 eps=1e-02 n 2047/614  NT SUM 7.18e+08/1.32e+07  CD meas 2.42e+10/2.16e+09 = 11.23  CR meas ratio 10.20
+  N= 4 eps=1e-03 n 6471/1942  NT SUM 2.27e+09/4.16e+07  CD meas 8.61e+10/7.88e+09 = 10.93  CR meas ratio 10.03
+  N= 5 eps=1e-02 n 2327/588  NT SUM 1.03e+09/2.26e+07  CD meas 3.67e+10/3.80e+09 = 9.67  CR meas ratio 8.84
+  N= 5 eps=1e-03 n 7356/1858  NT SUM 3.26e+09/7.15e+07  CD meas 1.30e+11/1.38e+10 = 9.44  CR meas ratio 8.72
+  N= 6 eps=1e-02 n 2412/612  NT SUM 1.30e+09/3.53e+07  CD meas 4.83e+10/6.03e+09 = 8.01  CR meas ratio 7.37
+  N= 6 eps=1e-03 n 7627/1935  NT SUM 4.10e+09/1.12e+08  CD meas 1.72e+11/2.19e+10 = 7.84  CR meas ratio 7.27
+  N= 8 eps=1e-02 n 2943/610  NT SUM 2.15e+09/6.77e+07  CD meas 8.78e+10/1.19e+10 = 7.39  CR meas ratio 6.86
+  N= 8 eps=1e-03 n 9305/1929  NT SUM 6.81e+09/2.14e+08  CD meas 3.11e+11/4.30e+10 = 7.24  CR meas ratio 6.78
+  N=12 eps=1e-02 n 3604/922  NT SUM 4.12e+09/2.48e+08  CD meas 1.94e+11/4.58e+10 = 4.24  CR meas ratio 3.99
+  N=12 eps=1e-03 n 11396/2916  NT SUM 1.30e+10/7.83e+08  CD meas 6.87e+11/1.65e+11 = 4.17  CR meas ratio 3.95
+  N=16 eps=1e-02 n 4162/1065  NT SUM 6.60e+09/5.26e+08  CD meas 3.49e+11/1.00e+11 = 3.48  CR meas ratio 3.31
+  N=16 eps=1e-03 n 13159/3367  NT SUM 2.09e+10/1.66e+09  CD meas 1.24e+12/3.59e+11 = 3.44  CR meas ratio 3.29
+  N=24 eps=1e-02 n 5097/1304  NT SUM 1.30e+10/1.50e+09  CD meas 8.29e+11/2.97e+11 = 2.79  CR meas ratio 2.69
+  N=24 eps=1e-03 n 16117/4123  NT SUM 4.12e+10/4.74e+09  CD meas 2.93e+12/1.06e+12 = 2.77  CR meas ratio 2.68
+  N=32 eps=1e-02 n 5885/1506  NT SUM 2.15e+10/3.13e+09  CD meas 1.57e+12/6.36e+11 = 2.47  CR meas ratio 2.39
+  N=32 eps=1e-03 n 18610/4761  NT SUM 6.80e+10/9.89e+09  CD meas 5.54e+12/2.26e+12 = 2.45  CR meas ratio 2.38
+  crossings: {'per_step_NT_SUM': 74, 'per_step_CD_meas_delta1e-10': 13, 'total_NT_SUM_eps1e-02': None, 'total_CD_meas_eps1e-02': None, 'total_CD_unit_eps1e-02': None, 'total_CR_meas_eps1e-02': None, 'total_CR_unit_eps1e-02': None, 'total_CD_meas_Kraw_eps1e-02': None, 'total_NT_SUM_eps1e-03': None, 'total_CD_meas_eps1e-03': None, 'total_CD_unit_eps1e-03': None, 'total_CR_meas_eps1e-03': None, 'total_CR_unit_eps1e-03': None, 'total_CD_meas_Kraw_eps1e-03': None}
+  (A) 28 / (B) 28 at large N: {64: {'eps1e-02': {'CD_meas': 2.001415550939292, 'NT_SUM': 4.239197480384792}, 'eps1e-03': {'CD_meas': 1.9935813958002886, 'NT_SUM': 4.240636928214865}}, 128: {'eps1e-02': {'CD_meas': 1.7809541457179654, 'NT_SUM': 2.9722956160772824}, 'eps1e-03': {'CD_meas': 1.7763550367354575, 'NT_SUM': 2.972110408680031}}, 256: {'eps1e-02': {'CD_meas': 1.6727909381133301, 'NT_SUM': 2.3486304885071143}, 'eps1e-03': {'CD_meas': 1.6703732341305888, 'NT_SUM': 2.3489612242936806}}, 400: {'eps1e-02': {'CD_meas': 1.6346442550910676, 'NT_SUM': 2.1263778172851744}, 'eps1e-03': {'CD_meas': 1.6326837059218904, 'NT_SUM': 2.1264727845036955}}}
+
+(A) FT with shared W (L3i2): per-register change per order-2 step, shared - C6c W
+  11: T +4512, zeta9 -480, single +0, general -216, nondiag -836, units_ii -2104, sum +3136, depth2 +2948
+  20: T +7068, zeta9 -2178, single +0, general -390, nondiag -4360, units_ii -9500, sum +2942, depth2 +3866
+  28: T +55248, zeta9 -2076, single +0, general -624, nondiag -3826, units_ii -8900, sum +52654, depth2 +34015
+
+headline, N = 4, eps = 1e-03, to t = 6 (Kmax; compiled census unless noted)
+case                   CD_meas_Kmax           CD_unit_Kmax           CR_meas_Kmax           CR_unit_Kmax           CD_meas_Kraw CD_meas_Kmax_modelcensus  NT SUM
+(B) 11 walk    2.93e+08                  4.46e+08                  9.23e+08                  1.62e+09                  3.28e+08                  3.73e+08                 2.04e+06
+(A) 11         4.31e+08 (C6c 6.44e+08)   6.51e+08 (C6c 9.79e+08)   1.28e+09 (C6c 1.93e+09)   2.22e+09 (C6c 3.37e+09)   5.64e+08 (C6c 8.42e+08)   9.73e+08 (C6c 1.49e+09)  8.56e+06
+(A) 20         3.18e+09 (C6c 5.29e+09)   4.76e+09 (C6c 8.01e+09)   9.21e+09 (C6c 1.56e+10)   1.60e+10 (C6c 2.72e+10)   3.69e+09 (C6c 6.15e+09)   7.90e+09 (C6c 1.36e+10)  8.88e+07
+(B) 20         2.39e+09                  3.64e+09                  7.61e+09                  1.33e+10                  2.64e+09                  2.73e+09                 1.32e+07
+(A) 28         8.61e+10 (C6c 1.08e+11)   1.29e+11 (C6c 1.64e+11)   2.52e+11 (C6c 3.23e+11)   4.37e+11 (C6c 5.62e+11)   9.03e+10 (C6c 1.13e+11)   2.15e+11 (C6c 2.73e+11)  2.27e+09
+(B) 28         7.88e+09                  1.20e+10                  2.51e+10                  4.40e+10                  8.41e+09                  8.96e+09                 4.16e+07
+
+headline, N = 4, eps = 1e-02, to t = 6 (Kmax; compiled census unless noted)
+case                   CD_meas_Kmax           CD_unit_Kmax           CR_meas_Kmax           CR_unit_Kmax           CD_meas_Kraw CD_meas_Kmax_modelcensus  NT SUM
+(B) 11 walk    7.87e+07                  1.20e+08                  2.47e+08                  4.33e+08                  8.83e+07                  1.00e+08                 6.49e+05
+(A) 11         1.19e+08 (C6c 1.77e+08)   1.78e+08 (C6c 2.69e+08)   3.46e+08 (C6c 5.25e+08)   6.00e+08 (C6c 9.15e+08)   1.54e+08 (C6c 2.30e+08)   2.68e+08 (C6c 4.11e+08)  2.73e+06
+(A) 20         8.82e+08 (C6c 1.47e+09)   1.32e+09 (C6c 2.22e+09)   2.52e+09 (C6c 4.28e+09)   4.35e+09 (C6c 7.45e+09)   1.03e+09 (C6c 1.70e+09)   2.19e+09 (C6c 3.77e+09)  2.81e+07
+(B) 20         6.51e+08                  9.92e+08                  2.07e+09                  3.62e+09                  7.18e+08                  7.45e+08                 4.19e+06
+(A) 28         2.42e+10 (C6c 3.03e+10)   3.63e+10 (C6c 4.59e+10)   7.00e+10 (C6c 8.96e+10)   1.21e+11 (C6c 1.56e+11)   2.54e+10 (C6c 3.18e+10)   6.03e+10 (C6c 7.66e+10)  7.18e+08
+(B) 28         2.16e+09                  3.29e+09                  6.87e+09                  1.20e+10                  2.30e+09                  2.45e+09                 1.32e+07
+
+(A)/(B) vs N, eps 1e-3, CD meas, Kmax: shared W [C6c W]
+  11: 2: 10.13 [16.40], 3: 3.54 [5.48], 4: 1.47 [2.20], 5: 1.35 [1.95], 6: 1.17 [1.64], 8: 1.16 [1.56], 12: 0.74 [0.94], 16: 0.66 [0.80], 24: 0.58 [0.67], 32: 0.54 [0.61]
+  20: 2: 11.65 [19.69], 3: 3.52 [5.90], 4: 1.33 [2.21], 5: 1.11 [1.84], 6: 0.90 [1.47], 8: 0.78 [1.27], 12: 0.41 [0.65], 16: 0.31 [0.48], 24: 0.22 [0.33], 32: 0.18 [0.26]
+  28: 2: 88.90 [114.24], 3: 27.85 [35.37], 4: 10.93 [13.72], 5: 9.44 [11.74], 6: 7.84 [9.66], 8: 7.24 [8.78], 12: 4.17 [4.93], 16: 3.44 [3.99], 24: 2.77 [3.12], 32: 2.45 [2.70]
+first N (L3 grid) with (A) < (B): {'11 CD_meas_Kmax eps1e-02': 12, '11 CD_unit_Kmax eps1e-02': 12, '11 CR_meas_Kmax eps1e-02': 12, '11 CR_unit_Kmax eps1e-02': 12, '11 CD_meas_Kraw eps1e-02': 6, '11 CD_meas_Kmax_modelcensus eps1e-02': 16, '11 CD_meas_Kmax eps1e-03': 12, '11 CD_unit_Kmax eps1e-03': 12, '11 CR_meas_Kmax eps1e-03': 12, '11 CR_unit_Kmax eps1e-03': 12, '11 CD_meas_Kraw eps1e-03': 6, '11 CD_meas_Kmax_modelcensus eps1e-03': 16, '20 CD_meas_Kmax eps1e-02': 6, '20 CD_unit_Kmax eps1e-02': 6, '20 CR_meas_Kmax eps1e-02': 6, '20 CR_unit_Kmax eps1e-02': 6, '20 CD_meas_Kraw eps1e-02': 5, '20 CD_meas_Kmax_modelcensus eps1e-02': 12, '20 CD_meas_Kmax eps1e-03': 6, '20 CD_unit_Kmax eps1e-03': 6, '20 CR_meas_Kmax eps1e-03': 6, '20 CR_unit_Kmax eps1e-03': 6, '20 CD_meas_Kraw eps1e-03': 5, '20 CD_meas_Kmax_modelcensus eps1e-03': 12}
+  [C6c W: {'11 CD_meas_Kmax eps1e-02': 12, '11 CD_unit_Kmax eps1e-02': 12, '11 CR_meas_Kmax eps1e-02': 12, '11 CR_unit_Kmax eps1e-02': 12, '11 CD_meas_Kraw eps1e-02': 8, '11 CD_meas_Kmax_modelcensus eps1e-02': 24, '11 CD_meas_Kmax eps1e-03': 12, '11 CD_unit_Kmax eps1e-03': 12, '11 CR_meas_Kmax eps1e-03': 12, '11 CR_unit_Kmax eps1e-03': 12, '11 CD_meas_Kraw eps1e-03': 8, '11 CD_meas_Kmax_modelcensus eps1e-03': 24, '20 CD_meas_Kmax eps1e-02': 12, '20 CD_unit_Kmax eps1e-02': 12, '20 CR_meas_Kmax eps1e-02': 12, '20 CR_unit_Kmax eps1e-02': 12, '20 CD_meas_Kraw eps1e-02': 8, '20 CD_meas_Kmax_modelcensus eps1e-02': 24, '20 CD_meas_Kmax eps1e-03': 12, '20 CD_unit_Kmax eps1e-03': 12, '20 CR_meas_Kmax eps1e-03': 12, '20 CR_unit_Kmax eps1e-03': 12, '20 CD_meas_Kraw eps1e-03': 6, '20 CD_meas_Kmax_modelcensus eps1e-03': 24} ]
+(A) 28 crossings (N <= 400): {'per_step_NT_SUM': 74, 'per_step_CD_meas_delta1e-10': 13, 'total_NT_SUM_eps1e-02': None, 'total_CD_meas_eps1e-02': None, 'total_CD_unit_eps1e-02': None, 'total_CR_meas_eps1e-02': None, 'total_CR_unit_eps1e-02': None, 'total_CD_meas_Kraw_eps1e-02': None, 'total_NT_SUM_eps1e-03': None, 'total_CD_meas_eps1e-03': None, 'total_CD_unit_eps1e-03': None, 'total_CR_meas_eps1e-03': None, 'total_CR_unit_eps1e-03': None, 'total_CD_meas_Kraw_eps1e-03': None}
+  [C6c W: {'per_step_NT_SUM': 74, 'per_step_CD_meas_delta1e-10': 16, 'total_NT_SUM_eps1e-02': None, 'total_CD_meas_eps1e-02': None, 'total_CD_unit_eps1e-02': None, 'total_CR_meas_eps1e-02': None, 'total_CR_unit_eps1e-02': None, 'total_CD_meas_Kraw_eps1e-02': None, 'total_NT_SUM_eps1e-03': None, 'total_CD_meas_eps1e-03': None, 'total_CD_unit_eps1e-03': None, 'total_CR_meas_eps1e-03': None, 'total_CR_unit_eps1e-03': None, 'total_CD_meas_Kraw_eps1e-03': None} ]

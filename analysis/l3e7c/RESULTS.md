@@ -2,7 +2,9 @@
 
 ![l3e7c](l3e7c.png)
 
-*(a) Two-qutrit SUM gates per order-2 Trotter step vs N. Solid: 28 modes; dashed: 11 modes. Dots: assembled-circuit census of (A) 28 (N = 2-6, 8, 16). (b) T-equivalents to t = 6 at ε = 1e-3 (Clifford+D measured, phase-fixed max-over-states K, compiled-census ratios), same cases.*
+*(a) Two-qutrit SUM gates per order-2 Trotter step vs N. Solid: 28 modes; dashed: 11 modes. Dots: assembled-circuit census of (A) 28 (N = 2-6, 8, 16). (b) T-equivalents to t = 6 at ε = 1e-3 (Clifford+D measured, phase-fixed max-over-states K, compiled-census ratios), same cases; (A) with the shared W of L3i (since L3i2).*
+
+> **Update (L3i2):** the FT prices of (A) 28 in `analysis/l3cd` (`A28` key, and panel (b) of the figure) now use the shared W of `analysis/l3i` (per step + 55248 N T, − 2076 N ζ₉, − 624 N general diagonals, − 3826 N non-diagonal gates; l3j (A) 11 compiled-census ratios applied to the junctions too). The census law, the NT numbers and (B) 28 below do not change; `l3e7c.json` is unchanged. New FT numbers: N = 4, ε = 1e-3, Clifford+D measured **8.61e10 T-eq = 10.9x (B) 28** (was 1.08e11, 13.7x); (A)/(B) 89, 28, 10.9, 9.4, 7.8, 7.2, 4.2, 3.4, 2.8, 2.45 at N = 2, 3, 4, 5, 6, 8, 12, 16, 24, 32, and 2.0 / 1.78 / 1.67 / 1.63 at N = 64 / 128 / 256 / 400; still no crossing to N = 400; per step (δ = 1e-10) from N = 13 (was 16). Clifford+R measured ratio at N = 4: 10.0. The FT tables below are the C6c-W values (kept in `l3cd.json` under `A_FT_C6cW`).
 
 ## Answer
 

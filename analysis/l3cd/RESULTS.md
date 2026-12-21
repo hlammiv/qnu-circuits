@@ -2,13 +2,37 @@
 
 ![l3cd](l3cd.png)
 
-*(a) T per synthesized gate vs. its precision. Bands span measured to unitary gadgets. (b) T-equivalents to t = 6 on 11 modes at ε = 1e-3 vs. N, for (A) and (B); the band is Clifford+D measured to unitary.*
+*(a) T per synthesized gate vs. its precision. Bands span measured to unitary gadgets. (b) T-equivalents to t = 6 on 11 modes at ε = 1e-3 vs. N, for (A) and (B); the band is Clifford+D measured to unitary. (A) Clifford+D / Clifford+R use the shared W of L3i; the built-PG (A) line is still the C6c W.*
 
 Scripts (from the `qnu-circuits` root): `l3cd.py` (seconds) writes `l3cd.json` and `l3cd.out`; `plot.py` draws the figure; `plot_resources.py` redraws L3's four-panel resources figure (`resources.png/pdf`, used in the notes) with the FT panels priced by Clifford+D. There are no new circuits: the per-step census by gate kind comes from `analysis/l3` (and `analysis/l3h` for the axis W).
 
 > **Update (L3j, L3e6, L3e3):** the totals table below uses L3's step counts and the model census. The notes and figures use (i) the max-over-states phase-fixed Trotter constant (`*_Kmax`; raw in `*_Kraw`): `analysis/l3e6` for (A), the leading-order δt → 0 value of `analysis/l3e3` for (B) on 11 modes (every state, N = 3–9), and on 20 / 28 modes K(4) × K11(N)/K11(4) × 1.1 for N ≠ 4 (the margin from `analysis/l3e7`) and (ii) the compiled census from `analysis/l3j` (`census_corr`): R_Z per diagonal 0.85-0.92 of the 2-per-diagonal model, reflections per non-diagonal 0.36 ((A): mostly one reflection) and 0.61-0.68 ((B)) of the 3-per-gate model, plus one leftover zeta9 phase per one-R_Z diagonal. `*_modelcensus` keeps the old census. At N = 4, eps = 1e-3: (B) 11 2.9e8, (A) 11 6.4e8, (A)/(B) = 2.2x.
 
 > **(A) 28 (L3e7c):** `l3cd.json` key `A28` holds the (A) 28-mode rows (census law from `analysis/l3e7c`, K = 1163 / 1276 from `analysis/l3e7`, (A) 11 compiled-census ratios), the comparison with (B) 28 and the crossings. N = 4, eps = 1e-3, Clifford+D measured: (A) 28 1.08e11 T-eq, 13.7x (B) 28; no crossing up to N = 400. All other keys are unchanged. See `analysis/l3e7c/RESULTS.md`.
+
+> **(A) fault tolerant now uses the shared W (L3i2).** Every FT price of (A) 11 / 20 / 28 (`Teq_*`, `step_*`, `delta_*`, the census fields, `A28`, the ratios and crossings) uses the shared-W step of `analysis/l3i`: per-step census = C6c-W census + N × the l3i per-register change (exactly linear in N; two-qutrit depth + a constant), same step counts, prep and pricing. The l3j compiled-census ratios of (A) 11 are applied to the junction gates as to W (assumption: the junctions are the same kind of controlled phase-reflection steps, but were not compiled; the model census gives the same picture). Near term (NT SUM), all (B) values, the L3 legacy columns (LB, PG_L3, PGb, MP) and the axis rows stay on the C6c W. The C6c-W FT values are kept in `A_FT_C6cW` (per (A) row and per `A28` row; the old summaries and `A28` compare / crossings at top level), and every key that should not change was checked identical to the previous file. Also new: `shared_W` (the per-register change), `A20_over_B20_vsN_CDmeas_Kmax`, `crossing_Kmax_first_N_A_below_B`. `resources.png` panels (b), (c) use the shared W for (A). The sections below (and the notes above) quote the C6c-W (A) values and are kept as the record; at L3's step counts (A) 11 / (B) 11 at N = 4 is now 15.9x (was 24x) under Clifford+D.
+>
+> N = 4, T-eq to t = 6, Kmax, compiled census (C6c W in brackets):
+>
+> | case | ε | CD meas | CD unit | CR meas | CR unit | raw K (CD meas) | model census (CD meas) |
+> |---|---|---|---|---|---|---|---|
+> | (B) 11 walk | 1e-3 | 2.93e8 | 4.46e8 | 9.23e8 | 1.62e9 | 3.28e8 | 3.73e8 |
+> | (A) 11 | 1e-3 | **4.31e8** [6.44e8] | 6.51e8 [9.79e8] | 1.28e9 [1.93e9] | 2.22e9 [3.37e9] | 5.64e8 [8.42e8] | 9.73e8 [1.49e9] |
+> | (A) 20 | 1e-3 | **3.18e9** [5.29e9] | 4.76e9 [8.01e9] | 9.21e9 [1.56e10] | 1.60e10 [2.72e10] | 3.69e9 [6.15e9] | 7.90e9 [1.36e10] |
+> | (B) 20 | 1e-3 | 2.39e9 | 3.64e9 | 7.61e9 | 1.33e10 | 2.64e9 | 2.73e9 |
+> | (A) 28 | 1e-3 | **8.61e10** [1.08e11] | 1.29e11 [1.64e11] | 2.52e11 [3.23e11] | 4.37e11 [5.62e11] | 9.03e10 [1.13e11] | 2.15e11 [2.73e11] |
+> | (B) 28 | 1e-3 | 7.88e9 | 1.20e10 | 2.51e10 | 4.40e10 | 8.41e9 | 8.96e9 |
+> | (B) 11 walk | 1e-2 | 7.87e7 | 1.20e8 | 2.47e8 | 4.33e8 | 8.83e7 | 1.00e8 |
+> | (A) 11 | 1e-2 | **1.19e8** [1.77e8] | 1.78e8 [2.69e8] | 3.46e8 [5.25e8] | 6.00e8 [9.15e8] | 1.54e8 [2.30e8] | 2.68e8 [4.11e8] |
+> | (A) 20 | 1e-2 | **8.82e8** [1.47e9] | 1.32e9 [2.22e9] | 2.52e9 [4.28e9] | 4.35e9 [7.45e9] | 1.03e9 [1.70e9] | 2.19e9 [3.77e9] |
+> | (B) 20 | 1e-2 | 6.51e8 | 9.92e8 | 2.07e9 | 3.62e9 | 7.18e8 | 7.45e8 |
+> | (A) 28 | 1e-2 | **2.42e10** [3.03e10] | 3.63e10 [4.59e10] | 7.00e10 [8.96e10] | 1.21e11 [1.56e11] | 2.54e10 [3.18e10] | 6.03e10 [7.66e10] |
+> | (B) 28 | 1e-2 | 2.16e9 | 3.29e9 | 6.87e9 | 1.20e10 | 2.30e9 | 2.45e9 |
+>
+> - (A)/(B) vs N (ε = 1e-3, CD meas, Kmax) at N = 2, 3, 4, 5, 6, 8, 12, 16, 24, 32:
+>   - 11 modes: 10.1, 3.5, **1.47**, 1.35, 1.17, 1.16, 0.74, 0.66, 0.58, 0.54 (was 16.4, 5.5, 2.2, 1.95, 1.64, 1.56, 0.94, 0.80, 0.67, 0.61). (A) is cheaper from N = 12 on L3's N grid, as before; log-interpolated the crossing moves from N ≈ 11 to N ≈ 9. Clifford+R: 1.38 at N = 4; raw K: 1.72 (crossing from N = 6, was 8); model census: from N = 16 (was 24).
+>   - 20 modes: 11.7, 3.5, **1.33**, 1.11, 0.90, 0.78, 0.41, 0.31, 0.22, 0.18 (was 19.7, 5.9, 2.2, 1.84, 1.47, 1.27, 0.65, 0.48, 0.33, 0.26). (A) is cheaper from N = 6 (was 12), at ε = 1e-2 and 1e-3 and under every compiler; raw K from N = 5.
+>   - 28 modes: 89, 28, **10.9**, 9.4, 7.8, 7.2, 4.2, 3.4, 2.8, 2.45 (was 114, 35, 13.7, 11.7, 9.7, 8.8, 4.9, 4.0, 3.1, 2.7); 2.0, 1.78, 1.67, 1.63 at N = 64, 128, 256, 400. Still no crossing to N = 400 (any model, either ε, raw K). Per step (δ = 1e-10, CD meas) (A) 28 is cheaper from N = 13 (was 16); NT unchanged (N = 74).
 
 ## Why
 

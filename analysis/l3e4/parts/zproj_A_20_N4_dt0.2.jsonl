@@ -1,0 +1,1 @@
+{"state": "1,-3;1,3;2,-3;2,3", "Z": [6, 0], "fock_dim": 6492, "dt": 0.2, "K_step": 11.087739035659638, "p_keep": 0.9692558133374324, "min_step_keep": 0.9987904317126768, "K_noproj": null, "out_of_Z_noproj": null, "K_end": null, "seconds": 357.6378207206726}

@@ -513,7 +513,10 @@ def adder_pair(L, *, mbu: bool = False, w: int | None = None) -> tuple:
     w = L.pool[0] if w is None else w
     A, Ad = Circuit(L.k), Circuit(L.k)
     parts = []
-    for zw, Zw, anc in ((L.z1[:n], L.Zx, L.add_anc[0]), (L.z1[n:], L.Zy, L.add_anc[1])):
+    comps = ((L.z1[:n], L.Zx, L.add_anc[0]), (L.z1[n:], L.Zy, L.add_anc[1]))
+    if getattr(L, "Zz", None):   # C10i: 3D layout
+        comps = tuple((L.z1[c * n:(c + 1) * n], Zw, L.add_anc[c]) for c, Zw in enumerate(L.Zc))
+    for zw, Zw, anc in comps:
         nz = len(Zw)   # N_Z, or fewer for a wrapped Z label (C10g)
         a_, d_ = adder_component(nz, n, list(zw), list(Zw), [anc][:max(nz - 2, 0)], w, L.k,
                                  mbu=mbu, pad_clean=list(Zw[n:]))

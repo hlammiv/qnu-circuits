@@ -430,20 +430,24 @@ N_Z_TRITS = 3
 
 
 def z1_code(z, n: int) -> tuple:
-    """Levels on the 2n z1 trits (zx LSB->MSB, then zy)."""
-    return tuple(grid.encode_levels(int(z[0]), n) + grid.encode_levels(int(z[1]), n))
+    """Levels on the 2n z1 trits (zx LSB->MSB, then zy; C10i: a 3-component z
+    gives 3n trits, then zz)."""
+    return tuple(l for c in z for l in grid.encode_levels(int(c), n))
 
 
 def Z_code(Z, nZ: int = N_Z_TRITS) -> tuple:
-    """Balanced encoding of Z on 2 * nZ trits (Zx LSB->MSB, then Zy)."""
-    return tuple(grid.encode_levels(int(Z[0]), nZ) + grid.encode_levels(int(Z[1]), nZ))
+    """Balanced encoding of Z on 2 * nZ trits (Zx LSB->MSB, then Zy; C10i: 3 * nZ
+    for a 3-component Z, then Zz)."""
+    return tuple(l for c in Z for l in grid.encode_levels(int(c), nZ))
 
 
 def unphysical_codes(modes, n: int) -> list:
-    """All 2n-trit z1 codes that encode no grid mode, all-zero first, then by
-    Hamming weight and lexicographic order (candidate references)."""
+    """All 2n-trit (d n for d-component modes, C10i) z1 codes that encode no
+    grid mode, all-zero first, then by Hamming weight and lexicographic order
+    (candidate references)."""
     phys = {z1_code(z, n) for z in modes}
-    out = [c for c in itertools.product(range(3), repeat=2 * n) if c not in phys]
+    d = len(tuple(next(iter(modes))))
+    out = [c for c in itertools.product(range(3), repeat=d * n) if c not in phys]
     return sorted(out, key=lambda c: (sum(1 for x in c if x), c))
 
 
@@ -505,11 +509,12 @@ class Layout:
     k: int
 
     @classmethod
-    def standalone(cls, n: int, nZ: int = N_Z_TRITS, n_anc: int = 12) -> "Layout":
-        z1 = list(range(2 * n))
-        Z = list(range(2 * n, 2 * n + 2 * nZ))
-        anc = list(range(2 * n + 2 * nZ, 2 * n + 2 * nZ + n_anc))
-        return cls(z1, Z, anc, 2 * n + 2 * nZ + n_anc)
+    def standalone(cls, n: int, nZ: int = N_Z_TRITS, n_anc: int = 12, d: int = 2) -> "Layout":
+        """``d`` (C10i): momentum components (3: z1 on 3n, Z on 3 nZ trits)."""
+        z1 = list(range(d * n))
+        Z = list(range(d * n, d * n + d * nZ))
+        anc = list(range(d * n + d * nZ, d * n + d * nZ + n_anc))
+        return cls(z1, Z, anc, d * n + d * nZ + n_anc)
 
 
 @dataclass

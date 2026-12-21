@@ -346,8 +346,10 @@ def build_assembly(modes, params: HM.Params, N: int, dt: float, *, order: int = 
         raise NotImplementedError("product twirls (C6d) are assembled in ordering 'kg' only")
     Wd = TW.build_W(tw, mode) if Wd is None else Wd
     n = grid.n_trits_needed(tw.modes)
-    L = TW.make_layout(N, n, max(Wd.n_anc, 2 * n - 1))
-    spec = AS.RegSpec(n, 2)
+    dm = len(tuple(tw.modes[0]))   # C10i: 3 on 3D grids
+    L = TW.make_layout(N, n, max(Wd.n_anc, 2 * n - 1)) if dm == 2 else \
+        TW.make_layout(N, n, max(Wd.n_anc, dm * n - 1), d=dm)
+    spec = AS.RegSpec(n, dm)
     walk = KN.find_walk(tw.modes, n)
     prep = prep_circuit(spec, L, mode, flavor_gate=flavor_gate)
     fin, fout = frame_circuits(tw, params, L)

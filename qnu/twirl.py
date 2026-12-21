@@ -156,7 +156,7 @@ def sqfree_coords(modes) -> np.ndarray:
 
 def _mode_features(modes, dE_tol) -> np.ndarray:
     """Per-mode integer features whose pair sums label the classes."""
-    Zf = np.array([[int(z[0]), int(z[1])] for z in modes], dtype=np.int64)
+    Zf = np.array([[int(c) for c in z] for z in modes], dtype=np.int64)   # d = 2 or 3 (C10i)
     if dE_tol is None:
         return Zf
     if dE_tol != 0:
@@ -257,8 +257,9 @@ def find_label_product(modes, L1: int, L2: int) -> tuple:
     in 2 pi / 9 units (exact Clifford+T), at the price of 81 points.  Treatment
     (A) only.  Returns (a1, a2)."""
     _, labs = nonnull_labels(modes)
-    A1 = np.array(list(itertools.product(range(L1), repeat=2)), dtype=np.int64)
-    A2 = np.array(list(itertools.product(range(L2), repeat=2)), dtype=np.int64)
+    dl = labs.shape[1]   # 2 (C6d); 3 for 3D grids (C10i)
+    A1 = np.array(list(itertools.product(range(L1), repeat=dl)), dtype=np.int64)
+    A2 = np.array(list(itertools.product(range(L2), repeat=dl)), dtype=np.int64)
     V1 = (A1 @ labs.T) % L1                     # (L1^2, n)
     V2 = (A2 @ labs.T) % L2
     for i in range(len(A1)):
@@ -268,6 +269,115 @@ def find_label_product(modes, L1: int, L2: int) -> tuple:
         if ok.any():
             return A1[i], A2[int(np.argmax(ok))]
     raise RuntimeError(f"no injective label on Z_{L1} x Z_{L2}")
+
+
+# ----------------------------------------------------------------------------
+# C10i: 3D labels (treatment A): exhaustive lattice search and cyclic label
+# ----------------------------------------------------------------------------
+def _z_differences(labs) -> np.ndarray:
+    labs = np.asarray(labs, dtype=np.int64)
+    D = {tuple(x - y) for x in labs for y in labs}
+    D.discard((0,) * labs.shape[1])
+    return np.array(sorted(D), dtype=np.int64)
+
+
+def lattices_3d(modes, idx: int, labs=None) -> list:
+    """C10i: every sublattice K of Z^3 of index ``idx`` (Hermite normal form,
+    rows (a, b, c), (0, d, e), (0, 0, f); 0 <= b < d, 0 <= c, e < f; a d f =
+    idx) that avoids every difference of two non-null Z."""
+    if labs is None:
+        _, labs = nonnull_labels(modes)
+    if labs.shape[1] != 3:
+        raise ValueError("3D labels expected")
+    D = _z_differences(labs)
+    res = []
+    for a in range(1, idx + 1):
+        if idx % a:
+            continue
+        m0 = D[:, 0] % a == 0
+        Da = D[m0]
+        x1 = Da[:, 0] // a
+        r = idx // a
+        for d in range(1, r + 1):
+            if r % d:
+                continue
+            f = r // d
+            for b in range(d):
+                v1 = Da[:, 1] - x1 * b
+                m1 = v1 % d == 0
+                x2 = v1[m1] // d
+                x1m, v2 = x1[m1], Da[m1, 2]
+                cc = np.arange(f)
+                for e in range(f):   # all c at once: (n_diff, f)
+                    hit = ((v2 - x2 * e)[:, None] - x1m[:, None] * cc[None, :]) % f == 0
+                    for c in np.nonzero(~hit.any(axis=0))[0]:
+                        res.append(((a, b, int(c)), (0, d, e), (0, 0, f)))
+    return res
+
+
+def min_lattice_index_3d(modes, max_index: int | None = None) -> tuple:
+    """C10i: smallest index of a sublattice K of Z^3 such that every
+    difference of two non-null Z avoids K, exhaustive over Hermite normal
+    forms (:func:`lattices_3d`).  Any additive (group) twirl has at least this
+    many points.  Returns (index, [((a, b, c), (0, d, e), (0, 0, f)), ...])."""
+    _, labs = nonnull_labels(modes)
+    n = len(labs)
+    top = max_index or 8 * n
+    for idx in range(n, top + 1):
+        res = lattices_3d(modes, idx, labs)
+        if res:
+            return idx, res
+    raise RuntimeError("no lattice up to max_index")
+
+
+def lattice_invariants(H) -> tuple:
+    """Invariant factors (d1 | d2 | d3) of Z^3 / K for K spanned by the rows of
+    H (Smith normal form from gcds of minors).  Cyclic iff d1 = d2 = 1."""
+    H = [[int(x) for x in r] for r in H]
+    g1 = 0
+    for r in H:
+        for x in r:
+            g1 = math.gcd(g1, x)
+    g2 = 0
+    for i, j in itertools.combinations(range(3), 2):
+        for k, l in itertools.combinations(range(3), 2):
+            g2 = math.gcd(g2, H[i][k] * H[j][l] - H[i][l] * H[j][k])
+    det = abs(int(round(np.linalg.det(np.array(H, dtype=float)))))
+    d1, d2 = g1, g2 // g1
+    return (d1, d2, det // (g2 if g2 else 1))
+
+
+def find_label_3d(modes, *, L=None, L_max: int | None = None, chunk: int = 50000) -> tuple:
+    """C10i: cyclic additive label for 3D treatment (A), exhaustive over
+    a in Z_L^3 (lexicographic: deterministic and minimal in L).  Returns (a, L)."""
+    _, labs = nonnull_labels(modes)
+    n = len(labs)
+    cand = [int(L)] if L is not None else range(n, (L_max or 40 * n) + 1)
+    for LL in cand:
+        A = np.array(list(itertools.product(range(LL), repeat=3)), dtype=np.int64)
+        for i0 in range(0, len(A), chunk):
+            V = (A[i0:i0 + chunk] @ labs.T) % LL
+            V.sort(axis=1)
+            ok = np.all(np.diff(V, axis=1) > 0, axis=1)
+            if ok.any():
+                return A[i0 + int(np.argmax(ok))].astype(np.int64), LL
+    raise RuntimeError("no injective additive 3D label found in the searched range")
+
+
+def _basis_3d(modes) -> tuple:
+    """C10i: (det, half, e1, e2) for 3D modes.  F = conj f = sqrt2 (a (x) b -
+    b (x) a) with a_p = conj chi_0(p) = e^{i phi} sin(theta/2), b_p = conj
+    chi_1(p) = cos(theta/2) (:func:`qnu.weights.spinor`), so span(a, b)
+    replaces span(1, u) and det = ||F||^2 = 4 (|a|^2 |b|^2 - |a^dag b|^2)
+    (2D: M^2 - |sum u|^2).  No half-angle frame (half = 0): e1 = b / |b|
+    (real), e2 = the Gram-Schmidt rest of a (complex)."""
+    X = np.array([Wt.spinor(z) for z in modes]).conj()      # (M, 2): columns a, b
+    a, b = X[:, 0], X[:, 1]
+    det = float(4.0 * ((np.vdot(a, a).real * np.vdot(b, b).real) - abs(np.vdot(b, a)) ** 2))
+    e1 = b / np.linalg.norm(b)
+    r = a - np.vdot(e1, a) * e1
+    e2 = r / np.linalg.norm(r)
+    return det, np.zeros(len(modes)), e1.astype(complex), e2.astype(complex)
 
 
 # ----------------------------------------------------------------------------
@@ -380,13 +490,21 @@ def build_twirl(modes, dE_tol=None, *, a=None, L=None, product=None, **kw) -> Tw
         V = ((labs @ np.asarray(a, dtype=np.int64)) % L1) * L2 + (labs @ a_out) % L2
         if len(set(V.tolist())) != len(V):
             raise ValueError("product label not injective")
+    d3 = len(tuple(modes[0])) == 3   # C10i
     if a is None:
-        a, L = find_label(modes, dE_tol, L=L, **kw)
+        if d3 and dE_tol is None:
+            a, L = find_label_3d(modes, L=L, **kw)
+        else:
+            a, L = find_label(modes, dE_tol, L=L, **kw)
     a = np.asarray(a, dtype=np.int64)
     ell = feat @ a
     V = (labs @ a) % L
     if product is None and len(set(V.tolist())) != len(V):
         raise ValueError("label not injective mod L")
+    if d3:
+        det, half, ch, sh = _basis_3d(modes)
+        return Twirl(list(map(tuple, modes)), dE_tol, a, int(L), ell, det, half, ch, sh,
+                     len(labs), a_out=a_out, L_in=L_in, ell_out=ell_out)
     phi = np.array([Wt.azimuth(z) for z in modes])
     u = np.exp(1j * phi)
     M = len(modes)
@@ -817,8 +935,13 @@ def build_W(tw: Twirl, mode: str = "nt", *, reflect="auto", c1=None, c2=None) ->
     c1 = (1, 1), c2 = (1, -1) (they differ only in the zy LSB trit)."""
     modes = tw.modes
     n = grid.n_trits_needed(modes)
-    nq = 2 * n
+    dm = len(tuple(modes[0]))   # C10i: 3 on 3D grids
+    nq = dm * n
     code = {tuple(z): SP.z1_code(z, n) for z in modes}
+    if dm == 3:   # C10i: special codes (1, 1, 0), (1, -1, 0) (any codes do; no reflection)
+        c1 = SP.z1_code((1, 1, 0), n) if c1 is None else tuple(c1)
+        c2 = SP.z1_code((1, -1, 0), n) if c2 is None else tuple(c2)
+        reflect = False
     c1 = code[(1, 1)] if c1 is None else tuple(c1)
     c2 = code[(1, -1)] if c2 is None else tuple(c2)
     diff = [q for q in range(nq) if c1[q] != c2[q]]
@@ -895,6 +1018,8 @@ class RegLayout:
     regs: list
     anc: list
     k: int
+    #: momentum components (C10i: 3 for [flavor, zx, zy, zz] registers)
+    d: int = 2
 
     def mom(self, r: int) -> list:
         return self.regs[r][1:]
@@ -902,10 +1027,17 @@ class RegLayout:
     def flag_wires(self, r: int) -> tuple:
         """(tree ancillas, f wire)."""
         a = self.anc[r]
-        return a[:2 * self.n - 2], a[2 * self.n - 2]
+        m = self.d * self.n
+        return a[:m - 2], a[m - 2]
 
 
-def make_layout(N: int, n: int, n_pool: int) -> RegLayout:
+def make_layout(N: int, n: int, n_pool: int, d: int = 2) -> RegLayout:
+    if d != 2:   # C10i
+        w = 1 + d * n
+        P = max(n_pool, d * n - 1)
+        regs = [list(range(r * w, (r + 1) * w)) for r in range(N)]
+        anc = [list(range(N * w + r * P, N * w + (r + 1) * P)) for r in range(N)]
+        return RegLayout(N, n, regs, anc, N * w + N * P, d)
     w = 1 + 2 * n
     P = max(n_pool, 2 * n - 1)
     regs = [list(range(r * w, (r + 1) * w)) for r in range(N)]
@@ -921,7 +1053,7 @@ def _flag_circuit(Wd: WData, L: RegLayout, r: int, mode: str) -> Circuit:
     k = L.k
     mom = L.mom(r)
     tree_anc, f = L.flag_wires(r)
-    nq = 2 * L.n
+    nq = L.d * L.n
     ctr = [q for q in range(nq) if q != Wd.piv]
     if Wd.info.get("flag_ctrls") is not None:
         # C6c (qnu.twirl_opt.flag_controls): only the trits that separate c1, c2
@@ -1005,7 +1137,7 @@ def _T_layer(tw: Twirl, L: RegLayout, sign: int = -1, outer: bool = False) -> Ci
     a, mod = (tw.a_out, tw.L_outer) if outer else (tw.a, tw.L_inner)
     for r in range(L.N):
         mom = L.mom(r)
-        for c in range(2):
+        for c in range(L.d):
             for j in range(n):
                 th = sign * 2 * np.pi * int(a[c]) * 3 ** j / mod
                 ph = np.array([0.0, th, -th])
@@ -1041,10 +1173,16 @@ def point_pieces(tw: Twirl, params: HM.Params, dt: float, N: int, mode: str = "n
         raise NotImplementedError("circuits implement treatment (A) only (T_1 for B0 needs "
                                   "an extra energy diagonal per register)")
     n = grid.n_trits_needed(tw.modes)
+    dm = len(tuple(tw.modes[0]))   # C10i
     Wd = build_W(tw, mode) if Wd is None else Wd
-    L = make_layout(N, n, max(Wd.n_anc, 2 * n - 1)) if layout is None else layout
+    if layout is not None:
+        L = layout
+    elif dm == 2:
+        L = make_layout(N, n, max(Wd.n_anc, 2 * n - 1))
+    else:
+        L = make_layout(N, n, max(Wd.n_anc, dm * n - 1), d=dm)
     k = L.k
-    nq = 2 * n
+    nq = dm * n
     Wloc = W_circuit(Wd, list(range(nq)), list(range(nq, nq + Wd.n_anc)), nq + Wd.n_anc, mode,
                      frames=frames)
     Wr = [SP.remap(Wloc, {**{q: L.mom(r)[q] for q in range(nq)},
@@ -1270,7 +1408,7 @@ def Dh_layer(tw: Twirl, L: RegLayout, sign: int = 1) -> Circuit:
     """D_h^{sign} = diag(e^{i sign phi_p/2}) on every momentum register (phase 0
     on unphysical codes; :func:`qnu.stateprep.diagonal_walk`).  Applied once at
     the start and once at the end of a whole evolution, not per step."""
-    nq = 2 * L.n
+    nq = L.d * L.n
     phi = np.zeros((3,) * nq)
     for z, h in zip(tw.modes, tw.half):
         phi[SP.z1_code(z, L.n)] = sign * h
@@ -1503,5 +1641,5 @@ def count_point(tw: Twirl, params: HM.Params, dt: float, N: int, mode: str = "nt
               and not isinstance(v, bool)}
     return {"point": census(C), "pieces": per, "step": step, "per_point": pp, "L": tw.L,
             "N": N, "mode": mode, "merge": merge, "qutrits": L.k,
-            "ancillas": L.k - N * (1 + 2 * L.n), "W_steps": len(Wd.steps),
+            "ancillas": L.k - N * (1 + L.d * L.n), "W_steps": len(Wd.steps),
             "W_info": Wd.info}

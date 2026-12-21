@@ -180,6 +180,7 @@ class KineticWalk:
     n: int
     walks: tuple
     free: tuple = ()      # C2d/C2e: forms (length W) whose phase another circuit carries
+    width: int = 0        # C10i: register width when it is not 1 + 2n (3D, even 1 + 3n)
 
     @property
     def n_sum(self) -> int:
@@ -191,7 +192,7 @@ class KineticWalk:
 
     @property
     def W(self) -> int:
-        return 1 + 2 * self.n
+        return self.width or 1 + 2 * self.n
 
 
 def _indicator(vals: np.ndarray) -> np.ndarray:
@@ -321,7 +322,8 @@ def _walk_rows_cached(rows_key: tuple, n: int, restarts: int, seed: int) -> Kine
     best = None
     for rep in range(restarts):
         for first in range(W):
-            cand = KineticWalk(n, _greedy_walks(X, first, rng))
+            cand = KineticWalk(n, _greedy_walks(X, first, rng)) if W == 1 + 2 * n else \
+                KineticWalk(n, _greedy_walks(X, first, rng), width=W)
             if best is None or cand.n_sum < best.n_sum:
                 best = cand
     return best
@@ -374,6 +376,8 @@ def walk_angles_free(modes: Sequence, params: Params, t: float, walk: KineticWal
     (single (W, 3), lines (L, 3), free (F, 3)); free phase v is the 3-vector
     applied to the value f.x of free form f."""
     n, W = walk.n, walk.W
+    if len(modes[0]) != 2:   # C10i: walk.n is the label (W - 1) // 2; trits per component
+        n = (W - 1) // len(modes[0])
     X = physical_levels(modes, n)
     feats = _single_features(X) + [_indicator(_line_vals(X, q, piv))
                                   for piv, _, lines in walk.walks for q in lines]

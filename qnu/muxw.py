@@ -1217,14 +1217,22 @@ def reflection_circuit(L, phys_z: Sequence[tuple], axes: str, zc, flag_wires: Se
     C = Circuit(k)
     parts = []
     for ai, ax in enumerate(axes):
-        comp = {"x": 0, "y": 1}[ax]
-        Zw = L.Zx if comp == 0 else L.Zy
-        z1w = L.z1[:n] if comp == 0 else L.z1[n:]
-        off = 0 if comp == 0 else len(L.Zx)
+        comp = {"x": 0, "y": 1, "z": 2}[ax]
+        if getattr(L, "Zz", None):   # C10i: 3D layout
+            Zw = L.Zc[comp]
+            z1w = L.z1[comp * n:(comp + 1) * n]
+            off = sum(len(w_) for w_ in L.Zc[:comp])
+        else:
+            Zw = L.Zx if comp == 0 else L.Zy
+            z1w = L.z1[:n] if comp == 0 else L.z1[n:]
+            off = 0 if comp == 0 else len(L.Zx)
         codes = {}
         for Z in phys_z:
             code = tuple(zc(Z))[off:off + len(Zw)]
-            codes[code] = 1 if Z[comp] < 0 else 0
+            sg = 1 if Z[comp] < 0 else 0
+            if codes.get(code, sg) != sg:   # C10i: a wrapped label that aliases a reflected axis
+                raise RuntimeError(f"sign of Z_{ax} is not a function of its (wrapped) code")
+            codes[code] = sg
         vary = [i for i in range(len(Zw)) if len({c[i] for c in codes}) > 1]
         table = {}
         for c, g in codes.items():
@@ -1257,7 +1265,7 @@ def reflection_circuit(L, phys_z: Sequence[tuple], axes: str, zc, flag_wires: Se
     def canon(Z):
         Z = list(Z)
         for ax in axes:
-            comp = {"x": 0, "y": 1}[ax]
+            comp = {"x": 0, "y": 1, "z": 2}[ax]
             Z[comp] = abs(Z[comp])
         return tuple(Z)
     return C, canon
@@ -1648,7 +1656,11 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
         nZ_w = PTm.wrapped_z_trits(modes)
     else:
         raise ValueError(z_label)
-    L = PTm.make_layout(n, n_pool, nZ=nZ_w)
+    dm = len(tuple(modes[0]))   # C10i: 3 for 3D grids
+    if dm != 2:   # the z1 = 0 flag tree needs 3n - 1 pool ancillas plus h
+        n_pool = max(n_pool, dm * n)
+    L = PTm.make_layout(n, n_pool, nZ=nZ_w) if dm == 2 else \
+        PTm.make_layout(n, n_pool, nZ=nZ_w, d=dm)
     zc = PTm.zcode_fn(adder, n, nZ=nZ_w)
     terms = SP.prep_terms(modes, dE_tol, n=n, zcode=zc)
     cnt: dict = {}
@@ -1656,7 +1668,7 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
     for tm in terms:
         j = cnt.get(tm.Z, 0)
         cnt[tm.Z] = j + 1
-        tm.ref = (0,) * (2 * n)
+        tm.ref = (0,) * (dm * n)
         layers.setdefault(j, []).append(tm)
     groups = [layers[j] for j in sorted(layers)]
     blocks = SP.Wt.z_blocks(modes)
@@ -1700,7 +1712,8 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
         prow: dict = {}
         for p_ in modes:
             for q_ in modes:
-                Zs = (p_[0] + q_[0], p_[1] + q_[1])
+                Zs = (p_[0] + q_[0], p_[1] + q_[1]) if dm == 2 else \
+                    tuple(int(u_) + int(v_) for u_, v_ in zip(p_, q_))
                 if canon_ok(Zs):
                     r_ = np.zeros(k, dtype=np.int8)
                     r_[list(L.Z)] = zc(Zs)

@@ -115,6 +115,11 @@ class AssemblyB:
     def M(self) -> int:
         return len(self.modes)
 
+    @property
+    def d(self) -> int:
+        """Momentum components (C10i: 3 on 3D grids)."""
+        return len(self.modes[0])
+
     # -- schedule -------------------------------------------------------------
     def step_items(self, j: int) -> list:
         """Pair factors of step j (1-based)."""
@@ -152,7 +157,7 @@ class AssemblyB:
         L = self.pair_terms[frac].layout
         ri, rj = self.regs[i], self.regs[j]
         wmap = {L.a1: ri[0], L.a2: rj[0]}
-        for q in range(2 * self.n):
+        for q in range(self.d * self.n):
             wmap[L.z1[q]] = ri[1 + q]
         for q, w in enumerate(L.z2):
             wmap[w] = rj[1 + q]
@@ -227,7 +232,8 @@ def build_assembly_b(modes, params: HM.Params, N: int, dt: float, dE_tol, *, ord
         raise ValueError("order must be 1 or 2")
     modes = [tuple(z) for z in modes]
     n = grid.n_trits_needed(modes)
-    w = 1 + 2 * n
+    dm = len(modes[0])   # C10i: 3 on 3D grids
+    w = 1 + dm * n
     regs = [list(range(r * w, (r + 1) * w)) for r in range(N)]
     orders = PW.pair_order_cycle(N, cycle)
     fracs = sorted({fr for o in orders for _, fr in step_pair_items(o, order)})
@@ -253,7 +259,7 @@ def build_assembly_b(modes, params: HM.Params, N: int, dt: float, dE_tol, *, ord
         n_sh = max(n_sh, KN.flagsq_ancillas(n, modes, (kinetic_opts or {}).get("indicators", "auto")))
     shared = list(range(N * w, N * w + n_sh))
     k = N * w + n_sh
-    spec = AS.RegSpec(n, 2)
+    spec = AS.RegSpec(n, dm)
     am = "native" if mode == "nt" else "p9"
     prep = AS.antisymmetrizer_n(spec, N, mode=am, regs=regs,
                                 ancillas=shared[:AS.antisym_n_ancillas(N)], k=k).circuit
@@ -356,7 +362,7 @@ class _Compiled:
         self.max_leak = 0.0
 
     def _one_rows(self, k_loc=None):
-        w = 1 + 2 * self.asm.n
+        w = 1 + self.asm.d * self.asm.n
         rows = np.zeros((self.n_sp, max(w, k_loc or 0)), dtype=np.int8)
         for s in range(self.n_sp):
             rows[s, 0] = s // self.asm.M
@@ -368,7 +374,7 @@ class _Compiled:
         if key not in self.cache:
             M = self.asm.M
 
-            w = 1 + 2 * self.asm.n
+            w = 1 + self.asm.d * self.asm.n
 
             def pidx(r):
                 m = np.array([self.lut.get(tuple(int(x) for x in c), -1) for c in r[:, 1:w]])
@@ -400,7 +406,7 @@ class _Compiled:
         return self.cache[key]
 
     def pmns(self, dagger: bool) -> np.ndarray:
-        C = KN.pmns_circuit(self.asm.params, 0, 1 + 2 * self.asm.n, dagger=dagger)
+        C = KN.pmns_circuit(self.asm.params, 0, 1 + self.asm.d * self.asm.n, dagger=dagger)
         return self.one(("U", dagger), C)
 
     @staticmethod
@@ -520,4 +526,4 @@ def census_per_step(asm: AssemblyB, *, merge: bool = True, branch: int = 1) -> d
     per = {kk: (c2[kk] - c1[kk]) / R for kk in keys}
     off = {kk: c1[kk] - R * per[kk] for kk in keys}
     return {"per_step": per, "offset": off, "R": R, "qutrits": asm.k,
-            "qutrits_touched": c1["qutrits_touched"], "ancillas": asm.k - asm.N * (1 + 2 * asm.n)}
+            "qutrits_touched": c1["qutrits_touched"], "ancillas": asm.k - asm.N * (1 + asm.d * asm.n)}

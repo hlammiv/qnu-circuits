@@ -144,7 +144,7 @@ def W_matrix(Wd: TW.WData, nq: int) -> np.ndarray:
 def W_support(tw: TW.Twirl, Wd: TW.WData, nq: int | None = None) -> list:
     """Codes D on which W^dag puts amplitude of some physical state (sorted)."""
     n = grid.n_trits_needed(tw.modes)
-    nq = 2 * n if nq is None else nq
+    nq = len(tuple(tw.modes[0])) * n if nq is None else nq   # C10i: d n
     Wm = W_matrix(Wd, nq)
     ci = [TW._code_index(SP.z1_code(z, n)) for z in tw.modes]
     allc = list(itertools.product(range(3), repeat=nq))
@@ -156,7 +156,7 @@ def flag_controls(tw: TW.Twirl, Wd: TW.WData, D=None) -> list:
     """Smallest set of non-pivot positions on which every code of D (other than
     c1, c2) whose pivot level is that of c1 or c2 differs from c1."""
     n = grid.n_trits_needed(tw.modes)
-    nq = 2 * n
+    nq = len(tuple(tw.modes[0])) * n   # C10i: d n
     D = W_support(tw, Wd, nq) if D is None else D
     p = Wd.piv
     lv = (Wd.c1[p], Wd.c2[p])
@@ -424,8 +424,13 @@ def build_W_opt(tw: TW.Twirl, mode: str = "nt", *, c1=None, c2=None, reflect="ge
     step_kind = steps
     modes = tw.modes
     n = grid.n_trits_needed(modes)
-    nq = 2 * n
+    dm = len(tuple(modes[0]))   # C10i
+    nq = dm * n
     code = {tuple(z): SP.z1_code(z, n) for z in modes}
+    if dm == 3:   # C10i: complex 3D basis, no mirror split; default special codes
+        reflect = False
+        c1 = SP.z1_code((1, 1, 0), n) if c1 is None else c1
+        c2 = SP.z1_code((1, -1, 0), n) if c2 is None else c2
     c1 = code[(1, 1)] if c1 is None else tuple(int(x) for x in c1)
     c2 = code[(1, -1)] if c2 is None else tuple(int(x) for x in c2)
     diff = [q for q in range(nq) if c1[q] != c2[q]]
@@ -524,8 +529,10 @@ def register_cost(tw: TW.Twirl, Wd: TW.WData, mode: str = "nt", *, fuse: bool = 
     :func:`qnu.twirl.W_circuit`) and ``sink`` (:func:`qnu.twirl.sink_diagonals`
     before the census)."""
     n = grid.n_trits_needed(tw.modes)
-    nq = 2 * n
-    L = TW.make_layout(1, n, max(Wd.n_anc, 2 * n - 1))
+    dm = len(tuple(tw.modes[0]))   # C10i
+    nq = dm * n
+    L = TW.make_layout(1, n, max(Wd.n_anc, 2 * n - 1)) if dm == 2 else \
+        TW.make_layout(1, n, max(Wd.n_anc, dm * n - 1), d=dm)
     Wloc = TW.W_circuit(Wd, list(range(nq)), list(range(nq, nq + Wd.n_anc)), nq + Wd.n_anc, mode,
                         frames=frames)
     Wr = SP.remap(Wloc, {**{q: L.mom(0)[q] for q in range(nq)},
@@ -550,12 +557,14 @@ def search_W(tw: TW.Twirl, mode: str = "nt", *, seeds=range(8), noise=0.3,
     dict -> number (default NT: SUM; FT: T + 2 x units_ii).
     Returns (best WData, table of (cost, c1, c2, seed, noise, col_order))."""
     n = grid.n_trits_needed(tw.modes)
-    nq = 2 * n
+    dm = len(tuple(tw.modes[0]))   # C10i
+    nq = dm * n
     if metric is None:
         metric = (lambda c: c["sum"]) if mode == "nt" else (lambda c: c["T"] + 2 * c["units_ii"])
     if pairs is None:
         codes = [SP.z1_code(z, n) for z in tw.modes]
-        base = (SP.z1_code((1, 1), n), SP.z1_code((1, -1), n))
+        base = (SP.z1_code((1, 1), n), SP.z1_code((1, -1), n)) if dm == 2 else \
+            (SP.z1_code((1, 1, 0), n), SP.z1_code((1, -1, 0), n))
         pairs = [base]
         for a in codes:
             for p in range(nq):

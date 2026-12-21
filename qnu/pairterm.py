@@ -84,23 +84,40 @@ class PairLayout:
     add_anc: list
     pool: list
     k: int
+    #: C10i (3D): the Z_z wires (empty in 2D)
+    Zz: list = field(default_factory=list)
+
+    @property
+    def d(self) -> int:
+        return 3 if self.Zz else 2
+
+    @property
+    def Zc(self) -> list:
+        """Per-component Z wires [Zx, Zy(, Zz)]."""
+        return [self.Zx, self.Zy] + ([self.Zz] if self.Zz else [])
 
     @property
     def Z(self) -> list:
-        return self.Zx + self.Zy
+        return self.Zx + self.Zy + self.Zz
 
     @property
     def z2(self) -> list:
-        return self.Zx[:self.n] + self.Zy[:self.n]
+        return self.Zx[:self.n] + self.Zy[:self.n] + self.Zz[:self.n]
 
     @property
     def pads(self) -> list:
-        return self.Zx[self.n:] + self.Zy[self.n:]
+        return self.Zx[self.n:] + self.Zy[self.n:] + self.Zz[self.n:]
 
 
-def make_layout(n: int, n_pool: int = 12, nZ=None) -> PairLayout:
+def make_layout(n: int, n_pool: int = 12, nZ=None, d: int = 2) -> PairLayout:
     """``nZ`` (optional, C10g): per-component Z trits (nZx, nZy), each >= n
-    (default N_Z for both; the wrapped Z label of :func:`zcode_fn`)."""
+    (default N_Z for both; the wrapped Z label of :func:`zcode_fn`).
+    ``d=3`` (C10i): three momentum components (z1 on 3n trits, Zx, Zy, Zz,
+    three adder ancillas); d = 2 is the unchanged 2D layout."""
+    if d == 3:
+        return _make_layout3(n, n_pool, nZ)
+    if d != 2:
+        raise ValueError(d)
     nZx, nZy = (N_Z, N_Z) if nZ is None else (int(nZ[0]), int(nZ[1]))
     if min(nZx, nZy) < n:
         raise ValueError("Z trits must be >= n")
@@ -112,6 +129,24 @@ def make_layout(n: int, n_pool: int = 12, nZ=None) -> PairLayout:
     add_anc = [Zy[-1] + 1, Zy[-1] + 2]
     pool = list(range(add_anc[-1] + 1, add_anc[-1] + 1 + n_pool))
     return PairLayout(n, a1, z1, a2, Zx, Zy, add_anc, pool, pool[-1] + 1 if pool else add_anc[-1] + 1)
+
+
+def _make_layout3(n: int, n_pool: int, nZ=None) -> PairLayout:
+    """C10i: [a1, z1 (3n), a2, Zx, Zy, Zz, 3 adder ancillas, pool]."""
+    nz = (N_Z,) * 3 if nZ is None else tuple(int(x) for x in nZ)
+    if len(nz) != 3 or min(nz) < n:
+        raise ValueError("3D layout: three Z widths, each >= n")
+    a1 = 0
+    z1 = list(range(1, 1 + 3 * n))
+    a2 = 1 + 3 * n
+    comps, w = [], a2 + 1
+    for m in nz:
+        comps.append(list(range(w, w + m)))
+        w += m
+    add_anc = [w, w + 1, w + 2]
+    pool = list(range(w + 3, w + 3 + n_pool))
+    return PairLayout(n, a1, z1, a2, comps[0], comps[1], add_anc, pool,
+                      pool[-1] + 1 if pool else add_anc[-1] + 1, Zz=comps[2])
 
 
 def wrap_balanced(v: int, m: int) -> int:
@@ -127,6 +162,10 @@ def zcode_fn(kind: str, n: int, nZ=None):
     if nZ is not None:
         if kind not in ("ours", "ours_ft"):
             raise ValueError("a wrapped Z label needs adder 'ours' / 'ours_ft'")
+        if len(nZ) == 3:   # C10i
+            nz3 = tuple(int(x) for x in nZ)
+            return lambda Z: tuple(l for c, m in zip(Z, nz3)
+                                   for l in grid.encode_levels(wrap_balanced(c, m), m))
         nx, ny = int(nZ[0]), int(nZ[1])
         return lambda Z: tuple(grid.encode_levels(wrap_balanced(Z[0], nx), nx)
                                + grid.encode_levels(wrap_balanced(Z[1], ny), ny))
@@ -149,7 +188,7 @@ def wrapped_z_trits(modes) -> tuple:
     from . import truncation as tr
     n = grid.n_trits_needed(modes)
     Zall = [b.Z for b in SP.Wt.z_blocks(modes)]
-    nZ = tuple(int(x) for x in tr.joint_label_trits(Zall, lower=(n, n)))
+    nZ = tuple(int(x) for x in tr.joint_label_trits(Zall, lower=(n,) * len(Zall[0])))
     if max(nZ) > N_Z or tr.aliased_blocks(modes, nZ) or len({tuple(c % 3 ** m for c, m in zip(Z, nZ))
                                              for Z in Zall}) != len(Zall):
         raise RuntimeError("no alias-free wrapped Z label within N_Z trits")
@@ -167,6 +206,8 @@ def adder_circuit(L: PairLayout, kind: str = "ours") -> Circuit:
     n = L.n
     C = Circuit(L.k)
     comps = ((L.z1[:n], L.Zx, L.add_anc[0]), (L.z1[n:], L.Zy, L.add_anc[1]))
+    if L.Zz:   # C10i
+        comps = tuple((L.z1[c * n:(c + 1) * n], Zw, L.add_anc[c]) for c, Zw in enumerate(L.Zc))
     for zw, Zw, anc in comps:
         if kind in ("ours", "ours_ft"):
             nz = len(Zw)

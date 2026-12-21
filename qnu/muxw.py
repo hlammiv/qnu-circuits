@@ -694,11 +694,15 @@ def _tree_points(terms, order, lev):
 
 def build_tree(terms, layout: SP.Layout, order=None, *, lines: str = "half",
                line_gate: str = "general", n_pivots: int = 1, anc: Sequence[int] = (),
-               max_weight: int | None = None, fit: str = "rank") -> tuple:
+               max_weight: int | None = None, fit: str = "rank",
+               classical: bool = False) -> tuple:
     """The magnitude tree T of design (i): T|Z, 0> = sum |fhat_Z(z1)| e^{i junk} |Z, z1>.
     ``lines='full'``: the old rotations (F = theta g, no junk; then T|Z,0> is
     real and nonnegative); ``'half'``: :func:`fit_lines` with one constraint
-    per point.  Returns (Circuit, TreeInfo)."""
+    per point.  ``classical=True`` (C5k2, ``lines='half'`` only): a block whose
+    angles are all 0 or pi on its points is a classical step and is built in
+    exact Clifford+T without V gates (:func:`classical_level`).  Returns
+    (Circuit, TreeInfo)."""
     if any(any(t.ref) for t in terms):
         raise ValueError("the tree needs the all-zero reference")
     nz1 = len(layout.z1)
@@ -718,8 +722,16 @@ def build_tree(terms, layout: SP.Layout, order=None, *, lines: str = "half",
         pre = [layout.z1[o] for o in order[:lev]]
         m = len(Zw) + lev
         pts01, v01, pts12, v12 = _tree_points(terms, order, lev)
+        plan = None
+        if classical and lines == "half":
+            plan = classical_level(pts01, v01, pts12, v12, m, n_anc=len(anc))
+        if plan is not None and plan["pre"] is not None:   # C5k2: target += f(c) or h(c)
+            start = len(C.ops)
+            C.extend(plan["pre"](Zw + pre, tw, layout.k))
+            info.lines.append((f"L{lev}C{plan['kind']}", len(pts01), plan["sq_pre"]))
+            info.extra.setdefault("blocks", []).append({"start": start, "tw": tw, "classical": True})
         for (j, kk), pts, vals in (((0, 1), pts01, v01), ((1, 2), pts12, v12)):
-            if not pts:
+            if not pts or (plan is not None and (j, kk) in plan["skip"]):
                 continue
             V = SP.rotation_eig(j, kk)
             D = np.diag(np.exp(1j * np.array([pi2 * (l == kk) for l in range(3)])))
@@ -742,7 +754,178 @@ def build_tree(terms, layout: SP.Layout, order=None, *, lines: str = "half",
                     {"start": start, "tw": tw, "rot": (j, kk), "ctrl": list(Zw + pre),
                      "lines": L, "Vt": Vt})
             C.gate(Vt, [tw], label="fix:V")
+        if plan is not None and plan["post"] is not None:   # C5k2: t -> -t iff g(c) = 1
+            start = len(C.ops)
+            C.extend(plan["post"](Zw + pre, tw, layout.k, list(anc[:2])))
+            info.lines.append((f"L{lev}Cg", len(pts12), plan["sq_post"]))
+            info.extra.setdefault("blocks", []).append({"start": start, "tw": tw, "classical": True})
     return C, info
+
+
+# ----------------------------------------------------------------------------
+# C5k2: classical tree levels (exact Clifford+T, no V gates)
+# ----------------------------------------------------------------------------
+def gf3_solve(A, y):
+    """x with A x = y over F_3 (pivots in column order, free variables 0), or None."""
+    A = np.asarray(A, dtype=np.int64) % 3
+    y = np.asarray(y, dtype=np.int64) % 3
+    n, m = A.shape
+    M = np.concatenate([A, y[:, None]], 1)
+    piv, r = [], 0
+    for c in range(m):
+        if r == n:
+            break
+        nz = np.nonzero(M[r:, c])[0]
+        if not len(nz):
+            continue
+        i = r + int(nz[0])
+        if i != r:
+            M[[r, i]] = M[[i, r]]
+        M[r] = (M[r] * M[r, c]) % 3          # a^-1 = a in F_3
+        for i in np.nonzero(M[:, c])[0]:
+            if i != r:
+                M[i] = (M[i] - M[i, c] * M[r]) % 3
+        piv.append(c)
+        r += 1
+    if np.any(M[r:, -1]):
+        return None
+    x = np.zeros(m, dtype=np.int64)
+    for i, c in enumerate(piv):
+        x[c] = M[i, -1]
+    return x
+
+
+def gf3_poly2_fit(points, y, m: int):
+    """f(x) = x^T A x + b.x + c0 over F_3 with f = y on the points (degree <= 2,
+    affine monomials preferred), as (c0, b, A symmetric) or None."""
+    P = np.asarray(points, dtype=np.int64).reshape(-1, m) % 3
+    quad = [(i, j) for i in range(m) for j in range(i, m)]
+    cols = [np.ones(len(P), dtype=np.int64)] + [P[:, i] for i in range(m)] + \
+        [P[:, i] * P[:, j] for i, j in quad]
+    x = gf3_solve(np.stack(cols, 1), y)
+    if x is None:
+        return None
+    A = np.zeros((m, m), dtype=np.int64)
+    for (i, j), a in zip(quad, x[1 + m:]):
+        if i == j:
+            A[i, i] = a
+        else:   # a x_i x_j = 2a x_i x_j + 2a x_j x_i (2 * 2 = 1)
+            A[i, j] = A[j, i] = (2 * a) % 3
+    return int(x[0]), x[1:1 + m] % 3, A % 3
+
+
+def gf3_squares(A) -> list:
+    """x^T A x = sum_k d_k (l_k . x)^2 over F_3 (A symmetric); [(d, l)]."""
+    A = np.asarray(A, dtype=np.int64) % 3
+    m = len(A)
+    out = []
+    while np.any(A):
+        dg = np.nonzero(np.diag(A))[0]
+        u = np.zeros(m, dtype=np.int64)
+        if len(dg):
+            u[int(dg[0])] = 1
+        else:
+            i, j = (int(v) for v in np.argwhere(A)[0])
+            u[i] = u[j] = 1                       # u^T A u = 2 A_ij != 0
+        d = int(u @ A @ u) % 3
+        l_ = (A @ u * d) % 3                      # A u / d
+        out.append((d, l_))
+        A = (A - d * np.outer(l_, l_)) % 3
+    return out
+
+
+def poly_shift(c0: int, b, A, ctrl: Sequence[int], t: int, k: int, sign: int = 1) -> Circuit:
+    """t += sign (x^T A x + b.x + c0), x = ctrl (exact Clifford+T): each square
+    (l.x)^2 by one C'(X) (3 T) with l.x formed in place on one control (SUMs),
+    the affine part by SUMs and X."""
+    from . import arith_bcrs as bc
+    C = Circuit(k)
+    s = sign % 3
+    for d, l_ in gf3_squares(A):
+        nz = [i for i in range(len(l_)) if l_[i]]
+        p = nz[0]
+        l_ = (l_ * l_[p]) % 3                     # l_p = 1; (l / l_p)^2 = l^2
+        F = Circuit(k)
+        for i in nz[1:]:
+            F.gate(SUM if l_[i] == 1 else SUM_DAG, [ctrl[i], ctrl[p]], label="SUM")
+        C.extend(F)
+        C.extend(bc.cprime_x_p9(ctrl[p], t, k, inverse=(s * d) % 3 == 2))
+        C.extend(F.inverse())
+    for i, bi in enumerate(np.asarray(b) % 3):
+        e = (s * int(bi)) % 3
+        if e:
+            C.gate(SUM if e == 1 else SUM_DAG, [ctrl[i], t], label="SUM")
+    for _ in range((s * c0) % 3):
+        C.gate(qs.X_PLUS, [t], label="X")
+    return C
+
+
+def _is_classical(vals, tol: float = 1e-9) -> bool:
+    th = np.mod(np.asarray(vals, dtype=float), 2 * math.pi)
+    return bool(len(th)) and bool(np.all(np.minimum(np.abs(th - math.pi),
+                                                    np.minimum(th, 2 * math.pi - th)) < tol))
+
+
+def _bits(vals) -> list:
+    return [int(round(float(np.mod(v, 2 * math.pi)) / math.pi)) % 2 for v in vals]
+
+
+def classical_level(pts01, v01, pts12, v12, m: int, *, n_anc: int = 0):
+    """C5k2: the classical parts of one tree level.  The target starts in |0>
+    on every point.  R01 with angles in {0, pi} maps |0> -> |f(c)>, R12 with
+    angles in {0, pi} maps |1> -> |1 + g(c)>, f, g in {0, 1}.  If they are
+    F_3 polynomials of degree <= 2 on the points (:func:`gf3_poly2_fit`):
+      both classical: t += h(c), h = f (1 + g) (no V gate);
+      R01 classical:  t += f(c), then the R12 block as usual (one V pair less);
+      R12 classical:  the R01 block, then t -> -t iff g(c)^2 = 1 (g^2 is in
+                      {0, 1} for every c, so the step is clean on all inputs;
+                      g^2 on a clean ancilla by one C'(X),
+                      :func:`qnu.ftmbu.ctrl_negate_ft` 12 T; needs 2 clean
+                      ancillas).
+    Returns None or {'kind', 'skip' (blocks not built as rotations), 'pre'
+    (ctrl, t, k) -> Circuit, 'post' (ctrl, t, k, anc) -> Circuit, 'sq_pre',
+    'sq_post' (number of squares)}."""
+    c01 = _is_classical(v01)
+    c12 = (not v12) or _is_classical(v12)
+    if not c01 and not (v12 and c12):
+        return None
+    f = _bits(v01)
+    g = _bits(v12) if v12 else []
+
+    def pre_of(fit):
+        c0, b, A = fit
+        return lambda ctrl, t, k: poly_shift(c0, b, A, ctrl, t, k)
+    if c01 and c12:
+        gd = {tuple(p): x for p, x in zip(pts12, g)}
+        h = [(1 + gd.get(tuple(p), 0)) if fv else 0 for p, fv in zip(pts01, f)]
+        fit = gf3_poly2_fit(pts01, h, m)
+        if fit is not None:
+            return dict(kind="h", skip={(0, 1), (1, 2)}, pre=pre_of(fit), post=None,
+                        sq_pre=len(gf3_squares(fit[2])), sq_post=0)
+    plan = dict(kind="", skip=set(), pre=None, post=None, sq_pre=0, sq_post=0)
+    if c01:
+        fit = gf3_poly2_fit(pts01, f, m)
+        if fit is not None:
+            plan.update(kind="f", pre=pre_of(fit), sq_pre=len(gf3_squares(fit[2])))
+            plan["skip"].add((0, 1))
+    if v12 and c12 and n_anc >= 2:
+        fit = gf3_poly2_fit(pts12, g, m)
+        if fit is not None:
+            from . import ftmbu as FM
+            c0, b, A = fit
+
+            def post(ctrl, t, k, anc, c0=c0, b=b, A=A):
+                # p = g(c)^2 is in {0, 1} for EVERY c (g = 2 off the points), so the
+                # negation is clean on all inputs: w = g, p += w^2, w = 0, negate, undo
+                from . import arith_bcrs as bc
+                w, p = anc
+                G = poly_shift(c0, b, A, ctrl, w, k)
+                Sq = Circuit(k).extend(G).extend(bc.cprime_x_p9(w, p, k)).extend(G.inverse())
+                return Circuit(k).extend(Sq).extend(FM.ctrl_negate_ft(p, t, w, k)) \
+                    .extend(Sq.inverse())
+            plan.update(kind=plan["kind"] + "g", post=post, sq_post=len(gf3_squares(A)))
+            plan["skip"].add((1, 2))
+    return plan if plan["skip"] else None
 
 
 def search_tree(terms, layout: SP.Layout, *, max_orders: int = 24, prefilter: int = 6,
@@ -1171,6 +1354,8 @@ def support_flag(pf, z1: Sequence[int], anc: Sequence[int], k: int, *, mbu: bool
 def _merge_lines(b1, b2):
     """Lines of block b1 followed by block b2^dag on b1's control order, or
     None if the blocks are not the same rotation on the same trit."""
+    if b1.get("classical") or b2.get("classical"):   # C5k2: classical steps are not merged
+        return None
     if b1["tw"] != b2["tw"] or b1["rot"] != b2["rot"] or set(b1["ctrl"]) != set(b2["ctrl"]):
         return None
     pos = [list(b2["ctrl"]).index(c) for c in b1["ctrl"]]
@@ -1369,7 +1554,8 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
                    fit: str = "rank", W_cache=None, ft_opt: str | None = None,
                    ft_negate: bool = False, flag: str = "tree", junction: bool = False,
                    inactive: str = "fixed", z1_frame=None, tree_spec=None,
-                   z_label: str = "balanced", ft_lookup: bool = False):
+                   z_label: str = "balanced", ft_lookup: bool = False,
+                   tree_classical: bool = False):
     """A^dag Phi [prod_j T_j M_j T_j^dag] Phi^dag A (time order: A, Phi^dag,
     flavor head, per layer T_j^dag, flag, D_j, flag^dag, T_j, flavor tail,
     Phi (+ label-offset compensation), A^dag).  ``phase='layer'``: one Phi_j
@@ -1431,7 +1617,12 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
     (trees, inert terms, D_j and its pruning, Phi and the offset compensation,
     the sign lookup of S) or commutes with the wrap (the negation of S:
     trit-wise negation is -Z mod 3^nZ_a), so the pair term stays exact on all
-    physical columns."""
+    physical columns.
+
+    C5k2 option (default = the C10g / C5k circuit op for op):
+    ``tree_classical=True``: the trees' classical levels (angles 0 or pi on
+    every point) in exact Clifford+T without V gates (:func:`build_tree`
+    ``classical``, :func:`classical_level`)."""
     if flag not in ("tree", "support"):
         raise ValueError(flag)
     if inactive not in ("fixed", "free", "auto"):
@@ -1503,6 +1694,8 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
         key = key + (inactive, str(fops), str(tree_spec))
     if nZ_w is not None:   # C10g
         key = key + ("z_label", nZ_w)
+    if tree_classical:   # C5k2
+        key = key + ("tree_classical",)
     if flag == "support" or inactive != "fixed":   # C5h: physical (Z, z1) rows, by Z
         prow: dict = {}
         for p_ in modes:
@@ -1574,6 +1767,8 @@ def pair_term_mux2(modes, params, t: float, *, dE_tol=None, adder: str = "ours",
                 act_z = {tuple(tm.zcode) for tm in cg}
                 cg = cg + inert_terms([z for z in phys_c if tuple(z) not in act_z], len(L.z1))
             tkw = dict(lines=lines, line_gate=line_gate, n_pivots=n_pivots, anc=copy_anc)
+            if tree_classical:   # C5k2
+                tkw["classical"] = True
             if tree_spec is not None:
                 o_, f_ = tree_spec[jl]
                 T, ti = build_tree(cg, lay, list(o_), fit=f_, **tkw)

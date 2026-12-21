@@ -159,3 +159,87 @@ Totals to t = 6 at ε = 1e-3:
 - The 20-mode C5k pair term is exact to 5.8e-12, against ≤ 4.4e-13 elsewhere. All fits passed their 1e-8 exactness checks, and the `best_rot` fits additionally passed 1e-11 on their constraints, so the 5.8e-12 is the accumulated rounding of a longer circuit.
 - `ft_lookup` needs a sign table on 2 varying trits, or on 3 varying trits that is a 2-trit table plus a linear trit; this holds on 11 / 20 / 28 modes. Otherwise `lookup_plan_ft` raises.
 - Further FT levers not tried: the tree blocks' fixed V gates (2 per block, 3 reflections each) are now the largest fixed cost; a Clifford+T two-level rotation basis would remove them.
+
+## C5k2: wider search, and classical tree levels without V gates
+
+- **The wider search alone does not pay.** On 28 modes (0.3) it found 300 993 T-eq against C5k's 302 648 (0.995). The setup:
+  - K = 8 distinct candidates per layer (C5k used 4);
+  - candidate tables rebuilt with the 1e-11 exactness filter applied before pricing;
+  - two starts (C5k spec, baseline spec), which converge to the same spec.
+
+  On 20 modes (0.3) it returns C5k's spec exactly (K = 10, starts C5k / baseline / greedy).
+- **New lever: classical tree levels (`tree_classical=True`) pay −3 to −19 % per pair term, −4 % on the 20 / 28-mode (B) totals.**
+  - Many tree blocks have angles 0 or π on every point: 9 of 16 blocks on 11 modes, 26 of 40 on 20, 17 of 46 on 28 (0.3). Such a level is a classical step, but C5k builds it as V† (walk) V, i.e. 2–3 synthesized non-diagonal gates.
+  - C5k2 builds it in exact Clifford+T with no V gate:
+    - both blocks classical: t += h(c);
+    - R01 classical: t += f(c), then the R12 block as usual;
+    - R12 classical: the R01 block, then t → −t iff g(c)² = 1.
+  - h, f, g are F₃ polynomials of degree ≤ 2 fitted on the points. Each square costs one C'(X) (3 T); the controlled negation is 12 T. g² is used so the step is clean on every input, including off-point inputs where g = 2. An earlier version controlled on g directly; it left an ancilla dirty there and failed the all-columns check on 11 modes, ΔE_tol = 0.
+- **Every pair term below is exact on all physical columns, leak 0:** 1089 / 3600 / 7056 columns, ≤ 6.6e-12.
+
+One pair term, FT price (T-eq, same pricing and δ as above):
+
+| grid | ΔE_tol | baseline | C5k | C5k2 | C5k2 / C5k | C5k2 / baseline | spec |
+|---|---|---|---|---|---|---|---|
+| 11 flux | 0.3 | 53 408 | 42 906 | **41 654** | 0.971 | 0.780 | C5k spec + classical |
+| 11 flux | 0 | 62 523 | 46 115 | **37 466** | 0.812 | 0.599 | C5k spec + classical |
+| 11 flux | 1 | 52 722 | 44 528 | **43 982** | 0.988 | 0.834 | C5k spec + classical |
+| 11 flux | (A) | 56 214 | 42 298 | 42 298 | 1 | 0.752 | C5k (classical: 1.027, not adopted) |
+| 20 flux | 0.3 | 229 819 | 178 958 | **171 824** | 0.960 | 0.748 | descent with classical |
+| 20 flux | 0 | 226 818 | 183 076 | **166 636** | 0.910 | 0.735 | C5k spec + classical |
+| 20 flux | 1 | 221 289 | 187 839 | **184 641** | 0.983 | 0.834 | C5k spec + classical |
+| 20 flux | (A) | 200 136 | 173 723 | 173 723 | 1 | 0.868 | C5k (classical: 1.000) |
+| 28 full | 0.3 | 350 139 | 302 648 | **290 123** | 0.959 | 0.829 | descent with classical |
+| 28 full | (A) | 341 182 | 300 783 | 300 783 | 1 | 0.882 | C5k (classical: 1.000) |
+
+Census (T / single / general / non-diagonal / ζ9), C5k → C5k2:
+
+| grid | ΔE_tol | C5k | C5k2 | FT SUM | NT SUM of the FT spec | max err |
+|---|---|---|---|---|---|---|
+| 11 flux | 0.3 | 162 / 11 / 150 / 41 / 22 | 300 / 13 / 154 / 30 / 8 | 700 → 832 | 510 → 642 | 4.8e-14 |
+| 11 flux | 0 | 188 / 25 / 128 / 61 / 62 | 602 / 25 / 120 / 30 / 16 | 818 → 1542 | 640 → 1362 | 8.5e-14 |
+| 11 flux | 1 | 166 / 21 / 157 / 33 / 20 | 344 / 21 / 157 / 30 / 14 | 657 → 923 | 467 → 733 | 5.2e-14 |
+| 20 flux | 0.3 | 264 / 19 / 634 / 94 / 119 | 672 / 18 / 646 / 58 / 82 | 2128 → 2722 | 1930 → 2524 | 1.0e-13 |
+| 20 flux | 0 | 314 / 70 / 541 / 143 / 195 | 1052 / 67 / 537 / 88 / 112 | 2182 → 3528 | 2020 → 3360 | 1.5e-13 |
+| 20 flux | 1 | 234 / 26 / 714 / 54 / 43 | 432 / 28 / 712 / 42 / 24 | 1755 → 2083 | 1539 → 1867 | 6.9e-14 |
+| 28 full | 0.3 | 442 / 139 / 1000 / 115 / 121 | 1270 / 134 / 967 / 100 / 82 | 2910 → 4833 | 2514 → 4455 | 6.6e-12 |
+
+- **The trade: T goes up, non-diagonal gates and ζ9 go down.** On 20 modes (0.3): +408 T, −36 non-diagonal, −37 ζ9. The NT SUM goes up (the polynomial shifts are SUM-heavy), so NT keeps its own specs.
+- **On 28 modes the search matters more than on 20.**
+  - The C5k spec with classical levels alone gives 295 801 (0.977).
+  - The descent with classical levels (K = 8; starts C5k + classical, and the cheapest tree per layer) reaches 290 123 (0.959). It spent 111 whole-term builds at ~70 s each.
+  - On 20 modes the descent (K = 10, three starts, 178 builds) reaches 171 824 against 173 890 for the C5k spec alone.
+- **On 28 modes most tree V gates remain.** Non-diagonal gates go 115 → 100 only, because most 28-mode levels are not classical (12 of 24 levels are rotations in both blocks).
+- **(A) does not gain:** its single tree has no classical block on 28 modes, and on 11 modes the changed junk phases make Φ dearer (1.027), so C5k is kept.
+- **Still open: the remaining V gates of rotation levels.** A two-level rotation basis needs 1/√2 entries, which qutrit Clifford+T cannot give exactly (2 is inert in Q(ζ9)). Clifford-basis alternatives (Fourier frames) need 2 constraints per point per block, i.e. about twice the lines, which costs more than the V gates (~10 % of the price).
+
+Totals to t = 6 at ε = 1e-3 (L3cd headline pricing; its (B) FT rows already use C5k; change per pair term = C5k2 − C5k, times 2C(N,2) − ⌊N/2⌋ pair terms per step; Clifford+D measured):
+
+| case | N = 3 | 4 | 8 | 16 | 32 | C5k2 / C5k |
+|---|---|---|---|---|---|---|
+| (B) 11 | 6.11e7 → 5.94e7 | 2.34e8 → **2.27e8** | 1.21e9 → 1.17e9 | 1.02e10 → 9.86e9 | 6.43e10 → 6.24e10 | 0.970 |
+| (B) 20 | 5.04e8 → 4.84e8 | 1.85e9 → **1.77e9** | 1.01e10 → 9.67e9 | 8.44e10 → 8.10e10 | 5.33e11 → 5.11e11 | 0.959 |
+| (B) 28 | 1.85e9 → 1.78e9 | 6.78e9 → **6.49e9** | 3.70e10 → 3.54e10 | 3.09e11 → 2.95e11 | 1.95e12 → 1.86e12 | 0.957 |
+
+- Against the pre-C5k totals (`B_FT_preC5k`) the ratios are 0.78 / 0.74 / 0.82. They are flat in N and the same within 0.003 under Clifford+D unitary and Clifford+R.
+- Per-pair-term change C5k2 − C5k (T / single / general / non-diagonal / ζ9):
+  - 11: +138 / +2 / +4 / −11 / −14;
+  - 20: +408 / −1 / +12 / −36 / −37;
+  - 28: +828 / −5 / −33 / −15 / −39.
+- **Caveat: the compiled-census ratios (`census_corr`) are L3j's, measured on circuits that still had the classical-level V gates;** they were applied unchanged.
+
+Code and files:
+- `qnu/muxw.py` (opt-in; defaults unchanged op for op):
+  - `build_tree(classical=)`, `pair_term_mux2(tree_classical=)`;
+  - `classical_level`, `gf3_solve`, `gf3_poly2_fit`, `gf3_squares`, `poly_shift`;
+  - `_merge_lines` skips classical steps (no junction merge across them).
+- `tests/test_c5k2.py`: 14 tests:
+  - F₃ fits and square decompositions;
+  - `poly_shift` exact on every input;
+  - the negation step clean on all inputs;
+  - the 11-mode FT pair term with `tree_classical` on all 1089 columns (0.3 and 0);
+  - defaults unchanged.
+- `analysis/c5ki/c5k2.py` (sections `lever`, `cands`, `descent`, `pair`, `totals`, `merge`; imports c5ki's helpers):
+  - writes `c5k2.json` (`summary` per window; `totals`);
+  - writes bulky `parts2/` (not committed).
+  - `c5ki.json` and its specs are untouched.

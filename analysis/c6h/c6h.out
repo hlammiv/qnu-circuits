@@ -1,0 +1,60 @@
+== per-layer census (one-body flag phases excluded)
+  N=2 w=2: NT SUM g0 3->66, g1 3->21; FT g0 single+general 2->8, T 0->48; g1 diag 2->4, T 0->18
+  N=4 w=2: NT SUM g0 18->154, g1 18->53; FT g0 single+general 12->8, T 0->132; g1 diag 12->4, T 0->54
+  N=8 w=3: NT SUM g0 84->582, g1 84->243; FT g0 single+general 56->18, T 0->492; g1 diag 56->9, T 0->222
+  N=16 w=4: NT SUM g0 360->1612, g1 360->710; FT g0 single+general 240->32, T 0->1356; g1 diag 240->16, T 0->630
+  N=32 w=4: NT SUM g0 1488->4236, g1 1488->1926; FT g0 single+general 992->32, T 0->3564; g1 diag 992->16, T 0->1686
+  N=64 w=5: NT SUM g0 6048->10948, g1 6048->5090; FT g0 single+general 4032->50, T 0->9132; g1 diag 4032->25, T 0->4374
+  N=128 w=6: NT SUM g0 24384->25734, g1 24384->12099; FT g0 single+general 16256->72, T 0->21372; g1 diag 16256->36, T 0->10302
+  N=256 w=6: NT SUM g0 97920->62086, g1 97920->29507; FT g0 single+general 65280->72, T 0->51324; g1 diag 65280->36, T 0->24894
+  law check N=2 nt: measured - predicted = {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 0}
+  law check N=2 ft: measured - predicted = {'sum': -446, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 0}
+  law check N=3 nt: measured - predicted = {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 0}
+  law check N=3 ft: measured - predicted = {'sum': -892, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 0}
+  law check N=4 nt: measured - predicted = {'sum': 0, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 0}
+  law check N=4 ft: measured - predicted = {'sum': -1338, 'T': 0, 'zeta9': 0, 'single': 0, 'general': 0, 'nondiag': 0}
+== (A): count layer vs pairwise
+(A) 11 NT SUM/step: N=4 2.9e+04->4.05e+04 (1.40), N=8 6.61e+04->1.12e+05 (1.69), N=16 1.64e+05->2.73e+05 (1.66), N=32 4.57e+05->6.59e+05 (1.44), N=64 1.43e+06->1.59e+06 (1.12), N=128 4.9e+06->3.62e+06 (0.74), N=256 1.8e+07->8.42e+06 (0.47)
+   NT crossover (first N with count < pairwise): 80
+(A) 20 NT SUM/step: N=4 1.41e+05->1.69e+05 (1.19), N=8 3.02e+05->4.09e+05 (1.36), N=16 6.79e+05->9.37e+05 (1.38), N=32 1.66e+06->2.14e+06 (1.29), N=64 4.54e+06->4.93e+06 (1.09), N=128 1.39e+07->1.09e+07 (0.78), N=256 4.73e+07->2.45e+07 (0.52)
+   NT crossover (first N with count < pairwise): 80
+(A) 28 NT SUM/step: N=4 3.51e+05->3.94e+05 (1.12), N=8 7.32e+05->9.03e+05 (1.23), N=16 1.58e+06->1.99e+06 (1.26), N=32 3.65e+06->4.41e+06 (1.21), N=64 9.24e+06->9.86e+06 (1.07), N=128 2.62e+07->2.13e+07 (0.81), N=256 8.33e+07->4.71e+07 (0.57)
+   NT crossover (first N with count < pairwise): 80
+(A) 11 FT T-eq/step (delta 1e-10): N=2 4.92e+05->6.28e+05 (1.28; pair share 0.16), N=3 8.56e+05->8.39e+05 (0.98; pair share 0.28), N=4 1.3e+06->1.05e+06 (0.81; pair share 0.36), N=8 3.86e+06->2.18e+06 (0.56; pair share 0.57), N=16 1.28e+07->4.29e+06 (0.34; pair share 0.74), N=32 4.57e+07->7.83e+06 (0.17; pair share 0.86), N=64 1.72e+08->1.55e+07 (0.09; pair share 0.92), N=128 6.67e+08->3.07e+07 (0.05; pair share 0.96), N=256 2.62e+09->6.04e+07 (0.02; pair share 0.98)
+   FT crossover (first N with count < pairwise): 3
+(A) 20 FT T-eq/step (delta 1e-10): N=2 1.82e+06->2.14e+06 (1.18; pair share 0.10), N=3 3.01e+06->2.97e+06 (0.99; pair share 0.19), N=4 4.39e+06->3.8e+06 (0.87; pair share 0.25), N=8 1.18e+07->7.79e+06 (0.66; pair share 0.44), N=16 3.54e+07->1.54e+07 (0.44; pair share 0.63), N=32 1.19e+08->2.91e+07 (0.25; pair share 0.78), N=64 4.28e+08->5.78e+07 (0.14; pair share 0.88), N=128 1.62e+09->1.15e+08 (0.07; pair share 0.94), N=256 6.29e+09->2.27e+08 (0.04; pair share 0.97)
+   FT crossover (first N with count < pairwise): 3
+(A) 28 FT T-eq/step (delta 1e-10): N=2 4.53e+06->5.04e+06 (1.11; pair share 0.07), N=3 7.24e+06->7.17e+06 (0.99; pair share 0.12), N=4 1.02e+07->9.3e+06 (0.91; pair share 0.17), N=8 2.52e+07->1.89e+07 (0.75; pair share 0.33), N=16 6.95e+07->3.76e+07 (0.54; pair share 0.51), N=32 2.15e+08->7.23e+07 (0.34; pair share 0.68), N=64 7.34e+08->1.44e+08 (0.20; pair share 0.82), N=128 2.68e+09->2.87e+08 (0.11; pair share 0.90), N=256 1.02e+10->5.7e+08 (0.06; pair share 0.95)
+   FT crossover (first N with count < pairwise): 3
+(A) 11 totals eps 1e-03 (CD meas, Kmax): N=2 1.25e+08 (l3cd 1.25e+08)->1.61e+08 (1.29; A/B 10.17->13.11), N=3 2.22e+08 (l3cd 2.22e+08)->2.17e+08 (0.98; A/B 3.74->3.66), N=4 3.63e+08 (l3cd 3.63e+08)->2.91e+08 (0.80; A/B 1.60->1.28), N=5 5.61e+08 (l3cd 5.61e+08)->4.68e+08 (0.83; A/B 1.48->1.24), N=6 7.84e+08 (l3cd 7.84e+08)->5.58e+08 (0.71; A/B 1.31->0.93), N=8 1.56e+09 (l3cd 1.56e+09)->8.61e+08 (0.55; A/B 1.33->0.73), N=12 3.95e+09 (l3cd 3.95e+09)->1.50e+09 (0.38; A/B 0.87->0.33), N=16 7.78e+09 (l3cd 7.78e+09)->2.49e+09 (0.32; A/B 0.79->0.25), N=24 2.07e+10 (l3cd 2.07e+10)->4.39e+09 (0.21; A/B 0.71->0.15), N=32 4.18e+10 (l3cd 4.18e+10)->6.63e+09 (0.16; A/B 0.67->0.11)
+(A) 11 totals eps 1e-02 (CD meas, Kmax): N=2 3.38e+07 (l3cd 3.38e+07)->4.35e+07 (1.29; A/B 10.53->13.55), N=3 6.02e+07 (l3cd 6.02e+07)->5.91e+07 (0.98; A/B 3.81->3.75), N=4 9.95e+07 (l3cd 9.95e+07)->8.02e+07 (0.81; A/B 1.63->1.31), N=5 1.53e+08 (l3cd 1.53e+08)->1.28e+08 (0.84; A/B 1.50->1.26), N=6 2.14e+08 (l3cd 2.14e+08)->1.53e+08 (0.72; A/B 1.32->0.95), N=8 4.28e+08 (l3cd 4.28e+08)->2.37e+08 (0.56; A/B 1.34->0.74), N=12 1.09e+09 (l3cd 1.09e+09)->4.17e+08 (0.38; A/B 0.88->0.34), N=16 2.14e+09 (l3cd 2.14e+09)->6.92e+08 (0.32; A/B 0.79->0.25), N=24 5.72e+09 (l3cd 5.72e+09)->1.23e+09 (0.21; A/B 0.71->0.15), N=32 1.16e+10 (l3cd 1.16e+10)->1.86e+09 (0.16; A/B 0.67->0.11)
+(A) 20 totals eps 1e-03 (CD meas, Kmax): N=2 1.12e+09 (l3cd 1.21e+09)->1.33e+09 (1.18; A/B 11.75->13.91), N=3 1.89e+09 (l3cd 1.89e+09)->1.86e+09 (0.99; A/B 3.90->3.84), N=4 2.82e+09 (l3cd 2.63e+09)->2.42e+09 (0.86; A/B 1.59->1.37), N=5 4.41e+09 (l3cd 3.87e+09)->3.88e+09 (0.88; A/B 1.42->1.25), N=6 5.98e+09 (l3cd 4.95e+09)->4.69e+09 (0.78; A/B 1.22->0.95), N=8 1.14e+10 (l3cd 8.56e+09)->7.40e+09 (0.65; A/B 1.18->0.77), N=12 2.71e+10 (l3cd 1.74e+10)->1.32e+10 (0.49; A/B 0.73->0.36), N=16 5.14e+10 (l3cd 2.93e+10)->2.14e+10 (0.42; A/B 0.63->0.26), N=24 1.30e+11 (l3cd 6.29e+10)->3.85e+10 (0.30; A/B 0.55->0.16), N=32 2.57e+11 (l3cd 1.11e+11)->5.88e+10 (0.23; A/B 0.50->0.12)
+(A) 20 totals eps 1e-02 (CD meas, Kmax): N=2 3.10e+08 (l3cd 3.34e+08)->3.66e+08 (1.18; A/B 12.24->14.47), N=3 5.22e+08 (l3cd 5.22e+08)->5.15e+08 (0.99; A/B 4.01->3.96), N=4 7.80e+08 (l3cd 7.29e+08)->6.73e+08 (0.86; A/B 1.62->1.40), N=5 1.22e+09 (l3cd 1.07e+09)->1.08e+09 (0.88; A/B 1.44->1.27), N=6 1.66e+09 (l3cd 1.38e+09)->1.30e+09 (0.79; A/B 1.23->0.97), N=8 3.17e+09 (l3cd 2.38e+09)->2.07e+09 (0.65; A/B 1.19->0.78), N=12 7.54e+09 (l3cd 4.86e+09)->3.70e+09 (0.49; A/B 0.74->0.36), N=16 1.43e+10 (l3cd 8.20e+09)->6.02e+09 (0.42; A/B 0.64->0.27), N=24 3.64e+10 (l3cd 1.77e+10)->1.09e+10 (0.30; A/B 0.55->0.16), N=32 7.20e+10 (l3cd 3.11e+10)->1.66e+10 (0.23; A/B 0.50->0.12)
+crossovers: {'nt_11': 80, 'nt_20': 80, 'nt_28': 80, 'ft_11': 3, 'ft_20': 3, 'ft_28': 3, 'A11_below_B_eps1e-03_pairwise': 12, 'A11_below_B_eps1e-03_count': 6, 'A11_best_layer_eps1e-03': 3, 'A11_below_B_eps1e-02_pairwise': 12, 'A11_below_B_eps1e-02_count': 6, 'A11_best_layer_eps1e-02': 3, 'A20_below_B_eps1e-03_pairwise': 12, 'A20_below_B_eps1e-03_count': 6, 'A20_best_layer_eps1e-03': 3, 'A20_below_B_eps1e-02_pairwise': 12, 'A20_below_B_eps1e-02_count': 6, 'A20_best_layer_eps1e-02': 3}
+== (B) at dE_tol = 0
+(B0) twirl: 4 modes: 5 classes, L = 5 (A: 5 Z, L = 6); G rec. err 3.1e-16, 11 modes: 48 classes, L = 80 (A: 27 Z, L = 28); G rec. err 1.7e-14, 20 modes: 173 classes, L = 683 (A: 57 Z, L = 66); G rec. err 1.8e-13
+  (B) pair term, dE 0 - dE 0.3: NT SUM {'11': 73, '20': 288} FT {'11': {'T': 302, 'zeta9': 8, 'single': 12, 'general': -34, 'nondiag': 0}, '20': {'T': 380, 'zeta9': 30, 'single': 49, 'general': -109, 'nondiag': 30}}
+  (B0) 11 N=2: per step NT SUM pairwise 509, collective 5.16e+04 (count 6.74e+04); FT T-eq pairwise 5.14e+04, collective C6c-W 5.47e+06, shared-W 1.39e+06 (count 1.78e+06)
+  (B0) 11 N=3: per step NT SUM pairwise 2.45e+03, collective 7.96e+04 (count 1.05e+05); FT T-eq pairwise 2.29e+05, collective C6c-W 8.54e+06, shared-W 2.42e+06 (count 2.37e+06)
+  (B0) 11 N=4: per step NT SUM pairwise 4.88e+03, collective 1.09e+05 (count 1.42e+05); FT T-eq pairwise 4.49e+05, collective C6c-W 1.18e+07, shared-W 3.68e+06 (count 2.97e+06)
+  (B0) 11 N=5: per step NT SUM pairwise 8.76e+03, collective 1.4e+05 (count 2.02e+05); FT T-eq pairwise 7.99e+05, collective C6c-W 1.54e+07, shared-W 5.16e+06 (count 4.33e+06)
+  (B0) 11 N=6: per step NT SUM pairwise 1.31e+04, collective 1.72e+05 (count 2.59e+05); FT T-eq pairwise 1.19e+06, collective C6c-W 1.91e+07, shared-W 6.88e+06 (count 4.94e+06)
+  (B0) 11 N=8: per step NT SUM pairwise 2.52e+04, collective 2.41e+05 (count 3.71e+05); FT T-eq pairwise 2.28e+06, collective C6c-W 2.73e+07, shared-W 1.1e+07 (count 6.15e+06)
+  (B0) 11 N=12: per step NT SUM pairwise 6.1e+04, collective 3.96e+05 (count 5.97e+05); FT T-eq pairwise 5.5e+06, collective C6c-W 4.64e+07, shared-W 2.19e+07 (count 8.59e+06)
+  (B0) 11 N=16: per step NT SUM pairwise 1.12e+05, collective 5.74e+05 (count 8.86e+05); FT T-eq pairwise 1.01e+07, collective C6c-W 6.91e+07, shared-W 3.64e+07 (count 1.21e+07)
+  (B0) 11 N=24: per step NT SUM pairwise 2.61e+05, collective 9.99e+05 (count 1.49e+06); FT T-eq pairwise 2.35e+07, collective C6c-W 1.25e+08, shared-W 7.63e+07 (count 1.71e+07)
+  (B0) 11 N=32: per step NT SUM pairwise 4.72e+05, collective 1.52e+06 (count 2.1e+06); FT T-eq pairwise 4.24e+07, collective C6c-W 1.96e+08, shared-W 1.31e+08 (count 2.21e+07)
+  (B0) 20 N=2: per step NT SUM pairwise 1.76e+03, collective nan (count nan); FT T-eq pairwise 1.96e+05, collective C6c-W nan, shared-W 1.9e+07 (count 2.23e+07)
+  (B0) 20 N=3: per step NT SUM pairwise 8.62e+03, collective nan (count nan); FT T-eq pairwise 9.28e+05, collective C6c-W nan, shared-W 3.14e+07 (count 3.09e+07)
+  (B0) 20 N=4: per step NT SUM pairwise 1.72e+04, collective nan (count nan); FT T-eq pairwise 1.84e+06, collective C6c-W nan, shared-W 4.57e+07 (count 3.96e+07)
+  (B0) 20 N=5: per step NT SUM pairwise 3.09e+04, collective nan (count nan); FT T-eq pairwise 3.3e+06, collective C6c-W nan, shared-W 6.19e+07 (count 5.48e+07)
+  (B0) 20 N=6: per step NT SUM pairwise 4.63e+04, collective nan (count nan); FT T-eq pairwise 4.93e+06, collective C6c-W nan, shared-W 8.01e+07 (count 6.35e+07)
+  (B0) 20 N=8: per step NT SUM pairwise 8.9e+04, collective nan (count nan); FT T-eq pairwise 9.48e+06, collective C6c-W nan, shared-W 1.22e+08 (count 8.11e+07)
+  (B0) 20 N=12: per step NT SUM pairwise 2.16e+05, collective nan (count nan); FT T-eq pairwise 2.29e+07, collective C6c-W nan, shared-W 2.3e+08 (count 1.16e+08)
+  (B0) 20 N=16: per step NT SUM pairwise 3.97e+05, collective nan (count nan); FT T-eq pairwise 4.21e+07, collective C6c-W nan, shared-W 3.68e+08 (count 1.61e+08)
+  (B0) 20 N=24: per step NT SUM pairwise 9.23e+05, collective nan (count nan); FT T-eq pairwise 9.8e+07, collective C6c-W nan, shared-W 7.38e+08 (count 2.32e+08)
+  (B0) 20 N=32: per step NT SUM pairwise 1.67e+06, collective nan (count nan); FT T-eq pairwise 1.77e+08, collective C6c-W nan, shared-W 1.23e+09 (count 3.03e+08)
+  (B0) K (max over states, dt 0.2): {'P 11 N3': 1.287, 'C 11 N3': 0.899, 'P 11 N4': 4.793, 'C 11 N4': 1.773, 'P 20 N3': 2.804}
+  (B0) totals 11 N=3 eps 1e-03: K pair 1.287 coll 0.899; steps 216 / 180; FT pair 4.26e+07, coll shared-W 4.15e+08; NT pair 5.3e+05, coll 1.43e+07
+  (B0) totals 11 N=4 eps 1e-03: K pair 4.793 coll 1.773; steps 416 / 253; FT pair 1.71e+08, coll shared-W 9.14e+08; NT pair 2.03e+06, coll 2.76e+07
+layer check: max err 8.272059640653354e-13 max leak 0.0 N up to 60

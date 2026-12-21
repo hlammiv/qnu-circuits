@@ -1,0 +1,38 @@
+[
+ {
+  "max_err": 7.176198573685038e-15,
+  "max_leak": 0.0,
+  "n_inputs": 1089,
+  "qutrits": 22,
+  "fuse": true,
+  "pairs": "count",
+  "mode": "nt",
+  "N": 2,
+  "dt": 0.9,
+  "seconds": 14.3
+ },
+ {
+  "max_err": 7.783153109178346e-14,
+  "max_leak": 0.0,
+  "n_inputs": 1089,
+  "qutrits": 22,
+  "fuse": false,
+  "pairs": "count",
+  "mode": "ft",
+  "N": 2,
+  "dt": 0.9,
+  "seconds": 129.9
+ },
+ {
+  "max_err": 1.1392100107552624e-14,
+  "max_leak": 0.0,
+  "n_inputs": 1331,
+  "qutrits": 30,
+  "fuse": true,
+  "pairs": "count",
+  "mode": "nt",
+  "N": 3,
+  "dt": 0.9,
+  "seconds": 774.8
+ }
+]

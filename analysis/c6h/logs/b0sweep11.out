@@ -1,0 +1,17 @@
+   junction 0: 11 steps, teq 8216 (min any 8216, median 12252), probe None
+   junction 5: 11 steps, teq 8216 (min any 8216, median 11377), probe None
+   junction 10: 11 steps, teq 8216 (min any 8216, median 12248), probe None
+   junction 15: 11 steps, teq 8216 (min any 8216, median 11819), probe None
+   junction 20: 11 steps, teq 8216 (min any 8216, median 12689), probe None
+   junction 25: 11 steps, teq 8216 (min any 8216, median 12236), probe None
+   junction 30: 11 steps, teq 8216 (min any 8216, median 12248), probe None
+   junction 35: 11 steps, teq 8216 (min any 8216, median 12272), probe None
+   junction 40: 11 steps, teq 8216 (min any 8216, median 12689), probe None
+   junction 45: 11 steps, teq 8216 (min any 8216, median 12260), probe None
+   junction 50: 11 steps, teq 8216 (min any 8216, median 11791), probe None
+   junction 55: 11 steps, teq 8216 (min any 8216, median 12236), probe None
+   junction 60: 11 steps, teq 8216 (min any 8216, median 12260), probe None
+   junction 65: 11 steps, teq 8216 (min any 8216, median 12248), probe None
+   junction 70: 11 steps, teq 8216 (min any 8216, median 11803), probe None
+   junction 75: 11 steps, teq 8216 (min any 8216, median 12701), probe None
+[   1574s] b0sweep 11 {'grid': '11', 'pair': 10, 'L': 80, 'M': 11, 'n_junctions': 79, 'W_teq': 9587.869430050727, 'W_steps': 13, 'flag_ctrls': [2], 'mean_teq': 8215.888082900627, 's': 1574.4, 'full': True}

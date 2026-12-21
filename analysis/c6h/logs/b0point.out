@@ -1,0 +1,7 @@
+[      8s] b0point {'max_err': 9.958025957819651e-15, 'max_leak': 0.0, 'n_inputs': 1089, 'qutrits': 16, 'fuse': True, 'pairs': 'pairwise', 'mode': 'nt', 'N': 2, 'dt': 0.9, 'seconds': 8.1}
+[     76s] b0point {'max_err': 6.515571569247412e-14, 'max_leak': 0.0, 'n_inputs': 1089, 'qutrits': 16, 'fuse': False, 'pairs': 'pairwise', 'mode': 'ft', 'N': 2, 'dt': 0.9, 'seconds': 68.2}
+[    397s] b0point {'max_err': 1.4159261455981549e-14, 'max_leak': 0.0, 'n_inputs': 1331, 'qutrits': 24, 'fuse': True, 'pairs': 'pairwise', 'mode': 'nt', 'N': 3, 'dt': 0.9, 'seconds': 320.8}
+[   3775s] b0point {'max_err': 9.68026145780176e-14, 'max_leak': 0.0, 'n_inputs': 1331, 'qutrits': 24, 'fuse': False, 'pairs': 'pairwise', 'mode': 'ft', 'N': 3, 'dt': 0.9, 'seconds': 3377.6}
+[   3792s] b0point {'max_err': 1.1474169730238063e-14, 'max_leak': 0.0, 'n_inputs': 1089, 'qutrits': 22, 'fuse': True, 'pairs': 'count', 'mode': 'nt', 'N': 2, 'dt': 0.9, 'seconds': 17.1}
+[   3935s] b0point {'max_err': 7.73490875354553e-14, 'max_leak': 0.0, 'n_inputs': 1089, 'qutrits': 22, 'fuse': False, 'pairs': 'count', 'mode': 'ft', 'N': 2, 'dt': 0.9, 'seconds': 142.9}
+[   4933s] b0point {'max_err': 1.7583984104624992e-14, 'max_leak': 0.0, 'n_inputs': 1331, 'qutrits': 30, 'fuse': True, 'pairs': 'count', 'mode': 'nt', 'N': 3, 'dt': 0.9, 'seconds': 998.3}

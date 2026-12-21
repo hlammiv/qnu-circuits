@@ -1,0 +1,12 @@
+[     16s] small A count nt 1 {'max_err_vs_classical': 2.1468137541176478e-13, 'leak': 0.0, 'antisym_dev': 1.232727866370808e-13, 'qutrits': 30, 'L': 6, 'seconds': 15.8}
+[     49s] small A count nt 2 {'max_err_vs_classical': 1.3803974831158613e-13, 'leak': 0.0, 'antisym_dev': 9.203584870324965e-14, 'qutrits': 30, 'L': 6, 'seconds': 33.0}
+[    102s] small A count ft 1 {'max_err_vs_classical': 4.133080554477267e-13, 'leak': 0.0, 'antisym_dev': 1.2523621821311052e-13, 'qutrits': 30, 'L': 6, 'seconds': 53.1}
+[    199s] small A count ft 2 {'max_err_vs_classical': 6.427828712189675e-13, 'leak': 0.0, 'antisym_dev': 9.203081615359361e-14, 'qutrits': 30, 'L': 6, 'seconds': 97.1}
+[    202s] small B0 pairwise nt 1 {'max_err_vs_classical': 1.5266029613951973e-13, 'leak': 0.0, 'antisym_dev': 1.0099563269590413e-13, 'qutrits': 24, 'L': 5, 'seconds': 2.8}
+[    207s] small B0 pairwise nt 2 {'max_err_vs_classical': 1.4135679094676832e-13, 'leak': 0.0, 'antisym_dev': 9.42456493387157e-14, 'qutrits': 24, 'L': 5, 'seconds': 5.0}
+[    218s] small B0 pairwise ft 1 {'max_err_vs_classical': 2.046196917007183e-13, 'leak': 0.0, 'antisym_dev': 1.0888438356419368e-13, 'qutrits': 24, 'L': 5, 'seconds': 11.3}
+[    239s] small B0 pairwise ft 2 {'max_err_vs_classical': 2.770248963592978e-13, 'leak': 0.0, 'antisym_dev': 9.424633881797678e-14, 'qutrits': 24, 'L': 5, 'seconds': 20.7}
+[    249s] small B0 count nt 1 {'max_err_vs_classical': 1.5265998400033913e-13, 'leak': 0.0, 'antisym_dev': 1.0099565812095376e-13, 'qutrits': 30, 'L': 5, 'seconds': 10.6}
+[    271s] small B0 count nt 2 {'max_err_vs_classical': 1.4135679094676832e-13, 'leak': 0.0, 'antisym_dev': 9.425663692610578e-14, 'qutrits': 30, 'L': 5, 'seconds': 21.4}
+[    312s] small B0 count ft 1 {'max_err_vs_classical': 3.220804449329292e-13, 'leak': 0.0, 'antisym_dev': 1.088881133577742e-13, 'qutrits': 30, 'L': 5, 'seconds': 40.8}
+[    380s] small B0 count ft 2 {'max_err_vs_classical': 5.650929406892733e-13, 'leak': 0.0, 'antisym_dev': 9.425035215113955e-14, 'qutrits': 30, 'L': 5, 'seconds': 68.9}

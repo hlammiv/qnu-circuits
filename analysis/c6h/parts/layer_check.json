@@ -1,0 +1,812 @@
+[
+ {
+  "N": 2,
+  "g": 0,
+  "mode": "nt",
+  "n_inputs": 9,
+  "max_err": 3.3325343051393465e-15,
+  "max_leak": 0.0,
+  "qutrits": 8,
+  "count_wires": 6
+ },
+ {
+  "N": 2,
+  "g": 1,
+  "mode": "nt",
+  "n_inputs": 9,
+  "max_err": 7.771561172376096e-16,
+  "max_leak": 0.0,
+  "qutrits": 8,
+  "count_wires": 6
+ },
+ {
+  "N": 2,
+  "g": 2,
+  "mode": "nt",
+  "n_inputs": 9,
+  "max_err": 4.527446863696463e-16,
+  "max_leak": 0.0,
+  "qutrits": 8,
+  "count_wires": 6
+ },
+ {
+  "N": 3,
+  "g": 0,
+  "mode": "nt",
+  "n_inputs": 27,
+  "max_err": 5.77920220636343e-15,
+  "max_leak": 0.0,
+  "qutrits": 9,
+  "count_wires": 6
+ },
+ {
+  "N": 3,
+  "g": 1,
+  "mode": "nt",
+  "n_inputs": 27,
+  "max_err": 1.4513406148028517e-15,
+  "max_leak": 0.0,
+  "qutrits": 9,
+  "count_wires": 6
+ },
+ {
+  "N": 3,
+  "g": 2,
+  "mode": "nt",
+  "n_inputs": 27,
+  "max_err": 1.3381095131927032e-15,
+  "max_leak": 0.0,
+  "qutrits": 9,
+  "count_wires": 6
+ },
+ {
+  "N": 4,
+  "g": 0,
+  "mode": "nt",
+  "n_inputs": 81,
+  "max_err": 8.438309687859132e-15,
+  "max_leak": 0.0,
+  "qutrits": 10,
+  "count_wires": 6
+ },
+ {
+  "N": 4,
+  "g": 1,
+  "mode": "nt",
+  "n_inputs": 81,
+  "max_err": 2.041308900601823e-15,
+  "max_leak": 0.0,
+  "qutrits": 10,
+  "count_wires": 6
+ },
+ {
+  "N": 4,
+  "g": 2,
+  "mode": "nt",
+  "n_inputs": 81,
+  "max_err": 1.900395703982448e-15,
+  "max_leak": 0.0,
+  "qutrits": 10,
+  "count_wires": 6
+ },
+ {
+  "N": 5,
+  "g": 0,
+  "mode": "nt",
+  "n_inputs": 243,
+  "max_err": 1.310555578971761e-14,
+  "max_leak": 0.0,
+  "qutrits": 14,
+  "count_wires": 9
+ },
+ {
+  "N": 5,
+  "g": 1,
+  "mode": "nt",
+  "n_inputs": 243,
+  "max_err": 4.021398830883446e-15,
+  "max_leak": 0.0,
+  "qutrits": 14,
+  "count_wires": 9
+ },
+ {
+  "N": 5,
+  "g": 2,
+  "mode": "nt",
+  "n_inputs": 243,
+  "max_err": 3.718936422773804e-15,
+  "max_leak": 0.0,
+  "qutrits": 14,
+  "count_wires": 9
+ },
+ {
+  "N": 6,
+  "g": 0,
+  "mode": "nt",
+  "n_inputs": 729,
+  "max_err": 1.6653448592453382e-14,
+  "max_leak": 0.0,
+  "qutrits": 15,
+  "count_wires": 9
+ },
+ {
+  "N": 6,
+  "g": 1,
+  "mode": "nt",
+  "n_inputs": 729,
+  "max_err": 5.9311918165051156e-15,
+  "max_leak": 0.0,
+  "qutrits": 15,
+  "count_wires": 9
+ },
+ {
+  "N": 6,
+  "g": 2,
+  "mode": "nt",
+  "n_inputs": 729,
+  "max_err": 5.8913947142220455e-15,
+  "max_leak": 0.0,
+  "qutrits": 15,
+  "count_wires": 9
+ },
+ {
+  "N": 7,
+  "g": 0,
+  "mode": "nt",
+  "n_inputs": 2187,
+  "max_err": 2.131796694722242e-14,
+  "max_leak": 0.0,
+  "qutrits": 16,
+  "count_wires": 9
+ },
+ {
+  "N": 7,
+  "g": 1,
+  "mode": "nt",
+  "n_inputs": 2187,
+  "max_err": 7.611761036380992e-15,
+  "max_leak": 0.0,
+  "qutrits": 16,
+  "count_wires": 9
+ },
+ {
+  "N": 7,
+  "g": 2,
+  "mode": "nt",
+  "n_inputs": 2187,
+  "max_err": 7.555303279247064e-15,
+  "max_leak": 0.0,
+  "qutrits": 16,
+  "count_wires": 9
+ },
+ {
+  "N": 8,
+  "g": 0,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 2.4629253739160204e-14,
+  "max_leak": 0.0,
+  "qutrits": 17,
+  "count_wires": 9
+ },
+ {
+  "N": 8,
+  "g": 1,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 9.2650422954929e-15,
+  "max_leak": 0.0,
+  "qutrits": 17,
+  "count_wires": 9
+ },
+ {
+  "N": 8,
+  "g": 2,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 8.88504654723461e-15,
+  "max_leak": 0.0,
+  "qutrits": 17,
+  "count_wires": 9
+ },
+ {
+  "N": 9,
+  "g": 0,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 2.8005802166979454e-14,
+  "max_leak": 0.0,
+  "qutrits": 18,
+  "count_wires": 9
+ },
+ {
+  "N": 9,
+  "g": 1,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 1.0203336173712812e-14,
+  "max_leak": 0.0,
+  "qutrits": 18,
+  "count_wires": 9
+ },
+ {
+  "N": 9,
+  "g": 2,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 9.447339088588439e-15,
+  "max_leak": 0.0,
+  "qutrits": 18,
+  "count_wires": 9
+ },
+ {
+  "N": 13,
+  "g": 0,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 4.187248489893954e-14,
+  "max_leak": 0.0,
+  "qutrits": 22,
+  "count_wires": 9
+ },
+ {
+  "N": 13,
+  "g": 1,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 1.5777695959036077e-14,
+  "max_leak": 0.0,
+  "qutrits": 22,
+  "count_wires": 9
+ },
+ {
+  "N": 13,
+  "g": 2,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 1.498390475776861e-14,
+  "max_leak": 0.0,
+  "qutrits": 22,
+  "count_wires": 9
+ },
+ {
+  "N": 14,
+  "g": 0,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 4.6694753307531356e-14,
+  "max_leak": 0.0,
+  "qutrits": 26,
+  "count_wires": 12
+ },
+ {
+  "N": 14,
+  "g": 1,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 1.9962415100709926e-14,
+  "max_leak": 0.0,
+  "qutrits": 26,
+  "count_wires": 12
+ },
+ {
+  "N": 14,
+  "g": 2,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 1.8537732650917782e-14,
+  "max_leak": 0.0,
+  "qutrits": 26,
+  "count_wires": 12
+ },
+ {
+  "N": 27,
+  "g": 0,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 1.1543554242642717e-13,
+  "max_leak": 0.0,
+  "qutrits": 39,
+  "count_wires": 12
+ },
+ {
+  "N": 27,
+  "g": 1,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 4.6898874625384706e-14,
+  "max_leak": 0.0,
+  "qutrits": 39,
+  "count_wires": 12
+ },
+ {
+  "N": 27,
+  "g": 2,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 5.048622474077127e-14,
+  "max_leak": 0.0,
+  "qutrits": 39,
+  "count_wires": 12
+ },
+ {
+  "N": 40,
+  "g": 0,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 1.8729492040125035e-13,
+  "max_leak": 0.0,
+  "qutrits": 52,
+  "count_wires": 12
+ },
+ {
+  "N": 40,
+  "g": 1,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 7.505561329662601e-14,
+  "max_leak": 0.0,
+  "qutrits": 52,
+  "count_wires": 12
+ },
+ {
+  "N": 40,
+  "g": 2,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 7.45158379410978e-14,
+  "max_leak": 0.0,
+  "qutrits": 52,
+  "count_wires": 12
+ },
+ {
+  "N": 41,
+  "g": 0,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 1.8914372973291554e-13,
+  "max_leak": 0.0,
+  "qutrits": 56,
+  "count_wires": 15
+ },
+ {
+  "N": 41,
+  "g": 1,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 1.0803086168694654e-13,
+  "max_leak": 0.0,
+  "qutrits": 56,
+  "count_wires": 15
+ },
+ {
+  "N": 41,
+  "g": 2,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 1.3825161151981628e-13,
+  "max_leak": 0.0,
+  "qutrits": 56,
+  "count_wires": 15
+ },
+ {
+  "N": 60,
+  "g": 0,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 3.235220004226169e-13,
+  "max_leak": 0.0,
+  "qutrits": 75,
+  "count_wires": 15
+ },
+ {
+  "N": 60,
+  "g": 1,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 1.3350296843310047e-13,
+  "max_leak": 0.0,
+  "qutrits": 75,
+  "count_wires": 15
+ },
+ {
+  "N": 60,
+  "g": 2,
+  "mode": "nt",
+  "n_inputs": 3004,
+  "max_err": 1.378524811855099e-13,
+  "max_leak": 0.0,
+  "qutrits": 75,
+  "count_wires": 15
+ },
+ {
+  "N": 2,
+  "g": 0,
+  "mode": "ft",
+  "n_inputs": 9,
+  "max_err": 8.973009588161952e-15,
+  "max_leak": 0.0,
+  "qutrits": 8,
+  "count_wires": 6
+ },
+ {
+  "N": 2,
+  "g": 1,
+  "mode": "ft",
+  "n_inputs": 9,
+  "max_err": 3.159750121719031e-15,
+  "max_leak": 0.0,
+  "qutrits": 8,
+  "count_wires": 6
+ },
+ {
+  "N": 2,
+  "g": 2,
+  "mode": "ft",
+  "n_inputs": 9,
+  "max_err": 2.9596952273383056e-15,
+  "max_leak": 0.0,
+  "qutrits": 8,
+  "count_wires": 6
+ },
+ {
+  "N": 3,
+  "g": 0,
+  "mode": "ft",
+  "n_inputs": 27,
+  "max_err": 1.5635863978131662e-14,
+  "max_leak": 0.0,
+  "qutrits": 9,
+  "count_wires": 6
+ },
+ {
+  "N": 3,
+  "g": 1,
+  "mode": "ft",
+  "n_inputs": 27,
+  "max_err": 6.107630023162989e-15,
+  "max_leak": 0.0,
+  "qutrits": 9,
+  "count_wires": 6
+ },
+ {
+  "N": 3,
+  "g": 2,
+  "mode": "ft",
+  "n_inputs": 27,
+  "max_err": 6.36038864125792e-15,
+  "max_leak": 0.0,
+  "qutrits": 9,
+  "count_wires": 6
+ },
+ {
+  "N": 4,
+  "g": 0,
+  "mode": "ft",
+  "n_inputs": 81,
+  "max_err": 2.357701777673851e-14,
+  "max_leak": 0.0,
+  "qutrits": 10,
+  "count_wires": 6
+ },
+ {
+  "N": 4,
+  "g": 1,
+  "mode": "ft",
+  "n_inputs": 81,
+  "max_err": 9.086931299160258e-15,
+  "max_leak": 0.0,
+  "qutrits": 10,
+  "count_wires": 6
+ },
+ {
+  "N": 4,
+  "g": 2,
+  "mode": "ft",
+  "n_inputs": 81,
+  "max_err": 8.821383917332777e-15,
+  "max_leak": 0.0,
+  "qutrits": 10,
+  "count_wires": 6
+ },
+ {
+  "N": 5,
+  "g": 0,
+  "mode": "ft",
+  "n_inputs": 243,
+  "max_err": 3.868040366410643e-14,
+  "max_leak": 0.0,
+  "qutrits": 14,
+  "count_wires": 9
+ },
+ {
+  "N": 5,
+  "g": 1,
+  "mode": "ft",
+  "n_inputs": 243,
+  "max_err": 1.638155140977278e-14,
+  "max_leak": 0.0,
+  "qutrits": 14,
+  "count_wires": 9
+ },
+ {
+  "N": 5,
+  "g": 2,
+  "mode": "ft",
+  "n_inputs": 243,
+  "max_err": 1.559839273179239e-14,
+  "max_leak": 0.0,
+  "qutrits": 14,
+  "count_wires": 9
+ },
+ {
+  "N": 6,
+  "g": 0,
+  "mode": "ft",
+  "n_inputs": 729,
+  "max_err": 5.342676510731645e-14,
+  "max_leak": 0.0,
+  "qutrits": 15,
+  "count_wires": 9
+ },
+ {
+  "N": 6,
+  "g": 1,
+  "mode": "ft",
+  "n_inputs": 729,
+  "max_err": 2.3315740848414614e-14,
+  "max_leak": 0.0,
+  "qutrits": 15,
+  "count_wires": 9
+ },
+ {
+  "N": 6,
+  "g": 2,
+  "mode": "ft",
+  "n_inputs": 729,
+  "max_err": 2.317167128044119e-14,
+  "max_leak": 0.0,
+  "qutrits": 15,
+  "count_wires": 9
+ },
+ {
+  "N": 7,
+  "g": 0,
+  "mode": "ft",
+  "n_inputs": 2187,
+  "max_err": 6.936131119007758e-14,
+  "max_leak": 0.0,
+  "qutrits": 16,
+  "count_wires": 9
+ },
+ {
+  "N": 7,
+  "g": 1,
+  "mode": "ft",
+  "n_inputs": 2187,
+  "max_err": 3.132866873824713e-14,
+  "max_leak": 0.0,
+  "qutrits": 16,
+  "count_wires": 9
+ },
+ {
+  "N": 7,
+  "g": 2,
+  "mode": "ft",
+  "n_inputs": 2187,
+  "max_err": 3.07857382762315e-14,
+  "max_leak": 0.0,
+  "qutrits": 16,
+  "count_wires": 9
+ },
+ {
+  "N": 8,
+  "g": 0,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 8.5976362046274e-14,
+  "max_leak": 0.0,
+  "qutrits": 17,
+  "count_wires": 9
+ },
+ {
+  "N": 8,
+  "g": 1,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 3.8193618518613256e-14,
+  "max_leak": 0.0,
+  "qutrits": 17,
+  "count_wires": 9
+ },
+ {
+  "N": 8,
+  "g": 2,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 3.759789574299499e-14,
+  "max_leak": 0.0,
+  "qutrits": 17,
+  "count_wires": 9
+ },
+ {
+  "N": 9,
+  "g": 0,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 1.0073815050319491e-13,
+  "max_leak": 0.0,
+  "qutrits": 18,
+  "count_wires": 9
+ },
+ {
+  "N": 9,
+  "g": 1,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 4.6154294694916837e-14,
+  "max_leak": 0.0,
+  "qutrits": 18,
+  "count_wires": 9
+ },
+ {
+  "N": 9,
+  "g": 2,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 4.4983765465517585e-14,
+  "max_leak": 0.0,
+  "qutrits": 18,
+  "count_wires": 9
+ },
+ {
+  "N": 13,
+  "g": 0,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 1.640029497541084e-13,
+  "max_leak": 0.0,
+  "qutrits": 22,
+  "count_wires": 9
+ },
+ {
+  "N": 13,
+  "g": 1,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 7.421905274077942e-14,
+  "max_leak": 0.0,
+  "qutrits": 22,
+  "count_wires": 9
+ },
+ {
+  "N": 13,
+  "g": 2,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 7.410079595084706e-14,
+  "max_leak": 0.0,
+  "qutrits": 22,
+  "count_wires": 9
+ },
+ {
+  "N": 14,
+  "g": 0,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 1.840194663316197e-13,
+  "max_leak": 0.0,
+  "qutrits": 26,
+  "count_wires": 12
+ },
+ {
+  "N": 14,
+  "g": 1,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 8.390541266463663e-14,
+  "max_leak": 0.0,
+  "qutrits": 26,
+  "count_wires": 12
+ },
+ {
+  "N": 14,
+  "g": 2,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 8.3940863872009e-14,
+  "max_leak": 0.0,
+  "qutrits": 26,
+  "count_wires": 12
+ },
+ {
+  "N": 27,
+  "g": 0,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 4.909797761274232e-13,
+  "max_leak": 0.0,
+  "qutrits": 39,
+  "count_wires": 12
+ },
+ {
+  "N": 27,
+  "g": 1,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 2.2711722542735025e-13,
+  "max_leak": 0.0,
+  "qutrits": 39,
+  "count_wires": 12
+ },
+ {
+  "N": 27,
+  "g": 2,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 2.2865347093136305e-13,
+  "max_leak": 0.0,
+  "qutrits": 39,
+  "count_wires": 12
+ },
+ {
+  "N": 40,
+  "g": 0,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 7.974334801800119e-13,
+  "max_leak": 0.0,
+  "qutrits": 52,
+  "count_wires": 12
+ },
+ {
+  "N": 40,
+  "g": 1,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 3.722155445131605e-13,
+  "max_leak": 0.0,
+  "qutrits": 52,
+  "count_wires": 12
+ },
+ {
+  "N": 40,
+  "g": 2,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 3.6742685308957904e-13,
+  "max_leak": 0.0,
+  "qutrits": 52,
+  "count_wires": 12
+ },
+ {
+  "N": 41,
+  "g": 0,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 8.272059640653354e-13,
+  "max_leak": 0.0,
+  "qutrits": 56,
+  "count_wires": 15
+ },
+ {
+  "N": 41,
+  "g": 1,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 3.850336843277168e-13,
+  "max_leak": 0.0,
+  "qutrits": 56,
+  "count_wires": 15
+ },
+ {
+  "N": 41,
+  "g": 2,
+  "mode": "ft",
+  "n_inputs": 3004,
+  "max_err": 3.8688840060265895e-13,
+  "max_leak": 0.0,
+  "qutrits": 56,
+  "count_wires": 15
+ }
+]

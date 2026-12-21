@@ -1,0 +1,53 @@
+[      0s] layer check nt 2 3.3325343051393465e-15 0.0
+[      0s] layer check nt 3 5.77920220636343e-15 0.0
+[      0s] layer check nt 4 8.438309687859132e-15 0.0
+[      0s] layer check nt 5 1.310555578971761e-14 0.0
+[      0s] layer check nt 6 1.6653448592453382e-14 0.0
+[      1s] layer check nt 7 2.131796694722242e-14 0.0
+[      1s] layer check nt 8 2.4629253739160204e-14 0.0
+[      2s] layer check nt 9 2.8005802166979454e-14 0.0
+[      3s] layer check nt 13 4.187248489893954e-14 0.0
+[      5s] layer check nt 14 4.6694753307531356e-14 0.0
+[     10s] layer check nt 27 1.1543554242642717e-13 0.0
+[     20s] layer check nt 40 1.8729492040125035e-13 0.0
+[     32s] layer check nt 41 1.8914372973291554e-13 0.0
+[     57s] layer check nt 60 3.235220004226169e-13 0.0
+[     57s] layer check ft 2 8.973009588161952e-15 0.0
+[     57s] layer check ft 3 1.5635863978131662e-14 0.0
+[     57s] layer check ft 4 2.357701777673851e-14 0.0
+[     57s] layer check ft 5 3.868040366410643e-14 0.0
+[     58s] layer check ft 6 5.342676510731645e-14 0.0
+[     59s] layer check ft 7 6.936131119007758e-14 0.0
+[     62s] layer check ft 8 8.5976362046274e-14 0.0
+[     65s] layer check ft 9 1.0073815050319491e-13 0.0
+[     71s] layer check ft 13 1.640029497541084e-13 0.0
+[     78s] layer check ft 14 1.840194663316197e-13 0.0
+[    104s] layer check ft 27 4.909797761274232e-13 0.0
+[    158s] layer check ft 40 7.974334801800119e-13 0.0
+[    217s] layer check ft 41 8.272059640653354e-13 0.0
+[    217s] layer census 2 {'count_nt_g0': 66, 'pair_nt_g0': 3, 'count_nt_g1': 21, 'pair_nt_g1': 3, 'count_ft_g0': 90, 'pair_ft_g0': 3, 'count_ft_g1': 39, 'pair_ft_g1': 3}
+[    217s] layer census 3 {'count_nt_g0': 110, 'pair_nt_g0': 9, 'count_nt_g1': 37, 'pair_nt_g1': 9, 'count_ft_g0': 164, 'pair_ft_g0': 9, 'count_ft_g1': 73, 'pair_ft_g1': 9}
+[    217s] layer census 4 {'count_nt_g0': 154, 'pair_nt_g0': 18, 'count_nt_g1': 53, 'pair_nt_g1': 18, 'count_ft_g0': 238, 'pair_ft_g0': 18, 'count_ft_g1': 107, 'pair_ft_g1': 18}
+[    218s] layer census 5 {'count_nt_g0': 270, 'pair_nt_g0': 30, 'count_nt_g1': 105, 'pair_nt_g1': 30, 'count_ft_g0': 428, 'pair_ft_g0': 30, 'count_ft_g1': 199, 'pair_ft_g1': 30}
+[    219s] layer census 6 {'count_nt_g0': 374, 'pair_nt_g0': 45, 'count_nt_g1': 151, 'pair_nt_g1': 45, 'count_ft_g0': 606, 'pair_ft_g0': 45, 'count_ft_g1': 285, 'pair_ft_g1': 45}
+[    220s] layer census 8 {'count_nt_g0': 582, 'pair_nt_g0': 84, 'count_nt_g1': 243, 'pair_nt_g1': 84, 'count_ft_g0': 962, 'pair_ft_g0': 84, 'count_ft_g1': 457, 'pair_ft_g1': 84}
+[    222s] layer census 10 {'count_nt_g0': 790, 'pair_nt_g0': 135, 'count_nt_g1': 335, 'pair_nt_g1': 135, 'count_ft_g0': 1318, 'pair_ft_g0': 135, 'count_ft_g1': 629, 'pair_ft_g1': 135}
+[    224s] layer census 12 {'count_nt_g0': 998, 'pair_nt_g0': 198, 'count_nt_g1': 427, 'pair_nt_g1': 198, 'count_ft_g0': 1674, 'pair_ft_g0': 198, 'count_ft_g1': 801, 'pair_ft_g1': 198}
+[    226s] layer census 13 {'count_nt_g0': 1102, 'pair_nt_g0': 234, 'count_nt_g1': 473, 'pair_nt_g1': 234, 'count_ft_g0': 1852, 'pair_ft_g0': 234, 'count_ft_g1': 887, 'pair_ft_g1': 234}
+[    229s] layer census 14 {'count_nt_g0': 1284, 'pair_nt_g0': 273, 'count_nt_g1': 558, 'pair_nt_g1': 273, 'count_ft_g0': 2152, 'pair_ft_g0': 273, 'count_ft_g1': 1034, 'pair_ft_g1': 273}
+[    233s] layer census 16 {'count_nt_g0': 1612, 'pair_nt_g0': 360, 'count_nt_g1': 710, 'pair_nt_g1': 360, 'count_ft_g0': 2716, 'pair_ft_g0': 360, 'count_ft_g1': 1310, 'pair_ft_g1': 360}
+[    238s] layer census 20 {'count_nt_g0': 2268, 'pair_nt_g0': 570, 'count_nt_g1': 1014, 'pair_nt_g1': 570, 'count_ft_g0': 3844, 'pair_ft_g0': 570, 'count_ft_g1': 1862, 'pair_ft_g1': 570}
+[    245s] layer census 24 {'count_nt_g0': 2924, 'pair_nt_g0': 828, 'count_nt_g1': 1318, 'pair_nt_g1': 828, 'count_ft_g0': 4972, 'pair_ft_g0': 828, 'count_ft_g1': 2414, 'pair_ft_g1': 828}
+[    253s] layer census 27 {'count_nt_g0': 3416, 'pair_nt_g0': 1053, 'count_nt_g1': 1546, 'pair_nt_g1': 1053, 'count_ft_g0': 5818, 'pair_ft_g0': 1053, 'count_ft_g1': 2828, 'pair_ft_g1': 1053}
+[    262s] layer census 28 {'count_nt_g0': 3580, 'pair_nt_g0': 1134, 'count_nt_g1': 1622, 'pair_nt_g1': 1134, 'count_ft_g0': 6100, 'pair_ft_g0': 1134, 'count_ft_g1': 2966, 'pair_ft_g1': 1134}
+[    272s] layer census 32 {'count_nt_g0': 4236, 'pair_nt_g0': 1488, 'count_nt_g1': 1926, 'pair_nt_g1': 1488, 'count_ft_g0': 7228, 'pair_ft_g0': 1488, 'count_ft_g1': 3518, 'pair_ft_g1': 1488}
+[    286s] layer census 40 {'count_nt_g0': 5548, 'pair_nt_g0': 2340, 'count_nt_g1': 2534, 'pair_nt_g1': 2340, 'count_ft_g0': 9484, 'pair_ft_g0': 2340, 'count_ft_g1': 4622, 'pair_ft_g1': 2340}
+[    301s] layer census 41 {'count_nt_g0': 5796, 'pair_nt_g0': 2460, 'count_nt_g1': 2652, 'pair_nt_g1': 2460, 'count_ft_g0': 9894, 'pair_ft_g0': 2460, 'count_ft_g1': 4824, 'pair_ft_g1': 2460}
+[    320s] layer census 48 {'count_nt_g0': 7364, 'pair_nt_g0': 3384, 'count_nt_g1': 3394, 'pair_nt_g1': 3384, 'count_ft_g0': 12596, 'pair_ft_g0': 3384, 'count_ft_g1': 6154, 'pair_ft_g1': 3384}
+[    349s] layer census 64 {'count_nt_g0': 10948, 'pair_nt_g0': 6048, 'count_nt_g1': 5090, 'pair_nt_g1': 6048, 'count_ft_g0': 18772, 'pair_ft_g0': 6048, 'count_ft_g1': 9194, 'pair_ft_g1': 6048}
+[    404s] layer census 96 {'count_nt_g0': 18116, 'pair_nt_g0': 13680, 'count_nt_g1': 8482, 'pair_nt_g1': 13680, 'count_ft_g0': 31124, 'pair_ft_g0': 13680, 'count_ft_g1': 15274, 'pair_ft_g1': 13680}
+[    480s] layer census 121 {'count_nt_g0': 23716, 'pair_nt_g0': 21780, 'count_nt_g1': 11132, 'pair_nt_g1': 21780, 'count_ft_g0': 40774, 'pair_ft_g0': 21780, 'count_ft_g1': 20024, 'pair_ft_g1': 21780}
+[    557s] layer census 122 {'count_nt_g0': 24030, 'pair_nt_g0': 22143, 'count_nt_g1': 11283, 'pair_nt_g1': 22143, 'count_ft_g0': 41294, 'pair_ft_g0': 22143, 'count_ft_g1': 20281, 'pair_ft_g1': 22143}
+[    641s] layer census 128 {'count_nt_g0': 25734, 'pair_nt_g0': 24384, 'count_nt_g1': 12099, 'pair_nt_g1': 24384, 'count_ft_g0': 44234, 'pair_ft_g0': 24384, 'count_ft_g1': 21733, 'pair_ft_g1': 24384}
+[    799s] layer census 192 {'count_nt_g0': 43910, 'pair_nt_g0': 55008, 'count_nt_g1': 20803, 'pair_nt_g1': 55008, 'count_ft_g0': 75594, 'pair_ft_g0': 55008, 'count_ft_g1': 37221, 'pair_ft_g1': 55008}
+[   1044s] layer census 256 {'count_nt_g0': 62086, 'pair_nt_g0': 97920, 'count_nt_g1': 29507, 'pair_nt_g1': 97920, 'count_ft_g0': 106954, 'pair_ft_g0': 97920, 'count_ft_g1': 52709, 'pair_ft_g1': 97920}

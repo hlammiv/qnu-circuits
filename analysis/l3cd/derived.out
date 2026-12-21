@@ -1,0 +1,47 @@
+FT per step (A)/(B) 11: N=3 3.31, N=4 2.11, N=5 1.72, N=6 1.32, N=7 1.03, N=8 0.858, N=12 0.497, N=16 0.382, N=32 0.166, N=64 0.0804 | first N (A)<(B): 8 (log-interp 7.143169464403477)
+FT per step (A)/(B) 20: N=3 3.11, N=4 2, N=5 1.55, N=6 1.2, N=7 0.946, N=8 0.797, N=12 0.472, N=16 0.355, N=32 0.159, N=64 0.0773 | first N (A)<(B): 7 (log-interp 6.753742968737772)
+FT per step (A)/(B) 28: N=3 4.52, N=4 2.95, N=5 2.2, N=6 1.73, N=7 1.37, N=8 1.16, N=12 0.7, N=16 0.52, N=32 0.238, N=64 0.116 | first N (A)<(B): 9 (log-interp 8.943309370018454)
+NT per step 11: first N (A)<(B) 45 (C10g 43); N=4 7.06, N=32 1.15, N=64 0.878
+NT per step 20: first N (A)<(B) 43 (C10g 43); N=4 9.91, N=32 1.2, N=64 0.801
+NT per step 28: first N (A)<(B) 74 (C10g 74); N=4 16.4, N=32 1.76, N=64 1.08
+NT total (B) 11 walk N=4 eps=1e-2 Kmax: 6.49e+05 -> 6.42e+05
+NT total (B) 11 walk N=4 eps=1e-2 Kraw: 7.23e+05 -> 7.16e+05
+NT total (B) 20 N=4 eps=1e-2 Kmax: 4.19e+06 -> 4.18e+06
+NT total (B) 20 N=4 eps=1e-2 Kraw: 4.61e+06 -> 4.6e+06
+forward N=2: B11/CX 108.0 (L3 109.0), B20/CX 367.5, A11/CX 3376.8, B11/CNOT 24.0, B11 FT/Turro 127
+forward N=3: B11/CX 172.4 (L3 174.1), B20/CX 596.7, A11/CX 1751.0, B11/CNOT 38.3, B11 FT/Turro 191
+forward N=4: B11/CX 128.5 (L3 129.8), B20/CX 445.9, A11/CX 906.8, B11/CNOT 28.6, B11 FT/Turro 141
+forward N=5: B11/CX 122.9 (L3 124.1), B20/CX 427.0, A11/CX 625.4, B11/CNOT 27.3, B11 FT/Turro 134
+forward N=6: B11/CX 115.0 (L3 116.1), B20/CX 399.9, A11/CX 484.7, B11/CNOT 25.6, B11 FT/Turro 125
+forward N=8: B11/CX 110.5 (L3 111.6), B20/CX 384.6, A11/CX 344.0, B11/CNOT 24.6, B11 FT/Turro 120
+forward N=12: B11/CX 106.9 (L3 108.0), B20/CX 372.4, A11/CX 231.5, B11/CNOT 23.8, B11 FT/Turro 115
+forward N=16: B11/CX 105.4 (L3 106.4), B20/CX 367.1, A11/CX 183.2, B11/CNOT 23.4, B11 FT/Turro 113
+forward N=24: B11/CX 104.0 (L3 105.0), B20/CX 362.4, A11/CX 139.4, B11/CNOT 23.1, B11 FT/Turro 112
+forward N=32: B11/CX 103.3 (L3 104.3), B20/CX 360.1, A11/CX 118.9, B11/CNOT 23.0, B11 FT/Turro 111
+width N=2: A NT 16, A FT 22 (+6), B11 16
+width N=3: A NT 24, A FT 30 (+6), B11 21
+width N=4: A NT 32, A FT 38 (+6), B11 26
+width N=5: A NT 40, A FT 49 (+9), B11 31
+width N=6: A NT 48, A FT 57 (+9), B11 36
+width N=8: A NT 64, A FT 73 (+9), B11 46
+width N=12: A NT 96, A FT 105 (+9), B11 67
+width N=16: A NT 128, A FT 140 (+12), B11 89
+width N=24: A NT 192, A FT 204 (+12), B11 133
+width N=32: A NT 256, A FT 268 (+12), B11 177
+min rotation share: {'(A)': 0.8725786034599842, '(B)': 0.9852867753543582}
+20/11 N=3: B NT 3.46, B FT T 2.24, B FT Teq 3.78 | A NT 4.96, A FT T 4.56, A FT Teq 3.54
+20/11 N=4: B NT 3.47, B FT T 2.24, B FT Teq 3.81 | A NT 4.87, A FT T 4.52, A FT Teq 3.62
+20/11 N=8: B NT 3.48, B FT T 2.24, B FT Teq 3.85 | A NT 4.57, A FT T 4.19, A FT Teq 3.58
+20/11 N=16: B NT 3.48, B FT T 2.24, B FT Teq 3.87 | A NT 4.14, A FT T 3.99, A FT Teq 3.59
+20/11 N=32: B NT 3.49, B FT T 2.24, B FT Teq 3.87 | A NT 3.64, A FT T 3.80, A FT Teq 3.71
+C6d N=2: step p99/cyc matched 2.64 (old pairwise 2.85), vs headline 4.64; total matched 4.29, vs headline 7.72 (old 4.23)
+C6d N=3: step p99/cyc matched 2.62 (old pairwise 2.85), vs headline 4.86; total matched 4.02, vs headline 7.63 (old 4.02)
+C6d N=4: step p99/cyc matched 2.61 (old pairwise 2.85), vs headline 4.99; total matched 4.18, vs headline 8.19 (old 4.24)
+C6d N=5: step p99/cyc matched 2.63 (old pairwise 2.86), vs headline 4.69; total matched 4.27, vs headline 7.78 (old 4.32)
+C6d N=6: step p99/cyc matched 2.63 (old pairwise 2.86), vs headline 4.78; total matched 4.25, vs headline 7.92 (old 4.34)
+C6d N=8: step p99/cyc matched 2.62 (old pairwise 2.87), vs headline 4.91; total matched 4.24, vs headline 8.15 (old 4.39)
+C6d N=12: step p99/cyc matched 2.61 (old pairwise 2.88), vs headline 5.06; total matched 4.21, vs headline 8.40 (old 4.44)
+C6d N=16: step p99/cyc matched 2.61 (old pairwise 2.89), vs headline 4.94; total matched 4.21, vs headline 8.17 (old 4.47)
+C6d N=24: step p99/cyc matched 2.61 (old pairwise 2.91), vs headline 5.07; total matched 4.20, vs headline 8.39 (old 4.53)
+C6d N=32: step p99/cyc matched 2.60 (old pairwise 2.92), vs headline 5.14; total matched 4.18, vs headline 8.51 (old 4.56)
+wrote derived.json

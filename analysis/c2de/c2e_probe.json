@@ -1,0 +1,59 @@
+{
+ "z3-flux_0.3": {
+  "variant": "c5j",
+  "nZ": 4,
+  "nz1": 4,
+  "Phi_dag": {
+   "sum": 40,
+   "single": 1,
+   "general": 30
+  },
+  "D_walk": {
+   "sum": 13,
+   "single": 0,
+   "general": 17
+  },
+  "Phi_lines": 33,
+  "Phi_z1_only_lines": 5,
+  "D_lines": 17,
+  "E_aZz": {
+   "sum": 57,
+   "single": 1,
+   "general": 44
+  },
+  "E_azZ": {
+   "sum": 62,
+   "single": 1,
+   "general": 44
+  },
+  "E_Zaz": {
+   "sum": 57,
+   "single": 1,
+   "general": 44
+  },
+  "E_Zza": {
+   "sum": 57,
+   "single": 1,
+   "general": 44
+  },
+  "E_zaZ": {
+   "sum": 62,
+   "single": 1,
+   "general": 44
+  },
+  "E_zZa": {
+   "sum": 62,
+   "single": 1,
+   "general": 44
+  },
+  "Phi_dag_rewalk": {
+   "sum": 40,
+   "single": 1,
+   "general": 30
+  },
+  "best_order": "aZz",
+  "merged_sum": 57,
+  "separate_sum": 53,
+  "saving_sum": -4
+ }
+}

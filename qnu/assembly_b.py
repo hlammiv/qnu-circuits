@@ -216,7 +216,9 @@ def build_assembly_b(modes, params: HM.Params, N: int, dt: float, dE_tol, *, ord
     (default, no ancillas), 'flags' (C2's FT design) or 'flagsq' (L1c2,
     quadratic class indicators; ``kinetic_opts={'mbu': True}`` for
     measurement-based uncompute); the last two run register by register on
-    the shared block.  Circuits with measurement-based uncompute are in
+    the shared block.  For 'walk', ``kinetic_opts={'span': 'V4'}`` (or 'V3',
+    'params', plus :func:`qnu.kinetic.search_walk` options) uses the C2d walk
+    that spans only D's phase space (default: the C2 all-function walk).  Circuits with measurement-based uncompute are in
     deferred form; :func:`count_b` counts the executed branch
     (:func:`qnu.ftmbu.realize`)."""
     if kinetic_design not in ("walk", "flags", "flagsq"):
@@ -264,7 +266,13 @@ def build_assembly_b(modes, params: HM.Params, N: int, dt: float, dE_tol, *, ord
         fout.extend(KN.pmns_circuit(params, regs[r][0], k))
     kin = {}
     if kinetic_design == "walk":
-        walk = KN.find_walk(modes, n)
+        ko = dict(kinetic_opts or {})
+        if ko.get("span", "all") != "all":     # C2d (opt-in): walk spanning only D's phase space
+            sp = ko.pop("span")
+            walk = KN.search_walk(modes, n, span=sp, params=params if sp == "params" else None,
+                                  **ko)
+        else:
+            walk = KN.find_walk(modes, n)
         for f in ({1.0, 0.5} if order == 2 else {1.0}):
             kin[f] = KN.kinetic_step(modes, params, f * dt, n, design="walk",
                                      wires=list(range(w)), k=w, mass_basis=True, walk=walk)

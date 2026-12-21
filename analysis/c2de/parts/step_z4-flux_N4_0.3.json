@@ -1,0 +1,126 @@
+{
+ "nt/base": {
+  "variant": "flag",
+  "per_step": {
+   "sum": 14308.0,
+   "depth2": 12866.0,
+   "T": 1460.0,
+   "single": 304.0,
+   "general": 8326.0,
+   "nondiag": 1120.0,
+   "zeta9": 1310.0,
+   "units_ii": 19196.0,
+   "rot": 9750.0
+  },
+  "s": 305.6
+ },
+ "nt/c2e": {
+  "standalone_K": 4,
+  "merged_K": 24,
+  "boundary_info": {
+   "0.5|Phi^dag|0.5": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   },
+   "0.5|Phi|1.0": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   },
+   "0.5|Phi^dag|1.0": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   },
+   "0.5|Phi|0.5": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   }
+  },
+  "variant": "flag",
+  "per_step": {
+   "sum": 14276.0,
+   "depth2": 12864.0,
+   "T": 1460.0,
+   "single": 300.0,
+   "general": 8286.0,
+   "nondiag": 1120.0,
+   "zeta9": 1310.0,
+   "units_ii": 19112.0,
+   "rot": 9706.0
+  },
+  "s": 324.6
+ },
+ "ft/base": {
+  "variant": "flag",
+  "per_step": {
+   "sum": 14348.0,
+   "depth2": 12859.0,
+   "T": 1520.0,
+   "single": 304.0,
+   "general": 8326.0,
+   "nondiag": 1120.0,
+   "zeta9": 790.0,
+   "units_ii": 19196.0,
+   "rot": 9750.0
+  },
+  "s": 370.0
+ },
+ "ft/c2e": {
+  "standalone_K": 4,
+  "merged_K": 24,
+  "boundary_info": {
+   "0.5|Phi^dag|0.5": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   },
+   "0.5|Phi|1.0": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   },
+   "0.5|Phi^dag|1.0": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   },
+   "0.5|Phi|0.5": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   }
+  },
+  "variant": "flag",
+  "per_step": {
+   "sum": 14316.0,
+   "depth2": 12857.0,
+   "T": 1520.0,
+   "single": 300.0,
+   "general": 8286.0,
+   "nondiag": 1120.0,
+   "zeta9": 790.0,
+   "units_ii": 19112.0,
+   "rot": 9706.0
+  },
+  "s": 361.0
+ }
+}

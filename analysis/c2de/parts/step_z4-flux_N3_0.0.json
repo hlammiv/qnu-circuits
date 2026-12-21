@@ -1,0 +1,250 @@
+{
+ "nt/base": {
+  "variant": "flag",
+  "per_step": {
+   "sum": 8646.0,
+   "depth2": 7760.0,
+   "T": 1120.0,
+   "single": 348.0,
+   "general": 3632.0,
+   "nondiag": 805.0,
+   "zeta9": 1170.0,
+   "units_ii": 9222.0,
+   "rot": 4785.0
+  },
+  "s": 293.4
+ },
+ "nt/c2d": {
+  "variant": "flag",
+  "per_step": {
+   "sum": 8634.0,
+   "depth2": 7753.0,
+   "T": 1120.0,
+   "single": 345.0,
+   "general": 3626.0,
+   "nondiag": 805.0,
+   "zeta9": 1170.0,
+   "units_ii": 9207.0,
+   "rot": 4776.0
+  },
+  "s": 318.6
+ },
+ "nt/c2e": {
+  "standalone_K": 2,
+  "merged_K": 19,
+  "boundary_info": {
+   "0.5|Phi^dag|0.5": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   },
+   "0.5|Phi|1.0": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   },
+   "0.5|Phi^dag|1.0": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   },
+   "0.5|Phi|0.5": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   }
+  },
+  "variant": "flag",
+  "per_step": {
+   "sum": 8622.0,
+   "depth2": 7758.0,
+   "T": 1120.0,
+   "single": 345.0,
+   "general": 3601.0,
+   "nondiag": 805.0,
+   "zeta9": 1170.0,
+   "units_ii": 9157.0,
+   "rot": 4751.0
+  },
+  "s": 311.9
+ },
+ "nt/c2e-p": {
+  "standalone_K": 2,
+  "merged_K": 19,
+  "boundary_info": {
+   "0.5|Phi^dag|0.5": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   },
+   "0.5|Phi|1.0": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   },
+   "0.5|Phi^dag|1.0": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   },
+   "0.5|Phi|0.5": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   }
+  },
+  "variant": "flag",
+  "per_step": {
+   "sum": 8622.0,
+   "depth2": 7758.0,
+   "T": 1120.0,
+   "single": 345.0,
+   "general": 3601.0,
+   "nondiag": 805.0,
+   "zeta9": 1170.0,
+   "units_ii": 9157.0,
+   "rot": 4751.0
+  },
+  "s": 329.5
+ },
+ "ft/base": {
+  "variant": "flag",
+  "per_step": {
+   "sum": 8516.0,
+   "depth2": 7574.333333333333,
+   "T": 1000.0,
+   "single": 348.0,
+   "general": 3632.0,
+   "nondiag": 805.0,
+   "zeta9": 910.0,
+   "units_ii": 9222.0,
+   "rot": 4785.0
+  },
+  "s": 332.3
+ },
+ "ft/c2d": {
+  "variant": "flag",
+  "per_step": {
+   "sum": 8504.0,
+   "depth2": 7570.333333333333,
+   "T": 1000.0,
+   "single": 345.0,
+   "general": 3626.0,
+   "nondiag": 805.0,
+   "zeta9": 910.0,
+   "units_ii": 9207.0,
+   "rot": 4776.0
+  },
+  "s": 345.0
+ },
+ "ft/c2e": {
+  "standalone_K": 2,
+  "merged_K": 19,
+  "boundary_info": {
+   "0.5|Phi^dag|0.5": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   },
+   "0.5|Phi|1.0": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   },
+   "0.5|Phi^dag|1.0": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   },
+   "0.5|Phi|0.5": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   }
+  },
+  "variant": "flag",
+  "per_step": {
+   "sum": 8492.0,
+   "depth2": 7570.0,
+   "T": 1000.0,
+   "single": 345.0,
+   "general": 3601.0,
+   "nondiag": 805.0,
+   "zeta9": 910.0,
+   "units_ii": 9157.0,
+   "rot": 4751.0
+  },
+  "s": 392.6
+ },
+ "ft/c2e-p": {
+  "standalone_K": 2,
+  "merged_K": 19,
+  "boundary_info": {
+   "0.5|Phi^dag|0.5": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   },
+   "0.5|Phi|1.0": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   },
+   "0.5|Phi^dag|1.0": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   },
+   "0.5|Phi|0.5": {
+    "walk_sum": 19,
+    "walk_lines": 17,
+    "n_free": 7,
+    "n_free_available": 7,
+    "n_fused_slots": 11
+   }
+  },
+  "variant": "flag",
+  "per_step": {
+   "sum": 8492.0,
+   "depth2": 7570.0,
+   "T": 1000.0,
+   "single": 345.0,
+   "general": 3601.0,
+   "nondiag": 805.0,
+   "zeta9": 910.0,
+   "units_ii": 9157.0,
+   "rot": 4751.0
+  },
+  "s": 396.4
+ }
+}

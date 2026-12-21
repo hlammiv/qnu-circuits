@@ -179,6 +179,7 @@ class KineticWalk:
     """
     n: int
     walks: tuple
+    free: tuple = ()      # C2d/C2e: forms (length W) whose phase another circuit carries
 
     @property
     def n_sum(self) -> int:
@@ -362,10 +363,21 @@ def rows_lower_bound(n_rows: int, W: int) -> int:
 def walk_angles(modes: Sequence, params: Params, t: float, walk: KineticWalk) -> tuple:
     """Least-squares phases: (single-wire phases (W, 3), line phases (L, 3)).
     Exact on the physical rows (asserted); arbitrary on unphysical codes."""
+    if walk.free:
+        raise ValueError("walk has free forms: use walk_angles_free")
+    single, lph, _ = walk_angles_free(modes, params, t, walk)
+    return single, lph
+
+
+def walk_angles_free(modes: Sequence, params: Params, t: float, walk: KineticWalk) -> tuple:
+    """As :func:`walk_angles`, plus the phases of the free forms (C2e):
+    (single (W, 3), lines (L, 3), free (F, 3)); free phase v is the 3-vector
+    applied to the value f.x of free form f."""
     n, W = walk.n, walk.W
     X = physical_levels(modes, n)
     feats = _single_features(X) + [_indicator(_line_vals(X, q, piv))
                                   for piv, _, lines in walk.walks for q in lines]
+    feats += [_indicator((X @ np.array(f)) % 3) for f in walk.free]
     A = np.concatenate(feats, 1)
     b = kinetic_phases(modes, params, t).reshape(-1)
     x, *_ = np.linalg.lstsq(A, b, rcond=None)
@@ -373,7 +385,8 @@ def walk_angles(modes: Sequence, params: Params, t: float, walk: KineticWalk) ->
     if res > 1e-9 * max(1.0, np.max(np.abs(b))):
         raise RuntimeError(f"walk lines do not reproduce the phases (residual {res:g})")
     x = x.reshape(-1, 3)
-    return x[:W], x[W:]
+    nl = walk.n_lines
+    return x[:W], x[W:W + nl], x[W + nl:]
 
 
 def diag_walk(modes: Sequence, params: Params, t: float, n: int, *,
@@ -381,6 +394,8 @@ def diag_walk(modes: Sequence, params: Params, t: float, n: int, *,
               k: int | None = None) -> Circuit:
     """D from one closed SUM walk (``walk`` defaults to :func:`find_walk`)."""
     walk = find_walk(modes, n) if walk is None else walk
+    if walk.free:
+        raise ValueError("walk has free forms (C2e): build it with qnu.kinmerge")
     W = walk.W
     wires = list(range(W)) if wires is None else list(wires)
     single, lph = walk_angles(modes, params, t, walk)
@@ -399,6 +414,201 @@ def diag_walk(modes: Sequence, params: Params, t: float, n: int, *,
             if b in th:
                 C.gate(qs.phase(th.pop(b)), [P], label="Ph_line")
     return C
+
+
+# ----------------------------------------------------------------------------
+# C2d: walks that span only the phase space of D (opt-in; find_walk unchanged)
+# ----------------------------------------------------------------------------
+SPANS = ("all", "V4", "V3", "params")
+
+
+def span_targets(modes: Sequence, span: str = "V4", params: Params | None = None) -> np.ndarray:
+    """(3M, d) matrix whose column span a walk must reach on the physical rows.
+    'all': every function (find_walk's condition); 'V4': span{|z|, 1/|z|,
+    [i=1]/|z|, [i=2]/|z|} (every t and Params); 'V3': as V4 with m2_shift = 0
+    (span{|z|, [i=1]/|z|, [i=2]/|z|}); 'params': the one function
+    phi(t = 1) of ``params`` (every t, these Params only)."""
+    M = len(modes)
+    if span == "all":
+        return np.eye(3 * M)
+    e = grid.kinetic_energies(modes)
+    z, ie = np.zeros(M), 1.0 / e
+    cat = lambda a, b, c: np.concatenate([a, b, c])
+    if span == "V4":
+        return np.stack([cat(e, e, e), cat(ie, ie, ie), cat(z, ie, z), cat(z, z, ie)], 1)
+    if span == "V3":
+        return np.stack([cat(e, e, e), cat(z, ie, z), cat(z, z, ie)], 1)
+    if span == "params":
+        if params is None:
+            raise ValueError("span='params' needs params")
+        return kinetic_phases(modes, params, 1.0).reshape(-1)[:, None]
+    raise ValueError(f"span must be one of {SPANS}")
+
+
+def _orth(A: np.ndarray, tol: float = 1e-9) -> np.ndarray:
+    if A.shape[1] == 0:
+        return A
+    try:
+        U, s, _ = np.linalg.svd(A, full_matrices=False)
+    except np.linalg.LinAlgError:          # rare gesdd failure: slower, robust driver
+        import scipy.linalg as sla
+        U, s, _ = sla.svd(A, full_matrices=False, lapack_driver="gesvd")
+    return U[:, s > tol * max(1.0, s[0])]
+
+
+def _expand_tour(pts, m: int) -> list:
+    """Closed unit-step path 0 -> pts -> 0 (coordinates changed in index order)."""
+    zero = (0,) * m
+    path = [zero]
+    for q in list(pts) + [zero]:
+        cur = list(path[-1])
+        for j in range(m):
+            if cur[j] != q[j]:
+                cur[j] = q[j]
+                path.append(tuple(cur))
+    return path
+
+
+class _SpanCheck:
+    """Is span(V) inside span(single-wire, free and visited forms) on rows X?"""
+
+    def __init__(self, X: np.ndarray, V: np.ndarray, free=()):
+        self.X, self.W = X, X.shape[1]
+        B = _orth(np.concatenate(_single_features(X), 1))
+        self.P = np.eye(len(X)) - B @ B.T
+        self.r0 = self.P @ V
+        self.tol = 1e-8 * max(1.0, float(np.abs(V).max()))
+        self.cache: dict = {}
+        self.free = [tuple(int(x) for x in f) for f in free]
+
+    def col(self, f):
+        g = self.cache.get(f)
+        if g is None:
+            g = self.cache[f] = self.P @ _indicator((self.X @ np.array(f)) % 3)
+        return g
+
+    def ok(self, forms) -> bool:
+        fs = sorted(set(forms) | set(self.free))
+        if not fs:
+            return float(np.abs(self.r0).max()) < self.tol
+        Q = _orth(np.concatenate([self.col(f) for f in fs], 1))
+        return float(np.abs(self.r0 - Q @ (Q.T @ self.r0)).max()) < self.tol
+
+    def forms(self, tours) -> set:
+        out = set()
+        for p, pts in tours.items():
+            for q in _expand_tour(pts, self.W - 1):
+                if any(q):
+                    out.add(tuple(q[:p]) + (1,) + tuple(q[p:]))
+        return out
+
+    def cost(self, tours) -> int:
+        return sum(len(_expand_tour(pts, self.W - 1)) - 1 for pts in tours.values() if pts)
+
+
+def _anneal(chk: _SpanCheck, start: dict, iters: int, rng, T0: float = 1.0, T1: float = 0.02):
+    W = chk.W
+    cur = {p: list(t) for p, t in start.items() if t}
+    c = chk.cost(cur)
+    best = (c, {p: list(t) for p, t in cur.items()})
+    for it in range(iters):
+        T = T0 * (T1 / T0) ** (it / max(1, iters - 1))
+        new = {p: list(t) for p, t in cur.items()}
+        if rng.random() < 0.15 or not new:
+            piv = int(rng.integers(W))
+            new.setdefault(piv, [])
+        else:
+            piv = list(new)[int(rng.integers(len(new)))]
+        t = new[piv]
+        mv = rng.random()
+        if mv < 0.35 and t:
+            del t[int(rng.integers(len(t)))]
+        elif mv < 0.6:
+            q = list(t[int(rng.integers(len(t)))] if t else (0,) * (W - 1))
+            j = int(rng.integers(W - 1))
+            q[j] = (q[j] + 1 + int(rng.integers(2))) % 3
+            t.insert(int(rng.integers(len(t) + 1)), tuple(q))
+        elif mv < 0.8 and t:
+            i = int(rng.integers(len(t)))
+            q = list(t[i])
+            j = int(rng.integers(W - 1))
+            q[j] = (q[j] + 1 + int(rng.integers(2))) % 3
+            t[i] = tuple(q)
+        elif len(t) > 2:
+            i, k = sorted(int(x) for x in rng.choice(len(t), 2, replace=False))
+            t[i:k + 1] = t[i:k + 1][::-1]
+        new = {p: v for p, v in new.items() if v}
+        cn = chk.cost(new)
+        if cn > c + 30 * T or not chk.ok(chk.forms(new)):
+            continue
+        if cn <= c or rng.random() < math.exp(-(cn - c) / T):
+            cur, c = new, cn
+            if c < best[0]:
+                best = (c, {p: list(v) for p, v in cur.items()})
+    return best
+
+
+def _tours_to_walk(chk: _SpanCheck, n: int, tours: dict) -> KineticWalk:
+    """KineticWalk from pivot tours; lines = a minimal subset of the visited
+    forms (greedy removal, deterministic order) that still spans V."""
+    W = chk.W
+    walks = []
+    for p in sorted(tours):
+        path = [tuple(q[:p]) + (0,) + tuple(q[p:]) for q in _expand_tour(tours[p], W - 1)]
+        walks.append((p, path))
+    visited = [(p, q) for p, path in walks for q in dict.fromkeys(path[1:-1]) if any(q)]
+    form = lambda p, q: tuple(q[:p]) + (1,) + tuple(q[p + 1:])
+    keep = list(dict.fromkeys(visited))
+    for item in list(reversed(keep)):
+        trial = [x for x in keep if x != item]
+        if chk.ok([form(*x) for x in trial]):
+            keep = trial
+    out = []
+    for p, path in walks:
+        lines = tuple(q for (pp, q) in keep if pp == p)
+        if lines:
+            out.append((p, tuple(path), lines))
+    return KineticWalk(n, tuple(out), tuple(chk.free))
+
+
+@functools.lru_cache(maxsize=32)
+def _search_cached(modes_key, n, span, pkey, free, iters, reps, seed):
+    modes = [tuple(z) for z in modes_key]
+    params = Params(*pkey) if pkey is not None else None
+    X = physical_levels(modes, n)
+    chk = _SpanCheck(X, span_targets(modes, span, params), free)
+    base = find_walk(modes, n)
+    start = {int(p): [tuple(x for j, x in enumerate(q) if j != p) for q in path[1:-1]]
+             for p, path, _ in base.walks}
+    rng = np.random.default_rng(seed)
+    best = (chk.cost(start), start)
+    for rep in range(reps):
+        b = _anneal(chk, best[1] if rep % 2 else start, iters, rng)
+        if b[0] < best[0]:
+            best = b
+    return _tours_to_walk(chk, n, best[1])
+
+
+def search_walk(modes: Sequence, n: int | None = None, *, span: str = "V4",
+                params: Params | None = None, free: Sequence = (), iters: int = 20000,
+                reps: int = 4, seed: int = 0) -> KineticWalk:
+    """C2d (opt-in): a short set of closed single-pivot SUM walks whose forms,
+    with the 2n+1 single-wire forms and the ``free`` forms (C2e: forms whose
+    phase another diagonal already carries), span :func:`span_targets`
+    (``span``) on the physical rows.  Simulated annealing over pivot tours
+    (delete / insert / mutate / reverse), started from :func:`find_walk`, so it
+    is never longer; deterministic for fixed ``seed``.  ``span='V4'`` serves
+    every t and Params, 'params' only the given Params (the structure then
+    depends on them; :func:`walk_angles_free` asserts exactness either way)."""
+    grid.check_modes(modes)
+    n = grid.n_trits_needed(modes) if n is None else int(n)
+    pkey = None
+    if params is not None:
+        pkey = (params.mu, params.dm21, params.dm31, tuple(params.angles), params.deltaCP,
+                params.m2_shift)
+    return _search_cached(tuple(map(tuple, modes)), n, span, pkey,
+                          tuple(tuple(int(x) for x in f) for f in free),
+                          int(iters), int(reps), int(seed))
 
 
 # ----------------------------------------------------------------------------

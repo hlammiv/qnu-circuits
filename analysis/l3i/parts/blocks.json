@@ -1,0 +1,56 @@
+{
+ "11": {
+  "block": {
+   "sum": 238,
+   "depth2": 228,
+   "T": 192,
+   "t_depth": 192,
+   "zeta9": 22,
+   "single": 0,
+   "general": 4,
+   "nondiag": 40,
+   "units_ii": 88,
+   "rot": 0,
+   "fix": 66
+  },
+  "block_teq": 19035.480214626492,
+  "L": 28,
+  "M": 11
+ },
+ "20": {
+  "block": {
+   "sum": 588,
+   "depth2": 546,
+   "T": 528,
+   "t_depth": 528,
+   "zeta9": 40,
+   "single": 0,
+   "general": 3,
+   "nondiag": 75,
+   "units_ii": 156,
+   "rot": 0,
+   "fix": 118
+  },
+  "block_teq": 34614.330368221425,
+  "L": 66,
+  "M": 20
+ },
+ "28": {
+  "block": {
+   "sum": 732,
+   "depth2": 702,
+   "T": 648,
+   "t_depth": 636,
+   "zeta9": 44,
+   "single": 0,
+   "general": 3,
+   "nondiag": 83,
+   "units_ii": 172,
+   "rot": 0,
+   "fix": 130
+  },
+  "block_teq": 38280.94729395504,
+  "L": 105,
+  "M": 28
+ }
+}

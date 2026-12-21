@@ -204,7 +204,7 @@ def pg_W_estimate(Wd: TW.WData) -> float:
 def synth_isometry_fused(cols, nq: int, mode: str = "nt", *, col_order=None, keep=None,
                          max_ctrls: int | None = None, rng=None, noise: float = 0.0,
                          rot_weight: float = 0.0, pg_sign: bool = False,
-                         steps: str = "reflection") -> tuple:
+                         steps: str = "reflection", confine=None) -> tuple:
     """As :func:`qnu.twirl.synth_isometry`, but the greedy step cost counts the
     ladder SUMs left after :func:`fuse_sums` against the previous step (NT; FT
     adds the same ladder term to its T-weighted control cost), and ``rng`` with
@@ -221,12 +221,18 @@ def synth_isometry_fused(cols, nq: int, mode: str = "nt", *, col_order=None, kee
     sends the line vector to the pivot target, and keeps the third pivot level
     (up to a phase) whenever an occupied code of a controlled line sits there;
     the same lines, ladders and controls as the reflection steps.
+    ``confine`` (L3i, default None = unchanged): a set of codes; only steps
+    whose line (every code the step operator mixes on its levels, in the
+    original coordinates) lies inside it are allowed, so amplitudes never leave
+    the set.  Pass the same set as ``keep`` to keep every other code of the
+    set in place.  Two-level steps between occupied codes always qualify.
     Returns (steps of W in time order, phases)."""
     starts = [tuple(int(x) for x in c) for c, _ in cols]
     vecs = [np.asarray(v, dtype=complex).copy() for _, v in cols]
     allc = list(itertools.product(range(3), repeat=nq))
     order = list(range(len(cols))) if col_order is None else list(col_order)
     keep_set = set() if keep is None else {tuple(int(x) for x in c) for c in keep}
+    conf_set = None if confine is None else {tuple(int(x) for x in c) for c in confine}
     steps_out, finished = [], []
     prev = None
     for j in order:
@@ -256,6 +262,12 @@ def synth_isometry_fused(cols, nq: int, mode: str = "nt", *, col_order=None, kee
                         pattern = list(ta)
                         img = {c: SP._apply_ladder(c, lad, p) for c in occ_all | {cj}}
                         for S in ((ta[p], tb[p]), (0, 1, 2)):
+                            if conf_set is not None:
+                                inv = [(q, (-cq) % 3) for q, cq in lad]
+                                line = [SP._apply_ladder(tuple(ta[:p]) + (lv,) + tuple(ta[p + 1:]), inv, p)
+                                        for lv in S]
+                                if any(c not in conf_set for c in line):
+                                    continue
                             on = [c for c, ic in img.items()
                                   if all(ic[q] == ta[q] for q in range(nq) if q != p)
                                   and ic[p] in S]

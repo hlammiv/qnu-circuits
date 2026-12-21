@@ -200,3 +200,45 @@ def test_assembly_opt_11_modes_order2(m11):
     psi0 = AY.slater_state((1, 2, 3), 33, gate, 11)[:, None]
     ref = EV.trotter_evolve_collective(m11, P, 3, psi0, 0.4, 2, 2, twirl=tw)
     assert np.abs(res["states"][2] - ref).max() < 1e-11 and res["leak"][2].max() < 1e-13
+
+
+def test_confine_keeps_physical_support(m11):
+    """L3i (opt-in ``confine``): a W confined to the 11 physical codes maps the
+    physical span onto itself, and a two-row junction (elimination of
+    W^dag T_1 (chat, shat) to the special codes) keeps it there."""
+    import itertools
+    tw = _tw(m11)
+    n = grid.n_trits_needed(tw.modes)
+    nq = 2 * n
+    pc = [tuple(SP.z1_code(z, n)) for z in tw.modes]
+    code = dict(zip(map(tuple, tw.modes), pc))
+    c1, c2 = code[(1, 1)], code[(1, -1)]
+    ci = [TW._code_index(c) for c in pc]
+    E = np.stack([tw.chat, tw.shat], 1).astype(complex)
+    cols = []
+    for j in range(2):
+        v = np.zeros(3 ** nq, complex)
+        v[ci] = E[:, j]
+        cols.append(v)
+    steps, alpha = TO.synth_isometry_fused([(c1, cols[0]), (c2, cols[1])], nq, "ft", keep=pc,
+                                           confine=pc)
+    piv = [q for q in range(nq) if c1[q] != c2[q]][0]
+    Wd = TW.WData(steps, c1, c2, piv, tuple(alpha), 3, {})
+    Wm = TO.W_matrix(Wd, nq)
+    for j, c in enumerate((c1, c2)):
+        assert np.abs(Wm[:, TW._code_index(c)] * np.exp(-1j * alpha[j]) - cols[j]).max() < 1e-12
+    allc = list(itertools.product(range(3), repeat=nq))
+    assert sorted(TO.W_support(tw, Wd)) == sorted(pc)
+    Phi = Wm.conj().T[:, ci]
+    v = Phi @ (tw.T(1)[:, None] * E)
+    wst, _ = TO.synth_isometry_fused([(c1, v[:, 0]), (c2, v[:, 1])], nq, "ft", keep=pc, confine=pc)
+    G = [st.inverse() for st in reversed(wst)]
+    out = [Phi[:, j].copy() for j in range(Phi.shape[1])]
+    for st in G:
+        out = TW._track(out, st, nq)
+    Phi1 = np.stack(out, 1)
+    sup = {allc[i] for i in np.nonzero(np.abs(Phi1).sum(1) > 1e-11)[0]}
+    assert sup <= set(pc)
+    w = Phi1 @ (tw.T(1)[:, None] * E)
+    for j, c in enumerate((c1, c2)):
+        assert abs(abs(w[TW._code_index(c), j]) - 1) < 1e-12

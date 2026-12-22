@@ -1,0 +1,26 @@
+refl_A 0.0001    found 14/14 levels {'6': 2, '8': 12}  meas: fit(delta) 67.0 actual 79.4+-10.6 [65,99] pool 62.0  unit: fit 103.8 actual 121.4 pool 86.1
+refl_B 0.0001    found 2/2 levels {'6': 1, '8': 1}  meas: fit(delta) 67.0 actual 86.0+-9.0 [77,95] pool 69.0  unit: fit 103.8 actual 140.0 pool 102.0
+rz_A 0.0001      found 35/35 levels {'6': 1, '8': 34}  meas: fit(delta) 57.8 actual 74.4+-8.1 [60,92] pool 57.5  unit: fit 87.7 actual 114.5 pool 74.1
+rz_B 0.0001      found 40/40 levels {'6': 1, '8': 39}  meas: fit(delta) 57.8 actual 72.8+-9.2 [58,94] pool 57.4  unit: fit 87.7 actual 110.3 pool 74.5
+refl_A 1e-06     found 14/14 levels {'10': 14}  meas: fit(delta) 93.7 actual 105.3+-7.1 [89,119] pool 78.6  unit: fit 144.5 actual 165.5 pool 105.5
+refl_B 1e-06     found 2/2 levels {'10': 2}  meas: fit(delta) 93.7 actual 118.0+-11.0 [107,129] pool 79.0  unit: fit 144.5 actual 190.0 pool 103.0
+rz_A 1e-06       found 35/35 levels {'10': 35}  meas: fit(delta) 84.5 actual 91.4+-8.3 [75,105] pool 74.7  unit: fit 128.4 actual 138.7 pool 97.0
+rz_B 1e-06       found 40/40 levels {'10': 40}  meas: fit(delta) 84.5 actual 90.7+-9.2 [71,109] pool 74.2  unit: fit 128.4 actual 137.1 pool 98.2
+refl_A 1e-08     found 10/14 levels {'12': 10}  meas: fit(delta) 120.4 actual 125.6+-14.8 [109,156] pool 112.4  unit: fit 185.1 actual 196.4 pool 167.2
+refl_B 1e-08     found 1/2 levels {'12': 1}  meas: fit(delta) 120.4 actual 147.0+-0.0 [147,147] pool 101.0  unit: fit 185.1 actual 243.0 pool 139.0
+rz_A 1e-08       found 28/35 levels {'12': 28}  meas: fit(delta) 111.1 actual 113.6+-9.6 [94,139] pool 108.1  unit: fit 169.0 actual 173.0 pool 160.7
+rz_B 1e-08       found 36/40 levels {'12': 36}  meas: fit(delta) 111.1 actual 109.1+-9.2 [92,134] pool 105.4  unit: fit 169.0 actual 164.1 pool 155.9
+refl_pilot 6e-10 found 1/1 levels {'14': 1}  meas: fit(delta) 136.7 actual 131.0+-0.0 [131,131] pool 119.0  unit: fit 210.0 actual 197.0 pool 167.0
+rz_pilot 6e-10   found 2/2 levels {'14': 2}  meas: fit(delta) 127.4 actual 128.0+-7.0 [121,135] pool 112.5  unit: fit 193.9 actual 192.5 pool 159.0
+refl_multi 0.0001 found 34/34 levels {'6': 27, '8': 7}  meas: fit(delta) 67.0 actual 69.5+-10.5 [57,95] pool 54.9  unit: fit 103.8 actual 109.1 pool 77.9
+step model 1e-04: {'T_meas_copy': 73.41403199999999, 'T_unit_copy': 111.31305599999999, 'T_meas': 82.834944, 'T_unit': 128.01062399999998}  fit meas 57.8 unit 87.7
+step model 1e-06: {'T_meas_copy': 90.96, 'T_unit_copy': 137.61, 'T_meas': 99.982, 'T_unit': 153.562}  fit meas 84.5 unit 128.4
+step model 1e-08: {'T_meas_copy': 115.846128, 'T_unit_copy': 176.194956, 'T_meas': 125.091924, 'T_unit': 192.533292}  fit meas 111.1 unit 169.0
+step model 3e-09: {'T_meas_copy': 131.964, 'T_unit_copy': 200.946, 'T_meas': 141.11, 'T_unit': 217.16}  fit meas 118.1 unit 179.7
+step model 1e-10: {'T_meas_copy': 149.858, 'T_unit_copy': 227.318, 'T_meas': 158.87, 'T_unit': 243.23}  fit meas 137.8 unit 209.7
+(B) 11 walk  eps 0.001 n 509 factors 5686->4508 delta 3.5e-10->4.4e-10  meas: l3cd 3.03e+08 fit/old 3.86e+08 fit/new 3.02e+08 compiled/new 3.11e+08 | unit l3cd 4.63e+08 compiled/new 4.76e+08
+(B) 11 walk  eps 0.01 n 161 factors 5686->4508 delta 1.1e-08->1.4e-08  meas: l3cd 8.14e+07 fit/old 1.04e+08 fit/new 8.11e+07 compiled/new 8.37e+07 | unit l3cd 1.24e+08 compiled/new 1.28e+08
+(B) 20       eps 0.001 n 925 factors 20620->18126 delta 5.2e-11->6e-11  meas: l3cd 2.39e+09 fit/old 2.73e+09 fit/new 2.39e+09 compiled/new 2.55e+09 | unit l3cd 3.64e+09 compiled/new 3.88e+09
+(B) 20       eps 0.01 n 293 factors 20620->18126 delta 1.7e-09->1.9e-09  meas: l3cd 6.51e+08 fit/old 7.45e+08 fit/new 6.49e+08 compiled/new 7.12e+08 | unit l3cd 9.92e+08 compiled/new 1.09e+09
+(A) 11       eps 0.001 n 295 factors 34264->15128 delta 9.9e-11->2.2e-10  meas: l3cd 6.44e+08 fit/old 1.49e+09 fit/new 6.43e+08 compiled/new 7.39e+08 | unit l3cd 9.79e+08 compiled/new 1.13e+09
+(A) 11       eps 0.01 n 94 factors 34264->15128 delta 3.1e-09->7e-09  meas: l3cd 1.77e+08 fit/old 4.11e+08 fit/new 1.76e+08 compiled/new 2.06e+08 | unit l3cd 2.69e+08 compiled/new 3.17e+08

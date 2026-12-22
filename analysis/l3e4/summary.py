@@ -278,8 +278,8 @@ def reprice(ratios):
             assert abs(p / r[f"Teq_{m}_{gd}_Kmax"] - 1) < 1e-12, (r["case"], r["N"], m, gd)
         row = dict(case=r["case"], N=r["N"], eps=r["eps"], K_max=r["K_max"], n_max=r["n_steps_Kmax"],
                    Teq_CD_meas_max=r["Teq_CD_meas_Kmax"], Teq_CD_unit_max=r["Teq_CD_unit_Kmax"],
-                   Teq_CR_meas_max=r["Teq_CR_meas_Kmax"], nt_sum_max=r["nt_sum_Kmax"])
-        nt_step = (r["nt_sum_Kmax"] - ext[r["N"]]["antisym"]["sum"]) / r["n_steps_Kmax"]
+                   Teq_CR_meas_max=r["Teq_CR_meas_Kmax"], nt_sum_max=r.get("A_NT_C6cW", r)["nt_sum_Kmax"])   # C6c-W NT (as committed)
+        nt_step = (r.get("A_NT_C6cW", r)["nt_sum_Kmax"] - ext[r["N"]]["antisym"]["sum"]) / r["n_steps_Kmax"]
         for kind in ("mean", "haar", "Zend"):
             gg = g if any(k[:2] == (tr, g) and kind in v for k, v in ratios.items()) else "11"
             have = sorted(N for (t_, g_, N), v in ratios.items() if (t_, g_) == (tr, gg) and kind in v)

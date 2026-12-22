@@ -240,7 +240,7 @@ def cmd_tables():
                 tr_row = rowsT.get((tcase, N, eps))
                 trot = tr_row["Teq_CD_meas_Kmax"] if tr_row else None
                 trot_u = tr_row["Teq_CD_unit_Kmax"] if tr_row else None
-                trot_nt = tr_row["nt_sum_Kmax"] if tr_row else None
+                trot_nt = tr_row.get("A_NT_C6cW", tr_row)["nt_sum_Kmax"] if tr_row else None   # C6c-W NT (as committed)
                 nsteps = tr_row["n_steps_Kmax"] if tr_row else None
                 be_nt = Q * q["sum"] + prepS
                 width_be = QPR * N + 2 * QPR + 6 + sel["idx_qutrits"] + 3

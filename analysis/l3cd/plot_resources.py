@@ -2,7 +2,7 @@
 as analysis/l3/plot.py, with the FT panels re-priced: Clifford+D, measured
 gadgets (band: unitary gadgets); (A) FT with the shared W of analysis/l3i
 (l3cd.ft_shared, the L3i2 junctions) and the count-register pair layers of analysis/c6h
-(l3cd.ft_count); NT panels keep the C6c W and pairwise layers; (B) FT with the C5k2 pair term of
+(l3cd.ft_count); NT panels: (A) with the NTA beam W (l3cd.nt_beam), pairwise layers; (B) FT with the C5k2 pair term of
 analysis/c5ki/c5k2.py (l3cd.ft_c5k2; NT panels keep the pre-C5k pair terms).  Reads ../l3/l3.json and l3cd.py's rules;
 writes resources.png / .pdf.
 
@@ -56,6 +56,8 @@ def series(key, q, mode):
     if mode == "nt" and q == "sum" and key in BNT:   # C10h (B) pair terms (L3's are C10g)
         fb = {d["N"]: d[BNT[key]] for d in DV["forward_baseline"]["rows"]}
         y = np.array([fb[r["N"]] for r in rows], float)
+    if mode == "nt" and q == "sum" and key in ("A11", "A20"):   # NTA beam W (l3cd headline NT (A))
+        y = np.array([CD.nt_beam(key[1:], r["N"], v) for r, v in zip(rows, y)], float)
     meas = np.array([r[f"{key}_{mode}"].get("kind") == "measured" for r in rows])
     return y, meas
 

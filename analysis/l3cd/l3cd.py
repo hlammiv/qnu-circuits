@@ -78,6 +78,14 @@ as for the junctions); *_modelcensus without.  The pairwise shared-W (L3i2) FT v
 summaries and the A28 compare / crossings / large-N ratios vs C5k2 (B)); the top-level "B_FT_C5k"
 summaries compare them with C5k (B).  Near term (NT SUM) of (A) stays pairwise (count layers pay
 there only from N ~ 80, analysis/c6h).
+
+Treatment (A), near term, headline (NTA beam W): the NT SUM per step of (A) 11 / 20 / 28 uses the
+W of analysis/nta (qnu/ntbeam.py: the C6c structure with the Givens elimination chosen by a beam
+search on NT SUM).  Only the a N term of the law a N + b C(N, 2) changes (nta.json "laws"; the
+default law is asserted against L3's NT rows / l3e7c).  nt_sum_Kmax / nt_sum_Kraw of the (A) rows
+and of A28 use it; the C6c-W values are kept in rows[i]['A_NT_C6cW'], A28.rows[i]['A_NT_C6cW'] and
+the top-level "A_NT_C6cW" (A28 compare / crossings).  nt_sum_L3 (legacy, L3 step counts) and the
+NT two-qutrit depth stay on the C6c W.  The frozen FT blocks keep the C6c-W NT values.
 """
 import glob
 import json
@@ -127,6 +135,16 @@ def price(ft, n, prepT, eps, model, gad, corr=None):
 
 MODELS = [("CD", "meas"), ("CD", "unit"), ("CR", "meas"), ("CR", "unit")]
 FTK = ("T", "zeta9", "single", "general", "nondiag")
+
+
+NTA = json.load(open(os.path.join(AN, "nta", "nta.json")))["laws"]
+
+
+def nt_beam(grid, N, nt_default):
+    """(A) NT SUM per order-2 step with the NTA beam W, from the C6c-W value (law checked)."""
+    d, b = NTA[grid]["default"], NTA[grid]["beam"]
+    assert d["b"] == b["b"] and abs(nt_default - (d["a"] * N + d["b"] * N * (N - 1) // 2)) < 1e-6, (grid, N)
+    return nt_default - (d["a"] - b["a"]) * N
 
 
 SW2_USE = {"11": "conf10", "20": "conf12", "28": "conf1"}  # L3i2 choice (analysis/l3i/l3i2.json "use")
@@ -458,9 +476,12 @@ def main():
                    Teq_LB=t["Teq_LB"], Teq_PG_L3=t["Teq_PG"], Teq_MP=t["Teq_MP"],
                    Teq_PGb=f["Teq_PGb_kind5"])
         # max-over-states K (same as L3 for (A))
-        nt = ext[t["N"]][KEYMAP[t["case"]] + "_nt"]["sum"]
+        nt = nt_def = ext[t["N"]][KEYMAP[t["case"]] + "_nt"]["sum"]
+        if isA:   # headline NT (A): NTA beam W
+            nt = nt_beam(gr, t["N"], nt_def)
         prepS = ext[t["N"]]["antisym"]["sum"]
-        row.update(K_L3=t["K"], nt_sum_L3=t["n_steps"] * nt + prepS)
+        row.update(K_L3=t["K"], nt_sum_L3=t["n_steps"] * nt_def + prepS)
+        nt_c6c = {}
         # "Kmax" = phase-fixed max over states (headline); "Kraw" = raw err_A max (footnote)
         n2s = {}
         for tag, kind in (("Kmax", "pf"), ("Kraw", "raw")):
@@ -471,7 +492,11 @@ def main():
                 n2 = math.ceil(6 * math.sqrt(K / t["eps"]))
             key = "K_max" if tag == "Kmax" else "K_raw"
             row.update({key: K, f"n_steps_{tag}": n2, f"nt_sum_{tag}": n2 * nt + prepS})
+            nt_c6c[f"nt_sum_{tag}"] = n2 * nt_def + prepS
             n2s[tag] = n2
+        if isA:
+            row["nt_W"] = "NTA beam W (analysis/nta); nt_sum_L3: C6c W"
+            row["A_NT_C6cW"] = nt_c6c
         row.update(ft_part(ft_head, t, prepT, n2s))
         row["census"] = "compiled (l3j)" if t["case"] in CORR else "model"
         if isA:
@@ -489,7 +514,8 @@ def main():
 
     pick_all = {(r["case"], r["N"], r["eps"]): r for r in rows}
     args = (T, ext, kmax, CORR["(A) 11"], CORR["(B) 28"], pick_all)
-    a28 = A28_rows(*args, shared=True, b_pair="c5k2", layers="count")  # headline: L3i2 W + count layers / C5k2
+    a28 = A28_rows(*args, shared=True, b_pair="c5k2", layers="count", nt_w="beam")  # headline: L3i2 W + count layers / C5k2, NT beam W
+    a28_ntc6c = A28_rows(*args, shared=True, b_pair="c5k2", layers="count")  # same, NT with the C6c W (A_NT_C6cW)
     a28_pw = A28_rows(*args, shared=True, b_pair="c5k2")       # L3i2 W pairwise / C5k2 (A_FT_pairwise_L3i2)
     a28_c5k = A28_rows(*args, shared=True, b_pair="c5k")       # L3i2 W pairwise / C5k (kept under B_FT_C5k)
     a28_old = A28_rows(*args, shared=False, b_pair=None)       # C6c W / pre-C5k
@@ -502,6 +528,9 @@ def main():
         r["A_FT_pairwise_L3i2"] = {k: v for k, v in p.items() if k in okeys or k.startswith("Teq_")}
         r["A_FT_L3i"] = {k: v for k, v in q.items() if k in okeys or k.startswith("Teq_")}
         r["A_FT_C6cW"] = {k: v for k, v in o.items() if k in okeys or k.startswith("Teq_")}
+    for r, d in zip(a28["rows"], a28_ntc6c["rows"]):
+        assert (r["N"], r["eps"], r["n_steps_Kmax"]) == (d["N"], d["eps"], d["n_steps_Kmax"])
+        r["A_NT_C6cW"] = {k: d[k] for k in ("nt_sum_step", "nt_sum_Kmax", "nt_sum_Kraw")}
 
     # (A) with axis-step frames (L3h): no non-diagonal rotations; measured N only
     axis = []
@@ -606,12 +635,16 @@ def main():
                            source="analysis/l3i/parts/step2_<grid>_<conf>_N<N>.json (L3i2)",
                            note="(A) FT pairwise census = C6c-W census + N x change (depth2: + constant); the headline "
                                 "then swaps the pair layers for count layers (count_pair). l3j compiled-census "
-                                "ratios of (A) 11 applied to the junction gates as to W (assumption). NT SUM, (B), the "
+                                "ratios of (A) 11 applied to the junction gates as to W (assumption). (A) NT SUM uses the NTA beam W; (B), the "
                                 "L3 legacy columns (LB, PG_L3, PGb, MP) and the axis rows stay on the C6c W."),
              A_FT_L3i=dict(S_l3i, A28={k: a28_l3i[k] for k in ("compare", "crossing", "ratio_A28_over_B28_large_N")},
                            per_register_step_change=SW_L3I, source="analysis/l3i/parts/step_*.json",
                            note="(A) FT priced with the L3i shared W (the headline before L3i2); per-row values in "
                                 "rows[i]['A_FT_L3i'] and A28.rows[i]['A_FT_L3i']; (B) C5k"),
+             A_NT_C6cW=dict(A28={k: a28_ntc6c[k] for k in ("compare", "crossing", "ratio_A28_over_B28_large_N")},
+                            laws=NTA, source="analysis/nta/nta.json",
+                            note="(A) NT SUM with the C6c W (the pre-NTA headline); per-row values in "
+                                 "rows[i]['A_NT_C6cW'] and A28.rows[i]['A_NT_C6cW']; FT values here equal the headline"),
              A_FT_C6cW=dict(S_old, A28={k: a28_old[k] for k in ("compare", "crossing", "ratio_A28_over_B28_large_N")},
                             note="(A) FT priced with the C6c W (the pre-L3i2 headline); per-row values in rows[i]['A_FT_C6cW'] "
                                  "and A28.rows[i]['A_FT_C6cW']; (B) pre-C5k"),
@@ -766,7 +799,7 @@ def count_pair_block(corr):
             "note": "NT SUM of (A) stays pairwise (count layers pay from N ~ 80, analysis/c6h)"}
 
 
-def A28_rows(T, ext, kmax, corr, corrB, pick, shared=True, b_pair="c5k2", layers="pair"):
+def A28_rows(T, ext, kmax, corr, corrB, pick, shared=True, b_pair="c5k2", layers="pair", nt_w="default"):
     """(A) on the 28-mode full grid: per-step census from analysis/l3e7c (exact law
     a N + b C(N,2) + c), K from l3e7 at N = 4 (x K11(N)/K11(4) x 1.1 elsewhere, kmax),
     compiled-census ratios of (A) 11 (assumption, as for (A) 20).  Rows at L3's N and
@@ -776,7 +809,8 @@ def A28_rows(T, ext, kmax, corr, corrB, pick, shared=True, b_pair="c5k2", layers
     False gives the C6c-W FT values.  b_pair: (B) 28 FT census with the C5k2 ("c5k2",
     headline, ft_c5k2) or C5k ("c5k", ft_c5k) pair term; None gives the pre-C5k values.
     layers: "count" swaps the FT pair layers of the shared-W step for C6h count layers (headline);
-    "pair" keeps the pairwise layers."""
+    "pair" keeps the pairwise layers.  nt_w: "beam" prices the NT SUM with the NTA beam W (headline),
+    "default" with the C6c W (the frozen / alternate blocks)."""
     BTAB = {"c5k2": C5K2, "c5k": C5K, None: None}[b_pair]
     E = json.load(open(os.path.join(AN, "l3e7c", "l3e7c.json")))
     law = E["law"]
@@ -789,6 +823,8 @@ def A28_rows(T, ext, kmax, corr, corrB, pick, shared=True, b_pair="c5k2", layers
 
     def a28(N, mode):
         d = {k: round(v["a"] * N + v["b"] * c2(N) + v["c"]) for k, v in law[mode].items()}  # exact integer law
+        if mode == "nt" and nt_w == "beam":
+            d["sum"] = nt_beam("28", N, d["sum"])
         if not (sw and mode == "ft"):
             return d
         d = ft_shared(d, "28", N, sw)
@@ -833,7 +869,8 @@ def A28_rows(T, ext, kmax, corr, corrB, pick, shared=True, b_pair="c5k2", layers
                        T_exact=ft["T"], single=ft["single"], general=ft["general"], nondiag=ft["nondiag"],
                        zeta9=ft["zeta9"], units_ii=ft["units_ii"], ft_depth2_step=ft["depth2"],
                        census="compiled (l3j ratios of (A) 11, assumption)",
-                       ft_W=f"shared W ({wlab})" if sw else "C6c W")
+                       ft_W=f"shared W ({wlab})" if sw else "C6c W",
+                       nt_W="NTA beam W (analysis/nta); nt_depth2_step: C6c W" if nt_w == "beam" else "C6c W")
             if layers == "count":
                 row["ft_pair_layers"] = "count registers (c6h); NT SUM: pairwise; ft_depth2_step: layer substitution (estimate)"
             for tag, kind in (("Kmax", "pf"), ("Kraw", "raw")):

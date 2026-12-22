@@ -199,7 +199,7 @@ def section_A(lay):
             p1 = LCD.price(ftc, n, prepT, eps, "CD", "meas", CORR[case])["total"]
             if "A_FT_pairwise_L3i2" in r:
                 assert abs(p1 / r["Teq_CD_meas_Kmax"] - 1) < 1e-9, (case, N, eps, p1, r["Teq_CD_meas_Kmax"])
-            ntp = r["nt_sum_Kmax"]
+            ntp = r.get("A_NT_C6cW", r)["nt_sum_Kmax"]   # C6c-W NT (l3cd headline NT (A) is the NTA beam W since NTA)
             nts = EXT[N]["antisym"]["sum"]
             nt_pw = (ntp - nts) / n
             nt_c = nt_pw - pair_part(lay, N, "nt", Lt, "pair")["sum"] + pair_part(lay, N, "nt", Lt, "count")["sum"]

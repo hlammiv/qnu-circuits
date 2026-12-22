@@ -845,7 +845,7 @@ def totals_section():
         Btot[("(B) 28", c["N"], c["eps"])] = c["nt_B28"]
     for g in ("11", "20", "28"):      # the default laws and the (B) step reproduce derived.json
         for r in D["per_step_NT"][g]["rows"]:
-            assert abs(a_step(dict(a=A_DEFAULT[g][0], b=A_DEFAULT[g][1]), r["N"]) - r["A"]) < 1e-6, (g, r["N"])
+            assert abs(a_step(dict(a=A_DEFAULT[g][0], b=A_DEFAULT[g][1]), r["N"]) - r.get("A_C6cW", r["A"])) < 1e-6, (g, r["N"])   # derived "A" is the beam W since adoption
             assert abs(b_step_nt(g, r["N"]) - r["B"]) < 1e-6, (g, r["N"])
     laws = {}
     for g in ("11", "20", "28"):
@@ -873,6 +873,7 @@ def totals_section():
                 continue
             n2 = r["n_steps_Kmax"]
             step_old, step_new = a_step(lw["default"], N), a_step(lw["beam"], N)
+            r = dict(r, **r.get("A_NT_C6cW", {}))   # C6c-W NT (l3cd headline NT (A) is this beam W since adoption)
             prep = r["nt_sum_Kmax"] - n2 * step_old
             assert 0 <= prep < 0.01 * r["nt_sum_Kmax"], (g, N, prep)
             Bnt = Btot.get((bcase, N, eps))
@@ -887,7 +888,7 @@ def totals_section():
         for key in ("default", "beam"):     # per-step NT crossing with (B), integer N
             first = next((N for N in range(2, 5000) if a_step(lw[key], N) < b_step_nt(g, N)), None)
             out.setdefault("per_step_crossing", {})[f"{g} {key}"] = first
-        assert out["per_step_crossing"][f"{g} default"] == D["per_step_NT"][g]["first_N_A_below_B"], g
+        assert out["per_step_crossing"][f"{g} default"] == D["per_step_NT"][g].get("first_N_A_below_B_C6cW", D["per_step_NT"][g]["first_N_A_below_B"]), g
     tc = {}
     for g in laws:
         for eps in (1e-2, 1e-3):

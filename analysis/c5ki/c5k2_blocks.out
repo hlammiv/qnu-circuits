@@ -1,0 +1,5 @@
+z3-flux   11 modes  lever_z3-flux_0.3      trees 2  levels   8  classical blocks   9 /  16  built w/o V   8  levels with 2 rotations 2
+z4-flux   20 modes  lever_z4-flux_0.3      trees 5  levels  20  classical blocks  26 /  40  built w/o V  22  levels with 2 rotations 4
+z4-flux   20 modes  pair_z4-flux_0.3_cl    trees 5  levels  20  classical blocks  26 /  40  built w/o V  22  levels with 2 rotations 5
+z3-full   28 modes  lever_z3-full_0.3      trees 6  levels  24  classical blocks  17 /  46  built w/o V  16  levels with 2 rotations 12
+z3-full   28 modes  pair_z3-full_0.3_cl    trees 6  levels  24  classical blocks  17 /  46  built w/o V  16  levels with 2 rotations 12

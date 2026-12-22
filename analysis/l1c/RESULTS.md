@@ -40,7 +40,8 @@ Pieces:
 - **Kinetic**: the C2 mass-basis diagonal, design `walk`, as in `assembly.py`. It needs no ancillas. C2's FT choice `flags` (5 ancillas) is not assembled. Since (B) already has a shared clean block, `flags` could run there register by register; it was not built.
 - **Relabeling**: `layers-cyclic` (3-step cycle) for N = 3 and 4. N = 3 was also run with `alt`, the L1f C3 palindrome. Relabeling changes only which registers a pair term addresses.
 - **Pair merging**: within a step, a pair factor merges with a later factor of the same pair when everything between them acts on disjoint registers. At N = 4 in the layered order this gives P03/2 P12 P03/2 = P03 P12, so a step has **10 pair terms instead of 11**. At N = 3 nothing merges, so a step has 5.
-- **Width**: N × 5 + 8, so **23 qutrits (N = 3) and 28 (N = 4)**. Every one is touched.
+- **Width**: N × 5 + 8 in this (L1c-era) layout, 8 ancillas, so **23 qutrits (N = 3) and 28 (N = 4)** (`l1c.json` costs/*/qutrits). Every one is touched.
+  - The later C10h (B) step needs N × 5 + 6: 21 / 26 qutrits at N = 3 / 4 on 11 modes (`analysis/c10h/c10h.json` summary/step/z3-flux/N{3,4}/*/qutrits).
 
 **Simulation.**
 - `run_compiled` compiles every distinct piece once into its matrix, by running its actual gates with `sim_sparse`:

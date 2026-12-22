@@ -170,7 +170,7 @@ Totals to t = 6 at ε = 1e-3:
 
   On 20 modes (0.3) it returns C5k's spec exactly (K = 10, starts C5k / baseline / greedy).
 - **New lever: classical tree levels (`tree_classical=True`) pay −3 to −19 % per pair term, −4 % on the 20 / 28-mode (B) totals.**
-  - Many tree blocks have angles 0 or π on every point: 9 of 16 blocks on 11 modes, 26 of 40 on 20, 17 of 46 on 28 (0.3). Such a level is a classical step, but C5k builds it as V† (walk) V, i.e. 2–3 synthesized non-diagonal gates.
+  - Many tree blocks have angles 0 or π on every point: 9 of 16 blocks on 11 modes, 26 of 40 on 20, 17 of 46 on 28 (0.3; `c5k2_blocks.py` -> `c5k2_blocks.json`, the same for the lever and the adopted descent specs; 8 / 22 / 16 of them are built without V gates). Such a level is a classical step, but C5k builds it as V† (walk) V, i.e. 2–3 synthesized non-diagonal gates.
   - C5k2 builds it in exact Clifford+T with no V gate:
     - both blocks classical: t += h(c);
     - R01 classical: t += f(c), then the R12 block as usual;

@@ -105,7 +105,7 @@ Simulation details:
 Over all 15 steps at s = 1e-3, the momentum error is 0.57 (raw), 0.099 (PS) and 0.063 (PS + DR). The noiseless-circuit Trotter error in N_m is ≤ 0.05.
 
 **Error budget**, panel (g). The fidelity decay per Trotter step is linear in s:
-- −d ln F/d(step) ≈ (112–133)·s in total;
+- −d ln F/d(step) ≈ (112–133)·s in total (`decay_fit.py` -> `decay_fit.json`, the panel (g) fit);
 - (67–111)·s from T1 alone;
 - (21–29)·s from gate errors alone.
 

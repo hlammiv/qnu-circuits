@@ -1,0 +1,4 @@
+[wstep] 20 N=2: NT SUM beam W 59403 default 68311
+[wstep] 20 N=3: NT SUM beam W 90882 default 104244
+[wstep] 20 N=4: NT SUM beam W 123546 default 141362
+[wstep] {'a': 29109.0, 'b': 1185.0} vs {'a': 33563.0, 'b': 1185.0}

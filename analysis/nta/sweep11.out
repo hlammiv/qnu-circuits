@@ -1,0 +1,8 @@
+[sweep] grid 11 pair 2 (1, 0, 2, 0) (1, 0, 1, 0): W' 116 SUM (14 steps)
+   junction 0: 16 steps, teq 114 (min any 114, median 133), probe None
+   junction 5: 17 steps, teq 128 (min any 128, median 134), probe None
+   junction 10: 18 steps, teq 129 (min any 129, median 134), probe None
+   junction 15: 18 steps, teq 129 (min any 129, median 136), probe None
+   junction 20: 18 steps, teq 129 (min any 129, median 142), probe None
+   junction 25: 17 steps, teq 118 (min any 118, median 138), probe None
+[sweep] 11 p2: junction mean 123.3 SUM, flags 14; default block 90, flags 14; 346.4 s

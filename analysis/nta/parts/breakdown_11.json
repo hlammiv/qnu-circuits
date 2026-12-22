@@ -1,0 +1,67 @@
+{
+ "grid": "11",
+ "L": 28,
+ "M": 11,
+ "points_per_step": 55,
+ "W_c1": [
+  2,
+  1,
+  1,
+  0
+ ],
+ "W_c2": [
+  2,
+  1,
+  1,
+  2
+ ],
+ "flag_ctrls": [
+  0,
+  2
+ ],
+ "per_register_point": 116,
+ "W": 45,
+ "flags": 14,
+ "W_steps": 11,
+ "pair_layers_per_pair": {
+  "D1": 3,
+  "U2^dag": 0,
+  "D2": 3,
+  "U3^dag U2": 0,
+  "D3": 3,
+  "U3": 0
+ },
+ "kinetic_per_register": 13,
+ "law": {
+  "a": 6503.0,
+  "b": 501.0
+ },
+ "steps": {
+  "2": {
+   "sum": 13507,
+   "depth2": 6454,
+   "T": 1320,
+   "t_depth": 660,
+   "zeta9": 11000,
+   "single": 334,
+   "general": 466,
+   "nondiag": 4732,
+   "units_ii": 10730,
+   "rot": 446,
+   "fix": 16086
+  },
+  "3": {
+   "sum": 21012,
+   "depth2": 7456,
+   "T": 1980,
+   "t_depth": 660,
+   "zeta9": 16500,
+   "single": 1002,
+   "general": 699,
+   "nondiag": 7098,
+   "units_ii": 16596,
+   "rot": 1170,
+   "fix": 24129
+  }
+ }
+}

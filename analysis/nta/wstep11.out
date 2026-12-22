@@ -1,0 +1,4 @@
+[wstep] 11 N=2: NT SUM beam W 12407 default 13507
+[wstep] 11 N=3: NT SUM beam W 19362 default 21012
+[wstep] 11 N=4: NT SUM beam W 26818 default 29018
+[wstep] {'a': 5953.0, 'b': 501.0} vs {'a': 6503.0, 'b': 501.0}

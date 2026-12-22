@@ -1,0 +1,129 @@
+{
+ "grid": "11",
+ "W": {
+  "c1": [
+   2,
+   1,
+   2,
+   1
+  ],
+  "c2": [
+   2,
+   1,
+   2,
+   2
+  ],
+  "col_order": [
+   1,
+   0
+  ],
+  "width": 32,
+  "expand": 6,
+  "noise": 0.2,
+  "seed": 502,
+  "reflect": true
+ },
+ "W_steps": 12,
+ "flag_ctrls": [
+  0,
+  2
+ ],
+ "point": 106,
+ "rows": {
+  "2": {
+   "beam": {
+    "sum": 12407,
+    "depth2": 6014,
+    "T": 1320,
+    "t_depth": 660,
+    "zeta9": 11220,
+    "single": 334,
+    "general": 466,
+    "nondiag": 5392,
+    "units_ii": 12050,
+    "rot": 446,
+    "fix": 16966
+   },
+   "default": {
+    "sum": 13507,
+    "depth2": 6454,
+    "T": 1320,
+    "t_depth": 660,
+    "zeta9": 11000,
+    "single": 334,
+    "general": 466,
+    "nondiag": 4732,
+    "units_ii": 10730,
+    "rot": 446,
+    "fix": 16086
+   },
+   "s": 12.4
+  },
+  "3": {
+   "beam": {
+    "sum": 19362,
+    "depth2": 7016,
+    "T": 1980,
+    "t_depth": 660,
+    "zeta9": 16830,
+    "single": 1002,
+    "general": 699,
+    "nondiag": 8088,
+    "units_ii": 18576,
+    "rot": 1170,
+    "fix": 25449
+   },
+   "default": {
+    "sum": 21012,
+    "depth2": 7456,
+    "T": 1980,
+    "t_depth": 660,
+    "zeta9": 16500,
+    "single": 1002,
+    "general": 699,
+    "nondiag": 7098,
+    "units_ii": 16596,
+    "rot": 1170,
+    "fix": 24129
+   },
+   "s": 18.9
+  },
+  "4": {
+   "beam": {
+    "sum": 26818,
+    "depth2": 7523,
+    "T": 2640,
+    "t_depth": 660,
+    "zeta9": 22440,
+    "single": 2004,
+    "general": 932,
+    "nondiag": 10784,
+    "units_ii": 25436,
+    "rot": 2228,
+    "fix": 33932
+   },
+   "default": {
+    "sum": 29018,
+    "depth2": 7963,
+    "T": 2640,
+    "t_depth": 660,
+    "zeta9": 22000,
+    "single": 2004,
+    "general": 932,
+    "nondiag": 9464,
+    "units_ii": 22796,
+    "rot": 2228,
+    "fix": 32172
+   },
+   "s": 25.8
+  }
+ },
+ "law_beam": {
+  "a": 5953.0,
+  "b": 501.0
+ },
+ "law_default": {
+  "a": 6503.0,
+  "b": 501.0
+ }
+}

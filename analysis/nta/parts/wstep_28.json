@@ -1,0 +1,64 @@
+{
+ "grid": "28",
+ "W": {
+  "c1": [
+   0,
+   0,
+   2,
+   1
+  ],
+  "c2": [
+   0,
+   0,
+   2,
+   2
+  ],
+  "col_order": [
+   0,
+   1
+  ],
+  "width": 24,
+  "expand": 6,
+  "noise": 0.0,
+  "seed": null,
+  "reflect": true
+ },
+ "W_steps": 25,
+ "flag_ctrls": [
+  0,
+  1,
+  2
+ ],
+ "point": 336,
+ "rows": {
+  "2": {
+   "beam": {
+    "sum": 143247,
+    "depth2": 69223,
+    "T": 20064,
+    "t_depth": 8778,
+    "zeta9": 128744,
+    "single": 1286,
+    "general": 888,
+    "nondiag": 37208,
+    "units_ii": 77478,
+    "rot": 1678,
+    "fix": 166448
+   },
+   "default": {
+    "sum": 171671,
+    "depth2": 80091,
+    "T": 20064,
+    "t_depth": 8778,
+    "zeta9": 146300,
+    "single": 1286,
+    "general": 888,
+    "nondiag": 44732,
+    "units_ii": 92526,
+    "rot": 1678,
+    "fix": 191528
+   },
+   "s": 142.9
+  }
+ }
+}

@@ -1,0 +1,66 @@
+   junction 0: 27 steps, teq 345 (min any 345, median 357), probe None
+[pairs] {'i': 0, 'c1': (1, 0, 0, 2), 'c2': (1, 0, 1, 2), 'W': 289, 'flags': 14, 'flag_ctrls': [0, 3], 'junctions': [345, 334], 'score': 367.5, 's': 17.0}
+   junction 0: 24 steps, teq 304 (min any 304, median 341), probe None
+[pairs] {'i': 1, 'c1': (1, 0, 0, 2), 'c2': (1, 0, 0, 0), 'W': 304, 'flags': 14, 'flag_ctrls': [1, 2], 'junctions': [304, 304], 'score': 332.0, 's': 15.7}
+   junction 0: 26 steps, teq 317 (min any 317, median 366), probe None
+[pairs] {'i': 2, 'c1': (1, 0, 0, 2), 'c2': (1, 0, 0, 1), 'W': 295, 'flags': 14, 'flag_ctrls': [0, 2], 'junctions': [317, 334], 'score': 353.5, 's': 16.0}
+   junction 0: 26 steps, teq 328 (min any 328, median 351), probe None
+[pairs] {'i': 3, 'c1': (1, 0, 1, 2), 'c2': (1, 0, 1, 0), 'W': 281, 'flags': 14, 'flag_ctrls': [0, 2], 'junctions': [328, 328], 'score': 356.0, 's': 15.2}
+   junction 0: 24 steps, teq 303 (min any 303, median 358), probe None
+[pairs] {'i': 4, 'c1': (1, 0, 2, 0), 'c2': (1, 0, 0, 0), 'W': 306, 'flags': 14, 'flag_ctrls': [1, 3], 'junctions': [303, 303], 'score': 331.0, 's': 16.3}
+   junction 0: 26 steps, teq 330 (min any 330, median 358), probe None
+[pairs] {'i': 5, 'c1': (1, 0, 2, 0), 'c2': (1, 0, 1, 0), 'W': 292, 'flags': 14, 'flag_ctrls': [0, 3], 'junctions': [330, 330], 'score': 358.0, 's': 15.9}
+   junction 0: 26 steps, teq 322 (min any 322, median 346), probe None
+[pairs] {'i': 6, 'c1': (1, 0, 2, 0), 'c2': (1, 0, 2, 1), 'W': 300, 'flags': 14, 'flag_ctrls': [0, 2], 'junctions': [322, 322], 'score': 350.0, 's': 18.0}
+   junction 0: 24 steps, teq 304 (min any 304, median 347), probe None
+[pairs] {'i': 7, 'c1': (1, 0, 0, 0), 'c2': (1, 0, 1, 0), 'W': 293, 'flags': 14, 'flag_ctrls': [1, 3], 'junctions': [304, 304], 'score': 332.0, 's': 16.0}
+   junction 0: 24 steps, teq 302 (min any 302, median 354), probe None
+[pairs] {'i': 8, 'c1': (1, 0, 0, 0), 'c2': (1, 0, 0, 1), 'W': 305, 'flags': 14, 'flag_ctrls': [1, 2], 'junctions': [302, 302], 'score': 330.0, 's': 17.2}
+   junction 0: 24 steps, teq 303 (min any 303, median 344), probe None
+[pairs] {'i': 9, 'c1': (1, 0, 0, 0), 'c2': (1, 1, 0, 0), 'W': 305, 'flags': 20, 'flag_ctrls': [0, 2, 3], 'junctions': [303, 303], 'score': 343.0, 's': 15.3}
+   junction 0: 25 steps, teq 327 (min any 327, median 356), probe None
+[pairs] {'i': 10, 'c1': (1, 0, 2, 1), 'c2': (1, 0, 0, 1), 'W': 295, 'flags': 14, 'flag_ctrls': [0, 3], 'junctions': [327, 340], 'score': 361.5, 's': 17.5}
+   junction 0: 25 steps, teq 328 (min any 328, median 356), probe None
+[pairs] {'i': 11, 'c1': (2, 1, 0, 2), 'c2': (2, 1, 1, 2), 'W': 300, 'flags': 14, 'flag_ctrls': [0, 3], 'junctions': [328, 343], 'score': 363.5, 's': 17.4}
+   junction 0: 25 steps, teq 305 (min any 305, median 345), probe None
+[pairs] {'i': 12, 'c1': (2, 1, 0, 2), 'c2': (2, 1, 0, 0), 'W': 291, 'flags': 14, 'flag_ctrls': [0, 2], 'junctions': [305, 318], 'score': 339.5, 's': 16.3}
+   junction 0: 25 steps, teq 318 (min any 318, median 362), probe None
+[pairs] {'i': 13, 'c1': (2, 1, 0, 2), 'c2': (2, 1, 0, 1), 'W': 295, 'flags': 14, 'flag_ctrls': [0, 2], 'junctions': [318, 347], 'score': 360.5, 's': 18.1}
+   junction 0: 24 steps, teq 335 (min any 335, median 357), probe None
+[pairs] {'i': 14, 'c1': (2, 1, 1, 2), 'c2': (2, 1, 1, 0), 'W': 279, 'flags': 14, 'flag_ctrls': [0, 2], 'junctions': [335, 334], 'score': 362.5, 's': 17.5}
+   junction 0: 24 steps, teq 329 (min any 329, median 345), probe None
+[pairs] {'i': 15, 'c1': (2, 1, 1, 2), 'c2': (0, 1, 1, 2), 'W': 287, 'flags': 14, 'flag_ctrls': [2, 3], 'junctions': [329, 325], 'score': 355.0, 's': 16.7}
+   junction 0: 25 steps, teq 307 (min any 307, median 332), probe None
+[pairs] {'i': 16, 'c1': (2, 1, 2, 0), 'c2': (2, 1, 0, 0), 'W': 289, 'flags': 14, 'flag_ctrls': [0, 3], 'junctions': [307, 316], 'score': 339.5, 's': 16.2}
+   junction 0: 26 steps, teq 328 (min any 328, median 339), probe None
+[pairs] {'i': 17, 'c1': (2, 1, 2, 0), 'c2': (2, 1, 1, 0), 'W': 279, 'flags': 14, 'flag_ctrls': [0, 3], 'junctions': [328, 328], 'score': 356.0, 's': 17.3}
+   junction 0: 25 steps, teq 321 (min any 321, median 353), probe None
+[pairs] {'i': 18, 'c1': (2, 1, 2, 0), 'c2': (2, 1, 2, 1), 'W': 305, 'flags': 14, 'flag_ctrls': [0, 2], 'junctions': [321, 317], 'score': 347.0, 's': 17.1}
+   junction 0: 26 steps, teq 332 (min any 332, median 352), probe None
+[pairs] {'i': 19, 'c1': (2, 1, 2, 0), 'c2': (0, 1, 2, 0), 'W': 285, 'flags': 14, 'flag_ctrls': [2, 3], 'junctions': [332, 345], 'score': 366.5, 's': 17.3}
+   junction 0: 25 steps, teq 307 (min any 307, median 332), probe None
+[pairs] {'i': 20, 'c1': (2, 1, 0, 0), 'c2': (2, 1, 1, 0), 'W': 273, 'flags': 14, 'flag_ctrls': [0, 3], 'junctions': [307, 307], 'score': 335.0, 's': 16.9}
+   junction 0: 25 steps, teq 319 (min any 319, median 331), probe None
+[pairs] {'i': 21, 'c1': (2, 1, 0, 0), 'c2': (2, 1, 0, 1), 'W': 277, 'flags': 14, 'flag_ctrls': [0, 2], 'junctions': [319, 319], 'score': 347.0, 's': 16.9}
+   junction 0: 24 steps, teq 315 (min any 315, median 332), probe None
+[pairs] {'i': 22, 'c1': (2, 1, 0, 0), 'c2': (0, 1, 0, 0), 'W': 287, 'flags': 14, 'flag_ctrls': [2, 3], 'junctions': [315, 316], 'score': 343.5, 's': 16.5}
+   junction 0: 25 steps, teq 306 (min any 306, median 331), probe None
+[pairs] {'i': 23, 'c1': (2, 1, 0, 0), 'c2': (1, 1, 0, 0), 'W': 291, 'flags': 20, 'flag_ctrls': [1, 2, 3], 'junctions': [306, 306], 'score': 346.0, 's': 15.2}
+   junction 0: 27 steps, teq 329 (min any 329, median 356), probe None
+[pairs] {'i': 24, 'c1': (2, 1, 1, 0), 'c2': (0, 1, 1, 0), 'W': 296, 'flags': 14, 'flag_ctrls': [2, 3], 'junctions': [329, 329], 'score': 357.0, 's': 16.6}
+   junction 0: 27 steps, teq 345 (min any 345, median 356), probe None
+[pairs] {'i': 25, 'c1': (2, 1, 2, 1), 'c2': (2, 1, 0, 1), 'W': 297, 'flags': 14, 'flag_ctrls': [0, 3], 'junctions': [345, 345], 'score': 373.0, 's': 17.4}
+   junction 0: 25 steps, teq 315 (min any 315, median 330), probe None
+[pairs] {'i': 26, 'c1': (2, 1, 2, 1), 'c2': (0, 1, 2, 1), 'W': 296, 'flags': 14, 'flag_ctrls': [2, 3], 'junctions': [315, 338], 'score': 354.5, 's': 16.0}
+   junction 0: 26 steps, teq 337 (min any 337, median 352), probe None
+[pairs] {'i': 27, 'c1': (0, 1, 1, 2), 'c2': (0, 1, 1, 0), 'W': 287, 'flags': 14, 'flag_ctrls': [0, 2], 'junctions': [337, 338], 'score': 365.5, 's': 16.9}
+   junction 0: 26 steps, teq 332 (min any 332, median 353), probe None
+[pairs] {'i': 28, 'c1': (0, 1, 2, 0), 'c2': (0, 1, 0, 0), 'W': 276, 'flags': 14, 'flag_ctrls': [0, 3], 'junctions': [332, 340], 'score': 364.0, 's': 17.2}
+   junction 0: 26 steps, teq 313 (min any 313, median 341), probe None
+[pairs] {'i': 29, 'c1': (0, 1, 2, 0), 'c2': (0, 1, 1, 0), 'W': 270, 'flags': 14, 'flag_ctrls': [0, 3], 'junctions': [313, 339], 'score': 354.0, 's': 16.3}
+   junction 0: 25 steps, teq 334 (min any 334, median 347), probe None
+[pairs] {'i': 30, 'c1': (0, 1, 2, 0), 'c2': (0, 1, 2, 1), 'W': 285, 'flags': 14, 'flag_ctrls': [0, 2], 'junctions': [334, 324], 'score': 357.0, 's': 17.6}
+   junction 0: 27 steps, teq 339 (min any 339, median 356), probe None
+[pairs] {'i': 31, 'c1': (0, 1, 0, 0), 'c2': (0, 1, 1, 0), 'W': 283, 'flags': 14, 'flag_ctrls': [0, 3], 'junctions': [339, 324], 'score': 359.5, 's': 16.5}
+   junction 0: 26 steps, teq 317 (min any 317, median 350), probe None
+[pairs] {'i': 32, 'c1': (0, 1, 0, 0), 'c2': (1, 1, 0, 0), 'W': 301, 'flags': 14, 'flag_ctrls': [1, 2], 'junctions': [317, 317], 'score': 345.0, 's': 16.0}

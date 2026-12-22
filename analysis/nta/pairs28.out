@@ -1,0 +1,3 @@
+   junction 0: 39 steps, teq 577 (min any 577, median 608), probe None
+[pairs] {'i': 0, 'c1': (0, 2, 0, 0), 'c2': (1, 2, 0, 0), 'W': 570, 'flags': 14, 'flag_ctrls': [1, 2], 'junctions': [577, 579], 'score': 606.0, 's': 76.4}
+   junction 0: 37 steps, teq 538 (min any 538, median 581), probe None

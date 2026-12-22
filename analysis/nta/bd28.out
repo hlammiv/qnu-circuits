@@ -1,0 +1,2 @@
+[breakdown] 28 N=2: step 171671 (70 s)
+[breakdown] {'grid': '28', 'L': 105, 'M': 28, 'points_per_step': 209, 'W_c1': (0, 2, 0, 0), 'W_c2': (1, 2, 0, 0), 'flag_ctrls': [1, 2, 3], 'per_register_point': 404, 'W': 183, 'flags': 20, 'W_steps': 28, 'pair_layers_per_pair': {'D1': 3, 'U2^dag': 0, 'D2': 3, 'U3^dag U2': 0, 'D3': 3, 'U3': 0}, 'kinetic_per_register': 38, 'steps': {2: {'sum': 171671, 'depth2': 80091, 'T': 20064, 't_depth': 8778, 'zeta9': 146300, 'single': 1286, 'general': 888, 'nondiag': 44732, 'units_ii': 92526, 'rot': 1678, 'fix': 191528}}}

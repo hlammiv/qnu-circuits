@@ -103,10 +103,10 @@ Memory is shared with other jobs, so always use a virtual-memory cap and a threa
 
 ```bash
 # default suite (excludes @slow): ~25 min on 2 threads (1019 tests)
-bash -c 'ulimit -v 3500000; OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 timeout 1200 python3 -m pytest -q'
+bash -c 'ulimit -v 3500000; OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 timeout 3600 python3 -m pytest -q'
 
-# slow set (35-mode two-neutrino space, large-grid Fock checks): ~45 s, peak RSS ~0.3 GB
-bash -c 'ulimit -v 3500000; OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 timeout 1200 python3 -m pytest -q -m slow'
+# slow set (35-mode two-neutrino space, large-grid Fock checks): ~50 min
+bash -c 'ulimit -v 3500000; OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 timeout 7200 python3 -m pytest -q -m slow'
 ```
 
 `pyproject.toml` registers the `slow` marker and sets `addopts = "-m 'not slow'"`. A test is marked slow if it takes more than about 20 s or uses the 35-mode two-neutrino space.

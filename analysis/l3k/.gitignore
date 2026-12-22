@@ -1,0 +1,4 @@
+logs/
+__pycache__/
+# predictor tables, regenerate with: python3 analysis/l3k/l3k.py pred <grid> N
+states/pred_28_N5.jsonl

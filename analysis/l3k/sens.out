@@ -1,0 +1,99 @@
+every l3cd.json (A)/(B) 11/20/28 FT total reproduced to 1.4e-14; crossings equal
+
+measured K_pf vs the l3cd model without that point (11: point and larger N withheld):
+  (A) 11 N=4: 2.41 [before, used]  model model_cover 2.27 model_affine 2.57 model_flat 2.15  meas/cover 1.06
+  (A) 11 N=5: 2.83 [before, used]  model model_cover 2.83 model_affine 2.83 model_flat 2.41  meas/cover 1.00
+  (A) 11 N=6: 3.04 [before, used]  model model_cover 3.40 model_affine 3.10 model_flat 2.83  meas/cover 0.90
+  (A) 11 N=7: 3.36 [before, used]  model model_cover 3.97 model_affine 3.36 model_flat 3.04  meas/cover 0.85
+  (A) 11 N=8: 2.91 [l3k]  model model_cover 4.53 model_affine 3.63 model_flat 3.36  meas/cover 0.64
+  (B) 11 N=4: 6.72 [before, used]  model model_cover 4.59 model_affine 6.26 model_flat 1.99  meas/cover 1.46
+  (B) 11 N=5: 5.59 [before, used]  model model_cover 6.72 model_affine 6.72 model_flat 6.72  meas/cover 0.83
+  (B) 11 N=6: 6.07 [before, used]  model model_cover 6.89 model_affine 6.72 model_flat 6.72  meas/cover 0.88
+  (B) 11 N=7: 5.92 [before, used]  model model_cover 8.04 model_affine 6.72 model_flat 6.72  meas/cover 0.74
+  (B) 11 N=8: 6.02 [before, used]  model model_cover 9.18 model_affine 6.72 model_flat 6.72  meas/cover 0.66
+  (B) 11 N=9: 6.20 [before, used]  model model_cover 10.33 model_affine 6.72 model_flat 6.72  meas/cover 0.60
+  (B) 11 N=10: 0.10 [l3k]  model model_cover 11.48 model_affine 6.72 model_flat 6.72  meas/cover 0.01
+  (B) 11 N=11: 0.09 [l3k]  model model_cover 12.63 model_affine 6.72 model_flat 6.72  meas/cover 0.01
+  (A) 20 N=3: 9.05 [before]  model model_cover 10.72 guess_no_margin 9.75  meas/cover 0.84
+  (A) 20 N=5: 11.84 [l3k]  model model_cover 14.13 guess_no_margin 12.84  meas/cover 0.84
+  (B) 20 N=3: 4.98 [before]  model model_cover 7.73 guess_no_margin 7.03  meas/cover 0.64
+  (B) 20 N=5: 20.27 [before]  model model_cover 21.71 guess_no_margin 19.73  meas/cover 0.93
+  (A) 28 N=3: 882.71 [l3k]  model model_cover 1141.02 guess_no_margin 1037.29  meas/cover 0.77
+  (B) 28 N=3: 36.71 [l3k]  model model_cover 34.11 guess_no_margin 31.01  meas/cover 1.08
+  (B) 28 N=5: 108.09 [l3k]  model model_cover 95.81 guess_no_margin 87.10  meas/cover 1.13
+crossing at the model: {'11': {'L3_grid': 6, 'integer': 6}, '20': {'L3_grid': 6, 'integer': 6}, '28': {'L3_grid': 32, 'integer': 29}}
+
+11 modes: (A)/(B) at the model {4: 1.28, 5: 1.239, 6: 0.931, 7: 0.765, 8: 0.733, 12: 0.333, 16: 0.253, 24: 0.151, 28: 0.125, 29: 0.12, 30: 0.115, 32: 0.106, 40: 0.082}
+  f* (K_A/K_B factor to break even): {4: 0.62, 5: 0.663, 6: 1.15, 7: 1.673, 8: 1.821, 10: 5.162, 12: 8.379, 16: 14.299, 20: 25.106, 24: 39.089, 28: 56.401, 29: 61.319, 30: 66.324, 32: 76.985, 40: 128.293, 48: 176.412, 64: 335.862}
+  crossing vs f on modelled (A) K: {0.25: 6, 0.33: 6, 0.5: 6, 0.67: 6, 0.8: 6, 0.9: 6, 1.0: 6, 1.1: 6, 1.25: 6, 1.5: 6, 2.0: 6, 3.0: 6, 4.0: 6}
+  crossing vs f on modelled (B) K: {0.25: 6, 0.33: 6, 0.5: 6, 0.67: 6, 0.8: 6, 0.9: 6, 1.0: 6, 1.1: 6, 1.25: 6, 1.5: 6, 2.0: 6, 3.0: 6, 4.0: 6}
+
+20 modes: (A)/(B) at the model {4: 1.366, 5: 1.25, 6: 0.952, 7: 0.793, 8: 0.766, 12: 0.356, 16: 0.265, 24: 0.161, 28: 0.134, 29: 0.129, 30: 0.124, 32: 0.115, 40: 0.089}
+  f* (K_A/K_B factor to break even): {4: 0.547, 5: 0.65, 6: 1.099, 7: 1.568, 8: 1.677, 10: 4.647, 12: 7.393, 16: 13.161, 20: 22.57, 24: 34.62, 28: 49.323, 29: 53.515, 30: 57.717, 32: 66.698, 40: 109.593, 48: 154.166, 64: 288.682}
+  crossing vs f on modelled (A) K: {0.25: 5, 0.33: 5, 0.5: 5, 0.67: 6, 0.8: 6, 0.9: 6, 1.0: 6, 1.1: 7, 1.25: 7, 1.5: 7, 2.0: 9, 3.0: 10, 4.0: 10}
+  crossing vs f on modelled (B) K: {0.25: 10, 0.33: 10, 0.5: 9, 0.67: 7, 0.8: 7, 0.9: 7, 1.0: 6, 1.1: 6, 1.25: 6, 1.5: 6, 2.0: 5, 3.0: 5, 4.0: 5}
+
+28 modes: (A)/(B) at the model {4: 10.479, 5: 9.233, 6: 7.119, 7: 5.979, 8: 5.806, 12: 2.747, 16: 2.014, 24: 1.242, 28: 1.04, 29: 0.998, 30: 0.961, 32: 0.893, 40: 0.696}
+  f* (K_A/K_B factor to break even): {4: 0.011, 5: 0.013, 6: 0.022, 7: 0.031, 8: 0.033, 10: 0.09, 12: 0.141, 16: 0.257, 20: 0.433, 24: 0.656, 28: 0.927, 29: 1.004, 30: 1.08, 32: 1.245, 40: 2.025, 48: 2.889, 64: 5.348}
+  crossing vs f on modelled (A) K: {0.25: 16, 0.33: 18, 0.5: 22, 0.67: 25, 0.8: 27, 0.9: 28, 1.0: 29, 1.1: 31, 1.25: 33, 1.5: 35, 2.0: 40, 3.0: 49, 4.0: 56}
+  crossing vs f on modelled (B) K: {0.25: 56, 0.33: 50, 0.5: 40, 0.67: 35, 0.8: 33, 0.9: 31, 1.0: 29, 1.1: 28, 1.25: 27, 1.5: 25, 2.0: 22, 3.0: 18, 4.0: 16}
+
+scenarios (crossing L3 grid / integer; ratio N=6, N=29):
+  l3cd (A cover 0.566N, B cover 1.148N, margin 1.1):
+    11: 6 / 6; ratio N6 0.931 N29 0.120; K_A, K_B N6 3.04, 6.07; N29 16.4, 33.3
+    20: 6 / 6; ratio N6 0.952 N29 0.129; K_A, K_B N6 15.18, 23.56; N29 81.9, 129.3
+    28: 32 / 29; ratio N6 7.119 N29 0.998; K_A, K_B N6 1615.59, 103.99; N29 8717.6, 570.5
+  A affine 1.51+0.265N:
+    11: 6 / 6; ratio N6 0.931 N29 0.089; K_A, K_B N6 3.04, 6.07; N29 9.2, 33.3
+    20: 6 / 6; ratio N6 0.952 N29 0.095; K_A, K_B N6 15.18, 23.56; N29 45.9, 129.3
+    28: 24 / 23; ratio N6 7.119 N29 0.741; K_A, K_B N6 1615.59, 103.99; N29 4881.0, 570.5
+  B flat (max measured):
+    11: 6 / 6; ratio N6 0.931 N29 0.274; K_A, K_B N6 3.04, 6.07; N29 16.4, 6.7
+    20: 6 / 6; ratio N6 0.952 N29 0.294; K_A, K_B N6 15.18, 23.56; N29 81.9, 26.1
+    28: None / 126; ratio N6 7.119 N29 2.280; K_A, K_B N6 1615.59, 103.99; N29 8717.6, 115.2
+  A affine, B flat:
+    11: 6 / 6; ratio N6 0.931 N29 0.203; K_A, K_B N6 3.04, 6.07; N29 9.2, 6.7
+    20: 6 / 6; ratio N6 0.952 N29 0.218; K_A, K_B N6 15.18, 23.56; N29 45.9, 26.1
+    28: None / 67; ratio N6 7.119 N29 1.692; K_A, K_B N6 1615.59, 103.99; N29 4881.0, 115.2
+  A flat, B flat:
+    11: 6 / 6; ratio N6 0.931 N29 0.121; K_A, K_B N6 3.04, 6.07; N29 3.4, 6.7
+    20: 6 / 6; ratio N6 0.952 N29 0.130; K_A, K_B N6 15.18, 23.56; N29 16.8, 26.1
+    28: 32 / 30; ratio N6 7.119 N29 1.008; K_A, K_B N6 1615.59, 103.99; N29 1784.5, 115.2
+  data fit: a+bN least squares over measured N>=5, both:
+    11: 6 / 6; ratio N6 0.931 N29 0.178; K_A, K_B N6 3.04, 6.07; N29 9.2, 8.6
+    20: 6 / 6; ratio N6 0.952 N29 0.192; K_A, K_B N6 15.18, 23.56; N29 45.8, 33.3
+    28: None / 47; ratio N6 7.119 N29 1.492; K_A, K_B N6 1615.59, 103.99; N29 4871.6, 146.8
+  A cover, B lsq:
+    11: 6 / 6; ratio N6 0.931 N29 0.241; K_A, K_B N6 3.04, 6.07; N29 16.4, 8.6
+    20: 6 / 6; ratio N6 0.952 N29 0.260; K_A, K_B N6 15.18, 23.56; N29 81.9, 33.3
+    28: None / 68; ratio N6 7.119 N29 2.012; K_A, K_B N6 1615.59, 103.99; N29 8717.6, 146.8
+  margin 1.0:
+    11: 6 / 6; ratio N6 0.931 N29 0.120; K_A, K_B N6 3.04, 6.07; N29 16.4, 33.3
+    20: 6 / 6; ratio N6 0.951 N29 0.129; K_A, K_B N6 13.80, 21.42; N29 74.5, 117.5
+    28: 32 / 29; ratio N6 7.121 N29 0.998; K_A, K_B N6 1468.72, 94.54; N29 7925.1, 518.7
+  margin 1.25 (l3e7's +-25%):
+    11: 6 / 6; ratio N6 0.931 N29 0.120; K_A, K_B N6 3.04, 6.07; N29 16.4, 33.3
+    20: 6 / 6; ratio N6 0.952 N29 0.129; K_A, K_B N6 17.26, 26.77; N29 93.1, 146.9
+    28: 32 / 29; ratio N6 7.114 N29 0.998; K_A, K_B N6 1835.90, 118.17; N29 9906.4, 648.3
+  20/28 measured at N != 4 where available:
+    11: 6 / 6; ratio N6 0.931 N29 0.120; K_A, K_B N6 3.04, 6.07; N29 16.4, 33.3
+    20: 6 / 6; ratio N6 0.952 N29 0.129; K_A, K_B N6 15.18, 23.56; N29 81.9, 129.3
+    28: 32 / 29; ratio N6 7.119 N29 0.998; K_A, K_B N6 1615.59, 103.99; N29 8717.6, 570.5
+  with l3k measurements:
+    11: 6 / 6; ratio N6 0.931 N29 0.120; K_A, K_B N6 3.04, 6.07; N29 16.4, 33.3
+    20: 6 / 6; ratio N6 0.952 N29 0.129; K_A, K_B N6 15.18, 23.56; N29 81.9, 129.3
+    28: 32 / 29; ratio N6 7.119 N29 0.998; K_A, K_B N6 1615.59, 103.99; N29 8717.6, 570.5
+  with l3k measurements, B flat:
+    11: 6 / 6; ratio N6 0.931 N29 0.274; K_A, K_B N6 3.04, 6.07; N29 16.4, 6.7
+    20: 6 / 6; ratio N6 0.952 N29 0.294; K_A, K_B N6 15.18, 23.56; N29 81.9, 26.1
+    28: None / 126; ratio N6 7.119 N29 2.280; K_A, K_B N6 1615.59, 103.99; N29 8717.6, 115.2
+  with l3k measurements, A affine, B flat:
+    11: 6 / 6; ratio N6 0.931 N29 0.203; K_A, K_B N6 3.04, 6.07; N29 9.2, 6.7
+    20: 6 / 6; ratio N6 0.952 N29 0.218; K_A, K_B N6 15.18, 23.56; N29 45.9, 26.1
+    28: None / 67; ratio N6 7.119 N29 1.692; K_A, K_B N6 1615.59, 103.99; N29 4881.0, 115.2
+  with l3k measurements, data fit (lsq) both:
+    11: 6 / 6; ratio N6 0.931 N29 0.120; K_A, K_B N6 3.04, 6.07; N29 4.2, 8.6
+    20: 6 / 6; ratio N6 0.952 N29 0.129; K_A, K_B N6 15.18, 23.56; N29 21.2, 33.3
+    28: 32 / 30; ratio N6 7.119 N29 1.003; K_A, K_B N6 1615.59, 103.99; N29 2251.4, 146.8
+
+l3k measured: {'A 11 N8 pf': {'K': 2.9050265359016176, 'n_states': 12, 'dt': 0.2}, 'A 11 N8 raw': {'K': 5.719200948474436, 'n_states': 12, 'dt': 0.2}, 'A 20 N5 pf': {'K': 11.842048865625141, 'n_states': 2, 'dt': 0.2}, 'A 20 N5 raw': {'K': 16.558870311072212, 'n_states': 2, 'dt': 0.2}, 'A 28 N3 pf': {'K': 882.7078567514659, 'n_states': 84, 'dt': 0.00625}, 'A 28 N3 raw': {'K': 943.9536380009171, 'n_states': 84, 'dt': 0.00625}, 'B 11 N10 pf': {'K': 0.1029164881756725, 'n_states': 7, 'dt': 0.0}, 'B 11 N10 raw': {'K': 34.01301394599357, 'n_states': 7, 'dt': 0.0}, 'B 11 N11 pf': {'K': 0.08723164573884372, 'n_states': 1, 'dt': 0.0}, 'B 11 N11 raw': {'K': 36.11895472972311, 'n_states': 1, 'dt': 0.0}, 'B 28 N3 pf': {'K': 36.70580264641474, 'n_states': 444, 'dt': 0.05}, 'B 28 N3 raw': {'K': 41.26972103290604, 'n_states': 444, 'dt': 0.05}, 'B 28 N5 pf': {'K': 108.08904320471092, 'n_states': 8, 'dt': 0.025}, 'B 28 N5 raw': {'K': 130.0779295732823, 'n_states': 8, 'dt': 0.025}}

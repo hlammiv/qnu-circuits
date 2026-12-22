@@ -1,0 +1,3122 @@
+{
+ "c7c.mass_norm_vs_class_gaps": {
+  "desc": "c7c: ||H_mass|| in the N = 2 / 3 test sectors against the first class gaps (plateau upper edges <= 0.41) of the 11-mode grid",
+  "value": {
+   "norm_H_mass": {
+    "2": 0.7236067977499789,
+    "3": 1.0771601883432533
+   },
+   "class_gaps_11": [
+    0.178146,
+    0.229495,
+    0.356291,
+    0.407641
+   ]
+  },
+  "source": [
+   "c7c/structure.json cross[*].norm_mass",
+   "c7a/plateaus_11.csv hi"
+  ],
+  "check": {
+   "expected": "0.72 / 1.08 vs 0.18-0.41",
+   "ok": true
+  }
+ },
+ "c10f.err_ratio_per_unit_zmax": {
+  "desc": "c10f: truncation error of <n_e> (to the family's largest grid) divided by the error at z_max + 1, consecutive z_max, N = 2, 3, mu = 0.05, 0.3, per grid family",
+  "value": {
+   "families": {
+    "2D-flux": {
+     "min": 1.3436191693308597,
+     "max": 3.086026470198274,
+     "geomean": 1.9082087721075138,
+     "n": 16
+    },
+    "2D-full": {
+     "min": 2.0756026695641525,
+     "max": 5.516581205724247,
+     "geomean": 2.876163322635157,
+     "n": 12
+    },
+    "3D-flux": {
+     "min": 2.349781373660195,
+     "max": 4.397713025254487,
+     "geomean": 3.1180507546264904,
+     "n": 8
+    },
+    "3D-full": {
+     "min": 9.44844768385283,
+     "max": 13.475656015766624,
+     "geomean": 10.796293364290047,
+     "n": 4
+    }
+   },
+   "per_case": {
+    "N2-mu0.05-2D-flux": {
+     "z2/z3": 2.1301040733830887,
+     "z3/z4": 1.7728980103697318,
+     "z4/z5": 1.8700643554036929,
+     "z5/z6": 2.0885508891303326
+    },
+    "N2-mu0.05-2D-full": {
+     "z2/z3": 2.85483846925885,
+     "z3/z4": 2.504928533690659,
+     "z4/z5": 2.6288859111661753
+    },
+    "N2-mu0.05-3D-flux": {
+     "z2/z3": 3.0889638149003438,
+     "z3/z4": 3.2408572535352214
+    },
+    "N2-mu0.05-3D-full": {
+     "z2/z3": 9.44844768385283
+    },
+    "N2-mu0.3-2D-flux": {
+     "z2/z3": 3.086026470198274,
+     "z3/z4": 1.876153702038484,
+     "z4/z5": 1.675418503871837,
+     "z5/z6": 1.4337952710295403
+    },
+    "N2-mu0.3-2D-full": {
+     "z2/z3": 4.646863513227723,
+     "z3/z4": 2.3103899697063244,
+     "z4/z5": 2.1448845448135088
+    },
+    "N2-mu0.3-3D-flux": {
+     "z2/z3": 4.397713025254487,
+     "z3/z4": 2.349781373660195
+    },
+    "N2-mu0.3-3D-full": {
+     "z2/z3": 13.475656015766624
+    },
+    "N3-mu0.05-2D-flux": {
+     "z2/z3": 1.7947762563387668,
+     "z3/z4": 1.7954940735221787,
+     "z4/z5": 1.8089758237629483,
+     "z5/z6": 2.2481564279688646
+    },
+    "N3-mu0.05-2D-full": {
+     "z2/z3": 2.311231408095753,
+     "z3/z4": 2.453770308092183,
+     "z4/z5": 3.572292102797996
+    },
+    "N3-mu0.05-3D-flux": {
+     "z2/z3": 2.885453947672748,
+     "z3/z4": 2.8913733620641087
+    },
+    "N3-mu0.05-3D-full": {
+     "z2/z3": 9.65519111321674
+    },
+    "N3-mu0.3-2D-flux": {
+     "z2/z3": 1.3436191693308597,
+     "z3/z4": 3.04890191011225,
+     "z4/z5": 1.7691920331907829,
+     "z5/z6": 1.5859931461512073
+    },
+    "N3-mu0.3-2D-full": {
+     "z2/z3": 5.516581205724247,
+     "z3/z4": 3.1909958698264913,
+     "z4/z5": 2.0756026695641525
+    },
+    "N3-mu0.3-3D-flux": {
+     "z2/z3": 3.6082123331513203,
+     "z3/z4": 2.868982941583616
+    },
+    "N3-mu0.3-3D-full": {
+     "z2/z3": 11.05165843875775
+    }
+   }
+  },
+  "source": [
+   "c10f/c10f.json combine/errors/<case>/err/z*"
+  ],
+  "check": {
+   "expected": "2D flux ~2x (1.3-3.1x); 2D full 2-5.5x; 3D faster",
+   "ok": true
+  }
+ },
+ "c10f.zmax3_to_4_flux_N3": {
+  "desc": "c10f: N = 3 truncation error, 2D flux z_max = 3 (11 modes) over z_max = 4 (20 modes)",
+  "value": {
+   "mu=0.05": 1.7954940735221787,
+   "mu=0.3": 3.04890191011225
+  },
+  "source": [
+   "c10f/c10f.json combine/errors/N3-mu{0.05,0.3}-2D-flux/err/{z3,z4}"
+  ],
+  "check": {
+   "expected": "1.8-3x",
+   "ok": true
+  }
+ },
+ "c10.W_sum_per_M2": {
+  "desc": "c10 wbuild: W SUM / M^2 per grid (2D and 3D); c10i: (A) twirl W, 3D z2 full (32 modes) over 2D z3 full (28 modes)",
+  "value": {
+   "per_grid": {
+    "2D-z3-flux": 2.8595041322314048,
+    "2D-z3-full": 2.9107142857142856,
+    "2D-z5-flux": 2.507755102040816,
+    "3D-z1-full": 2.7222222222222223,
+    "3D-z2-flux": 2.33,
+    "3D-z2-full": 3.326171875
+   },
+   "range_2D": [
+    2.507755102040816,
+    2.9107142857142856
+   ],
+   "range_3D": [
+    2.33,
+    3.326171875
+   ],
+   "c10i_full_3D_over_2D": {
+    "W_only_nt": 2.0765027322404372,
+    "point_nt": 2.0346534653465347,
+    "point_ft_T_plus_2units": 1.9104761904761904,
+    "point_nt_per_M2": 1.5577815594059408
+   }
+  },
+  "source": [
+   "c10/c10.json wbuild/<grid>/{sum,M}",
+   "c10i/c10i.json summary/W/{3d-z2-full,2d-z3-full}/{nt,ft}"
+  ],
+  "check": {
+   "expected": "2.3-3.3 SUM per M^2 in 2D and 3D; 3D full twirl W 2x",
+   "ok": true
+  },
+  "note": "twirl W ratio is per point (per register); per mode pair (/ M^2) the NT point ratio is the point_nt_per_M2 entry"
+ },
+ "c1a.adder_physics_case": {
+  "desc": "c1a: adder for the z_max = 3 physics case (z1, z2 on 2 trits, Z on 3): SUM-type count and 2q depth (raw and after the SUM peephole), T and T-depth, ancillas",
+  "value": {
+   "ours native": {
+    "sum": 30,
+    "sum_pp": 30,
+    "depth2": 27,
+    "depth2_pp": 27,
+    "T": 0,
+    "T_depth": 0,
+    "exact_ft": false,
+    "ancillas": 1
+   },
+   "ours exact Clifford+T": {
+    "sum": 75,
+    "sum_pp": 75,
+    "depth2": 53,
+    "depth2_pp": 53,
+    "T": 72,
+    "T_depth": 44,
+    "exact_ft": true,
+    "ancillas": 1
+   },
+   "BCRS native": {
+    "sum": 44,
+    "sum_pp": 38,
+    "depth2": 38,
+    "depth2_pp": 33,
+    "T": 0,
+    "T_depth": 0,
+    "exact_ft": false,
+    "ancillas": 1
+   },
+   "BCRS Clifford+P9": {
+    "sum": 180,
+    "sum_pp": 160,
+    "depth2": 159,
+    "depth2_pp": 141,
+    "T": 120,
+    "T_depth": 105,
+    "exact_ft": true,
+    "ancillas": 1
+   }
+  },
+  "source": [
+   "recomputed: qnu.arith.ripple_adder(3, n_a=2), qnu.arith_bcrs.ours_ripple_adder_exact_ft(3, 2), balanced_bcrs_adder(2, mode=native / p9); qnu.resources.nearterm_counts / ft_counts"
+  ],
+  "check": {
+   "expected": "SUM/depth (pp) 30/27, 75/53, 38/33, 160/141; T/Td 72/44, 120/105; 1 ancilla",
+   "ok": true
+  }
+ },
+ "c9d.insertion_vs_mergesort": {
+  "desc": "c9d / c9: built insertion antisymmetriser law (SUM C(N,2)(27L+1)+3 floor((N-2)^2/4), T 75 L C(N,2)) against the odd-even mergesort seed-route estimate (N = 2^p); crossing N by log-log interpolation between the estimate's grid points",
+  "value": {
+   "L=5": {
+    "N": [
+     2,
+     4,
+     8,
+     16,
+     32
+    ],
+    "insertion_sum": [
+     136,
+     819,
+     3835,
+     16467,
+     68131
+    ],
+    "mergesort_sum": [
+     210,
+     1189,
+     4984,
+     19962,
+     65025
+    ],
+    "insertion_T": [
+     375,
+     2250,
+     10500,
+     45000,
+     186000
+    ],
+    "mergesort_T": [
+     579,
+     3276,
+     13839,
+     55377,
+     181674
+    ],
+    "crossing_sum": 27.95192993838073,
+    "crossing_T": 29.818621974906932
+   },
+   "L=7": {
+    "N": [
+     2,
+     4,
+     8,
+     16,
+     32
+    ],
+    "insertion_sum": [
+     190,
+     1143,
+     5347,
+     22947,
+     94915
+    ],
+    "mergesort_sum": [
+     264,
+     1459,
+     6010,
+     23364,
+     75339
+    ],
+    "insertion_T": [
+     525,
+     3150,
+     14700,
+     63000,
+     260400
+    ],
+    "mergesort_T": [
+     729,
+     4026,
+     16689,
+     64827,
+     210324
+    ],
+    "crossing_sum": 16.822590859361597,
+    "crossing_T": 17.364311657850973
+   },
+   "law_max_dev_vs_built": 0
+  },
+  "source": [
+   "c9d/antisym_n.json costs (law check)",
+   "c9/c9_costs.out section 4 (estimate table)"
+  ],
+  "check": {
+   "expected": "crossing N ~ 30 (L = 5)",
+   "ok": true
+  }
+ },
+ "c9.minus_state": {
+  "desc": "c9: |-> by F|0>, measure 'level 2 or not', keep 'not', then diag(1,-1,1): success probability and overlap with |->; inertness of 2 in Z[zeta_9] (order of 2 mod 9 vs phi(9) = 6); class of the unitary |-> prep gate in qnu.resources",
+  "value": {
+   "success": 0.6666666666666665,
+   "overlap_with_minus": 1.0000000000000002,
+   "order_2_mod_9": 6,
+   "phi_9": 6,
+   "MINUS_PREP_class": "other"
+  },
+  "source": [
+   "recomputed: numpy; qnu.antisym.MINUS_PREP; qnu.resources.classify_1q"
+  ],
+  "check": {
+   "expected": "success 2/3; unitary prep class other",
+   "ok": true
+  }
+ },
+ "c4.distinct_lambda_stable": {
+  "desc": "c4: number of distinct non-null lambda per grid / treatment, absolute fusion at 1e-9 vs relative at 1e-6 (stored), and refused at 1e-11 / 1e-9 / 1e-7 abs and 1e-8 / 1e-6 rel from the block csv (12 significant digits)",
+  "value": {
+   "stored_abs_rel": {
+    "11/A": [
+     13,
+     13
+    ],
+    "11/B0": [
+     12,
+     12
+    ],
+    "11/B0.3": [
+     15,
+     15
+    ],
+    "11/B1": [
+     15,
+     15
+    ],
+    "28/A": [
+     16,
+     16
+    ],
+    "28/B0": [
+     23,
+     23
+    ],
+    "28/B0.3": [
+     28,
+     28
+    ],
+    "28/B1": [
+     21,
+     21
+    ],
+    "35/A": [
+     55,
+     55
+    ],
+    "35/B0": [
+     99,
+     99
+    ],
+    "35/B0.3": [
+     125,
+     125
+    ],
+    "35/B1": [
+     83,
+     83
+    ]
+   },
+   "refused": {
+    "11/A": {
+     "abs 1e-11": 13,
+     "abs 1e-9": 13,
+     "abs 1e-7": 13,
+     "rel 1e-8": 13,
+     "rel 1e-6": 13
+    },
+    "11/B0": {
+     "abs 1e-11": 12,
+     "abs 1e-9": 12,
+     "abs 1e-7": 12,
+     "rel 1e-8": 12,
+     "rel 1e-6": 12
+    },
+    "11/B0.3": {
+     "abs 1e-11": 15,
+     "abs 1e-9": 15,
+     "abs 1e-7": 15,
+     "rel 1e-8": 15,
+     "rel 1e-6": 15
+    },
+    "11/B1": {
+     "abs 1e-11": 15,
+     "abs 1e-9": 15,
+     "abs 1e-7": 15,
+     "rel 1e-8": 15,
+     "rel 1e-6": 15
+    },
+    "28/A": {
+     "abs 1e-11": 16,
+     "abs 1e-9": 16,
+     "abs 1e-7": 16,
+     "rel 1e-8": 16,
+     "rel 1e-6": 16
+    },
+    "28/B0": {
+     "abs 1e-11": 23,
+     "abs 1e-9": 23,
+     "abs 1e-7": 23,
+     "rel 1e-8": 23,
+     "rel 1e-6": 23
+    },
+    "28/B0.3": {
+     "abs 1e-11": 28,
+     "abs 1e-9": 28,
+     "abs 1e-7": 28,
+     "rel 1e-8": 28,
+     "rel 1e-6": 28
+    },
+    "28/B1": {
+     "abs 1e-11": 21,
+     "abs 1e-9": 21,
+     "abs 1e-7": 21,
+     "rel 1e-8": 21,
+     "rel 1e-6": 21
+    },
+    "35/A": {
+     "abs 1e-11": 55,
+     "abs 1e-9": 55,
+     "abs 1e-7": 55,
+     "rel 1e-8": 55,
+     "rel 1e-6": 55
+    },
+    "35/B0": {
+     "abs 1e-11": 99,
+     "abs 1e-9": 99,
+     "abs 1e-7": 99,
+     "rel 1e-8": 99,
+     "rel 1e-6": 99
+    },
+    "35/B0.3": {
+     "abs 1e-11": 125,
+     "abs 1e-9": 125,
+     "abs 1e-7": 125,
+     "rel 1e-8": 125,
+     "rel 1e-6": 125
+    },
+    "35/B1": {
+     "abs 1e-11": 83,
+     "abs 1e-9": 83,
+     "abs 1e-7": 83,
+     "rel 1e-8": 83,
+     "rel 1e-6": 83
+    }
+   }
+  },
+  "source": [
+   "c4/summary.csv n_lambda_abs, n_lambda_rel",
+   "c4/blocks_{11,28,35}.csv lam (null = 0)",
+   "c4/block_table.py fuse_abs / fuse_rel"
+  ],
+  "check": {
+   "expected": "same count at 1e-9 abs and 1e-6 rel",
+   "ok": true
+  }
+ },
+ "c3.multiplexed_ft": {
+  "desc": "c3: FT multiplexed flavor gate (anc_ft). Stored rows (one reference control): T = sum_j [2 c_j (12L - 9) + 24] (12 if c_j = 0) with c_j = min(|S_j|, 3^L - |S_j|) from the script's seeded assignment, m arbitrary rotations, L + 2 ancillas; built with 2n = 4 reference controls: ancillas and rotations",
+  "value": {
+   "stored_rows": [
+    {
+     "L": 1,
+     "m": 1,
+     "c_j": [
+      0
+     ],
+     "T_formula": 12,
+     "T_out": 12,
+     "rot": 1,
+     "anc": 3
+    },
+    {
+     "L": 1,
+     "m": 2,
+     "c_j": [
+      1,
+      1
+     ],
+     "T_formula": 60,
+     "T_out": 60,
+     "rot": 2,
+     "anc": 3
+    },
+    {
+     "L": 1,
+     "m": 3,
+     "c_j": [
+      1,
+      1,
+      1
+     ],
+     "T_formula": 90,
+     "T_out": 90,
+     "rot": 3,
+     "anc": 3
+    },
+    {
+     "L": 2,
+     "m": 1,
+     "c_j": [
+      0
+     ],
+     "T_formula": 12,
+     "T_out": 12,
+     "rot": 1,
+     "anc": 4
+    },
+    {
+     "L": 2,
+     "m": 2,
+     "c_j": [
+      4,
+      4
+     ],
+     "T_formula": 288,
+     "T_out": 288,
+     "rot": 2,
+     "anc": 4
+    },
+    {
+     "L": 2,
+     "m": 3,
+     "c_j": [
+      3,
+      3,
+      3
+     ],
+     "T_formula": 342,
+     "T_out": 342,
+     "rot": 3,
+     "anc": 4
+    },
+    {
+     "L": 2,
+     "m": 4,
+     "c_j": [
+      3,
+      2,
+      2,
+      2
+     ],
+     "T_formula": 366,
+     "T_out": 366,
+     "rot": 4,
+     "anc": 4
+    },
+    {
+     "L": 2,
+     "m": 5,
+     "c_j": [
+      2,
+      2,
+      2,
+      2,
+      1
+     ],
+     "T_formula": 390,
+     "T_out": 390,
+     "rot": 5,
+     "anc": 4
+    },
+    {
+     "L": 2,
+     "m": 6,
+     "c_j": [
+      2,
+      2,
+      2,
+      1,
+      1,
+      1
+     ],
+     "T_formula": 414,
+     "T_out": 414,
+     "rot": 6,
+     "anc": 4
+    },
+    {
+     "L": 2,
+     "m": 7,
+     "c_j": [
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "T_formula": 438,
+     "T_out": 438,
+     "rot": 7,
+     "anc": 4
+    },
+    {
+     "L": 2,
+     "m": 8,
+     "c_j": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "T_formula": 462,
+     "T_out": 462,
+     "rot": 8,
+     "anc": 4
+    },
+    {
+     "L": 2,
+     "m": 9,
+     "c_j": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "T_formula": 486,
+     "T_out": 486,
+     "rot": 9,
+     "anc": 4
+    }
+   ],
+   "built_2n_controls": [
+    {
+     "L": 1,
+     "n": 2,
+     "ref_controls": 4,
+     "m": 2,
+     "ancillas": 6,
+     "L_plus_2n_plus_1": 6,
+     "arb_rotations": 2,
+     "T": 96,
+     "other_nonexact_1q": 2
+    },
+    {
+     "L": 2,
+     "n": 2,
+     "ref_controls": 4,
+     "m": 2,
+     "ancillas": 7,
+     "L_plus_2n_plus_1": 7,
+     "arb_rotations": 2,
+     "T": 324,
+     "other_nonexact_1q": 2
+    }
+   ]
+  },
+  "source": [
+   "c3/c3_counts.out (multiplexed table); assignment replayed from c3/c3_counts.py (seed 0)",
+   "recomputed: qnu.flavor.multiplexed_flavor_gate(method='anc_ft'), qnu.resources.ft_counts"
+  ],
+  "check": {
+   "expected": "ancillas L+2n+1; T linear in L sum_j c_j; m arbitrary angles",
+   "ok": true
+  },
+  "note": "other_nonexact_1q counts the two fixed B12 reflections (excluded from the FT entries)"
+ },
+ "c6d.groups_per_order2_step": {
+  "desc": "c6d: (A) cyclic twirl on 11 modes: points per order-2 step (2L - 1) and groups per step (3 per point)",
+  "value": {
+   "L": {
+    "2": 28,
+    "3": 28,
+    "4": 28,
+    "5": 28
+   },
+   "points": {
+    "2": 55,
+    "3": 55,
+    "4": 55,
+    "5": 55
+   },
+   "groups": {
+    "2": 165,
+    "3": 165,
+    "4": 165,
+    "5": 165
+   }
+  },
+  "source": [
+   "c6d/c6d.json census/cyc ft/<N>/{L,points}"
+  ],
+  "check": {
+   "expected": "L = 28, 165 groups",
+   "ok": true
+  }
+ },
+ "c6h.B0_collective_count_vs_pairwise": {
+  "desc": "c6h: (B) at dE_tol = 0 on 11 modes, FT T-eq per step: collective step (shared W, count layers) over the pairwise product, vs N; first grid N below 1 and log-log crossing",
+  "value": {
+   "N": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    12,
+    16,
+    24,
+    32
+   ],
+   "ratio": [
+    34.6090045094203,
+    10.377682902861647,
+    6.604325602200926,
+    5.414524119518152,
+    4.138480350681726,
+    2.6957677336081227,
+    1.5612344946245997,
+    1.199923881778101,
+    0.7294750717893576,
+    0.5218933499165395
+   ],
+   "first_grid_N_below": 24,
+   "log_interp_crossing": 18.561209186972423
+  },
+  "source": [
+   "c6h/c6h.json B0/per_step/11[*].{coll_ft_shared_count,pair_ft}"
+  ],
+  "check": {
+   "expected": "crossing N ~ 20",
+   "ok": true
+  }
+ },
+ "l3cd.A20_census_split_fix": {
+  "desc": "l3cd: (A) 20 FT total (pairwise layers, shared W L3i2, Clifford+D measured, max-state K, eps = 1e-3) with the per-kind census law over the same total with the earlier N = 3 kind split of units_ii",
+  "value": {
+   "new_over_old": {
+    "2": 0.9252627883397624,
+    "3": 1.0,
+    "4": 1.071904272083989,
+    "5": 1.141098758172644,
+    "6": 1.2076126320402978,
+    "8": 1.3332808220160115,
+    "12": 1.5578138320005523,
+    "16": 1.7522089858872991,
+    "24": 2.0712804323782654,
+    "32": 2.321772203160136
+   },
+   "rows": [
+    {
+     "N": 2,
+     "old": 1209815637.0392141,
+     "new": 1119397389.7039492,
+     "new_over_old": 0.9252627883397624
+    },
+    {
+     "N": 3,
+     "old": 1885972025.488169,
+     "new": 1885972025.488169,
+     "new_over_old": 1.0
+    },
+    {
+     "N": 4,
+     "old": 2626433085.6357803,
+     "new": 2815284844.8357267,
+     "new_over_old": 1.071904272083989
+    },
+    {
+     "N": 5,
+     "old": 3866504835.116944,
+     "new": 4412063865.820468,
+     "new_over_old": 1.141098758172644
+    },
+    {
+     "N": 6,
+     "old": 4954750900.745457,
+     "new": 5983419776.353257,
+     "new_over_old": 1.2076126320402978
+    },
+    {
+     "N": 8,
+     "old": 8560588442.83357,
+     "new": 11413668396.00191,
+     "new_over_old": 1.3332808220160115
+    },
+    {
+     "N": 12,
+     "old": 17400092018.497524,
+     "new": 27106104024.497852,
+     "new_over_old": 1.5578138320005523
+    },
+    {
+     "N": 16,
+     "old": 29308248810.254417,
+     "new": 51354176925.94853,
+     "new_over_old": 1.7522089858872991
+    },
+    {
+     "N": 24,
+     "old": 62949017830.51014,
+     "new": 130385068869.76619,
+     "new_over_old": 2.0712804323782654
+    },
+    {
+     "N": 32,
+     "old": 110853810819.15137,
+     "new": 257377296574.27798,
+     "new_over_old": 2.321772203160136
+    }
+   ]
+  },
+  "source": [
+   "recomputed: l3cd.price / ft_shared / step2_law; l3/l3.json tables/L3b/rows A20_ft; l3cd/l3cd.json A20_census_fix/legacy_split_used_by_frozen_blocks, census_corr, rows (new totals asserted equal to rows[*].A_FT_pairwise_L3i2.Teq_CD_meas_Kmax)"
+  ],
+  "check": {
+   "expected": "+7% at N = 4, 2.3x at N = 32 (old totals 2.63e9 / 1.11e11)",
+   "ok": true
+  }
+ },
+ "l2a.kg_vs_pairwise_N4": {
+  "desc": "l2a / l1f / c6e2: (A) N = 4, 11 modes, err_A(6) of the pairwise product over that of the collective kg step at equal dt (order 2; eeee): l1f relabeled pairwise, c6e2 layers-cyclic and lexicographic pairwise",
+  "value": {
+   "l1f_relabeled": {
+    "0.2": {
+     "kg": 0.053937685815472466,
+     "pairwise_relabeled": 0.08203374981868063,
+     "ratio": 1.5208985809908175
+    },
+    "0.1": {
+     "kg": 0.013335070654412034,
+     "pairwise_relabeled": 0.020466468901435123,
+     "ratio": 1.5347851865084492
+    },
+    "0.05": {
+     "kg": 0.0033244819459902247,
+     "pairwise_relabeled": 0.0051132378393165335,
+     "ratio": 1.5380555293686555
+    }
+   },
+   "c6e2_layers_cyclic": {
+    "0.4": 1.2776565643057733,
+    "0.2": 1.3040020884264376,
+    "0.1": 1.2937102862459389,
+    "0.05": 1.2918878819443629
+   },
+   "c6e2_lex": {
+    "0.4": 1.4557259534434828,
+    "0.2": 1.520898580990359,
+    "0.1": 1.5347851865080255,
+    "0.05": 1.5380555293774927
+   }
+  },
+  "source": [
+   "l2a/l2a.json classical/<dt>/series[-1]/err_A[0]",
+   "l1f/leak_bound.json n4/A/runs/o2/<dt>/errA_T",
+   "c6e2/c6e2.json a4/runs/{fcoll-kg,spw-layers-cyclic,spw-none}/<dt>/errA_T"
+  ],
+  "check": {
+   "expected": "1.5x (l1f relabeled); 1.3x (layers-cyclic)",
+   "ok": true
+  }
+ },
+ "c6e3.eps_star_det_N2_dt0.1": {
+  "desc": "c6e3: synthesis error per gate at which the synthesis deviation equals the Trotter error at t = 6, deterministic (shared) compilation, N = 2, order 2, dt = 0.1, 11 modes",
+  "value": {
+   "angle": {
+    "seeds": 3,
+    "dev_over_eps": 168.17445704834026,
+    "trotter_err": 0.00828573595183813,
+    "eps_star": 4.92686945286612e-05
+   },
+   "unitary": {
+    "seeds": 3,
+    "dev_over_eps": 156.79519601857706,
+    "trotter_err": 0.00828573595183813,
+    "eps_star": 5.284432279963755e-05
+   }
+  },
+  "source": [
+   "c6e3/c6e3.json runs (N=2, order=2, dt=0.1, sharing=det, comps=all, eps=1e-5): trotter[-1] / rms_seeds(dev[-1] / eps)"
+  ],
+  "check": {
+   "expected": "eps <~ 5e-5",
+   "ok": true
+  }
+ },
+ "l1i3.K9_time_extrapolation": {
+  "desc": "l1i3: CP-SAT time for the K = 9 cancelling-cycle search extrapolated from the K = 3 and 6 solves (two points per form); 'squares': the K 6 -> 9 growth factor is the square of the 3 -> 6 one; 'constant': same factor",
+  "value": {
+   "per_form": {
+    "tour": {
+     "t3": 0.55,
+     "t6": 115.72,
+     "growth_3_to_6": 210.39999999999998,
+     "t9_if_growth_squares": 5122711.475199998,
+     "t9_if_growth_constant": 24347.487999999998,
+     "spent_K9": 16000.08
+    },
+    "lex": {
+     "t3": 1.0,
+     "t6": 320.06,
+     "growth_3_to_6": 320.06,
+     "t9_if_growth_squares": 32786435.456216,
+     "t9_if_growth_constant": 102438.4036,
+     "spent_K9": 30000.11
+    }
+   },
+   "range_growth_squares": [
+    5122711.475199998,
+    32786435.456216
+   ]
+  },
+  "source": [
+   "l1i3/results.jsonl (nfix = 0 rows)"
+  ],
+  "check": {
+   "expected": "1e6-1e7 s",
+   "ok": true,
+   "comment": "with a constant growth factor the estimate is 2e4-1e5 s, of the order of the 1.6e4 / 3e4 s already spent; the 1e6-1e7 s figure assumes the factor itself grows (squares)"
+  }
+ },
+ "l3.flagsq_minus_walk_T": {
+  "desc": "l3: (B) 11-mode FT T per step, flagsq kinetic step minus walk kinetic step",
+  "value": {
+   "diff": {
+    "3": 108.0,
+    "4": 144.0
+   },
+   "per_N": {
+    "3": 36.0,
+    "4": 36.0
+   }
+  },
+  "source": [
+   "l3/l3.json tables/L3a (B) 11 ... walk / flagsq ft_T, N = 3, 4"
+  ],
+  "check": {
+   "expected": "36N",
+   "ok": true
+  }
+ },
+ "l3.pair_term_share_of_SUM": {
+  "desc": "(B) NT step at dE_tol = 0.3: share of the SUM in pair terms (2C(N,2) - floor(N/2) pair terms per order-2 step), 11 / 20 modes (C10h) and 28 modes (L2d)",
+  "value": {
+   "rows": {
+    "11/N3": {
+     "pair": 406,
+     "step": 2069.0,
+     "share": 0.9811503141614306
+    },
+    "11/N4": {
+     "pair": 406,
+     "step": 4112.0,
+     "share": 0.9873540856031129
+    },
+    "20/N3": {
+     "pair": 1416,
+     "step": 7161.0,
+     "share": 0.9886887306242145
+    },
+    "20/N4": {
+     "pair": 1416,
+     "step": 14268.0,
+     "share": 0.992430613961312
+    },
+    "28/N3": {
+     "pair": 2128,
+     "step": 10754.0,
+     "share": 0.9893992932862191
+    },
+    "28/N4": {
+     "pair": 2128,
+     "step": 21432.0,
+     "share": 0.9929078014184397
+    }
+   },
+   "min": 0.9811503141614306,
+   "max": 0.9929078014184397
+  },
+  "source": [
+   "c10h/c10h.json summary/pair/<grid>/0.3/nt/after/sum, summary/step/<grid>/N<N>/0.3/nt/after/sum",
+   "l2d/l2d.json summary/cost/z3-full/0.3/{pair_nt,N3_nt,N4_nt}/sum"
+  ],
+  "check": {
+   "expected": ">98%",
+   "ok": true
+  }
+ },
+ "l3.commutator_bound_over_empirical": {
+  "desc": "l3: second-order commutator bound alpha over the empirical Trotter constant at N = 3 (exact partial sums and triangle count), (A) pairwise 11, (B) 0.3 on 11 and 20 modes",
+  "value": {
+   "per_case": {
+    "11 B0.3": {
+     "exact": 171.96685118401652,
+     "count": 314.39968673899324
+    },
+    "11 A": {
+     "exact": 42.824885803901836,
+     "count": 103.36965323508599
+    },
+    "20 B0.3": {
+     "exact": 360.9494064667014,
+     "count": 557.2228526075796
+    }
+   },
+   "range": [
+    42.824885803901836,
+    557.2228526075796
+   ]
+  },
+  "source": [
+   "l3/l3.json tables/L3c/bound (N = 3) ratio_exact_over_emp, ratio_count_over_emp"
+  ],
+  "check": {
+   "expected": "40-560x",
+   "ok": true
+  }
+ },
+ "l3e.product_space_sector_N8": {
+  "desc": "l3e2: (B) product-space momentum sector (ordered mode tuples of the 11-mode grid with the chain state's total momentum, times 3^N flavors) at N = 7 (checked against l3e2) and N = 8",
+  "value": {
+   "7": {
+    "Z": [
+     12,
+     0
+    ],
+    "mode_tuples": 455980,
+    "amplitudes": 997228260
+   },
+   "8": {
+    "Z": [
+     13,
+     2
+    ],
+    "mode_tuples": 4156208,
+    "amplitudes": 27268880688
+   }
+  },
+  "source": [
+   "recomputed: qnu.grid.modes(3, True), CHAIN of l3e/l3e.py; check l3e2/l3e2.json fits/N7_chain_complex128/state_dim"
+  ],
+  "check": {
+   "expected": "3e10 amplitudes at N = 8",
+   "ok": true
+  }
+ },
+ "l2c.Z_nonconservation": {
+  "desc": "l2c / l2a: (A) circuit, N = 4, dt = 0.1: max weight outside the total-momentum sector, its square root over err_A(6) per state (eeee, eemumu, coh); weight ratio dt 0.2 / 0.1 and its log2 slope",
+  "value": {
+   "max_weight_dt0.1": 1.1396804065033628e-05,
+   "max_weight_dt0.2": 0.0001856036660510263,
+   "slope_weight": 4.025523986708193,
+   "per_state_sqrt_weight_over_errA": [
+    0.2505648867887033,
+    0.2687791474599754,
+    0.26136945925377036
+   ]
+  },
+  "source": [
+   "l2c/l2c.json summary/circuit {0.1,0.2}/max_out_of_sector, runs/circuit 0.1/series[*]/out_of_sector",
+   "l2a/l2a.json classical/0.1/series[-1]/err_A"
+  ],
+  "check": {
+   "expected": "weight slope ~4 (amplitude dt^2); ~25% of err_A",
+   "ok": true
+  }
+ },
+ "l2c.S_rel_err_dt0.2": {
+  "desc": "l2c: (A) circuit, N = 4, dt = 0.2: max_t |S_circuit - S_exact| over the exact max S, per state",
+  "value": {
+   "eeee": 0.003856289672606125,
+   "eemumu": 0.002212982552874134,
+   "coh": 0.0031624376268868755
+  },
+  "source": [
+   "l2c/l2c.json summary/circuit 0.2/max_abs_dS, summary/exact <state>/S_max"
+  ],
+  "check": {
+   "expected": "0.4%",
+   "ok": true
+  }
+ },
+ "l5.trotter_error_mode_occupation": {
+  "desc": "l5a: noiseless circuit vs exact, max_t |Delta N_m| (mode occupations), N = 2 and 4, (A) and (B) with dE_tol = None, max over states, per dt",
+  "value": {
+   "max_by_dt": {
+    "0.4": 0.12017777166274646,
+    "0.2": 0.02990954190577355
+   },
+   "rows": {
+    "0.4": [
+     {
+      "sec": "a2",
+      "N": 2,
+      "circuit": "A",
+      "state": "ee",
+      "err": 0.12017777166274646
+     },
+     {
+      "sec": "a2",
+      "N": 2,
+      "circuit": "A",
+      "state": "e\u03bc",
+      "err": 0.05006367278946566
+     },
+     {
+      "sec": "a2",
+      "N": 2,
+      "circuit": "B",
+      "state": "ee",
+      "err": 0.11172941654186097
+     },
+     {
+      "sec": "a2",
+      "N": 2,
+      "circuit": "B",
+      "state": "e\u03bc",
+      "err": 0.047318747867714506
+     },
+     {
+      "sec": "a4a",
+      "N": 4,
+      "circuit": "A",
+      "state": "eeee",
+      "err": 0.0824353284348241
+     },
+     {
+      "sec": "a4a",
+      "N": 4,
+      "circuit": "A",
+      "state": "eemumu",
+      "err": 0.04953134569232853
+     },
+     {
+      "sec": "a4a",
+      "N": 4,
+      "circuit": "A",
+      "state": "coh",
+      "err": 0.07675498629657312
+     },
+     {
+      "sec": "a4b",
+      "N": 4,
+      "circuit": "B",
+      "state": "eeee",
+      "err": 0.10501662975582055
+     },
+     {
+      "sec": "a4b",
+      "N": 4,
+      "circuit": "B",
+      "state": "ee\u03bc\u03bc",
+      "err": 0.06446506900805093
+     }
+    ],
+    "0.2": [
+     {
+      "sec": "a2",
+      "N": 2,
+      "circuit": "A",
+      "state": "ee",
+      "err": 0.02990954190577355
+     },
+     {
+      "sec": "a2",
+      "N": 2,
+      "circuit": "A",
+      "state": "e\u03bc",
+      "err": 0.012837886585748581
+     },
+     {
+      "sec": "a2",
+      "N": 2,
+      "circuit": "B",
+      "state": "ee",
+      "err": 0.027297420330037014
+     },
+     {
+      "sec": "a2",
+      "N": 2,
+      "circuit": "B",
+      "state": "e\u03bc",
+      "err": 0.011841096817907681
+     },
+     {
+      "sec": "a4b",
+      "N": 4,
+      "circuit": "B",
+      "state": "eeee",
+      "err": 0.027849808134717713
+     },
+     {
+      "sec": "a4b",
+      "N": 4,
+      "circuit": "B",
+      "state": "ee\u03bc\u03bc",
+      "err": 0.01653741144892895
+     }
+    ]
+   }
+  },
+  "source": [
+   "l5/l5.json {a2,a4a,a4b}[*]/states/<state>/max_err_occ_circ"
+  ],
+  "check": {
+   "expected": "<= 0.12 at dt 0.4, 0.03 at 0.2",
+   "ok": true
+  }
+ },
+ "l5.post_selection": {
+  "desc": "l5b: N = 2, all noise channels, per scale s: raw and post-selected mode-occupation error over the run, echo error after DR, F at the last step, acceptance / F",
+  "value": {
+   "all/0.0001": {
+    "s": 0.0001,
+    "n_steps": 15,
+    "oerr_raw": [
+     0.11759611164439232,
+     0.23790958119731898
+    ],
+    "oerr_ps_max": 0.05669143644706409,
+    "oerr_ps_max_first7": 0.028758122817576726,
+    "eerr_dr_max": 0.047762514520758304,
+    "F_last": 0.8198724449496467,
+    "accept_over_F": [
+     0.5327674500886371,
+     0.5880724702191296
+    ]
+   },
+   "all/0.0003": {
+    "s": 0.0003,
+    "n_steps": 15,
+    "oerr_raw": [
+     0.11809611164439238,
+     0.303409581197319
+    ],
+    "oerr_ps_max": 0.036806859606807296,
+    "oerr_ps_max_first7": 0.03313110394745744,
+    "eerr_dr_max": 0.050622192373125374,
+    "F_last": 0.6128912888230102,
+    "accept_over_F": [
+     0.5453130511191462,
+     0.5936479369992923
+    ]
+   },
+   "all/0.001": {
+    "s": 0.001,
+    "n_steps": 15,
+    "oerr_raw": [
+     0.17259611164439237,
+     0.5669095811973189
+    ],
+    "oerr_ps_max": 0.0992732175609553,
+    "oerr_ps_max_first7": 0.054800815418860616,
+    "eerr_dr_max": 0.12052229272893233,
+    "F_last": 0.14273103084485023,
+    "accept_over_F": [
+     0.5535920637785132,
+     0.857646204225743
+    ]
+   },
+   "all/0.003": {
+    "s": 0.003,
+    "n_steps": 14,
+    "oerr_raw": [
+     0.21959611164439236,
+     0.827409581197319
+    ],
+    "oerr_ps_max": 0.7281190165798268,
+    "oerr_ps_max_first7": 0.08484848484848485,
+    "eerr_dr_max": 0.4378194405795076,
+    "F_last": 1.2586140780854474e-05,
+    "accept_over_F": [
+     0.539799397279428,
+     198.63118040145383
+    ]
+   },
+   "all/0.01": {
+    "s": 0.01,
+    "n_steps": 4,
+    "oerr_raw": [
+     0.40509611164439235,
+     0.8551966960014983
+    ],
+    "oerr_ps_max": 0.2565662612188898,
+    "oerr_ps_max_first7": 0.2565662612188898,
+    "eerr_dr_max": 0.6257381162352326,
+    "F_last": 0.0013835203265700727,
+    "accept_over_F": [
+     0.8088665927469734,
+     8.312129413024238
+    ]
+   }
+  },
+  "source": [
+   "l5/l5.json l5b/all/<s>/steps[*].{oerr_raw,oerr_ps,eerr_dr,F,accept}"
+  ],
+  "check": {
+   "expected": "raw 0.1-0.6; PS <= 0.06 through 15 steps at s <= 3e-4, <= 0.1 at 1e-3; acceptance ~ F/2",
+   "ok": true,
+   "comment": "acceptance / F is listed; it is ~0.5 only while F is close to 1"
+  }
+ },
+ "l5.hardware_estimate": {
+  "desc": "l5c: N = 2, 11 modes, (B) dE_tol = None: prep + 1 step two-qutrit gates, duration, expected two-qutrit gate errors at p2 (s = 1); 4-mode grid gain",
+  "value": {
+   "qutrits": 18,
+   "gates_prep_plus_step": 1108,
+   "duration_us": 519.7199999999966,
+   "gate_errors": 29.916,
+   "gain_4mode_duration": 3.196506550218313,
+   "gain_4mode_gates": 2.529680365296804
+  },
+  "source": [
+   "l5/l5.json counts/{11-mode,4-mode}/B/None, setup/base_noise/p2"
+  ],
+  "check": {
+   "expected": "18 qutrits, ~1100 gates, ~520 us, ~30 errors, 4-mode 3x",
+   "ok": true
+  }
+ },
+ "l5.hardware_requirements": {
+  "desc": "l5b: p2 and T1/t2q at s = 1e-3 and 3e-4; s at which F(n steps) = 1/2 from the fitted decay rate (max over s, all channels); PS mode-occupation and DR echo errors per s",
+  "value": {
+   "at_s": {
+    "s=1e-3": {
+     "p2": 2.7e-05,
+     "T1_10_over_t2q": 103448.27586206897
+    },
+    "s=3e-4": {
+     "p2": 8.099999999999999e-06,
+     "T1_10_over_t2q": 344827.58620689664
+    }
+   },
+   "rate_over_s_max": 132.63684324491973,
+   "s_for_F_half_after_5": 0.0010451804545438686,
+   "s_for_F_half_after_15": 0.0003483934848479562,
+   "post_selection": {
+    "all/0.0001": 0.05669143644706409,
+    "all/0.0003": 0.036806859606807296,
+    "all/0.001": 0.0992732175609553,
+    "all/0.003": 0.7281190165798268,
+    "all/0.01": 0.2565662612188898
+   },
+   "echo_dr": {
+    "all/0.0001": 0.047762514520758304,
+    "all/0.0003": 0.050622192373125374,
+    "all/0.001": 0.12052229272893233,
+    "all/0.003": 0.4378194405795076,
+    "all/0.01": 0.6257381162352326
+   }
+  },
+  "source": [
+   "l5/l5.json setup/base_noise, l5b/all/<s>/steps",
+   "l5/decay_fit.json rows (fam = all)"
+  ],
+  "check": {
+   "expected": "p2 <~ 3e-5, T1/t2q >~ 1e5 (momentum); 1e-5, 3e5 (echo)",
+   "ok": true
+  }
+ },
+ "l3cd.per_step_crossing_C6cW_preC5k": {
+  "desc": "l3cd: FT per step at delta = 1e-10 (Clifford+D measured, compiled census) on 11 modes, (A) C6c W with pairwise layers over (B) pre-C5k pair term, vs N; first N with (A) < (B)",
+  "value": {
+   "rows": [
+    {
+     "N": 3,
+     "A": 1571768.2799245464,
+     "B": 321127.41499856516,
+     "A_over_B": 4.894531598716258
+    },
+    {
+     "N": 4,
+     "A": 2253245.5838836078,
+     "B": 634149.8316920887,
+     "A_over_B": 3.5531754031556226
+    },
+    {
+     "N": 5,
+     "A": 3013500.1598347756,
+     "B": 1132554.198910214,
+     "A_over_B": 2.660799953533772
+    },
+    {
+     "N": 6,
+     "A": 3852532.0077780494,
+     "B": 1692752.5496365395,
+     "A_over_B": 2.275897920582219
+    },
+    {
+     "N": 8,
+     "A": 5766927.519640916,
+     "B": 3245707.1356465956,
+     "A_over_B": 1.776786160496287
+    },
+    {
+     "N": 12,
+     "A": 10541045.807271924,
+     "B": 7834671.91186352,
+     "A_over_B": 1.3454355110021037
+    },
+    {
+     "N": 16,
+     "A": 16575600.446776636,
+     "B": 14401044.160342861,
+     "A_over_B": 1.1509999040501522
+    },
+    {
+     "N": 20,
+     "A": 23870591.438155048,
+     "B": 22944823.881084625,
+     "A_over_B": 1.0403475555911157
+    },
+    {
+     "N": 21,
+     "A": 25891282.36597991,
+     "B": 25420635.720565166,
+     "A_over_B": 1.018514353873298
+    },
+    {
+     "N": 22,
+     "A": 27990750.56579689,
+     "B": 27958241.54355391,
+     "A_over_B": 1.0011627706339232
+    },
+    {
+     "N": 23,
+     "A": 30168996.037605967,
+     "B": 30681229.317067254,
+     "A_over_B": 0.9833046689828577
+    },
+    {
+     "N": 24,
+     "A": 32426018.781407155,
+     "B": 33466011.0740888,
+     "A_over_B": 0.9689239243249141
+    },
+    {
+     "N": 32,
+     "A": 53318182.52353247,
+     "B": 60440607.87688441,
+     "A_over_B": 0.8821582772982679
+    }
+   ],
+   "first_N_A_below_B": 23,
+   "log_interp_crossing": 22.28069458233216,
+   "stored_ratio_list": [
+    4.9,
+    3.6,
+    2.7,
+    2.3,
+    1.8,
+    1.35,
+    1.15,
+    0.97,
+    0.88
+   ]
+  },
+  "source": [
+   "recomputed: l3cd.step2_law('11', 'default'), derived.step_ft / B_LAW (L3 census law), l3cd/l3cd.json census_corr"
+  ],
+  "check": {
+   "expected": "N ~ 22 (ratio list 4.9 ... 0.88 at N = 3 ... 32)",
+   "ok": true
+  },
+  "note": "the earlier ratio list is the one the l3cd write-up gives for this comparison"
+ },
+ "l3cd.A28_over_B28_steps": {
+  "desc": "l3cd: Trotter steps (max-state K) of (A) on 28 modes over (B) on 28 modes, same N and eps",
+  "value": {
+   "by_N": {
+    "2": 5.779981965734896,
+    "3": 5.779981965734896,
+    "4": 3.332131822863028,
+    "5": 3.9590958019375675,
+    "6": 3.9416020671834624,
+    "8": 4.823742871954381,
+    "12": 3.9080932784636486,
+    "16": 3.9082269082269083,
+    "24": 3.909046810574824,
+    "32": 3.908842680109221
+   },
+   "range": [
+    3.332131822863028,
+    5.779981965734896
+   ],
+   "range_N4to6_and_N_ge_12": [
+    3.332131822863028,
+    3.9590958019375675
+   ],
+   "rows": [
+    {
+     "N": 2,
+     "eps": 0.01,
+     "A28": 2027,
+     "B28": 351,
+     "ratio": 5.7749287749287745
+    },
+    {
+     "N": 2,
+     "eps": 0.001,
+     "A28": 6410,
+     "B28": 1109,
+     "ratio": 5.779981965734896
+    },
+    {
+     "N": 3,
+     "eps": 0.01,
+     "A28": 2027,
+     "B28": 351,
+     "ratio": 5.7749287749287745
+    },
+    {
+     "N": 3,
+     "eps": 0.001,
+     "A28": 6410,
+     "B28": 1109,
+     "ratio": 5.779981965734896
+    },
+    {
+     "N": 4,
+     "eps": 0.01,
+     "A28": 2047,
+     "B28": 614,
+     "ratio": 3.3338762214983713
+    },
+    {
+     "N": 4,
+     "eps": 0.001,
+     "A28": 6471,
+     "B28": 1942,
+     "ratio": 3.332131822863028
+    },
+    {
+     "N": 5,
+     "eps": 0.01,
+     "A28": 2327,
+     "B28": 588,
+     "ratio": 3.957482993197279
+    },
+    {
+     "N": 5,
+     "eps": 0.001,
+     "A28": 7356,
+     "B28": 1858,
+     "ratio": 3.9590958019375675
+    },
+    {
+     "N": 6,
+     "eps": 0.01,
+     "A28": 2412,
+     "B28": 612,
+     "ratio": 3.9411764705882355
+    },
+    {
+     "N": 6,
+     "eps": 0.001,
+     "A28": 7627,
+     "B28": 1935,
+     "ratio": 3.9416020671834624
+    },
+    {
+     "N": 8,
+     "eps": 0.01,
+     "A28": 2943,
+     "B28": 610,
+     "ratio": 4.824590163934427
+    },
+    {
+     "N": 8,
+     "eps": 0.001,
+     "A28": 9305,
+     "B28": 1929,
+     "ratio": 4.823742871954381
+    },
+    {
+     "N": 12,
+     "eps": 0.01,
+     "A28": 3604,
+     "B28": 922,
+     "ratio": 3.9088937093275486
+    },
+    {
+     "N": 12,
+     "eps": 0.001,
+     "A28": 11396,
+     "B28": 2916,
+     "ratio": 3.9080932784636486
+    },
+    {
+     "N": 16,
+     "eps": 0.01,
+     "A28": 4162,
+     "B28": 1065,
+     "ratio": 3.907981220657277
+    },
+    {
+     "N": 16,
+     "eps": 0.001,
+     "A28": 13159,
+     "B28": 3367,
+     "ratio": 3.9082269082269083
+    },
+    {
+     "N": 24,
+     "eps": 0.01,
+     "A28": 5097,
+     "B28": 1304,
+     "ratio": 3.9087423312883436
+    },
+    {
+     "N": 24,
+     "eps": 0.001,
+     "A28": 16117,
+     "B28": 4123,
+     "ratio": 3.909046810574824
+    },
+    {
+     "N": 32,
+     "eps": 0.01,
+     "A28": 5885,
+     "B28": 1506,
+     "ratio": 3.907702523240372
+    },
+    {
+     "N": 32,
+     "eps": 0.001,
+     "A28": 18610,
+     "B28": 4761,
+     "ratio": 3.908842680109221
+    }
+   ]
+  },
+  "source": [
+   "l3cd/l3cd.json A28/rows[*].n_steps_Kmax, rows[case = (B) 28].n_steps_Kmax"
+  ],
+  "check": {
+   "expected": "3.3-4x",
+   "ok": false,
+   "comment": "holds at N = 4-6 and N >= 12; N = 2, 3 (K taken at N = 3) give 5.8 and N = 8 gives 4.8"
+  }
+ },
+ "l3f.phase_gradient_vs_cliffordD": {
+  "desc": "l3f / l3cd: built phase-gradient adder, T per diagonal (24b - 51, b = smallest with 2 pi / 3^(b+1) <= delta) and per non-diagonal gate (5 diagonals) at delta = 1e-10, over Clifford+D measured (2 R_Z per diagonal, 3 reflections per non-diagonal)",
+  "value": {
+   "law_24b_minus_51_holds_b3_to_8": true,
+   "b": 22,
+   "T_diag": 477,
+   "T_nondiag": 2385,
+   "CD_diag": 283.6243229550386,
+   "CD_nondiag": 460.43711571670144,
+   "ratio_diag": 1.6818021636163276,
+   "ratio_nondiag": 5.179860438243747
+  },
+  "source": [
+   "l3f/l3f.json build/rows (mbu)",
+   "l3cd/l3cd.json per_gate_at_1e10/CD_meas"
+  ],
+  "check": {
+   "expected": "24b - 51; 1.7x / 5.2x",
+   "ok": true
+  }
+ },
+ "l3j.compiled_levels": {
+  "desc": "l3j: search levels used per target set and delta",
+  "value": {
+   "levels_used": {
+    "refl_A 0.0001": {
+     "6": 2,
+     "8": 12
+    },
+    "refl_B 0.0001": {
+     "6": 1,
+     "8": 1
+    },
+    "rz_A 0.0001": {
+     "6": 1,
+     "8": 34
+    },
+    "rz_B 0.0001": {
+     "6": 1,
+     "8": 39
+    },
+    "refl_A 1e-06": {
+     "10": 14
+    },
+    "refl_B 1e-06": {
+     "10": 2
+    },
+    "rz_A 1e-06": {
+     "10": 35
+    },
+    "rz_B 1e-06": {
+     "10": 40
+    },
+    "refl_A 1e-08": {
+     "12": 10
+    },
+    "refl_B 1e-08": {
+     "12": 1
+    },
+    "rz_A 1e-08": {
+     "12": 28
+    },
+    "rz_B 1e-08": {
+     "12": 36
+    },
+    "refl_pilot 6e-10": {
+     "14": 1
+    },
+    "rz_pilot 6e-10": {
+     "14": 2
+    },
+    "refl_multi 0.0001": {
+     "6": 27,
+     "8": 7
+    }
+   },
+   "all_levels": [
+    6,
+    8,
+    10,
+    12,
+    14
+   ]
+  },
+  "source": [
+   "l3j/l3j.json compiled/<set delta>/levels_used"
+  ],
+  "check": {
+   "expected": "levels 8-14",
+   "ok": false,
+   "comment": "level 6 also supplied hits at delta = 1e-4 (1 / 35 R_Z (A), 2 / 14 reflections (A), 27 / 34 multi-reflection factors)"
+  }
+ },
+ "l3j.compiled_over_fit": {
+  "desc": "l3j: mean compiled T (Clifford+D measured) over the fit used in the totals, per target set and delta",
+  "value": {
+   "by_delta": {
+    "0.0001": {
+     "refl_A": 1.1854370979856108,
+     "refl_B": 1.2835128291139166,
+     "rz_A": 1.286756900552091,
+     "rz_B": 1.2582199531608147
+    },
+    "1e-06": {
+     "refl_A": 1.1235818670244921,
+     "refl_B": 1.2592654303422393,
+     "rz_A": 1.0819171185136662,
+     "rz_B": 1.0733351720046682
+    },
+    "1e-08": {
+     "refl_A": 1.0431267217526672,
+     "refl_B": 1.2208569116054306,
+     "rz_A": 1.0222025738852558,
+     "rz_B": 0.9814987094740227
+    },
+    "6e-10": {
+     "refl_pilot": 0.9581625558014334,
+     "rz_pilot": 1.0044987811062978
+    }
+   },
+   "range_from_1e-8_excl_refl_B": [
+    0.9581625558014334,
+    1.0431267217526672
+   ]
+  },
+  "source": [
+   "l3j/l3j.json compiled/<set delta>/meas/ratio_actual_fit"
+  ],
+  "check": {
+   "expected": "+28% at 1e-4, 0-4% from 1e-8",
+   "ok": false,
+   "comment": "from 1e-8 the ratios run from below to above 1 (range listed); refl_B at 1e-8 (one target) is +22%"
+  }
+ },
+ "l3j.step_model_over_fit_totals": {
+  "desc": "l3j: N = 4 totals with the compiler's step model over the fit (new census, measured)",
+  "value": [
+   {
+    "case": "(B) 11 walk",
+    "eps": 0.001,
+    "step_model_over_fit": 1.028707970460925
+   },
+   {
+    "case": "(B) 11 walk",
+    "eps": 0.01,
+    "step_model_over_fit": 1.0324726030932059
+   },
+   {
+    "case": "(B) 20",
+    "eps": 0.001,
+    "step_model_over_fit": 1.0701436946104035
+   },
+   {
+    "case": "(B) 20",
+    "eps": 0.01,
+    "step_model_over_fit": 1.0967051659871334
+   },
+   {
+    "case": "(A) 11",
+    "eps": 0.001,
+    "step_model_over_fit": 1.14995562092379
+   },
+   {
+    "case": "(A) 11",
+    "eps": 0.01,
+    "step_model_over_fit": 1.1699253468347985
+   }
+  ],
+  "source": [
+   "l3j/l3j.json totals_N4[*].Teq_compiled_newcensus_meas / Teq_fit_newcensus_meas"
+  ],
+  "check": {
+   "expected": "3% (B) to 15% (A) at the totals' delta",
+   "ok": true
+  }
+ },
+ "l3j.reflection_over_RZ": {
+  "desc": "l3j: mean compiled T of one-reflection (A) gates over (A) R_Z, per delta (6e-10: pilot targets); overall measured mean",
+  "value": {
+   "by_delta": {
+    "0.0001": 1.0675883256528418,
+    "1e-06": 1.1519224757736792,
+    "1e-08": 1.105564287959761,
+    "6e-10": 1.0234375
+   },
+   "overall": {
+    "meas": 1.1106168673466779,
+    "unit": 1.1340607035714885
+   }
+  },
+  "source": [
+   "l3j/l3j.json compiled/{refl_A,rz_A,refl_pilot,rz_pilot}/meas/actual/mean, refl_over_rz_measured"
+  ],
+  "check": {
+   "expected": "1.02-1.15x",
+   "ok": true
+  }
+ },
+ "l3j.multi_reflection_gates": {
+  "desc": "l3j: 2- and 3-reflection gates at delta = 1e-4: reflections compiled (k), compiled T over k x the reflection model",
+  "value": {
+   "gates": {
+    "B11 N4 nd4": {
+     "k": 2,
+     "n_levels": 2,
+     "T_meas": 148.0,
+     "model_meas": 165.25978986118568,
+     "ratio": 0.8955596526191671
+    },
+    "B11 N4 nd5": {
+     "k": 2,
+     "n_levels": 2,
+     "T_meas": 116.0,
+     "model_meas": 165.25978986118568,
+     "ratio": 0.7019251331339418
+    },
+    "B11 N4 nd8": {
+     "k": 2,
+     "n_levels": 2,
+     "T_meas": 134.0,
+     "model_meas": 165.25978986118568,
+     "ratio": 0.810844550344381
+    },
+    "B11 N4 nd7": {
+     "k": 2,
+     "n_levels": 2,
+     "T_meas": 116.0,
+     "model_meas": 165.25978986118568,
+     "ratio": 0.7019251331339418
+    },
+    "B11 N4 nd0": {
+     "k": 3,
+     "n_levels": 3,
+     "T_meas": 204.0,
+     "model_meas": 247.8896847917785,
+     "ratio": 0.8229467078122077
+    },
+    "B11 N4 nd1": {
+     "k": 3,
+     "n_levels": 3,
+     "T_meas": 213.0,
+     "model_meas": 247.8896847917785,
+     "ratio": 0.8592531802156874
+    },
+    "A11 N4 nd20": {
+     "k": 2,
+     "n_levels": 2,
+     "T_meas": 134.0,
+     "model_meas": 165.25978986118568,
+     "ratio": 0.810844550344381
+    },
+    "A11 N4 nd28": {
+     "k": 2,
+     "n_levels": 2,
+     "T_meas": 132.0,
+     "model_meas": 165.25978986118568,
+     "ratio": 0.7987423928765545
+    },
+    "A11 N4 nd18": {
+     "k": 3,
+     "n_levels": 3,
+     "T_meas": 211.0,
+     "model_meas": 247.8896847917785,
+     "ratio": 0.8511850752371364
+    },
+    "B20 N4 nd6": {
+     "k": 2,
+     "n_levels": 2,
+     "T_meas": 168.0,
+     "model_meas": 165.25978986118568,
+     "ratio": 1.0165812272974328
+    },
+    "B20 N4 nd7": {
+     "k": 2,
+     "n_levels": 2,
+     "T_meas": 186.0,
+     "model_meas": 165.25978986118568,
+     "ratio": 1.1255006445078721
+    },
+    "B20 N4 nd0": {
+     "k": 3,
+     "n_levels": 3,
+     "T_meas": 197.0,
+     "model_meas": 247.8896847917785,
+     "ratio": 0.794708340387279
+    },
+    "B20 N4 nd1": {
+     "k": 3,
+     "n_levels": 3,
+     "T_meas": 195.0,
+     "model_meas": 247.8896847917785,
+     "ratio": 0.7866402354087279
+    },
+    "Turro G(0.37)": {
+     "k": 3,
+     "n_levels": 3,
+     "T_meas": 208.0,
+     "model_meas": 247.8896847917785,
+     "ratio": 0.8390829177693098
+    }
+   },
+   "ratio_to_model": {
+    "meas": 0.8439814100777158,
+    "unit": 0.8414341098416768
+   }
+  },
+  "source": [
+   "l3j/l3j.json multi_reflection/refl_multi 0.0001/{gates,ratio_to_model}"
+  ],
+  "check": {
+   "expected": "k reflections per k-reflection gate",
+   "ok": true
+  }
+ },
+ "l4.mode_entropy_over_haar": {
+  "desc": "l4: alternating e/mu, mu = 0.3, 11 modes: mode-bipartition entropy plateau over the sector Haar value (A), and forward model over its fixed-occupation Haar value (F), per N",
+  "value": {
+   "A": {
+    "2": 0.3639492280227468,
+    "3": 0.7502804586843604,
+    "4": 0.9149394510461384,
+    "5": 0.8785911899066783,
+    "6": 0.9175316839600905,
+    "7": 0.8625675412323016,
+    "8": 0.9240682064648041
+   },
+   "F": {
+    "2": 0.7067885774320535,
+    "3": 1.0000381758326313,
+    "4": 0.9178765145624167,
+    "5": 0.8821932206358938,
+    "6": 0.9057786169192696,
+    "7": 0.8761093723089283,
+    "8": 0.8647934801940782
+   },
+   "A_range_N_ge_4": [
+    0.8625675412323016,
+    0.9240682064648041
+   ],
+   "F_range_N_ge_4": [
+    0.8647934801940782,
+    0.9178765145624167
+   ]
+  },
+  "source": [
+   "l4/l4.json rows (state emu, mu 0.3) Smode_plateau / Smode_haar, Smode_haar_fwd"
+  ],
+  "check": {
+   "expected": "(A) 86-92%, forward 87-92% (N >= 4)",
+   "ok": false,
+   "comment": "forward minimum is 0.8648 (N = 8), i.e. 86%"
+  }
+ },
+ "l4.forward_above_logN": {
+  "desc": "l4: forward model, e/mu, mu = 0.3: mode entropy plateau against log N; first N from which it stays above",
+  "value": {
+   "rows": {
+    "2": {
+     "Smode": 0.5062182352941177,
+     "logN": 0.6931471805599453
+    },
+    "3": {
+     "Smode": 0.8957861960784312,
+     "logN": 1.0986122886681098
+    },
+    "4": {
+     "Smode": 1.612956862745098,
+     "logN": 1.3862943611198906
+    },
+    "5": {
+     "Smode": 1.81296,
+     "logN": 1.6094379124341003
+    },
+    "6": {
+     "Smode": 2.5386619607843137,
+     "logN": 1.791759469228055
+    },
+    "7": {
+     "Smode": 2.73894568627451,
+     "logN": 1.9459101490553132
+    },
+    "8": {
+     "Smode": 3.3664594117647058,
+     "logN": 2.0794415416798357
+    }
+   },
+   "first_N_above": 4
+  },
+  "source": [
+   "l4/l4.json rows (H F, state emu, mu 0.3) Smode_plateau"
+  ],
+  "check": {
+   "expected": "from N = 4",
+   "ok": true
+  }
+ },
+ "l4.one_body_S_saturation": {
+  "desc": "l4: one-body S plateau (mean of three states, mu = 0.3) under (A) for N >= 4, and its excess over the forward model, N = 2-8",
+  "value": {
+   "S_A_mean": {
+    "2": 1.5964687848932675,
+    "3": 2.640332594417077,
+    "4": 2.9157671921182264,
+    "5": 2.8835392282430217,
+    "6": 2.9163293760262725,
+    "7": 2.886818045977011,
+    "8": 2.78274750410509
+   },
+   "S_F_mean": {
+    "2": 1.1890122233169131,
+    "3": 1.6494837110016423,
+    "4": 2.0394598522167486,
+    "5": 2.209242512315271,
+    "6": 2.294936699507389,
+    "7": 2.426055336617406,
+    "8": 2.4837679310344827
+   },
+   "A_range_N_ge_4": [
+    2.78274750410509,
+    2.9163293760262725
+   ],
+   "excess": {
+    "2": 0.40745656157635435,
+    "3": 0.9908488834154345,
+    "4": 0.8763073399014778,
+    "5": 0.6742967159277509,
+    "6": 0.6213926765188833,
+    "7": 0.46076270935960517,
+    "8": 0.2989795730706075
+   },
+   "excess_range": [
+    0.2989795730706075,
+    0.9908488834154345
+   ]
+  },
+  "source": [
+   "l4/l4.json rows (mu 0.3) S_plateau"
+  ],
+  "check": {
+   "expected": "2.8-2.9; excess 0.3-1.0 nats",
+   "ok": true
+  }
+ },
+ "l4.flavor_part_speedup": {
+  "desc": "l4: half-rise time of S - S_K, forward over (A) (median over the three states, and per state), per mu and N",
+  "value": {
+   "rows": {
+    "mu=0.05/N=3": {
+     "per_state": {
+      "ee": 0.924350425385146,
+      "emu": 1.0793650793650795,
+      "coh": 0.8462224866151101
+     },
+     "median_ratio": 0.8462224866151101,
+     "states_without_t50": 0
+    },
+    "mu=0.05/N=4": {
+     "per_state": {
+      "ee": 0.8994771863117872,
+      "emu": 1.037690457097033,
+      "coh": 0.9259609325771897
+     },
+     "median_ratio": 0.9259609325771897,
+     "states_without_t50": 0
+    },
+    "mu=0.05/N=5": {
+     "per_state": {
+      "ee": 0.9657267865824015,
+      "emu": 1.1350877192982456,
+      "coh": 1.0660808435852371
+     },
+     "median_ratio": 1.0660808435852371,
+     "states_without_t50": 0
+    },
+    "mu=0.05/N=6": {
+     "per_state": {
+      "ee": 1.067772170151406,
+      "emu": 1.2203389830508475,
+      "coh": 1.057108140947752
+     },
+     "median_ratio": 1.057108140947752,
+     "states_without_t50": 0
+    },
+    "mu=0.05/N=7": {
+     "per_state": {
+      "ee": 1.043228328351345,
+      "emu": 1.3692307692307693,
+      "coh": 1.0
+     },
+     "median_ratio": 1.0,
+     "states_without_t50": 0
+    },
+    "mu=0.05/N=8": {
+     "per_state": {
+      "ee": 1.006918887089651,
+      "emu": 1.3111111111111111,
+      "coh": 1.0
+     },
+     "median_ratio": 1.0,
+     "states_without_t50": 0
+    },
+    "mu=0.3/N=3": {
+     "per_state": {
+      "ee": 2.126006389776358,
+      "emu": 0.6012024048096192,
+      "coh": 2.97545871559633
+     },
+     "median_ratio": 2.97545871559633,
+     "states_without_t50": 0
+    },
+    "mu=0.3/N=4": {
+     "per_state": {
+      "ee": 1.6552613865829033,
+      "emu": 1.3311036789297659,
+      "coh": 1.8087457952907258
+     },
+     "median_ratio": 1.8087457952907258,
+     "states_without_t50": 0
+    },
+    "mu=0.3/N=5": {
+     "per_state": {
+      "ee": 1.2239276193553597,
+      "emu": 1.1983967935871744,
+      "coh": 1.3010582654178324
+     },
+     "median_ratio": 1.3010582654178324,
+     "states_without_t50": 0
+    },
+    "mu=0.3/N=6": {
+     "per_state": {
+      "ee": 1.29721615720524,
+      "emu": 1.7090909090909088,
+      "coh": 1.3619428969359333
+     },
+     "median_ratio": 1.3619428969359333,
+     "states_without_t50": 0
+    },
+    "mu=0.3/N=7": {
+     "per_state": {
+      "ee": 1.185380860028088,
+      "emu": 2.545918367346939,
+      "coh": 1.12209974562553
+     },
+     "median_ratio": 1.12209974562553,
+     "states_without_t50": 0
+    },
+    "mu=0.3/N=8": {
+     "per_state": {
+      "ee": 1.0866849570953243,
+      "emu": 2.1,
+      "coh": 0.9679570170895909
+     },
+     "median_ratio": 0.9679570170895909,
+     "states_without_t50": 0
+    },
+    "mu=1.0/N=3": {
+     "per_state": {
+      "ee": 2.146741505831474,
+      "emu": 0.16653816499614496,
+      "coh": 3.656062683643487
+     },
+     "median_ratio": 3.656062683643487,
+     "states_without_t50": 0
+    },
+    "mu=1.0/N=4": {
+     "per_state": {
+      "ee": 1.3903798078371132,
+      "emu": 1.4538006372325898,
+      "coh": 1.7056194770792468
+     },
+     "median_ratio": 1.7056194770792468,
+     "states_without_t50": 0
+    },
+    "mu=1.0/N=5": {
+     "per_state": {
+      "ee": 1.224714036175128,
+      "emu": 2.0571161048689137,
+      "coh": 1.325435095476194
+     },
+     "median_ratio": 1.325435095476194,
+     "states_without_t50": 0
+    },
+    "mu=1.0/N=6": {
+     "per_state": {
+      "emu": 1.9574468085106387,
+      "coh": 1.3305120012413862
+     },
+     "median_ratio": 0.6691494389075803,
+     "states_without_t50": 1
+    }
+   },
+   "median_range_mu0.3_N3to7": [
+    1.12209974562553,
+    2.97545871559633
+   ],
+   "per_state_range_mu0.3_N3to7": [
+    0.6012024048096192,
+    2.97545871559633
+   ],
+   "median_range_all": [
+    0.6691494389075803,
+    3.656062683643487
+   ]
+  },
+  "source": [
+   "l4/l4.json rows t50_SAF (H A, F)"
+  ],
+  "check": {
+   "expected": "1.1-3x",
+   "ok": false,
+   "comment": "1.12-2.98 is the ratio of state medians at mu = 0.3, N = 3-7; per state it is 0.60-2.98 (forward faster for one state), and over all mu the median ratio is 0.67-3.66"
+  }
+ },
+ "l4x.shell_and_cut_fractions": {
+  "desc": "l4x: (A), mu = 0.3, 11 modes, mixed-flavor chain states (e/mu, e/mu/tau) to t = 1000: late mode entropy (t in [500, 1000]) over the energy-shell value, l4 cut (x1) and all 5 named cuts (shells 'narrow' and 'sigE'); e/mu random balanced cuts over Haar (min / median / max, last t)",
+  "value": {
+   "over_shell": {
+    "narrow": {
+     "emu/N=4": {
+      "x1": 1.0076687302131435,
+      "lower": 0.9382192822150695,
+      "checker": 0.9398484806288135,
+      "mixA": 0.911235273213375,
+      "mixB": 0.9416769335385002
+     },
+     "emt/N=4": {
+      "x1": 0.9770880749144724,
+      "lower": 0.9255437598949787,
+      "checker": 0.9528269479877068,
+      "mixA": 0.9030520905262155,
+      "mixB": 0.92749965198941
+     },
+     "emu/N=5": {
+      "x1": 0.9483593387023229,
+      "lower": 0.9294887782281056,
+      "checker": 0.911984979089995,
+      "mixA": 0.9296496689995103,
+      "mixB": 0.9353885537159211
+     },
+     "emt/N=5": {
+      "x1": 0.9672237446640141,
+      "lower": 0.9577819521991713,
+      "checker": 0.9355409814003964,
+      "mixA": 0.9607173714964372,
+      "mixB": 0.9658161933185108
+     },
+     "emu/N=6": {
+      "x1": 0.9742704204332625,
+      "lower": 0.9898325287414552,
+      "checker": 0.9519399902519348,
+      "mixA": 0.966677312704094,
+      "mixB": 0.984746233180719
+     },
+     "emt/N=6": {
+      "x1": 0.9977571695260319,
+      "lower": 1.0144600151077925,
+      "checker": 0.979853182406921,
+      "mixA": 0.9965349421361177,
+      "mixB": 1.0040465602347675
+     },
+     "emu/N=7": {
+      "x1": 0.9608420121671105,
+      "lower": 0.9625757375508373,
+      "checker": 0.9407039446000431,
+      "mixA": 0.95524152715923,
+      "mixB": 0.960600574729084
+     },
+     "emt/N=7": {
+      "x1": 0.9909957414354191,
+      "lower": 0.9919158714785795,
+      "checker": 0.9779957015585967,
+      "mixA": 0.9916051530916344,
+      "mixB": 0.9914719491158923
+     },
+     "emu/N=8": {
+      "x1": 0.9951976188981451,
+      "lower": 1.0034908235332416,
+      "checker": 0.9896030166171004,
+      "mixA": 0.9920101790651572,
+      "mixB": 0.9960647680287835
+     },
+     "emt/N=8": {
+      "x1": 1.0041479626958545,
+      "lower": 1.0150156009494455,
+      "checker": 0.9974736637480737,
+      "mixA": 1.0021748854945849,
+      "mixB": 1.0075422605763524
+     }
+    },
+    "sigE": {
+     "emu/N=4": {
+      "x1": 0.9339102471335038,
+      "lower": 0.8654979388735281,
+      "checker": 0.8902215933050119,
+      "mixA": 0.86821515905836,
+      "mixB": 0.8738350797601064
+     },
+     "emt/N=4": {
+      "x1": 0.8985822641939215,
+      "lower": 0.8396659172792437,
+      "checker": 0.8674465321918312,
+      "mixA": 0.8335694113105782,
+      "mixB": 0.8383296301649763
+     },
+     "emu/N=5": {
+      "x1": 0.9099335737836381,
+      "lower": 0.8795692516306014,
+      "checker": 0.8647352732850202,
+      "mixA": 0.8891700848738358,
+      "mixB": 0.8855647185249208
+     },
+     "emt/N=5": {
+      "x1": 0.9326548107912425,
+      "lower": 0.9132712873344173,
+      "checker": 0.90030495902447,
+      "mixA": 0.9229376016465549,
+      "mixB": 0.9180128677181449
+     },
+     "emu/N=6": {
+      "x1": 0.9441970311474333,
+      "lower": 0.9570362470246507,
+      "checker": 0.940624099960501,
+      "mixA": 0.9371908845584772,
+      "mixB": 0.9532376643896984
+     },
+     "emt/N=6": {
+      "x1": 0.9711693669205375,
+      "lower": 0.9746246138640122,
+      "checker": 0.9707444350646841,
+      "mixA": 0.9701460879498455,
+      "mixB": 0.9728922857246705
+     },
+     "emu/N=7": {
+      "x1": 0.9146579216974924,
+      "lower": 0.9227758798599445,
+      "checker": 0.9178847506693739,
+      "mixA": 0.9220844196083511,
+      "mixB": 0.9205251349903605
+     },
+     "emt/N=7": {
+      "x1": 0.94708771195906,
+      "lower": 0.9531940728208914,
+      "checker": 0.9546661566889115,
+      "mixA": 0.9606706910635636,
+      "mixB": 0.9522811851463815
+     },
+     "emu/N=8": {
+      "x1": 0.9768059152922688,
+      "lower": 0.9758237165672965,
+      "checker": 0.9813238575213866,
+      "mixA": 0.9813073702668602,
+      "mixB": 0.9821721683037421
+     },
+     "emt/N=8": {
+      "x1": 0.9875129395434681,
+      "lower": 0.9874818826787631,
+      "checker": 0.990353835018671,
+      "mixA": 0.9920250368387051,
+      "mixB": 0.993203900945734
+     }
+    }
+   },
+   "x1_range_narrow": [
+    0.9483593387023229,
+    1.0076687302131435
+   ],
+   "five_cuts_range_narrow": [
+    0.9030520905262155,
+    1.0150156009494455
+   ],
+   "x1_range_sigE": [
+    0.8985822641939215,
+    0.9875129395434681
+   ],
+   "five_cuts_range_sigE": [
+    0.8335694113105782,
+    0.993203900945734
+   ],
+   "random_cuts": {
+    "4": {
+     "t": 1000.0,
+     "min_med_max": [
+      0.6616301594397258,
+      0.8529744268955256,
+      0.9341195237281376
+     ],
+     "n_rand": 19,
+     "named": [
+      0.838304428459839,
+      0.9099237754250674
+     ]
+    },
+    "5": {
+     "t": 1000.0,
+     "min_med_max": [
+      0.7255158867302165,
+      0.8650933853357389,
+      0.9010550130433778
+     ],
+     "n_rand": 19,
+     "named": [
+      0.834928055756221,
+      0.8787650791262257
+     ]
+    },
+    "6": {
+     "t": 1000.0,
+     "min_med_max": [
+      0.8312404354385317,
+      0.9389541498448357,
+      0.9519331806547219
+     ],
+     "n_rand": 20,
+     "named": [
+      0.9264515536625892,
+      0.9443386622745459
+     ]
+    },
+    "7": {
+     "t": 1000.0,
+     "min_med_max": [
+      0.7751226166317247,
+      0.9073408201371667,
+      0.9213661331376479
+     ],
+     "n_rand": 20,
+     "named": [
+      0.8869659257772217,
+      0.9115106198493313
+     ]
+    },
+    "8": {
+     "t": 1000.0,
+     "min_med_max": [
+      0.9077382170782916,
+      0.9697385006880389,
+      0.9859101152626064
+     ],
+     "n_rand": 20,
+     "named": [
+      0.9364035454533013,
+      0.9772758627754974
+     ]
+    }
+   },
+   "random_cut_median_range": [
+    0.8529744268955256,
+    0.9697385006880389
+   ],
+   "n_random_cuts": {
+    "4": 19,
+    "5": 19,
+    "6": 20,
+    "7": 20,
+    "8": 20
+   }
+  },
+  "source": [
+   "l4x/l4x.json rows (g11, H A, mu 0.3, chain, emu / emt) mode_wlate / shell/<shell>/mode_<cut>",
+   "l4x/l4x.json cuts (H A, emu) rand, n_rand"
+  ],
+  "check": {
+   "expected": "95-100% (x1); 90-102% over 5 cuts; 20 random cuts, medians 85-97%",
+   "ok": false,
+   "comment": "random-cut count per N is listed (n_random_cuts)"
+  }
+ },
+ "l4x.random_states": {
+  "desc": "l4x: (A), mu = 0.3, 11 modes, random mixed-flavor Slater states: late mode entropy (x1 cut) over the sector Haar value, median and range per N",
+  "value": {
+   "median": {
+    "4": 0.9144587971274156,
+    "5": 0.9280226515949057,
+    "6": 0.9519170214875247,
+    "7": 0.9476964549987991
+   },
+   "range": {
+    "4": [
+     0.8032764388614929,
+     0.9530344189512471
+    ],
+    "5": [
+     0.8691026786668288,
+     0.9648068915222431
+    ],
+    "6": [
+     0.8521385690818978,
+     0.9772789737975189
+    ],
+    "7": [
+     0.8736098511247732,
+     0.9837247618788051
+    ]
+   },
+   "n": {
+    "4": 12,
+    "5": 12,
+    "6": 12,
+    "7": 12
+   }
+  },
+  "source": [
+   "l4x/l4x.json rows (kind rand:*, H A, mu 0.3) mode_wlate/x1 / haar/mode_x1"
+  ],
+  "check": {
+   "expected": "12 states per N, median 91-95%",
+   "ok": true
+  }
+ },
+ "l4x.B03_vs_A_mu0.05": {
+  "desc": "l4x: 11 modes, mu = 0.05, chain states to t = 1000: |(B, dE_tol 0.3) - (A)| in mode entropy (x1 cut and max over 5 cuts) and in one-body S, windows [100,200], [500,1000] (two keys)",
+  "value": {
+   "max_mode_x1_by_window": {
+    "mode_w100": 0.6748671428571433,
+    "mode_w500": 0.3366955445544557,
+    "mode_wlate": 0.3366955445544557
+   },
+   "max_mode_allcuts_by_window": {
+    "mode_w100": 0.7009261904761908,
+    "mode_w500": 0.5624222772277232,
+    "mode_wlate": 0.5624222772277232
+   },
+   "max_mode_x1": 0.6748671428571433,
+   "max_mode_allcuts": 0.7009261904761908,
+   "max_S": 0.1689876190476194,
+   "Ns": [
+    4,
+    5,
+    6
+   ],
+   "rows": [
+    {
+     "N": 4,
+     "state": "ee",
+     "window": "mode_w100",
+     "d_x1": 0.14647190476190475,
+     "d_allcuts": 0.24081047619047613
+    },
+    {
+     "N": 4,
+     "state": "ee",
+     "window": "mode_w500",
+     "d_x1": 0.1672232673267331,
+     "d_allcuts": 0.2643598019801976
+    },
+    {
+     "N": 4,
+     "state": "ee",
+     "window": "mode_wlate",
+     "d_x1": 0.1672232673267331,
+     "d_allcuts": 0.2643598019801976
+    },
+    {
+     "N": 4,
+     "state": "ee",
+     "window": "S_w100",
+     "d_S": 0.08566761904761844
+    },
+    {
+     "N": 4,
+     "state": "ee",
+     "window": "S_w500",
+     "d_S": 0.12439683168316762
+    },
+    {
+     "N": 4,
+     "state": "ee",
+     "window": "S_wlate",
+     "d_S": 0.12439683168316762
+    },
+    {
+     "N": 4,
+     "state": "emu",
+     "window": "mode_w100",
+     "d_x1": 0.045161904761904736,
+     "d_allcuts": 0.12568142857142917
+    },
+    {
+     "N": 4,
+     "state": "emu",
+     "window": "mode_w500",
+     "d_x1": 0.09084000000000048,
+     "d_allcuts": 0.17701762376237618
+    },
+    {
+     "N": 4,
+     "state": "emu",
+     "window": "mode_wlate",
+     "d_x1": 0.09084000000000048,
+     "d_allcuts": 0.17701762376237618
+    },
+    {
+     "N": 4,
+     "state": "emu",
+     "window": "S_w100",
+     "d_S": 0.03175047619047611
+    },
+    {
+     "N": 4,
+     "state": "emu",
+     "window": "S_w500",
+     "d_S": 0.05524227722772279
+    },
+    {
+     "N": 4,
+     "state": "emu",
+     "window": "S_wlate",
+     "d_S": 0.05524227722772279
+    },
+    {
+     "N": 4,
+     "state": "coh",
+     "window": "mode_w100",
+     "d_x1": 0.21664285714285691,
+     "d_allcuts": 0.3110266666666661
+    },
+    {
+     "N": 4,
+     "state": "coh",
+     "window": "mode_w500",
+     "d_x1": 0.14971712871287135,
+     "d_allcuts": 0.2350776237623764
+    },
+    {
+     "N": 4,
+     "state": "coh",
+     "window": "mode_wlate",
+     "d_x1": 0.14971712871287135,
+     "d_allcuts": 0.2350776237623764
+    },
+    {
+     "N": 4,
+     "state": "coh",
+     "window": "S_w100",
+     "d_S": 0.11947047619047613
+    },
+    {
+     "N": 4,
+     "state": "coh",
+     "window": "S_w500",
+     "d_S": 0.09478574257425754
+    },
+    {
+     "N": 4,
+     "state": "coh",
+     "window": "S_wlate",
+     "d_S": 0.09478574257425754
+    },
+    {
+     "N": 4,
+     "state": "emt",
+     "window": "mode_w100",
+     "d_x1": 0.11948761904761929,
+     "d_allcuts": 0.19396571428571452
+    },
+    {
+     "N": 4,
+     "state": "emt",
+     "window": "mode_w500",
+     "d_x1": 0.15734762376237654,
+     "d_allcuts": 0.23768297029702934
+    },
+    {
+     "N": 4,
+     "state": "emt",
+     "window": "mode_wlate",
+     "d_x1": 0.15734762376237654,
+     "d_allcuts": 0.23768297029702934
+    },
+    {
+     "N": 4,
+     "state": "emt",
+     "window": "S_w100",
+     "d_S": 0.07345428571428592
+    },
+    {
+     "N": 4,
+     "state": "emt",
+     "window": "S_w500",
+     "d_S": 0.08642306930693167
+    },
+    {
+     "N": 4,
+     "state": "emt",
+     "window": "S_wlate",
+     "d_S": 0.08642306930693167
+    },
+    {
+     "N": 5,
+     "state": "ee",
+     "window": "mode_w100",
+     "d_x1": 0.43615190476190446,
+     "d_allcuts": 0.4988285714285716
+    },
+    {
+     "N": 5,
+     "state": "ee",
+     "window": "mode_w500",
+     "d_x1": 0.25096326732673235,
+     "d_allcuts": 0.3392949504950491
+    },
+    {
+     "N": 5,
+     "state": "ee",
+     "window": "mode_wlate",
+     "d_x1": 0.25096326732673235,
+     "d_allcuts": 0.3392949504950491
+    },
+    {
+     "N": 5,
+     "state": "ee",
+     "window": "S_w100",
+     "d_S": 0.1689876190476194
+    },
+    {
+     "N": 5,
+     "state": "ee",
+     "window": "S_w500",
+     "d_S": 0.09991613861386162
+    },
+    {
+     "N": 5,
+     "state": "ee",
+     "window": "S_wlate",
+     "d_S": 0.09991613861386162
+    },
+    {
+     "N": 5,
+     "state": "emu",
+     "window": "mode_w100",
+     "d_x1": 0.022865238095238105,
+     "d_allcuts": 0.14175761904761863
+    },
+    {
+     "N": 5,
+     "state": "emu",
+     "window": "mode_w500",
+     "d_x1": 0.0054365346534637204,
+     "d_allcuts": 0.15857722772277194
+    },
+    {
+     "N": 5,
+     "state": "emu",
+     "window": "mode_wlate",
+     "d_x1": 0.0054365346534637204,
+     "d_allcuts": 0.15857722772277194
+    },
+    {
+     "N": 5,
+     "state": "emu",
+     "window": "S_w100",
+     "d_S": 0.0255133333333335
+    },
+    {
+     "N": 5,
+     "state": "emu",
+     "window": "S_w500",
+     "d_S": 0.0216020792079199
+    },
+    {
+     "N": 5,
+     "state": "emu",
+     "window": "S_wlate",
+     "d_S": 0.0216020792079199
+    },
+    {
+     "N": 5,
+     "state": "coh",
+     "window": "mode_w100",
+     "d_x1": 0.2688023809523812,
+     "d_allcuts": 0.3815685714285717
+    },
+    {
+     "N": 5,
+     "state": "coh",
+     "window": "mode_w500",
+     "d_x1": 0.2728348514851482,
+     "d_allcuts": 0.4239990099009905
+    },
+    {
+     "N": 5,
+     "state": "coh",
+     "window": "mode_wlate",
+     "d_x1": 0.2728348514851482,
+     "d_allcuts": 0.4239990099009905
+    },
+    {
+     "N": 5,
+     "state": "coh",
+     "window": "S_w100",
+     "d_S": 0.10299714285714279
+    },
+    {
+     "N": 5,
+     "state": "coh",
+     "window": "S_w500",
+     "d_S": 0.12398049504950404
+    },
+    {
+     "N": 5,
+     "state": "coh",
+     "window": "S_wlate",
+     "d_S": 0.12398049504950404
+    },
+    {
+     "N": 5,
+     "state": "emt",
+     "window": "mode_w100",
+     "d_x1": 0.05686476190476197,
+     "d_allcuts": 0.17980238095238033
+    },
+    {
+     "N": 5,
+     "state": "emt",
+     "window": "mode_w500",
+     "d_x1": 0.032008712871286704,
+     "d_allcuts": 0.18455683168316872
+    },
+    {
+     "N": 5,
+     "state": "emt",
+     "window": "mode_wlate",
+     "d_x1": 0.032008712871286704,
+     "d_allcuts": 0.18455683168316872
+    },
+    {
+     "N": 5,
+     "state": "emt",
+     "window": "S_w100",
+     "d_S": 0.038532857142857146
+    },
+    {
+     "N": 5,
+     "state": "emt",
+     "window": "S_w500",
+     "d_S": 0.03393158415841535
+    },
+    {
+     "N": 5,
+     "state": "emt",
+     "window": "S_wlate",
+     "d_S": 0.03393158415841535
+    },
+    {
+     "N": 6,
+     "state": "ee",
+     "window": "mode_w100",
+     "d_x1": 0.6748671428571433,
+     "d_allcuts": 0.6748671428571433
+    },
+    {
+     "N": 6,
+     "state": "ee",
+     "window": "mode_w500",
+     "d_x1": 0.3366955445544557,
+     "d_allcuts": 0.3366955445544557
+    },
+    {
+     "N": 6,
+     "state": "ee",
+     "window": "mode_wlate",
+     "d_x1": 0.3366955445544557,
+     "d_allcuts": 0.3366955445544557
+    },
+    {
+     "N": 6,
+     "state": "ee",
+     "window": "S_w100",
+     "d_S": 0.16313809523809564
+    },
+    {
+     "N": 6,
+     "state": "ee",
+     "window": "S_w500",
+     "d_S": 0.021454059405940917
+    },
+    {
+     "N": 6,
+     "state": "ee",
+     "window": "S_wlate",
+     "d_S": 0.021454059405940917
+    },
+    {
+     "N": 6,
+     "state": "emu",
+     "window": "mode_w100",
+     "d_x1": 0.26275142857142963,
+     "d_allcuts": 0.5258800000000003
+    },
+    {
+     "N": 6,
+     "state": "emu",
+     "window": "mode_w500",
+     "d_x1": 0.30944643564356333,
+     "d_allcuts": 0.5491901980198031
+    },
+    {
+     "N": 6,
+     "state": "emu",
+     "window": "mode_wlate",
+     "d_x1": 0.30944643564356333,
+     "d_allcuts": 0.5491901980198031
+    },
+    {
+     "N": 6,
+     "state": "emu",
+     "window": "S_w100",
+     "d_S": 0.07958190476190463
+    },
+    {
+     "N": 6,
+     "state": "emu",
+     "window": "S_w500",
+     "d_S": 0.08361000000000018
+    },
+    {
+     "N": 6,
+     "state": "emu",
+     "window": "S_wlate",
+     "d_S": 0.08361000000000018
+    },
+    {
+     "N": 6,
+     "state": "coh",
+     "window": "mode_w100",
+     "d_x1": 0.46672238095238017,
+     "d_allcuts": 0.7009261904761908
+    },
+    {
+     "N": 6,
+     "state": "coh",
+     "window": "mode_w500",
+     "d_x1": 0.32514485148514893,
+     "d_allcuts": 0.5624222772277232
+    },
+    {
+     "N": 6,
+     "state": "coh",
+     "window": "mode_wlate",
+     "d_x1": 0.32514485148514893,
+     "d_allcuts": 0.5624222772277232
+    },
+    {
+     "N": 6,
+     "state": "coh",
+     "window": "S_w100",
+     "d_S": 0.14173333333333415
+    },
+    {
+     "N": 6,
+     "state": "coh",
+     "window": "S_w500",
+     "d_S": 0.08217841584158547
+    },
+    {
+     "N": 6,
+     "state": "coh",
+     "window": "S_wlate",
+     "d_S": 0.08217841584158547
+    },
+    {
+     "N": 6,
+     "state": "emt",
+     "window": "mode_w100",
+     "d_x1": 0.30071190476190424,
+     "d_allcuts": 0.550443333333333
+    },
+    {
+     "N": 6,
+     "state": "emt",
+     "window": "mode_w500",
+     "d_x1": 0.31114504950495014,
+     "d_allcuts": 0.5461954455445541
+    },
+    {
+     "N": 6,
+     "state": "emt",
+     "window": "mode_wlate",
+     "d_x1": 0.31114504950495014,
+     "d_allcuts": 0.5461954455445541
+    },
+    {
+     "N": 6,
+     "state": "emt",
+     "window": "S_w100",
+     "d_S": 0.09320000000000084
+    },
+    {
+     "N": 6,
+     "state": "emt",
+     "window": "S_w500",
+     "d_S": 0.07509782178217872
+    },
+    {
+     "N": 6,
+     "state": "emt",
+     "window": "S_wlate",
+     "d_S": 0.07509782178217872
+    }
+   ]
+  },
+  "source": [
+   "l4x/l4x.json rows (g11, mu 0.05, chain, H A / B03) mode_w*, S_w*"
+  ],
+  "check": {
+   "expected": "<= 0.35 nats, t <= 1000",
+   "ok": false,
+   "comment": "0.34 holds for the l4 cut (x1) in t in [500, 1000] only; t in [100, 200] reaches 0.67 (all e, N = 6) and the other cuts 0.56 late; runs exist for N = 4-6 only; one-body S stays within 0.17"
+  }
+ },
+ "l4x.g20_emu": {
+  "desc": "l4x: 20 modes, (A), e/mu, mu = 0.3, t in [100, 200]: mode entropy (x1) over sector Haar and over the energy shell, N = 4-6",
+  "value": {
+   "4": {
+    "over_haar": 0.7267556362667773,
+    "over_shell_narrow": 0.8634155466084072,
+    "over_shell_sigE": 0.7499138875563724
+   },
+   "5": {
+    "over_haar": 0.7687166549220233,
+    "over_shell_narrow": 0.8769520010609984,
+    "over_shell_sigE": 0.791485469206322
+   },
+   "6": {
+    "over_haar": 0.8600787657588336,
+    "over_shell_narrow": 0.9283174361924157,
+    "over_shell_sigE": 0.8778228127579965
+   }
+  },
+  "source": [
+   "l4x/l4x.json rows (g20, H A, emu) mode_w100/x1, haar/mode_x1, shell/<shell>/mode_x1"
+  ],
+  "check": {
+   "expected": "0.73-0.86 of Haar, 0.93 of shell at N = 6",
+   "ok": true
+  }
+ }
+}

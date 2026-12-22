@@ -425,6 +425,39 @@ def loschmidt(psi0: np.ndarray, psi: np.ndarray) -> np.ndarray:
 
 
 # ----------------------------------------------------------------------------
+# randomized circuit checks
+# ----------------------------------------------------------------------------
+def probe_vectors(dim: int, k: int, *, seed: int = 0, antisym: tuple | None = None) -> np.ndarray:
+    """k complex Gaussian probe vectors, (dim, k), each normalised.  ``antisym =
+    (n_sp, N)``: projected onto the antisymmetric subspace first (a Gaussian
+    vector of that subspace)."""
+    rng = np.random.default_rng(seed)
+    G = rng.normal(size=(dim, k)) + 1j * rng.normal(size=(dim, k))
+    if antisym is not None:
+        G = EV.apply_antisymmetrizer(G, *antisym)
+    return G / np.linalg.norm(G, axis=0)
+
+
+def probe_stats(out: np.ndarray, ref: np.ndarray, probes: np.ndarray, dim_sub: int) -> dict:
+    """Randomized check of two linear maps U, V on a space of dimension dim_sub
+    (all product columns: n_sp^N; antisymmetric space: C(n_sp, N)) from their
+    images out = U g_i, ref = V g_i of Gaussian probes g_i in that space.
+
+    With E = U - V restricted to the space, E ||E g||^2 / ||g||^2 ~= ||E||_F^2 / dim_sub
+    (exact in expectation for the unnormalised Gaussian), so
+      frob_est = sqrt(dim_sub * mean_i ||E g_i||^2 / ||g_i||^2)
+    estimates ||E||_F, which bounds every column error ||E e_c|| and so the
+    element-wise max |U - V| of a full-column check.  A single bad column of
+    error eps still shows up as about eps / sqrt(dim_sub) per probe.  Returns
+    max_rel = max_i ||E g_i|| / ||g_i||, frob_est and max_abs = max |out - ref|
+    over the probe images (not comparable to the full-column max_err)."""
+    d = np.asarray(out) - np.asarray(ref)
+    rel = np.linalg.norm(d, axis=0) / np.linalg.norm(probes, axis=0)
+    return dict(max_rel=float(rel.max()), frob_est=float(math.sqrt(dim_sub * np.mean(rel ** 2))),
+                max_abs=float(np.abs(d).max()))
+
+
+# ----------------------------------------------------------------------------
 # simulator
 # ----------------------------------------------------------------------------
 class ProductSupportSim:
@@ -584,7 +617,7 @@ class ProductSupportSim:
         w = np.sum(np.abs(self.psi) ** 2, axis=tuple(a for a in range(G + 1) if a != g))
         wb = w.reshape(blocks, -1).sum(axis=0)
         hit["keep"] = wb >= self.prune_tol
-        self._prune(g)
+        self._prune(g, w)          # same psi: reuse the weights (bit-identical)
 
     def _apply_local(self, Mx: np.ndarray, blocks: int, g: int) -> np.ndarray:
         psi = np.ascontiguousarray(self.psi)
@@ -595,9 +628,12 @@ class ProductSupportSim:
         Y = np.matmul(Mx, X)
         return Y.reshape(sh[:g] + (blocks * Mx.shape[0],) + sh[g + 1:])
 
-    def _prune(self, g: int) -> None:
+    def _prune(self, g: int, w: np.ndarray | None = None) -> None:
+        """Drop rows of group g with weight < prune_tol; ``w`` = the per-row weights
+        of the current psi if the caller already has them."""
         G = len(self.groups)
-        w = np.sum(np.abs(self.psi) ** 2, axis=tuple(a for a in range(G + 1) if a != g))
+        if w is None:
+            w = np.sum(np.abs(self.psi) ** 2, axis=tuple(a for a in range(G + 1) if a != g))
         keep = w >= self.prune_tol
         if keep.all():
             return

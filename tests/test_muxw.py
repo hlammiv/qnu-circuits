@@ -20,6 +20,18 @@ from qnu import stateprep as SP
 P = HM.Params(mu=0.3, dm21=0.3, dm31=1.0)
 M4 = [(1, -1), (1, 0), (1, 1), (2, 0)]
 _CACHE: dict = {}
+_PT: dict = {}
+
+
+def _pt(modes, params, t, **kw):
+    """MW.pair_term_mux2, memoized over the module (many tests build the same
+    pair term; the result is only read).  W_cache is a pure tree memo and is
+    not part of the key; the OMP engine is."""
+    key = (tuple(map(tuple, modes)), repr(params), float(t), MW.OMP_ENGINE,
+           repr(sorted((k, v) for k, v in kw.items() if k != "W_cache")))
+    if key not in _PT:
+        _PT[key] = MW.pair_term_mux2(modes, params, t, **kw)
+    return _PT[key]
 
 
 def _cols(n=120, seed=1):
@@ -114,14 +126,14 @@ def test_W_mux2_free_on_other_inputs_still_clean(m11):
 ])
 def test_pair_term_mux2_sampled(m11, dE, kw):
     t = 0.37
-    PT = MW.pair_term_mux2(m11, P, t, dE_tol=dE, W_cache=_CACHE, **kw)
+    PT = _pt(m11, P, t, dE_tol=dE, W_cache=_CACHE, **kw)
     r = PTm.verify_pair_term(PT, m11, P, t, dE_tol=dE, cols=_cols())
     assert r["max_err"] < 1e-11 and r["max_leak"] < 1e-24
 
 
 def test_pair_term_mux2_reproduces_old_counts(m11):
     """All options off = the committed C5 mux-layered pair term (1424 SUM)."""
-    PT = MW.pair_term_mux2(m11, P, 0.37, dE_tol=0.0, lines="full", phase="layer",
+    PT = _pt(m11, P, 0.37, dE_tol=0.0, lines="full", phase="layer",
                            flavor_share=False, label_offsets=False, W_cache=_CACHE)
     assert rs.nearterm_counts(PT.circuit)["n2"] == 1424
 
@@ -130,7 +142,7 @@ def test_pair_term_mux2_reproduces_old_counts(m11):
 @pytest.mark.parametrize("dE", [0.0, 0.3, 1.0])
 def test_pair_term_mux2_all_columns(m11, dE):
     for t in (0.37, 2.1):
-        PT = MW.pair_term_mux2(m11, P, t, dE_tol=dE, sym="y", fit="best", order="search",
+        PT = _pt(m11, P, t, dE_tol=dE, sym="y", fit="best", order="search",
                                W_cache=_CACHE)
         r = PTm.verify_pair_term(PT, m11, P, t, dE_tol=dE)
         assert r["max_err"] < 1e-11 and r["max_leak"] < 1e-24
@@ -179,7 +191,7 @@ def test_assembly_b_mux2_11_modes():
 def test_pair_term_mux2_ft_options(m11, dE, opts):
     from qnu import ftmbu as FM
     from qnu import twirl as TW
-    PT = MW.pair_term_mux2(m11, P, 0.37, dE_tol=dE, adder="ours_ft", sym="y", W_cache=_CACHE,
+    PT = _pt(m11, P, 0.37, dE_tol=dE, adder="ours_ft", sym="y", W_cache=_CACHE,
                            **opts)
     r = PTm.verify_pair_term(PT, m11, P, 0.37, dE_tol=dE, cols=_cols(150))
     assert r["max_err"] < 1e-12 and r["max_leak"] < 1e-24
@@ -194,7 +206,7 @@ def test_pair_term_mux2_ft_options(m11, dE, opts):
 
 def test_ft_opt_needs_ft_adder():
     with pytest.raises(ValueError):
-        MW.pair_term_mux2(M4, P, 0.3, dE_tol=0.0, ft_opt="mbu")
+        _pt(M4, P, 0.3, dE_tol=0.0, ft_opt="mbu")
 
 
 # ---------------------------------------------------------------------------
@@ -243,20 +255,20 @@ def test_flag_forms_and_support_flag():
 ])
 def test_pair_term_c5h_sampled(m11, dE, kw):
     t = 0.37
-    PT = MW.pair_term_mux2(m11, P, t, dE_tol=dE, W_cache=_CACHE, **kw)
+    PT = _pt(m11, P, t, dE_tol=dE, W_cache=_CACHE, **kw)
     r = PTm.verify_pair_term(PT, m11, P, t, dE_tol=dE, cols=_cols())
     assert r["max_err"] < 1e-11 and r["max_leak"] < 1e-24
     if kw.get("flag") == "support" and dE is not None:
         base = {k_: v for k_, v in kw.items() if k_ not in ("flag", "junction")}
-        PT0 = MW.pair_term_mux2(m11, P, t, dE_tol=dE, W_cache=_CACHE, **base)
+        PT0 = _pt(m11, P, t, dE_tol=dE, W_cache=_CACHE, **base)
         assert rs.nearterm_counts(PT.circuit)["n2"] < rs.nearterm_counts(PT0.circuit)["n2"]
 
 
 def test_c5h_defaults_unchanged(m11):
     """flag='tree', junction=False is the C5w circuit, op for op (805 SUM for
     sym='y' rank fits at dE_tol = 0)."""
-    A = MW.pair_term_mux2(m11, P, 0.37, dE_tol=0.0, sym="y", W_cache=_CACHE)
-    B = MW.pair_term_mux2(m11, P, 0.37, dE_tol=0.0, sym="y", W_cache=_CACHE, flag="tree",
+    A = _pt(m11, P, 0.37, dE_tol=0.0, sym="y", W_cache=_CACHE)
+    B = _pt(m11, P, 0.37, dE_tol=0.0, sym="y", W_cache=_CACHE, flag="tree",
                           junction=False)
     assert len(A.circuit.ops) == len(B.circuit.ops)
     for o1, o2 in zip(A.circuit.ops, B.circuit.ops):
@@ -270,7 +282,7 @@ def test_pair_term_c5h_ft_mbu(m11, dE):
     from qnu import ftmbu as FM
     from qnu import twirl as TW
     kw = dict(adder="ours_ft", sym="y", ft_opt="mbu", W_cache=_CACHE)
-    PT = MW.pair_term_mux2(m11, P, 0.37, dE_tol=dE, flag="support", junction=True, **kw)
+    PT = _pt(m11, P, 0.37, dE_tol=dE, flag="support", junction=True, **kw)
     r = PTm.verify_pair_term(PT, m11, P, 0.37, dE_tol=dE, cols=_cols(150))
     assert r["max_err"] < 1e-12 and r["max_leak"] < 1e-24
     T = [TW.census(FM.realize(PT.circuit, m))["T"] for m in (1, 2)]
@@ -282,7 +294,7 @@ def test_pair_term_c5h_ft_mbu(m11, dE):
 @pytest.mark.parametrize("dE", [0.0, 0.3, 1.0])
 def test_pair_term_c5h_all_columns(m11, dE):
     for t in (0.37, 2.1):
-        PT = MW.pair_term_mux2(m11, P, t, dE_tol=dE, sym="y", fit="best", order="search",
+        PT = _pt(m11, P, t, dE_tol=dE, sym="y", fit="best", order="search",
                                flag="support", junction=True, W_cache=_CACHE)
         r = PTm.verify_pair_term(PT, m11, P, t, dE_tol=dE)
         assert r["max_err"] < 1e-11 and r["max_leak"] < 1e-24
@@ -341,12 +353,12 @@ def test_prune_label_free():
 def test_pair_term_c5j_sampled(m11, dE, kw):
     t = 0.37
     base = dict(sym="y", flag="support", fit="best")
-    PT = MW.pair_term_mux2(m11, P, t, dE_tol=dE, W_cache=_CACHE, **base, **kw)
+    PT = _pt(m11, P, t, dE_tol=dE, W_cache=_CACHE, **base, **kw)
     r = PTm.verify_pair_term(PT, m11, P, t, dE_tol=dE, cols=_cols())
     assert r["max_err"] < 1e-11 and r["max_leak"] < 1e-24
     if kw.get("inactive") == "auto" and "tree_spec" not in kw:
         # the same trees and flags, a cheaper label diagonal
-        PT0 = MW.pair_term_mux2(m11, P, t, dE_tol=dE, W_cache=_CACHE, **base,
+        PT0 = _pt(m11, P, t, dE_tol=dE, W_cache=_CACHE, **base,
                                 **{k_: v for k_, v in kw.items() if k_ != "inactive"})
         assert rs.nearterm_counts(PT.circuit)["n2"] < rs.nearterm_counts(PT0.circuit)["n2"]
         assert sum(f["lines"] for f in PT.info["flavor"]) < \
@@ -359,12 +371,12 @@ def test_pair_term_c5j_ft_mbu(m11):
     from qnu import ftmbu as FM
     from qnu import twirl as TW
     kw = dict(adder="ours_ft", sym="y", ft_opt="mbu", flag="support", W_cache=_CACHE)
-    PT = MW.pair_term_mux2(m11, P, 0.37, dE_tol=0.0, inactive="auto", **kw)
+    PT = _pt(m11, P, 0.37, dE_tol=0.0, inactive="auto", **kw)
     r = PTm.verify_pair_term(PT, m11, P, 0.37, dE_tol=0.0, cols=_cols(150))
     assert r["max_err"] < 1e-12 and r["max_leak"] < 1e-24
     T = [TW.census(FM.realize(PT.circuit, m))["T"] for m in (1, 2)]
     assert T[0] == T[1]
-    PT0 = MW.pair_term_mux2(m11, P, 0.37, dE_tol=0.0, **kw)
+    PT0 = _pt(m11, P, 0.37, dE_tol=0.0, **kw)
     assert T[0] == TW.census(FM.realize(PT0.circuit, 1))["T"]
 
 
@@ -372,7 +384,7 @@ def test_pair_term_c5j_ft_mbu(m11):
 def test_order_flag_small_grid():
     """order='flag' (flag-aware search over every order x fit) on 4 modes:
     exact on every column, and its objective is minimal over the table."""
-    PT = MW.pair_term_mux2(M4, P, 0.37, dE_tol=0.0, sym="y", flag="support", order="flag",
+    PT = _pt(M4, P, 0.37, dE_tol=0.0, sym="y", flag="support", order="flag",
                            inactive="auto")
     r = PTm.verify_pair_term(PT, M4, P, 0.37, dE_tol=0.0)
     assert r["max_err"] < 1e-11 and r["max_leak"] < 1e-24
@@ -385,11 +397,11 @@ def test_order_flag_small_grid():
 
 def test_c5j_bad_options(m11):
     with pytest.raises(ValueError):
-        MW.pair_term_mux2(M4, P, 0.3, dE_tol=0.0, inactive="maybe")
+        _pt(M4, P, 0.3, dE_tol=0.0, inactive="maybe")
     with pytest.raises(ValueError):
-        MW.pair_term_mux2(M4, P, 0.3, dE_tol=0.0, order="flag")
+        _pt(M4, P, 0.3, dE_tol=0.0, order="flag")
     with pytest.raises(ValueError):
-        MW.pair_term_mux2(M4, P, 0.3, dE_tol=0.0, inactive="auto", label_offsets=False)
+        _pt(M4, P, 0.3, dE_tol=0.0, inactive="auto", label_offsets=False)
 
 
 def test_assembly_b_c5j_small_grid():
@@ -418,18 +430,18 @@ def test_pair_term_c5j_all_columns(m11, dE):
     base = dict(sym="y", fit="best", order="search", flag="support", junction=True)
     kw = dict(base, inactive="auto", **C5J[dE])
     for t in (0.37, 2.1):
-        PT = MW.pair_term_mux2(m11, P, t, dE_tol=dE, W_cache=_CACHE, **kw)
+        PT = _pt(m11, P, t, dE_tol=dE, W_cache=_CACHE, **kw)
         r = PTm.verify_pair_term(PT, m11, P, t, dE_tol=dE)
         assert r["max_err"] < 1e-11 and r["max_leak"] < 1e-24
-    PT0 = MW.pair_term_mux2(m11, P, 0.37, dE_tol=dE, W_cache=_CACHE, **base)
-    PT = MW.pair_term_mux2(m11, P, 0.37, dE_tol=dE, W_cache=_CACHE, **kw)
+    PT0 = _pt(m11, P, 0.37, dE_tol=dE, W_cache=_CACHE, **base)
+    PT = _pt(m11, P, 0.37, dE_tol=dE, W_cache=_CACHE, **kw)
     assert rs.nearterm_counts(PT.circuit)["n2"] < rs.nearterm_counts(PT0.circuit)["n2"]
     ft = dict(adder="ours_ft", ft_opt="mbu")
-    F = MW.pair_term_mux2(m11, P, 0.37, dE_tol=dE, W_cache=_CACHE, **kw, **ft)
+    F = _pt(m11, P, 0.37, dE_tol=dE, W_cache=_CACHE, **kw, **ft)
     r = PTm.verify_pair_term(F, m11, P, 0.37, dE_tol=dE)
     assert r["max_err"] < 1e-11 and r["max_leak"] < 1e-24
     T = [TW.census(FM.realize(F.circuit, m))["T"] for m in (1, 2)]
-    F0 = MW.pair_term_mux2(m11, P, 0.37, dE_tol=dE, W_cache=_CACHE, **base, **ft)
+    F0 = _pt(m11, P, 0.37, dE_tol=dE, W_cache=_CACHE, **base, **ft)
     assert T[0] == T[1] <= TW.census(FM.realize(F0.circuit, 1))["T"] + 2
 
 
@@ -463,7 +475,7 @@ def test_wrapped_z_trits_and_code():
     with pytest.raises(ValueError):
         PTm.zcode_fn("bcrs", 2, nZ=nZ)
     with pytest.raises(ValueError):
-        MW.pair_term_mux2(M4, P, 0.3, dE_tol=0.0, z_label="mod9")
+        _pt(M4, P, 0.3, dE_tol=0.0, z_label="mod9")
 
 
 @pytest.mark.parametrize("dE,kw", [
@@ -478,11 +490,11 @@ def test_pair_term_wrapped_11_all_columns(m11, dE, kw):
     lookups on the new codes refit within a few SUM) and 2 fewer qutrits."""
     base = dict(sym="y", fit="best", flag="support", junction=True, inactive="auto")
     base.update(kw)
-    PT = MW.pair_term_mux2(m11, P, 0.37, dE_tol=dE, W_cache=_CACHE, z_label="wrapped", **base)
+    PT = _pt(m11, P, 0.37, dE_tol=dE, W_cache=_CACHE, z_label="wrapped", **base)
     r = PTm.verify_pair_term(PT, m11, P, 0.37, dE_tol=dE)
     assert r["max_err"] < 1e-11 and r["max_leak"] < 1e-24 and r["n_cols"] == 1089
     assert PT.info["z_label"] == ("wrapped", (2, 2))
-    PT0 = MW.pair_term_mux2(m11, P, 0.37, dE_tol=dE, W_cache=_CACHE, **base)
+    PT0 = _pt(m11, P, 0.37, dE_tol=dE, W_cache=_CACHE, **base)
     assert PT.layout.k == PT0.layout.k - 2
     assert rs.nearterm_counts(PT.pieces["adder"])["n2"] == 18
     assert rs.nearterm_counts(PT0.circuit)["n2"] - rs.nearterm_counts(PT.circuit)["n2"] >= 84
@@ -495,19 +507,19 @@ def test_pair_term_wrapped_11_ft_mbu(m11):
     from qnu import twirl as TW
     kw = dict(sym="y", fit="best", flag="support", junction=True, inactive="auto",
               adder="ours_ft", ft_opt="mbu", W_cache=_CACHE, **C5J[0.3])
-    PT = MW.pair_term_mux2(m11, P, 0.37, dE_tol=0.3, z_label="wrapped", **kw)
+    PT = _pt(m11, P, 0.37, dE_tol=0.3, z_label="wrapped", **kw)
     r = PTm.verify_pair_term(PT, m11, P, 0.37, dE_tol=0.3)
     assert r["max_err"] < 1e-11 and r["max_leak"] < 1e-24
     T = [TW.census(FM.realize(PT.circuit, m))["T"] for m in (1, 2)]
     assert T[0] == T[1]
-    PT0 = MW.pair_term_mux2(m11, P, 0.37, dE_tol=0.3, **kw)
+    PT0 = _pt(m11, P, 0.37, dE_tol=0.3, **kw)
     assert T[0] < TW.census(FM.realize(PT0.circuit, 1))["T"]
 
 
 def test_pair_term_wrapped_20_sampled():
     """20 modes (Zx wraps mod 9, Zy keeps 3 trits): 300 random columns, NT."""
     m = grid.modes(4, True)
-    PT = MW.pair_term_mux2(m, P, 0.37, dE_tol=0.3, sym="y", fit="rank", flag="support",
+    PT = _pt(m, P, 0.37, dE_tol=0.3, sym="y", fit="rank", flag="support",
                            inactive="auto", z_label="wrapped")
     cols = np.sort(np.random.default_rng(3).choice(9 * len(m) ** 2, size=300, replace=False))
     r = PTm.verify_pair_term(PT, m, P, 0.37, dE_tol=0.3, cols=cols)
@@ -520,8 +532,8 @@ def test_z_label_28_is_balanced():
     gives the balanced circuit op for op."""
     m = grid.modes(3, False)
     kw = dict(sym="xy", fit="rank", flag="support", inactive="auto")
-    A = MW.pair_term_mux2(m, P, 0.37, dE_tol=1.0, z_label="wrapped", **kw).circuit
-    B = MW.pair_term_mux2(m, P, 0.37, dE_tol=1.0, **kw).circuit
+    A = _pt(m, P, 0.37, dE_tol=1.0, z_label="wrapped", **kw).circuit
+    B = _pt(m, P, 0.37, dE_tol=1.0, **kw).circuit
     assert A.k == B.k and len(A.ops) == len(B.ops)
     for o, p in zip(A.ops, B.ops):
         assert (o.kind, o.targets, o.controls, o.control_values, o.label) == \

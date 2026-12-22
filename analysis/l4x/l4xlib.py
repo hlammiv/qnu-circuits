@@ -117,14 +117,8 @@ class Obs:
         return bsign, blocks
 
     def gamma(self, c):
-        n = NF * self.M
-        g = np.zeros((n, n), dtype=complex)
-        w = np.abs(c) ** 2
-        for i in self.diag:
-            np.add.at(g, (i, i), w)
-        for src, idx, sg, ii, jj in self.off:
-            np.add.at(g, (ii, jj), np.conj(c[idx]) * c[src] * sg)
-        return g
+        """As the former np.add.at sum (bit-identical): l4lib.gamma_bincount."""
+        return L4.gamma_bincount(NF * self.M, c, self.diag, self.off)
 
     def mode_entropy(self, c, cut="x1"):
         bsign, blocks = self.cuts[cut]

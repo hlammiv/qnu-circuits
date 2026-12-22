@@ -33,6 +33,26 @@ def spmax(A) -> float:
     return float(np.abs(A).max()) if A.size else 0.0
 
 
+#: test modules (2D mux2 pair terms) that run the FFT OMP engine: it gives the
+#: same circuits op for op as the dense default (qnu.muxw, C5i; rechecked on
+#: 11 / 20 / 28 modes and the 4-mode assemblies) and is 1-10x faster there.
+#: test_c5ki checks both engines itself; 3D grids stay dense (FFT is slower).
+FFT_MODULES = {"test_muxw", "test_c5k2", "test_assembly_b"}
+
+
+@pytest.fixture(autouse=True)
+def _omp_engine(request):
+    if request.module.__name__.rsplit(".", 1)[-1] not in FFT_MODULES:
+        yield
+        return
+    from qnu import muxw as MW
+    old = MW.set_omp_engine("fft")
+    try:
+        yield
+    finally:
+        MW.set_omp_engine(old)
+
+
 @pytest.fixture(scope="session")
 def legacy_t6():
     """Imports and function definitions only, taken from legacy/t6_dictionary.py.

@@ -195,7 +195,8 @@ def sec_wsearch():
             best = dict(source="preset", c1=list(Wd.c1), c2=list(Wd.c2))
         else:
             seeds = [None] + list(range(int(opts.get("seeds", "4"))))
-            Wd, table = TO.search_W(tw, mode, seeds=seeds, noise=[0.1, 0.3])
+            Wd, table = TO.search_W(tw, mode, seeds=seeds, noise=[0.1, 0.3],
+                                    procs=int(opts.get("procs", "1")))
             v, c1, c2, s, nz, co = table[0]
             metric = (lambda c: c["sum"]) if mode == "nt" else (lambda c: c["T"] + 2 * c["units_ii"])
             W0 = TO.build_W_opt(tw, mode)
@@ -326,8 +327,15 @@ def cen_branches(C):
     return c1
 
 
+def _engine(g):
+    """FFT OMP engine on 2D grids (same circuits op for op, faster); dense on 3D
+    grids, where the size-3^m FFT is slower than the dense fit."""
+    MW.set_omp_engine("fft" if GRIDS[g][2] == 2 else "dense")
+
+
 def sec_pairB():
     g = opts.get("grid", "3d-z2-flux")
+    _engine(g)
     M = modes_of(g)
     out = part(f"pairB_{g}.json") or {}
     orders = opts.get("orders", "none,search").split(",")
@@ -373,6 +381,7 @@ def best_pair(g, mode):
 
 def sec_stepB():
     g = opts.get("grid", "3d-z2-flux")
+    _engine(g)
     M = modes_of(g)
     verify = opts.get("verify", "0") == "1"
     for N in [int(x) for x in opts.get("N", "3,4").split(",")]:

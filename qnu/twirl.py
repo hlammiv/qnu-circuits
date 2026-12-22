@@ -1489,8 +1489,9 @@ def merge_1q(C: Circuit) -> Circuit:
         for q in w:
             last.pop(q, None)
         ops.append(op)
+    from . import resources as rs
     out = [o for o in ops if not (len(o.targets) == 1 and not o.controls
-                                  and np.allclose(o.U, np.eye(3), atol=1e-13))]
+                                  and rs.is_identity_1q(o.U, atol=1e-13))]
     return Circuit(C.k, out)
 
 

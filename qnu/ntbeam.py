@@ -194,9 +194,9 @@ def _W_from_elim(tw, n, c1, c2, elim, cols, Ysteps, target):
     m_max = max([len(s.ctrls) for s in steps] + [0])
     Wd = TW.WData(steps, tuple(c1), tuple(c2), piv, tuple(alpha), max(m_max - 2, 0),
                   {"builder": "ntbeam", "n_P": len(elim), "n_Y": len(Ysteps), "reflect": bool(Ysteps)})
-    Wm = TO.W_matrix(Wd, nq)
-    err = max(np.abs(Wm[:, TW._code_index(c1)] * np.exp(-1j * alpha[0]) - target[0]).max(),
-              np.abs(Wm[:, TW._code_index(c2)] * np.exp(-1j * alpha[1]) - target[1]).max())
+    w1, w2 = TO.W_apply(Wd, [TO._basis_vec(c1, nq), TO._basis_vec(c2, nq)], nq)
+    err = max(np.abs(w1 * np.exp(-1j * alpha[0]) - target[0]).max(),
+              np.abs(w2 * np.exp(-1j * alpha[1]) - target[1]).max())
     if not err < 1e-10:
         raise RuntimeError(f"W columns wrong ({err:.1e})")
     Wd.info["col_err"] = float(err)
@@ -223,7 +223,7 @@ def build_W_beam(tw: TW.Twirl, c1, c2, col_order=(0, 1), *, width: int = 32, exp
     for elim in sols[:n_pick]:
         try:
             Wd = _W_from_elim(tw, n, c1, c2, elim, cols, Ysteps, target)
-            val = TO.register_cost(tw, Wd, "nt", fuse=True)["point"]["sum"]
+            val = TO.register_cost(tw, Wd, "nt", fuse=True, parts=False)["point"]["sum"]
         except (RuntimeError, ValueError):
             continue
         if best is None or val < best[0]:

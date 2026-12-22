@@ -18,9 +18,25 @@ Usage (from the qnu-circuits root):
       (the file is appended per state, so runs can be split by part / parts and resumed)
   python3 analysis/l3e6/l3e6.py check <grid>
       (A) lean Fock collective vs qnu.evolution._Collective at N = 2 on the grid
+  python3 analysis/l3e6/l3e6.py checkfast <grid> [N]
+      FastFockCollective (batched / parallel: must be bit-identical; 2col frames: ~1e-14) vs
+      the lean Fock collective, 2 steps on 3 random states
   python3 analysis/l3e6/l3e6.py rank <grid> N <A|B> <key> [count]
       prints the states ranked by a predictor (key: lam, F, lamA, FA, varV), mirror pairs removed
-Threads: NUMBA_NUM_THREADS for (B); (A) is single-threaded.
+Threads: NUMBA_NUM_THREADS for (B); (A) is single-threaded unless QNU_A_PAR=1.
+
+Opt-in speed-ups of surv (environment variables, so that callers such as l3e7 / l3k need no
+change; unset = the original code path):
+  QNU_A_BATCH=k     (A): k states per Trotter run (multi-RHS); bit-identical K.  Pays only once
+                    one Fock vector is far out of cache (dim >~ 1e6, e.g. 11 modes N >= 6);
+                    at dim ~1e5 - 2e5 it is ~2x slower per state (measured), keep k = 1 there
+  QNU_A_PAR=1       (A): parallel rotation kernel (NUMBA_NUM_THREADS threads); bit-identical K;
+                    no gain below dim ~1e5 (thread start-up per rotation)
+  QNU_A_FRAMES=2col (A): two-column frame transitions (FastFockCollective); K equal to ~1e-12
+  QNU_EXACT_BATCH=1 (A, with QNU_A_BATCH): one expm_multiply per Z for the states of a batch;
+                    vt equal to ~1e-15
+  QNU_VT_CACHE=dir  cache the exact vt (independent of dt) per (grid, N, state) as .npy in dir;
+                    a cache hit is the stored array of the same computation (bit-identical)
 """
 import fcntl
 import importlib.util
@@ -222,11 +238,185 @@ class RankFockSpace(L3E.LeanFockSpace):
 L3E.LeanFockSpace = RankFockSpace          # used by L3E.LeanFockCollective (all grids)
 
 
-def collective(g, N):
+def collective(g, N, fast=None):
+    """(A) lean Fock collective of the grid; fast = dict(frames=, par=) builds the
+    FastFockCollective instead."""
     modes = modes_of(g)
     tw = TW.build_twirl(modes, None)
     C = EV._Collective(modes, P, 2, tw, dE_tol=None)
-    return L3E.LeanFockCollective(C, C6.group_order("kg", tw.L), N), tw
+    order = C6.group_order("kg", tw.L)
+    if fast is not None:
+        return FastFockCollective(C, order, N, **fast), tw
+    return L3E.LeanFockCollective(C, order, N), tw
+
+
+# ------------------------------------------------------------------ fast (A): opt-in
+import numba  # noqa: E402
+
+
+def _mk_kernels(parallel):
+    rng = numba.prange if parallel else range
+
+    @numba.njit(parallel=parallel, nogil=True)
+    def rot(V, a, b, both, g00, g01, g10, g11, det):
+        K = V.shape[1]
+        for k in rng(a.shape[0]):
+            i, j = a[k], b[k]
+            for c in range(K):
+                x, y = V[i, c], V[j, c]
+                V[i, c] = g00 * x + g01 * y
+                V[j, c] = g10 * x + g11 * y
+        for k in rng(both.shape[0]):
+            for c in range(K):
+                V[both[k], c] *= det
+
+    @numba.njit(parallel=parallel, nogil=True)
+    def phase(V, a, both, d):
+        K = V.shape[1]
+        for k in rng(a.shape[0]):
+            for c in range(K):
+                V[a[k], c] *= d
+        for k in rng(both.shape[0]):
+            for c in range(K):
+                V[both[k], c] *= d
+    return rot, phase
+
+
+_KERNELS = {}
+
+
+def _kernels(par):
+    if par not in _KERNELS:
+        _KERNELS[par] = _mk_kernels(par)
+    return _KERNELS[par]
+
+
+def _two_col_elim(Cm, tol=1e-14):
+    """Adjacent Givens rotations [(p, G)] (applied in list order) and the unitary W with
+    W[:, :2] = Cm (Cm: M x 2, orthonormal columns): (M-1) + (M-2) rotations eliminate the
+    two columns to the first two unit vectors, then one 2 x 2 phase.  W^dag is the product
+    of the rotations; only W's first two columns are fixed, the rest is the completion
+    this elimination produces."""
+    Cw = np.array(Cm, dtype=complex)
+    m = Cw.shape[0]
+    low = Cw[2:]
+    low[np.abs(low) < tol] = 0.0
+    rots = []
+    for j in (0, 1):
+        for i in range(m - 1, j, -1):
+            a, b = Cw[i - 1, j], Cw[i, j]
+            if abs(b) < 1e-15:
+                continue
+            r = math.hypot(abs(a), abs(b))
+            G = np.array([[np.conj(a), np.conj(b)], [-b, a]]) / r
+            Cw[[i - 1, i], :] = G @ Cw[[i - 1, i], :]
+            rots.append((i - 1, G))
+    d0, d1 = Cw[0, 0] / abs(Cw[0, 0]), Cw[1, 1] / abs(Cw[1, 1])     # unit phases: W stays unitary
+    rots.append((0, np.diag([np.conj(d0), np.conj(d1)])))
+    Wd = np.eye(m, dtype=complex)
+    for p, G in rots:
+        Wd[[p, p + 1], :] = G @ Wd[[p, p + 1], :]
+    return rots, Wd.conj().T
+
+
+class FastFockCollective(L3E.LeanFockCollective):
+    """L3E.LeanFockCollective with
+      * multi-RHS runs: v of shape (dim, k), every factor applied to all k columns in one
+        kernel call (same per-element arithmetic as the 1-D kernel: bit-identical);
+      * par=True: numba prange over the rotation pairs (the pair sets of one rotation are
+        disjoint, so race-free; bit-identical);
+      * frames="2col" (opt-in, equal to ~1e-14): the group factor depends on the frame only
+        through its first two columns (the group phase sees rotated modes 0, 1 only), so the
+        frame drifts: a transition to the next group costs the 2M - 2 rotations per flavor of
+        _two_col_elim instead of a general M x M basis change (~1.4-1.6x fewer rotations).
+    frames="qr" uses the recipes of the parent class (the same rotations in the same order)."""
+
+    def __init__(self, C, order, N, frames="qr", par=False):
+        super().__init__(C, order, N)
+        if frames not in ("qr", "2col"):
+            raise ValueError(frames)
+        self.frames, self.par = frames, bool(par)
+        self._rot, self._phase = _kernels(self.par)
+        self._two = {}
+
+    def _apply(self, recipe, V):
+        R, left = recipe
+        FS = self.FS
+        for q, dq in left:
+            if q < FS.n - 1:
+                a, _, both = FS.adj[q]
+            else:
+                _, a, both = FS.adj[q - 1]
+            self._phase(V, a, both, dq)
+        for arg in R.args:
+            self._rot(V, *arg)
+
+    def run(self, v, t, n_steps, order=2):
+        """v: (dim,) or (dim, k); returns the same shape."""
+        v = np.asarray(v, dtype=complex)
+        one = v.ndim == 1
+        V = np.array(v.reshape(len(v), -1), dtype=complex, order="C")
+        if self.frames == "2col":
+            self._run_2col(V, t, n_steps, order)
+        else:
+            self._run_qr(V, t, n_steps, order)
+        return V[:, 0].copy() if one else V
+
+    def _run_qr(self, V, t, n_steps, order):
+        # FK.FockCollective.run, factor by factor
+        C = self.C
+        dt = t / n_steps
+        seq = EV._step_sequence(len(self.groups) + 1, order)
+        Fq = None
+        for _ in range(n_steps):
+            for term, frac in seq:
+                tau = frac * dt
+                if term == 0:
+                    K = C._kin(tau)
+                    key = ("K", round(tau, 15), Fq)
+                    if Fq is not None:
+                        K = K @ np.kron(np.eye(3), self.Q[Fq])
+                    self._apply(self._recipe(key, K, False), V)
+                    Fq = None
+                    continue
+                i = term - 1
+                A = self.Q[i].conj().T if Fq is None else self.Q[i].conj().T @ self.Q[Fq]
+                self._apply(self._recipe(("G", i, Fq), A, True), V)
+                Fq = i
+                V *= self.phase(self.groups[i][0], tau)[:, None]
+        if Fq is not None:
+            self._apply(self._recipe(("G", Fq, "end"), self.Q[Fq], True), V)
+
+    def _run_2col(self, V, t, n_steps, order):
+        C, FS, M = self.C, self.FS, self.M
+        dt = t / n_steps
+        seq = EV._step_sequence(len(self.groups) + 1, order)
+        Fr = None
+        for _ in range(n_steps):
+            for pos, (term, frac) in enumerate(seq):
+                tau = frac * dt
+                if term == 0:
+                    key = ("K", pos, round(tau, 15), Fr is None)
+                    if key not in self._two:
+                        K = C._kin(tau)
+                        if Fr is not None:
+                            K = K @ np.kron(np.eye(3), Fr)
+                        self._two[key] = FS.prepare(K, 1)
+                    self._apply(self._two[key], V)
+                    Fr = None
+                    continue
+                i = term - 1
+                key = ("G", pos, Fr is None)
+                if key not in self._two:
+                    Bn = self.Q[i][:, :2]
+                    rots, W = _two_col_elim(Bn if Fr is None else Fr.conj().T @ Bn)
+                    R3 = [(f * M + p, G) for f in range(3) for p, G in rots]
+                    self._two[key] = ((L3E._Rots(R3, FS.rot_args(R3)), []), W if Fr is None else Fr @ W)
+                rec, Fr = self._two[key]
+                self._apply(rec, V)
+                V *= self.phase(self.groups[i][0], tau)[:, None]
+        if Fr is not None:
+            self._apply(FS.prepare(Fr, 3), V)
 
 
 def errs(f, vt, extra2=0.0):
@@ -234,6 +424,105 @@ def errs(f, vt, extra2=0.0):
     raw = math.sqrt(np.linalg.norm(f - vt) ** 2 + extra2)
     pf = math.sqrt(np.linalg.norm(f * np.exp(-1j * np.angle(ov)) - vt) ** 2 + extra2)
     return raw, pf, float(np.angle(ov))
+
+
+def _vt_path(g, N, dE, zs):
+    d = os.environ.get("QNU_VT_CACHE")
+    if not d:
+        return None
+    os.makedirs(d, exist_ok=True)
+    return os.path.join(d, f"vt_{g}_N{N}_dE{dE}_T{T}_{fmt(sorted(zs)).replace(';', '_')}.npy")
+
+
+def exact_vt(H, v0, g, N, dE, zs):
+    """exp(-i T H) v0 (expm_multiply); with QNU_VT_CACHE=<dir> stored per (grid, N, dE, state)
+    and reused for every dt (vt does not depend on dt)."""
+    fn = _vt_path(g, N, dE, zs)
+    if fn is not None and os.path.exists(fn):
+        return np.load(fn)
+    vt = spla.expm_multiply(-1j * T * H, v0)
+    if fn is not None:
+        tmp = fn + f".{os.getpid()}.tmp.npy"
+        np.save(tmp, vt)
+        os.replace(tmp, fn)
+    return vt
+
+
+def _fast_opts():
+    """The opt-in (A) speed-ups requested by environment variables, or None."""
+    k = int(os.environ.get("QNU_A_BATCH", "1"))
+    par = os.environ.get("QNU_A_PAR", "0") == "1"
+    frames = os.environ.get("QNU_A_FRAMES", "qr")
+    xb = os.environ.get("QNU_EXACT_BATCH", "0") == "1"
+    if k <= 1 and not par and frames == "qr":
+        return None
+    return dict(batch=max(1, k), par=par, frames=frames, exact_batch=xb)
+
+
+def _surv_A_fast(g, N, dt, todo, fn, n, modes, zi):
+    """surv for (A) with the _fast_opts speed-ups: the same records (keys, K definitions);
+    seconds = the state's exact evolution + its share of the batched Trotter run."""
+    o = _fast_opts()
+    t0 = time.time()
+    F, tw = collective(g, N, fast=dict(frames=o["frames"], par=o["par"]))
+    log(f"(A) fast collective {o}: Fock dim {F.FS.dim}, L {tw.L}, {time.time()-t0:.0f} s")
+    cur = None
+    for b0 in range(0, len(todo), o["batch"]):
+        bt = [sorted(zs) for zs in todo[b0:b0 + o["batch"]]]
+        items = []
+        for zs in bt:
+            Z = (sum(z[0] for z in zs), sum(z[1] for z in zs))
+            if cur is None or cur[0] != Z:
+                S = NB.sector_basis(modes, N, Z)
+                H, _ = NB.sector_H(modes, P, N, Z, dE_tol=None, sector=S, max_bytes=2**31)
+                cur = (Z, S, H.tocsc(), F.FS.index_occ(S.occ))
+            items.append(dict(zs=zs, Z=Z, S=cur[1], H=cur[2], idx=cur[3],
+                              v0=cur[1].basis_state(sorted(zi[z] for z in zs))))
+        # exact references
+        if o["exact_batch"]:
+            for Z in dict.fromkeys(it["Z"] for it in items):
+                grp = [it for it in items if it["Z"] == Z]
+                t1 = time.time()
+                todo_x = [it for it in grp if _vt_path(g, N, None, it["zs"]) is None
+                          or not os.path.exists(_vt_path(g, N, None, it["zs"]))]
+                for it in grp:
+                    if it not in todo_x:
+                        it["vt"] = exact_vt(None, None, g, N, None, it["zs"])
+                if todo_x:
+                    Vt = spla.expm_multiply(-1j * T * grp[0]["H"], np.stack([it["v0"] for it in todo_x], 1))
+                    for i, it in enumerate(todo_x):
+                        it["vt"] = Vt[:, i].copy()
+                        p = _vt_path(g, N, None, it["zs"])
+                        if p is not None:
+                            np.save(p, it["vt"])
+                for it in grp:
+                    it["s_exact"] = (time.time() - t1) / len(grp)
+        else:
+            for it in items:
+                t1 = time.time()
+                it["vt"] = exact_vt(it["H"], it["v0"], g, N, None, it["zs"])
+                it["s_exact"] = time.time() - t1
+        X = np.zeros((F.FS.dim, len(items)), complex)
+        for i, it in enumerate(items):
+            X[it["idx"], i] = it["v0"]
+        t1 = time.time()
+        V = F.run(X, T, n, 2)
+        del X
+        s_run = (time.time() - t1) / len(items)
+        for i, it in enumerate(items):
+            v = np.ascontiguousarray(V[:, i])
+            f = v[it["idx"]]
+            outZ2 = max(0.0, np.linalg.norm(v) ** 2 - np.linalg.norm(f) ** 2)
+            raw, pf, ph = errs(f, it["vt"], outZ2)
+            zs, Z = it["zs"], it["Z"]
+            rec = dict(state=fmt(zs), modes=[list(z) for z in zs], Z=list(Z), fock_dim=it["S"].dim, K=raw / dt ** 2,
+                       K_phasefixed=pf / dt ** 2, phase=ph, seconds=it["s_exact"] + s_run,
+                       out_of_Z=math.sqrt(outZ2), **predictors(g, zs))
+            with open(fn, "a") as fh:
+                fcntl.flock(fh, fcntl.LOCK_EX)
+                fh.write(json.dumps(rec) + "\n")
+            log(f"A {g} N={N} {fmt(zs)}: K {rec['K']:.4f} pf {rec['K_phasefixed']:.4f} ({rec['seconds']:.0f} s)")
+        del V
 
 
 def surv(tr, g, N, dt, states, part=0, parts=1):
@@ -253,6 +542,8 @@ def surv(tr, g, N, dt, states, part=0, parts=1):
     n = int(round(T / dt))
     dE = DE if tr == "B" else None
     F = None
+    if tr == "A" and _fast_opts() is not None:
+        return _surv_A_fast(g, N, dt, todo, fn, n, modes, zi)
     if tr == "A":
         t0 = time.time()
         F, tw = collective(g, N)
@@ -276,7 +567,7 @@ def surv(tr, g, N, dt, states, part=0, parts=1):
                 cur = (Z, S, H, F.FS.index_occ(S.occ))
         _, S, H, aux = cur
         v0 = S.basis_state(sorted(zi[z] for z in zs))
-        vt = spla.expm_multiply(-1j * T * H, v0)
+        vt = exact_vt(H, v0, g, N, dE, zs)
         if tr == "B":
             lp = aux
             x = lp.from_fock(v0)
@@ -328,6 +619,35 @@ def check(g):
     return diff
 
 
+def checkfast(g, N=3, n_steps=2, dt=0.2, k=3):
+    """FastFockCollective vs L3E.LeanFockCollective on k random normalised states:
+    frames 'qr' batched and parallel must be bit-identical (max diff exactly 0), frames
+    '2col' (batched, parallel) equal to ~1e-14.  Returns {variant: max |diff|}."""
+    modes = modes_of(g)
+    tw = TW.build_twirl(modes, None)
+    C = EV._Collective(modes, P, 2, tw, dE_tol=None)
+    order = C6.group_order("kg", tw.L)
+    ref = L3E.LeanFockCollective(C, order, N)
+    rng = np.random.default_rng(5)
+    X = rng.normal(size=(ref.FS.dim, k)) + 1j * rng.normal(size=(ref.FS.dim, k))
+    X /= np.linalg.norm(X, axis=0)
+    t = dt * n_steps
+    t0 = time.time()
+    R = np.stack([ref.run(X[:, i], t, n_steps, 2) for i in range(k)], 1)
+    out = {"_seconds_ref": time.time() - t0}
+    for name, kw in (("qr", dict(frames="qr", par=False)), ("qr_par", dict(frames="qr", par=True)),
+                     ("2col_par", dict(frames="2col", par=True))):
+        F = FastFockCollective(C, order, N, **kw)
+        t0 = time.time()
+        B = F.run(X, t, n_steps, 2)
+        out["_seconds_" + name] = time.time() - t0
+        out[name] = float(np.abs(B - R).max())
+        if name == "qr":
+            out["qr_1d"] = float(np.abs(F.run(X[:, 0], t, n_steps, 2) - R[:, 0]).max())
+    log(f"checkfast (A) grid {g} N={N}: {out}")
+    return out
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if not a:
@@ -344,6 +664,8 @@ if __name__ == "__main__":
         surv(tr, g, N, dt, states, part, parts)
     elif a[0] == "check":
         check(a[1])
+    elif a[0] == "checkfast":
+        checkfast(a[1], int(a[2]) if len(a) > 2 else 3)
     elif a[0] == "rank":
         if a[4] == "varV":
             for zs, v in rank_varV(a[1], int(a[2]), int(a[5]) if len(a) > 5 else 10):

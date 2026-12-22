@@ -62,6 +62,7 @@ data-independent non-Clifford gates ``fix:`` (see :func:`cost_summary`).
 """
 from __future__ import annotations
 
+import functools
 import itertools
 import math
 from dataclasses import dataclass, field
@@ -125,8 +126,18 @@ def tsp_walk(points: Sequence[tuple], m: int, max_states: int = 200_000) -> list
     coordinate +-1 per step (= one SUM/SUM^dag into the pivot).  Hop cost =
     Hamming distance.  Exact BFS (:func:`qnu.arith.shift_walk`) when its state
     space 3^m 2^(#points) is at most ``max_states``, otherwise nearest
-    neighbour + 2-opt (a heuristic: SUM counts are upper bounds)."""
-    pts = sorted(set(tuple(int(x) for x in p) for p in points))
+    neighbour + 2-opt (a heuristic: SUM counts are upper bounds).  Memoized on
+    the point set (a fresh list per call)."""
+    pts = tuple(sorted(set(tuple(int(x) for x in p) for p in points)))
+    return list(_tsp_walk_cached(pts, int(m), int(max_states)))
+
+
+@functools.lru_cache(maxsize=4096)
+def _tsp_walk_cached(pts: tuple, m: int, max_states: int) -> tuple:
+    return tuple(_tsp_walk(list(pts), m, max_states))
+
+
+def _tsp_walk(pts: list, m: int, max_states: int) -> list:
     zero = (0,) * m
     if 3 ** m * 2 ** len(pts) <= max_states:
         return ar.shift_walk(pts, m, max_bfs=len(pts))
@@ -362,7 +373,9 @@ def fit_sparse_fourier(points, values, m: int, *, groups=None, tol: float = 1e-9
     y = np.asarray(values, dtype=float)
     N = len(P)
     cols, keys = [], []
-    Q = np.zeros((N, 0))
+    # orthonormal basis Q = Qbuf[:, :nQ], grown by doubling (no O(N r) copy per column)
+    Qbuf = np.zeros((N, min(N, 16)))
+    nQ = 0
     if groups is not None:
         g = np.asarray(groups)
         for gv in np.unique(g):
@@ -370,28 +383,34 @@ def fit_sparse_fourier(points, values, m: int, *, groups=None, tol: float = 1e-9
             keys.append(("g", gv))
     # orthonormalise group columns
     def add(col):
-        nonlocal Q
+        nonlocal Qbuf, nQ
+        Q = Qbuf[:, :nQ]
         r = col - Q @ (Q.T @ col)
         r = r - Q @ (Q.T @ r)
         nr = np.linalg.norm(r)
         if nr > tol * max(1.0, np.linalg.norm(col)):
-            Q = np.hstack([Q, (r / nr)[:, None]])
+            if nQ == Qbuf.shape[1]:
+                nb = np.zeros((N, min(N, max(1, 2 * Qbuf.shape[1]))))
+                nb[:, :nQ] = Qbuf[:, :nQ]
+                Qbuf = nb
+            Qbuf[:, nQ] = r / nr
+            nQ += 1
             return True
         return False
     for c in cols:
         add(c)
     sel = []
-    if Q.shape[1] < N and add(np.ones(N)):
+    if nQ < N and add(np.ones(N)):
         sel.append((0,) * m)
     for kv in _canon_pairs(m, max_weight):
-        if Q.shape[1] >= N:
+        if nQ >= N:
             break
         ph = 2 * np.pi * ((P @ np.array(kv)) % 3) / 3.0
         a1 = add(np.cos(ph))
         a2 = add(np.sin(ph))
         if a1 or a2:
             sel.append(kv)
-    if Q.shape[1] < N:
+    if nQ < N:
         raise RuntimeError("Fourier fit did not reach full rank")
     # solve on the selected columns
     A = [c for c in cols]

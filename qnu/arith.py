@@ -73,6 +73,7 @@ never wraps.
 """
 from __future__ import annotations
 
+import functools
 import itertools
 from collections import deque
 from dataclasses import dataclass
@@ -173,7 +174,63 @@ def shift_walk(lines: Sequence[tuple], m: int, max_bfs: int = 12) -> list:
     ``lines``, one coordinate +-1 per step.  Returns the visited points,
     starting and ending at 0 (length = number of steps + 1).  Above
     ``max_bfs`` points the exact search is skipped and the full Gray cycle
-    (3^m steps) is used."""
+    (3^m steps) is used.
+
+    The BFS over (position, visited set) runs level by level in numpy and
+    visits the states in the same FIFO order as a deque BFS (neighbours in the
+    order coordinate j = 0..m-1, step +1 then -1), so it returns the same walk
+    as :func:`_shift_walk_dict`.  Results are memoized (a fresh list per call)."""
+    pts = tuple(sorted(set(tuple(int(x) for x in p) for p in lines)))
+    return list(_shift_walk_cached(pts, int(m), int(max_bfs)))
+
+
+@functools.lru_cache(maxsize=4096)
+def _shift_walk_cached(pts: tuple, m: int, max_bfs: int) -> tuple:
+    if len(pts) > max_bfs:
+        return tuple(_gray_cycle(m))
+    n = len(pts)
+    if m == 0:
+        return ((),)
+    w = 3 ** np.arange(m - 1, -1, -1, dtype=np.int64)
+    allp = np.array(list(itertools.product(range(3), repeat=m)), dtype=np.int64)
+    nb = np.empty((3 ** m, 2 * m), dtype=np.int64)
+    for j in range(m):
+        for di, d in enumerate((1, -1)):
+            q = allp.copy()
+            q[:, j] = (q[:, j] + d) % 3
+            nb[:, 2 * j + di] = q @ w
+    pbit = np.zeros(3 ** m, dtype=np.int64)
+    for i, p in enumerate(pts):
+        pbit[int(np.dot(p, w))] = 1 << i
+    full = (1 << n) - 1
+    s0 = int(pbit[0])                      # start = 0 (flat index 0)
+    goal = full                            # (position 0, every point visited)
+    prev = np.full(3 ** m << n, -2, dtype=np.int64)
+    prev[s0] = -1
+    F = np.array([s0], dtype=np.int64)
+    while F.size and prev[goal] == -2:
+        Q = nb[F >> n]
+        S = ((Q << n) | ((F & full)[:, None] | pbit[Q])).ravel()
+        par = np.repeat(F, 2 * m)
+        new = prev[S] == -2
+        S, par = S[new], par[new]
+        _, first = np.unique(S, return_index=True)
+        first.sort()                       # FIFO order of first discovery
+        S, par = S[first], par[first]
+        prev[S] = par
+        F = S
+    if prev[goal] == -2:
+        raise RuntimeError("no closed walk found")
+    path = []
+    s = goal
+    while s != -1:
+        path.append(tuple(int(x) for x in allp[s >> n]))
+        s = int(prev[s])
+    return tuple(path[::-1])
+
+
+def _shift_walk_dict(lines: Sequence[tuple], m: int, max_bfs: int = 12) -> list:
+    """Reference deque BFS of :func:`shift_walk` (kept for the tests)."""
     pts = sorted(set(tuple(p) for p in lines))
     start = (0,) * m
     if len(pts) > max_bfs:

@@ -300,7 +300,36 @@ def fit_lines(points, cons, m: int, *, line_gate: str = "general", tol: float = 
     gain), i.e. a single-level phase gate.  ``method='omp'``: value-aware
     greedy (:func:`omp_blocks`) over all lines up to ``max_weight``; it
     exploits repeated angle values (few distinct |fhat| patterns) and is
-    usually much sparser.  Exact (raises if not)."""
+    usually much sparser.  Exact (raises if not).
+
+    Memoized on the exact inputs and the OMP engine (the tree searches refit
+    the same levels for many orders); every call returns fresh arrays, and a
+    failing fit raises again."""
+    P = np.asarray(points, dtype=np.int64).reshape(-1, m)
+    c = np.asarray([tuple(x) for x in cons], dtype=float).reshape(-1, 4)
+    key = (P.shape, P.tobytes(), c.tobytes(), int(m), line_gate, float(tol), max_weight, method,
+           OMP_ENGINE)
+    hit = _FIT_MEMO.get(key)
+    if hit is None:
+        try:
+            hit = (True, _fit_lines(points, cons, m, line_gate=line_gate, tol=tol,
+                                    max_weight=max_weight, method=method))
+        except RuntimeError as e:
+            hit = (False, str(e))
+        if len(_FIT_MEMO) >= 8192:
+            _FIT_MEMO.clear()
+        _FIT_MEMO[key] = hit
+    ok, val = hit
+    if not ok:
+        raise RuntimeError(val)
+    return {q: np.array(v, copy=True) for q, v in val.items()}
+
+
+_FIT_MEMO: dict = {}
+
+
+def _fit_lines(points, cons, m: int, *, line_gate: str = "general", tol: float = 1e-9,
+               max_weight: int | None = None, method: str = "rank") -> dict:
     P = np.asarray(points, dtype=np.int64).reshape(-1, m)
     nC = len(cons)
     y = np.array([c[3] for c in cons], dtype=float)
@@ -1492,26 +1521,58 @@ def flag_tree_search(terms, layout: SP.Layout, rows: np.ndarray, *, fits=("best"
     sides of the flag (near-term SUM).  Returns (T, TreeInfo, (forms, cost,
     n_support), table of every candidate).  ``extra(T, forms)``: an optional
     further cost added to the objective (e.g. the label diagonal)."""
-    from . import resources as rs
     nz1 = len(layout.z1)
     orders = list(itertools.permutations(range(nz1))) if orders is None else orders
+    tasks = [(o, f) for o in orders for f in fits]
+    global _FTS_CTX
+    _FTS_CTX = (terms, layout, rows, extra, kw)
+    try:
+        if SEARCH_PROCS > 1 and len(tasks) > 1:
+            import multiprocessing as mp
+            with mp.get_context("fork").Pool(min(SEARCH_PROCS, len(tasks))) as pool:
+                results = pool.map(_fts_one, tasks, chunksize=1)
+        else:
+            results = [_fts_one(t) for t in tasks]
+    finally:
+        _FTS_CTX = None
     best, table = None, []
-    for o in orders:
-        for f in fits:
-            T, ti = build_tree(terms, layout, list(o), fit=f, **kw)
-            nt = rs.nearterm_counts(T)
-            nzc = flag_support(T, rows, layout.z1)
-            pf, fc = flag_forms(nzc, nz1)
-            ex = 0 if extra is None else extra(T, pf)
-            obj = tree_weight * nt["n2"] + flag_weight * fc + ex
-            table.append({"order": list(o), "fit": f, "tree_sum": nt["n2"], "flag_cost": fc,
-                          "nodes": len(pf) - 1, "n_support": len(nzc), "extra": ex,
-                          "obj": obj})
-            key = (obj, len(pf), nt["depth2"], tuple(o), f)
-            if best is None or key < best[0]:
-                ti.extra["spec"] = (list(o), f)
-                best = (key, T, ti, (pf, fc, len(nzc)))
+    for (o, f), (T, ti, nt, nzc, pf, fc, ex) in zip(tasks, results):
+        obj = tree_weight * nt["n2"] + flag_weight * fc + ex
+        table.append({"order": list(o), "fit": f, "tree_sum": nt["n2"], "flag_cost": fc,
+                      "nodes": len(pf) - 1, "n_support": len(nzc), "extra": ex,
+                      "obj": obj})
+        key = (obj, len(pf), nt["depth2"], tuple(o), f)
+        if best is None or key < best[0]:
+            ti.extra["spec"] = (list(o), f)
+            best = (key, T, ti, (pf, fc, len(nzc)))
     return best[1], best[2], best[3], table
+
+
+#: worker processes of :func:`flag_tree_search` (1 = serial; the result does
+#: not depend on it: candidates are reduced in the serial order)
+SEARCH_PROCS = 1
+_FTS_CTX = None
+
+
+def set_search_procs(n: int) -> int:
+    """Set :data:`SEARCH_PROCS` (fork pool size of :func:`flag_tree_search`);
+    returns the previous value."""
+    global SEARCH_PROCS
+    old, SEARCH_PROCS = SEARCH_PROCS, max(1, int(n))
+    return old
+
+
+def _fts_one(task):
+    """One (order, fit) candidate of :func:`flag_tree_search` (reads _FTS_CTX)."""
+    from . import resources as rs
+    o, f = task
+    terms, layout, rows, extra, kw = _FTS_CTX
+    T, ti = build_tree(terms, layout, list(o), fit=f, **kw)
+    nt = rs.nearterm_counts(T)
+    nzc = flag_support(T, rows, layout.z1)
+    pf, fc = flag_forms(nzc, len(layout.z1))
+    ex = 0 if extra is None else extra(T, pf)
+    return T, ti, nt, nzc, pf, fc, ex
 
 
 # ----------------------------------------------------------------------------

@@ -25,7 +25,9 @@ Sections (run from the qnu-circuits root; one json per job in parts/):
   step   --grid=11 --pair=auto --N=2,3   NT step census, shared vs default
   verify --grid=11 --pair=auto --N=2 [--cols=all|anti]  assembled NT circuit (frames, kinetic,
                                two order-2 steps at dt 0.2) vs the classical collective product
-                               on every physical product column (or every antisymmetric basis state)
+                               on every physical product column (or every antisymmetric basis state);
+                               without --cols: randomized check on --probes=k (default 8) Gaussian
+                               probes, --space=all|anti (probe_check; frob_est bounds every column error)
   wbeam  --grid=11             NT beam search for the (unshared) W: every special pair, both column
                                orders, deterministic + noisy beams, scored by the per-register point SUM
                                -> parts/wbeam_<grid><tag>.json (+ scratch pickle); --allpairs=1 every
@@ -33,6 +35,7 @@ Sections (run from the qnu-circuits root; one json per job in parts/):
   wstep  --grid=11 --N=2,3,4   NT step census with the best beam W vs default -> parts/wstep_<grid>.json
   wverify --grid=11 --N=2 [--cols=all|anti] [--stride=k]  one point vs the exact group exponentials, and the
                                assembled NT circuit with the beam W vs the classical collective product
+                               (without --cols: the probe check, as verify)
   totals                       NT totals at eps = 1e-2, 1e-3 with the l3cd step counts and the
                                analysis/l3cd/derived.json (C10h) (B) -> nta.json
 Options: --procs (default 2), --runs, --beams, --width, --expand, --wseeds, --tag, --wtag.
@@ -684,7 +687,13 @@ def verify_section():
             asm.kin_half = AY._kin(tw, P, dt / 2, L, "walk", walk)
         asm.info["shared_body"] = shared_body_nt(tw, P, dt, N, Wd, J, asm.layout)
         asm.__class__ = _JAsm
-        kind = opts.get("cols", "all")
+        kind = opts.get("cols")
+        if kind is None:                    # default for new runs: randomized probe check
+            pr = probe_check(asm, tw, N, dt)
+            r = dict(grid=g, pair=pi, N=N, dt=dt, **pr, qutrits=int(asm.k), s=round(time.time() - t0, 1))
+            put(f"verify_{g}_p{pi}_N{N}_{pr['columns']}.json", r)
+            log(f"[verify] {r}")
+            continue
         dim = n_sp ** N
         if kind == "all":
             cols = np.arange(dim)
@@ -705,15 +714,54 @@ def verify_section():
             else:
                 psi0 = np.stack([AY.slater_state(o, n_sp) for o in bt], 1)
             res = AY.run_evolution(asm, 2, psi0=psi0)
+            refs = ref_steps(M, N, psi0, dt, tw)
             for j in (1, 2):
-                ref = EV.trotter_evolve_collective(M, P, N, psi0, dt * j, j, 2, twirl=tw)
-                errs[j] = max(errs[j], float(np.abs(res["states"][j] - ref).max()))
+                errs[j] = max(errs[j], float(np.abs(res["states"][j] - refs[j]).max()))
                 leaks[j] = max(leaks[j], float(np.max(res["leak"][j])))
             ncol += len(bt)
         r = dict(grid=g, pair=pi, N=N, dt=dt, columns=kind, n_columns=ncol, max_err=errs, register_leak=leaks,
                  qutrits=int(asm.k), s=round(time.time() - t0, 1))
         put(f"verify_{g}_p{pi}_N{N}_{kind}.json", r)
         log(f"[verify] {r}")
+
+
+def ref_steps(M, N, psi0, dt, tw, n_steps=2):
+    """Classical collective product (order 2, kg) after j = 1 .. n_steps steps of dt:
+    {j: state}.  One _Collective, each step continued from the previous one: the
+    same factor sequence as EV.trotter_evolve_collective(M, P, N, psi0, dt * j, j, 2)
+    (an order-2 step ends on the kinetic factor, frame = identity), so bit-identical
+    to it, without rebuilding the factor list and re-running the first steps."""
+    C = EV._Collective(M, P, N, tw, None, True, "kg")
+    out, v = {}, psi0
+    for j in range(1, n_steps + 1):
+        v = C.run(v, dt, 1, 2)
+        out[j] = v
+    return out
+
+
+def probe_check(asm, tw, N, dt):
+    """Randomized assembled-circuit check (default for new verify / wverify runs):
+    --probes=k (default 8) complex Gaussian probe vectors on the product space
+    (--space=all, default) or the antisymmetric space (--space=anti), --seed (0);
+    circuit vs classical product after 1 and 2 steps, statistics of
+    qnu.assembly.probe_stats (frob_est estimates the Frobenius norm of the
+    difference, an upper bound on every column error of the full check; see there)."""
+    k = int(opts.get("probes", 8))
+    space = opts.get("space", "all")
+    n_sp = 3 * tw.M
+    dim = n_sp ** N
+    dim_sub = dim if space == "all" else math.comb(n_sp, N)
+    psi0 = AY.probe_vectors(dim, k, seed=int(opts.get("seed", 0)),
+                            antisym=None if space == "all" else (n_sp, N))
+    res = AY.run_evolution(asm, 2, psi0=psi0)
+    refs = ref_steps(tw.modes, N, psi0, dt, tw)
+    st = {j: AY.probe_stats(res["states"][j], refs[j], psi0, dim_sub) for j in (1, 2)}
+    tag = f"probes{k}" + ("" if space == "all" else "_anti")
+    return dict(columns=tag, n_probes=k, space=space, dim_space=dim_sub,
+                frob_est={j: s["frob_est"] for j, s in st.items()},
+                max_rel={j: s["max_rel"] for j, s in st.items()},
+                max_abs={j: s["max_abs"] for j, s in st.items()},
+                register_leak={j: float(np.max(res["leak"][j])) for j in (1, 2)})
 
 
 # ----------------------------------------------------------------------------- the NT beam W in the step
@@ -750,9 +798,9 @@ def compare_asm(asm, tw, N, kind, chunk, dt):
         else:
             psi0 = np.stack([AY.slater_state(o, n_sp) for o in bt], 1)
         res = AY.run_evolution(asm, 2, psi0=psi0)
+        refs = ref_steps(M, N, psi0, dt, tw)
         for j in (1, 2):
-            ref = EV.trotter_evolve_collective(M, P, N, psi0, dt * j, j, 2, twirl=tw)
-            errs[j] = max(errs[j], float(np.abs(res["states"][j] - ref).max()))
+            errs[j] = max(errs[j], float(np.abs(res["states"][j] - refs[j]).max()))
             leaks[j] = max(leaks[j], float(np.max(res["leak"][j])))
         ncol += len(bt)
     return errs, leaks, ncol
@@ -783,11 +831,13 @@ def wstep_section():
 def wverify_section():
     """The assembled NT circuit with the beam W (fused) vs the classical collective product
     (two order-2 steps, dt 0.2), every physical product column (--cols=all) or every
-    antisymmetric basis state (--cols=anti); plus one point vs the exact group exponentials."""
+    antisymmetric basis state (--cols=anti); plus one point vs the exact group exponentials.
+    Without --cols: the randomized probe check (probe_check: --probes=k, --space=all|anti)."""
     g = opts.get("grid", "11")
     tw, n = setup(g)
     Wd, kw = beam_W_of(g, tw)
     out = {}
+    kind = opts.get("cols")
     for N in map(int, opts.get("N", "2").split(",")):
         t0 = time.time()
         if opts.get("point", "1") == "1":
@@ -797,12 +847,17 @@ def wverify_section():
             log(f"[wverify] point N={N}: {out[f'point_N{N}']}")
         dt = 0.2
         asm = AY.build_assembly(tw.modes, P, N, dt, order=2, mode="nt", tw=tw, Wd=Wd, fuse=True)
-        kind = opts.get("cols", "all")
-        errs, leaks, ncol = compare_asm(asm, tw, N, kind, int(opts.get("chunk", 400)), dt)
-        out[f"asm_N{N}"] = dict(columns=kind, stride=int(opts.get("stride", 1)), n_columns=ncol, max_err=errs, register_leak=leaks,
-                                qutrits=int(asm.k), s=round(time.time() - t0, 1))
+        if kind is None:
+            pr = probe_check(asm, tw, N, dt)
+            out[f"asm_N{N}"] = dict(**pr, qutrits=int(asm.k), s=round(time.time() - t0, 1))
+            tag = pr["columns"]
+        else:
+            errs, leaks, ncol = compare_asm(asm, tw, N, kind, int(opts.get("chunk", 400)), dt)
+            out[f"asm_N{N}"] = dict(columns=kind, stride=int(opts.get("stride", 1)), n_columns=ncol, max_err=errs,
+                                    register_leak=leaks, qutrits=int(asm.k), s=round(time.time() - t0, 1))
+            tag = kind
         log(f"[wverify] asm N={N}: {out[f'asm_N{N}']}")
-        put(f"wverify_{g}{opts.get('wtag', '')}_{opts.get('cols', 'all')}_N{opts.get('N', '2')}.json", out)
+        put(f"wverify_{g}{opts.get('wtag', '')}_{tag}_N{opts.get('N', '2')}.json", out)
 
 
 # ----------------------------------------------------------------------------- totals

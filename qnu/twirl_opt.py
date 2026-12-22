@@ -141,15 +141,44 @@ def W_matrix(Wd: TW.WData, nq: int) -> np.ndarray:
     return np.stack(cols, axis=1)
 
 
+def W_apply(Wd: TW.WData, vecs, nq: int, *, dagger: bool = False) -> list:
+    """W (or W^dag) applied to a few dense code-space vectors, step by step
+    (no 3^nq x 3^nq matrix).  ``W_apply(Wd, [e_c], nq)[0]`` is column c of
+    :func:`W_matrix`, bit for bit."""
+    vecs = [np.asarray(v, dtype=complex) for v in vecs]
+    steps = [st.inverse() for st in reversed(Wd.steps)] if dagger else Wd.steps
+    for st in steps:
+        vecs = TW._track(vecs, st, nq)
+    return vecs
+
+
+def _basis_vec(code, nq: int) -> np.ndarray:
+    v = np.zeros(3 ** nq, dtype=complex)
+    v[TW._code_index(code)] = 1.0
+    return v
+
+
 def W_support(tw: TW.Twirl, Wd: TW.WData, nq: int | None = None) -> list:
-    """Codes D on which W^dag puts amplitude of some physical state (sorted)."""
+    """Codes D on which W^dag puts amplitude of some physical state (sorted).
+    W^dag is applied to the M physical code vectors only (inverse steps)."""
     n = grid.n_trits_needed(tw.modes)
     nq = len(tuple(tw.modes[0])) * n if nq is None else nq   # C10i: d n
-    Wm = W_matrix(Wd, nq)
-    ci = [TW._code_index(SP.z1_code(z, n)) for z in tw.modes]
+    phys = W_apply(Wd, [_basis_vec(SP.z1_code(z, n), nq) for z in tw.modes], nq, dagger=True)
     allc = list(itertools.product(range(3), repeat=nq))
-    rows = np.nonzero(np.abs(Wm.conj().T[:, ci]).sum(axis=1) > 1e-11)[0]
+    rows = np.nonzero(np.abs(np.stack(phys, axis=1)).sum(axis=1) > 1e-11)[0]
     return [allc[i] for i in rows]
+
+
+def steps_unitary(Wd: TW.WData, tol: float = 1e-10) -> bool:
+    """Every step operator (ladder permutation x 3 x 3 pivot operator on a
+    controlled line) is unitary to ``tol`` / (2 x number of steps), so W is
+    unitary to ``tol`` entrywise; NaN fails."""
+    t = tol / (2 * max(1, len(Wd.steps)))
+    for st in Wd.steps:
+        G = st.pivot_op()
+        if not np.all(np.abs(G.conj().T @ G - np.eye(3)) < t):
+            return False
+    return True
 
 
 def flag_controls(tw: TW.Twirl, Wd: TW.WData, D=None) -> list:
@@ -502,14 +531,14 @@ def build_W_opt(tw: TW.Twirl, mode: str = "nt", *, c1=None, c2=None, reflect="ge
     for s in steps:
         info["ctrl_hist"][len(s.ctrls)] = info["ctrl_hist"].get(len(s.ctrls), 0) + 1
     Wd = TW.WData(steps, c1, c2, piv, tuple(alpha), n_anc, info)
-    # exact column check
-    Wm = W_matrix(Wd, nq)
-    e1 = Wm[:, TW._code_index(c1)] * np.exp(-1j * alpha[0])
-    e2 = Wm[:, TW._code_index(c2)] * np.exp(-1j * alpha[1])
+    # exact column check (the two columns only; no dense W, see W_apply)
+    w1, w2 = W_apply(Wd, [_basis_vec(c1, nq), _basis_vec(c2, nq)], nq)
+    e1 = w1 * np.exp(-1j * alpha[0])
+    e2 = w2 * np.exp(-1j * alpha[1])
     err = max(np.abs(e1 - ch).max(), np.abs(e2 - sh).max())
     if not err <= 1e-10:                      # also catches NaN
         raise RuntimeError(f"W columns wrong ({err:.2e})")
-    if not np.all(np.abs(Wm.conj().T @ Wm - np.eye(dim)) < 1e-10):
+    if not steps_unitary(Wd, 1e-10):
         raise RuntimeError("W not unitary")
     info["col_err"] = float(err)
     if prune_flags:
@@ -521,13 +550,13 @@ def build_W_opt(tw: TW.Twirl, mode: str = "nt", *, c1=None, c2=None, reflect="ge
 # cost of the per-register part of one point, and the search
 # ----------------------------------------------------------------------------
 def register_cost(tw: TW.Twirl, Wd: TW.WData, mode: str = "nt", *, fuse: bool = True,
-                  frames: str = "nondiag", sink: bool = False) -> dict:
+                  frames: str = "nondiag", sink: bool = False, parts: bool = True) -> dict:
     """Census (:func:`qnu.twirl.census` after :func:`qnu.twirl.merge_1q`) of the
     per-register part of one point, W^dag, flags, flags^dag, W, T^dag, on one
     register (N = 1 layout), with :func:`fuse_sums` if ``fuse``.  Also W alone
-    and the flag circuit alone.  L3h options: ``frames`` (see
-    :func:`qnu.twirl.W_circuit`) and ``sink`` (:func:`qnu.twirl.sink_diagonals`
-    before the census)."""
+    and the flag circuit alone (``parts``; the searches skip them).  L3h
+    options: ``frames`` (see :func:`qnu.twirl.W_circuit`) and ``sink``
+    (:func:`qnu.twirl.sink_diagonals` before the census)."""
     n = grid.n_trits_needed(tw.modes)
     dm = len(tuple(tw.modes[0]))   # C10i
     nq = dm * n
@@ -542,15 +571,20 @@ def register_cost(tw: TW.Twirl, Wd: TW.WData, mode: str = "nt", *, fuse: bool = 
         .extend(TW._T_layer(tw, L, -1))
     f0 = fuse_sums if fuse else (lambda x: x)
     f = (lambda x: TW.sink_diagonals(f0(x))) if sink else f0
-    return {"point": TW.census(TW.merge_1q(f(C))), "W": TW.census(f(Wr)),
-            "flags": TW.census(f(F)), "W_steps": len(Wd.steps), "n_anc": Wd.n_anc}
+    out = {"point": TW.census(TW.merge_1q(f(C)))}
+    if parts:
+        out["W"], out["flags"] = TW.census(f(Wr)), TW.census(f(F))
+    out.update(W_steps=len(Wd.steps), n_anc=Wd.n_anc)
+    return out
 
 
 def search_W(tw: TW.Twirl, mode: str = "nt", *, seeds=range(8), noise=0.3,
              pairs=None, max_pairs: int | None = None, metric=None, col_orders=((0, 1),),
-             verbose: bool = False) -> tuple:
+             verbose: bool = False, procs: int = 1) -> tuple:
     """Search special-code pairs x column orders x noise levels x seeds for the
-    cheapest per-register point cost (:func:`register_cost`).  ``pairs``: list
+    cheapest per-register point cost (:func:`register_cost`).  ``procs`` > 1:
+    the candidates run in a fork pool and are reduced in the serial order (same
+    result as procs = 1; a metric lambda is fine, it is inherited).  ``pairs``: list
     of (c1, c2) (default: all pairs of physical codes differing in one trit,
     plus the C6 default); ``noise``: one value or a list; seed None = the
     deterministic greedy (run once per pair and order); ``metric``: census
@@ -584,23 +618,47 @@ def search_W(tw: TW.Twirl, mode: str = "nt", *, seeds=range(8), noise=0.3,
         for s in seeds:
             for nz in ([0.0] if s is None else noises):
                 runs.append((s, nz, tuple(co)))
-    best, table = None, []
-    for c1, c2 in pairs:
-        for s, nz, co in runs:
-            try:
-                Wd = build_W_opt(tw, mode, c1=c1, c2=c2, seed=s, noise=nz, col_order=list(co))
-                c = register_cost(tw, Wd, mode)
-            except (RuntimeError, ValueError, FloatingPointError):
+    tasks = [(c1, c2, s, nz, co) for c1, c2 in pairs for s, nz, co in runs]
+    global _SW_CTX
+    _SW_CTX = (tw, mode, metric)
+    try:
+        if procs > 1 and len(tasks) > 1:
+            import multiprocessing as mp
+            with mp.get_context("fork").Pool(min(procs, len(tasks))) as pool:
+                results = pool.imap(_search_W_one, tasks, chunksize=1)
+                results = list(results)
+        else:
+            results = (_search_W_one(t) for t in tasks)
+        best, table = None, []
+        for (c1, c2, s, nz, co), r in zip(tasks, results):   # serial order
+            if r is None:
                 continue
-            val = metric(c["point"])
+            val, Wd = r
             table.append((val, c1, c2, s, nz, co))
             if verbose:
                 print(val, c1, c2, s, nz, co, flush=True)
             if best is None or val < best[0]:
                 best = (val, Wd)
+    finally:
+        _SW_CTX = None
     if best is None:
         raise RuntimeError("no W found")
     return best[1], sorted(table, key=lambda r: r[0])
+
+
+_SW_CTX = None
+
+
+def _search_W_one(task):
+    """One candidate of :func:`search_W`: (metric value, WData) or None."""
+    tw, mode, metric = _SW_CTX
+    c1, c2, s, nz, co = task
+    try:
+        Wd = build_W_opt(tw, mode, c1=c1, c2=c2, seed=s, noise=nz, col_order=list(co))
+        c = register_cost(tw, Wd, mode, parts=False)
+    except (RuntimeError, ValueError, FloatingPointError):
+        return None
+    return metric(c["point"]), Wd
 
 
 # ----------------------------------------------------------------------------

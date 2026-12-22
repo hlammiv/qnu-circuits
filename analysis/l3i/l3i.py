@@ -121,9 +121,9 @@ def conf_W(tw, n, c1=None, c2=None, seed=None, col_order=(0, 1)):
                                            rng=None if seed is None else np.random.default_rng(seed),
                                            noise=0.0 if seed is None else 0.3)
     Wd = TW.WData(steps, c1, c2, piv[0], tuple(alpha), n_anc_of(steps), {"builder": "l3i conf"})
-    Wm = TO.W_matrix(Wd, nq)
-    err = max(np.abs(Wm[:, TW._code_index(c1)] * np.exp(-1j * alpha[0]) - ch).max(),
-              np.abs(Wm[:, TW._code_index(c2)] * np.exp(-1j * alpha[1]) - sh).max())
+    w1, w2 = TO.W_apply(Wd, [TO._basis_vec(c1, nq), TO._basis_vec(c2, nq)], nq)
+    err = max(np.abs(w1 * np.exp(-1j * alpha[0]) - ch).max(),
+              np.abs(w2 * np.exp(-1j * alpha[1]) - sh).max())
     assert err < 1e-10, err
     Wd.info["flag_ctrls"] = TO.flag_controls(tw, Wd)
     Wd.info["support"] = len(TO.W_support(tw, Wd))

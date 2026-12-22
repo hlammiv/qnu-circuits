@@ -150,6 +150,14 @@ except ImportError:                                   # pragma: no cover
     _rot_kernel = None
 
 
+class _Rots(list):
+    """A recipe's rotation list [(p, G)] with its pre-extracted kernel arguments."""
+
+    def __init__(self, R, args):
+        super().__init__(R)
+        self.args = args
+
+
 class LeanFockSpace(FK.FockSpace):
     """Slater determinants sorted by occupation mask (so that the partner map
     a -> b of an adjacent rotation is monotone: streaming access), int8
@@ -211,7 +219,16 @@ class LeanFockSpace(FK.FockSpace):
                     done[q] = True
             out.append((p, G * D[None, :]))
         left = [q for q in range(self.n) if not done[q] and abs(d[q] - 1) > 1e-15]
-        return out, [(q, d[q]) for q in left]
+        return _Rots(out, self.rot_args(out)), [(q, d[q]) for q in left]
+
+    def rot_args(self, R):
+        """Kernel arguments of the rotations R = [(p, G)], extracted once per recipe
+        (the same numpy scalars and determinant as apply_rot computes per call)."""
+        out = []
+        for p, G in R:
+            a, b, both = self.adj[p]
+            out.append((a, b, both, G[0, 0], G[0, 1], G[1, 0], G[1, 1], G[0, 0] * G[1, 1] - G[0, 1] * G[1, 0]))
+        return out
 
     def apply(self, recipe, v):
         R, left = recipe
@@ -225,6 +242,11 @@ class LeanFockSpace(FK.FockSpace):
                 v[both] *= dq
             else:
                 _phase_kernel(v, a, both, dq)
+        args = getattr(R, "args", None)
+        if args is not None and _rot_kernel is not None and type(self).apply_rot is LeanFockSpace.apply_rot:
+            for arg in args:                                 # bit-identical to apply_rot, no per-call extraction
+                _rot_kernel(v, *arg)
+            return v
         for p, G in R:
             self.apply_rot(v, p, G)
         return v

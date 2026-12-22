@@ -51,6 +51,10 @@ from qnu import grid, hamiltonians as HM, muxw as MW, pairterm as PTm  # noqa: E
 from qnu import twirl as TW, assembly as AY, assembly_b as AB, ftmbu as FM  # noqa: E402
 from qnu import truncation as TR  # noqa: E402
 
+# the FFT OMP engine gives the same circuits op for op on these 2D grids (C5i;
+# rechecked on 11 / 20 / 28 modes) and is 1-10x faster
+MW.set_omp_engine("fft")
+
 PARTS = os.path.join(HERE, "parts")
 OUT = os.path.join(HERE, "c10g.json")
 P = HM.Params(mu=0.3, dm21=0.3, dm31=1.0)

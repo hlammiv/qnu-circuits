@@ -70,15 +70,71 @@ def _wires(op):
     return tuple(op.controls) + tuple(op.targets)
 
 
+# Exact-bytes memo of the gate-matrix tests below (the census classifies every
+# op of circuits with ~1e6 ops but only ~1e2 distinct matrices).  Keys are the
+# shape, dtype and raw bytes of the matrix, so a hit returns exactly what the
+# uncached test would; values are immutable (bool) or copied on the way out.
+_MEMO_MAX = 1 << 18
+_MEMO: dict = {}
+
+
+def _mkey(tag: str, U: np.ndarray) -> tuple:
+    return (tag, U.shape, U.dtype.str, U.tobytes())
+
+
+def _memo_get(key):
+    return _MEMO.get(key)
+
+
+def _memo_put(key, val) -> None:
+    if len(_MEMO) >= _MEMO_MAX:
+        _MEMO.clear()
+    _MEMO[key] = val
+
+
+def clear_caches() -> None:
+    """Empty the classification memo (only needed to bound memory)."""
+    _MEMO.clear()
+
+
+def is_identity_1q(U: np.ndarray, atol: float = 1e-13) -> bool:
+    """np.allclose(U, 1_3, atol=atol), memoized on the exact matrix bytes."""
+    U = np.asarray(U)
+    key = _mkey(f"eye{atol!r}", U)
+    r = _memo_get(key)
+    if r is None:
+        r = bool(np.allclose(U, np.eye(3), atol=atol))
+        _memo_put(key, r)
+    return r
+
+
+def _two_q_uncontrolled(op) -> bool:
+    return op.kind == "gate" and not op.controls and len(op.targets) == 2
+
+
 def is_sum_type(op) -> bool:
     """SUM or SUM^dag on two target wires (either listed order is (ctrl, tgt))."""
-    return (op.kind == "gate" and not op.controls and len(op.targets) == 2
-            and (np.allclose(op.U, SUM) or np.allclose(op.U, SUM_DAG)))
+    if not _two_q_uncontrolled(op):
+        return False
+    U = np.asarray(op.U)
+    key = _mkey("sum", U)
+    r = _memo_get(key)
+    if r is None:
+        r = bool(np.allclose(U, SUM) or np.allclose(U, SUM_DAG))
+        _memo_put(key, r)
+    return r
 
 
 def is_swap(op) -> bool:
-    return (op.kind == "gate" and not op.controls and len(op.targets) == 2
-            and np.allclose(op.U, SWAP))
+    if not _two_q_uncontrolled(op):
+        return False
+    U = np.asarray(op.U)
+    key = _mkey("swap", U)
+    r = _memo_get(key)
+    if r is None:
+        r = bool(np.allclose(U, SWAP))
+        _memo_put(key, r)
+    return r
 
 
 def peephole_sums(C: Circuit) -> Circuit:
@@ -262,8 +318,18 @@ def classify_diag(U_or_angles) -> dict:
 
 def classify_1q(U: np.ndarray) -> dict:
     """Single-qutrit gate: Clifford (any, mod phase) -> 0; diagonal -> as
-    :func:`classify_diag`; otherwise kind 'other' (non-Clifford, not handled)."""
+    :func:`classify_diag`; otherwise kind 'other' (non-Clifford, not handled).
+    Memoized on the exact matrix bytes; every call returns a fresh dict."""
     U = np.asarray(U, dtype=complex)
+    key = _mkey("c1q", U)
+    r = _memo_get(key)
+    if r is None:
+        r = _classify_1q(U)
+        _memo_put(key, r)
+    return dict(r)
+
+
+def _classify_1q(U: np.ndarray) -> dict:
     if is_clifford_1q(U):
         return {"kind": "clifford", "t_count": 0}
     if np.allclose(U, np.diag(np.diag(U))):

@@ -19,7 +19,7 @@ Code: `qnu/antinu.py` (opt-in; nothing else imports it), `tests/test_antinu.py` 
   couples through the s-channel *vector* current `ū_L γ^μ v`, whose four components give rank ≤ 4 with Minkowski signature. Equivalently, K is the ν̄-partial
   transpose of a kernel that is rank one in the crossed channel (fixed z1 − w3). This is crossing: the ν̄ acts as a hole.
 - **Circuit.** W/M/W† still works. W maps r_Z ≤ 4 references to the eigenvectors of each block, and the middle applies two flavor phases per eigenvector.
-  Cost per pair term relative to νν: about **8–9× in data-dependent W rotations** and **4–7× in middle phases** (Fig. c). The adder is unchanged.
+  Cost per pair term relative to νν: **7.2–9.4× in data-dependent W rotations** and **4.1–7.2× in middle phases** (census table below) (Fig. c). The adder is unchanged.
 - **Dirac vs. Majorana.** They are identical at this order. Differences enter only at O(m/E), through helicity flips: sterile states for Dirac, lepton-number violation
   (ν ↔ ν̄, with Majorana phases) for Majorana. Either would then need a species/helicity flag per register.
 - **A side effect for the two-flavor regression.** The annihilation channel ν_e ν̄_e → ν_τ ν̄_τ feeds τ even when θ13 = θ23 = 0. CSY's App. B is literally two-flavor,

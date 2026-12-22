@@ -1,0 +1,14 @@
+{
+ "flavor_mub_unbiased_err": 1.1102230246251565e-16,
+ "flavor_sumE_minus_1_plus_3PPhi": 4.441722337838912e-16,
+ "flavor_F_err": 2.220861168919456e-16,
+ "mom_PT_singlet_err": 3.3306690738754696e-16,
+ "mom_PT_singlet_eigs": [
+  -0.5,
+  0.5,
+  0.5,
+  0.5
+ ],
+ "schmidt_rank_full": 36,
+ "schmidt_rank_traceless": 35
+}

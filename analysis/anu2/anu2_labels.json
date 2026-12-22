@@ -1,0 +1,122 @@
+{
+ "4": {
+  "modes": 4,
+  "n_Z": 5,
+  "n_D": 8,
+  "L_nunu_lattice": 6,
+  "L_nb_lattice": 9,
+  "L_joint_lattice": 9,
+  "L_nunu": 6,
+  "a_nunu": [
+   1,
+   2
+  ],
+  "nunu_label_separates_D": false,
+  "L_nb": 9,
+  "a_nb": [
+   1,
+   2
+  ],
+  "L_joint": 9,
+  "a_joint": [
+   1,
+   2
+  ]
+ },
+ "11": {
+  "modes": 11,
+  "n_Z": 27,
+  "n_D": 34,
+  "L_nunu_lattice": 28,
+  "L_nb_lattice": 40,
+  "L_joint_lattice": 40,
+  "L_nunu": 28,
+  "a_nunu": [
+   7,
+   2
+  ],
+  "nunu_label_separates_D": false,
+  "L_nb": 40,
+  "a_nb": [
+   5,
+   4
+  ],
+  "L_joint": 40,
+  "a_joint": [
+   5,
+   4
+  ]
+ },
+ "20": {
+  "modes": 20,
+  "n_Z": 57,
+  "n_D": 72,
+  "L_nunu_lattice": 66,
+  "L_nb_lattice": 81,
+  "L_joint_lattice": 81,
+  "L_nunu": 66,
+  "a_nunu": [
+   3,
+   16
+  ],
+  "nunu_label_separates_D": false,
+  "L_nb": 81,
+  "a_nb": [
+   1,
+   7
+  ],
+  "L_joint": 81,
+  "a_joint": [
+   1,
+   7
+  ]
+ },
+ "28": {
+  "modes": 28,
+  "n_Z": 93,
+  "n_D": 104,
+  "L_nunu_lattice": 105,
+  "L_nb_lattice": 115,
+  "L_joint_lattice": 115,
+  "L_nunu": 105,
+  "a_nunu": [
+   1,
+   11
+  ],
+  "nunu_label_separates_D": false,
+  "L_nb": 115,
+  "a_nb": [
+   1,
+   12
+  ],
+  "L_joint": 115,
+  "a_joint": [
+   1,
+   12
+  ]
+ },
+ "35": {
+  "modes": 35,
+  "n_Z": 113,
+  "n_D": 130,
+  "L_nunu_lattice": 125,
+  "L_nb_lattice": 143,
+  "L_joint_lattice": 143,
+  "L_nunu": 125,
+  "a_nunu": [
+   1,
+   8
+  ],
+  "nunu_label_separates_D": false,
+  "L_nb": 143,
+  "a_nb": [
+   1,
+   59
+  ],
+  "L_joint": 143,
+  "a_joint": [
+   1,
+   59
+  ]
+ }
+}

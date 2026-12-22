@@ -1,6 +1,8 @@
 """qnu.antinu: antineutrino sector (CSY App. sect:app_nubar).  Field-level and
 CSY-literal second-quantized cross-checks, block rank/inertia, symmetries,
-forward and mean-field limits, the spectral (circuit-target) evolution."""
+forward and mean-field limits, the spectral (circuit-target) evolution; ANU2: the
+collective (twirl) nu-nubar step (label, exact group reconstruction, Trotter
+orders, S_2 symmetry, gate-level point with the actual W and flags)."""
 import math
 
 import numpy as np
@@ -11,6 +13,8 @@ import scipy.sparse as sp
 from qnu import grid, weights
 from qnu import hamiltonians as HM
 from qnu import antinu as AN
+from qnu import twirl as TW
+from qnu import qutrit_sim as qsim
 
 NF = 3
 
@@ -225,3 +229,91 @@ def test_cost_census_matches_notes_nunu(m11):
     c = AN.cost_census(m11)
     assert c["nn_blocks"] == 27 and c["nn_W_angles"] == 23      # notes tab:c4, 11 (A)
     assert c["nb_max_rank"] <= 4
+
+
+# ----------------------------------------------------------------------------- ANU2: collective step
+def test_nb_mub_identities():
+    """Flavor: the 4 qutrit MUBs give F = (1/2) sum_n E'_n.  Momentum:
+    (|s><s|)^{T2} = 1 - (1/2) sum_m E_m on V (x) Vbar, inertia (3, 1)."""
+    B = AN.flavor_mubs()
+    E = sum(np.kron(np.outer(b[:, x], b[:, x].conj()), np.outer(b[:, x], b[:, x].conj()).conj())
+            for b in B for x in range(3))
+    assert np.abs(0.5 * E - AN.flavor_F(3)).max() < 1e-14
+    r = math.sqrt(0.5)
+    qb = [np.eye(2), r * np.array([[1, 1], [1, -1]]), r * np.array([[1, 1], [1j, -1j]])]
+    Em = sum(np.kron(np.outer(b[:, x], b[:, x].conj()), np.outer(b[:, x], b[:, x].conj()).conj())
+             for b in qb for x in range(2))
+    s = np.array([0, 1, -1, 0]) * r
+    ss = np.outer(s, s).reshape(2, 2, 2, 2).transpose(0, 3, 2, 1).reshape(4, 4)
+    assert np.abs(ss - (np.eye(4) - 0.5 * Em)).max() < 1e-14
+    assert np.allclose(np.linalg.eigvalsh(ss), [-0.5, 0.5, 0.5, 0.5])
+
+
+def test_nb_label_separates_crossed_momenta(m4, m11):
+    """The nu-nubar twirl needs a label injective on the crossed momenta
+    z - w: L = 9 / 40 on 4 / 11 modes (lattice optimal; nu-nu: 6 / 28), and
+    the same label serves nu-nu."""
+    for modes, L, Lnn in ((m4, 9, 6), (m11, 40, 28)):
+        idx, _ = AN.min_lattice_index_nb(modes, joint=False)
+        assert idx == AN.min_lattice_index_nb(modes, joint=True)[0] == L
+        tw = AN.build_twirl_nb(modes)
+        assert tw.L == L and AN.nb_label_ok(modes, tw.a, tw.L, joint=True)
+        tw0 = TW.build_twirl(modes)
+        assert tw0.L == Lnn and not AN.nb_label_ok(modes, tw0.a, tw0.L, joint=False)
+
+
+def test_nb_reconstruction_exact(m4):
+    """sum over 12 L groups = H_nunubar exactly (full product space, no
+    antisymmetry used); the nu-nu label does not reproduce it."""
+    P = HM.Params(mu=0.3)
+    H = _dense(AN.H_nunubar(m4, P))
+    tw = AN.build_twirl_nb(m4)
+    assert np.abs(AN.reconstruct_H_nunubar(tw, P) - H).max() < 1e-13
+    assert np.abs(AN.reconstruct_H_nunubar(tw, P, (1.0, 0.0, 0.0)) - H).max() < 1e-13
+    assert np.abs(AN.reconstruct_H_nunubar(TW.build_twirl(m4), P) - H).max() > 0.1
+
+
+def test_nb_collective_step_orders_and_symmetry(m4):
+    """1+1: one-step error of the collective product vs expm(-i dt H) scales
+    as dt^2 (order 1) and dt^3 (order 2).  2+1: the step commutes with the
+    nu-nu swap (leak-free in the antisymmetric nu space)."""
+    P = HM.Params(mu=0.3)
+    tw = AN.build_twirl_nb(m4)
+    H = _dense(AN.H_nunubar(m4, P))
+    rng = np.random.default_rng(3)
+    n = H.shape[0]
+    X = rng.normal(size=(n, 3)) + 1j * rng.normal(size=(n, 3))
+    for order, p in ((1, 2), (2, 3)):
+        e = [np.abs(AN.nb_step_apply(tw, P, dt, 1, 1, X, order=order)
+                    - sla.expm(-1j * dt * H) @ X).max() for dt in (0.1, 0.05)]
+        assert abs(math.log2(e[0] / e[1]) - p) < 0.1
+    n_sp = 3 * len(m4)
+    Y = rng.normal(size=(n_sp ** 3, 2)) + 1j * rng.normal(size=(n_sp ** 3, 2))
+    sw = np.arange(n_sp ** 3).reshape(n_sp, n_sp, n_sp).transpose(1, 0, 2).ravel()
+    A = AN.nb_step_apply(tw, P, 0.2, 2, 1, Y, order=2)
+    B = AN.nb_step_apply(tw, P, 0.2, 2, 1, Y[sw], order=2)[sw]
+    assert np.abs(A - B).max() < 1e-13
+
+
+def test_nb_pair_diag_4q_exact():
+    rng = np.random.default_rng(5)
+    phi = rng.normal(size=(3, 3, 3, 3))
+    C, oi, oj = AN.pair_diag_4q(phi, [0, 1, 2, 3], 4)
+    C.extend(AN._onebody_2q(oi, 0, 1, 4)).extend(AN._onebody_2q(oj, 2, 3, 4))
+    U = qsim.circuit_unitary(C, 4)
+    assert np.abs(U - np.diag(np.exp(1j * phi.ravel()))).max() < 1e-12
+
+
+@pytest.mark.parametrize("mode", ["nt", "ft"])
+def test_nb_point_circuit_gate_level(m4, mode):
+    """One twirl point at gate level (W, flags, flag rotations, flavor MUBs,
+    pair diagonals, T_1; the nubar register uses the same W/flags/T_1) equals
+    the 12 exact group exponentials on every physical 1+1 input; no weight on
+    unphysical codes or dirty ancillas."""
+    P = HM.Params(mu=0.3)
+    tw = AN.build_twirl_nb(m4)
+    C, L, _ = AN.nb_point_circuit(tw, P, 0.1, 1, 1, mode, Wd=TW.build_W(tw, mode))
+    inputs = np.array([(a, b) for a in range(12) for b in range(12)])
+    r = TW.verify_circuit(C, tw, L, inputs,
+                          lambda e: AN.nb_point_apply(tw, P, 0.1, 1, 1, e, frame="real", with_T=True))
+    assert r["max_err"] < 1e-12 and r["max_leak"] < 1e-24

@@ -102,7 +102,7 @@ All conventions (units, the CSY mapping, phase conventions, register encoding, b
 Memory is shared with other jobs, so always use a virtual-memory cap and a thread limit:
 
 ```bash
-# default suite (excludes @slow): ~50 s, peak RSS ~0.3 GB
+# default suite (excludes @slow): ~25 min on 2 threads (1019 tests)
 bash -c 'ulimit -v 3500000; OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 timeout 1200 python3 -m pytest -q'
 
 # slow set (35-mode two-neutrino space, large-grid Fock checks): ~45 s, peak RSS ~0.3 GB

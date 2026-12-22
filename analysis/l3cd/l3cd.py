@@ -50,7 +50,7 @@ ratio / A28 comparison at top level, there with the L3i2 shared-W (A), the headl
 was adopted).  The pre-C5k FT values (C10g / L2d FT pair terms) are kept in "B_FT_preC5k"
 (likewise, there with the L3i shared-W (A), the headline when C5k was adopted).  The
 top-level "A_FT_L3i" summaries compare L3i shared-W (A) with C5k (B).  NT SUM and the L3
-legacy columns of (B) are unchanged (C5k / C5k2 are FT only; the NT pair terms stay C10h's).
+legacy columns of (B) are unchanged (C5k / C5k2 are FT only; NT SUM of (B) here is L3's C10g step, the C10h NT totals are in derived.json).
 Top-level "A_FT_C6cW" summaries compare C6c-W (A) with pre-C5k (B) (both pre-adoption).
 
 (A) 20 census (bug fix): L3's (A) 20 FT census has only units_ii / T / zeta9 at N != 3; it was split

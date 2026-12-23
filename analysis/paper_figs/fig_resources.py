@@ -32,14 +32,32 @@ DELTA = 1e-10
 TURRO_RZ = 3 * 1.07
 BNT = {"B11": "B11_nt", "B20": "B20_nt"}
 CASE = {"A11": "(A) 11", "A20": "(A) 20", "B11": "(B) 11 walk", "B20": "(B) 20", "B28": "(B) 28"}
-SERIES = [("A11", "full", 11), ("A20", "full", 20), ("B11", "near", 11), ("B20", "near", 20), ("B28", "near", 28)]
+SERIES = [("A11", "full", 11), ("A20", "full", 20), ("A28", "full", 28),
+          ("B11", "near", 11), ("B20", "near", 20), ("B28", "near", 28)]
+
+# built steps of the full treatment beyond l3's rows: 20 modes from analysis/l3m (census of the
+# C10f step; the l3cd law reproduces it exactly in every gate kind), 28 modes from analysis/l3e7c
+L3M = json.load(open(os.path.join(HERE, "..", "l3m", "l3m.json")))
+BUILT = {"A20": {int(n) for n in L3M["z4-flux"]["nt"]},
+         "A28": {int(n) for n in json.load(open(os.path.join(HERE, "..", "l3e7c", "l3e7c.json")))["census"]["nt"]}}
+# (A) 28 per step from l3cd (headline: NT beam W; FT shared W + count registers), one row per N
+A28 = {r["N"]: r for r in LJ["A28"]["rows"]}
+CORR28 = LJ["A28"]["census_corr"]
 
 
 def lab(treat, grid):
     return rf"$H_{{\rm {'f' if treat == 'full' else 'ns'}}}^{{{grid}}}$"
 
 
+def built(key, meas):
+    if key in BUILT:
+        return np.array([r["N"] in BUILT[key] for r in rows])
+    return meas
+
+
 def series_nt(key):
+    if key == "A28":
+        return np.array([A28[r["N"]]["nt_sum_step"] for r in rows], float), built(key, None)
     y = np.array([r[f"{key}_nt"]["sum"] for r in rows], float)
     if key in BNT:
         fb = {d["N"]: d[BNT[key]] for d in DV["forward_baseline"]["rows"]}
@@ -47,7 +65,7 @@ def series_nt(key):
     if key in ("A11", "A20"):
         y = np.array([CD.nt_beam(key[1:], r["N"], v) for r, v in zip(rows, y)], float)
     meas = np.array([r[f"{key}_nt"].get("kind") == "measured" for r in rows])
-    return y, meas
+    return y, built(key, meas)
 
 
 def ft_of(r, key):
@@ -72,8 +90,11 @@ def step_cd(ft, gad, corr=None):
 
 
 def teq(key):
+    if key == "A28":
+        ks = lambda a: dict(T=a["T_exact"], zeta9=a["zeta9"], single=a["single"], general=a["general"], nondiag=a["nondiag"])
+        return np.array([step_cd(ks(A28[r["N"]]), "meas", CORR28) for r in rows]), built(key, None)
     meas = np.array([r[f"{key}_ft"].get("kind") == "measured" for r in rows])
-    return np.array([step_cd(ft_of(r, key), "meas", CORR.get(CASE[key])) for r in rows]), meas
+    return np.array([step_cd(ft_of(r, key), "meas", CORR.get(CASE[key])) for r in rows]), built(key, meas)
 
 
 def logN(ax):
@@ -135,7 +156,7 @@ def per_step(ax, get, baseline, tagq):
         ax.plot(NX[m], yy[m], GRID_MK[g], color=c, ms=3.2, ls="none", zorder=4)
     ax.plot(NX, extend("full", np.asarray(baseline, float), f"{tagq} forward"), ":", color=GRAY, lw=1.0)
     pts = []
-    for g, fk, nk in ((11, "A11", "B11"), (20, "A20", "B20")):
+    for g, fk, nk in ((11, "A11", "B11"), (20, "A20", "B20"), (28, "A28", "B28")):
         nx = crossing(ys[fk], ys[nk])
         print(f"[cross] {tagq} {g} modes: N = {nx}")
         if nx:
@@ -160,7 +181,8 @@ fig, axs = plt.subplots(1, 3, figsize=(PAGE, 2.6))
 ax = axs[0]
 per_step(ax, series_nt, [r["qutrit_CX"] for r in tr], "SUM")
 ax.set_ylabel("SUM gates per step")
-ax.set_ylim(1, 1e9)
+ax.set_ylim(1, 1e11)
+ax.set_yticks([1e0, 1e2, 1e4, 1e6, 1e8, 1e10])
 h = [plt.Line2D([], [], color=TREAT[t], ls=TLS[t], marker=GRID_MK[g], ms=3.2, label=lab(t, g)) for _, t, g in SERIES]
 h += [plt.Line2D([], [], color=GRAY, ls=":", label="forward"),
       plt.Line2D([], [], color="black", marker="o", ls="none", ms=3.2, label="built"),

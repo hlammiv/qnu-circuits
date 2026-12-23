@@ -36,7 +36,7 @@ SERIES = [("A11", "full", 11), ("A20", "full", 20), ("B11", "near", 11), ("B20",
 
 
 def lab(treat, grid):
-    return f"{'full' if treat == 'full' else 'near-shell'}, {grid} modes"
+    return rf"$H_{{\rm {'f' if treat == 'full' else 'ns'}}}^{{{grid}}}$"
 
 
 def series_nt(key):
@@ -88,80 +88,103 @@ def logN(ax):
 tr = T["L3d"]["rows"]
 turro_ft = np.array([r["ft_units"] / 2 * TURRO_RZ * CD.per_factor("CD", "meas", DELTA)[0] for r in tr])
 
-fig, axs = plt.subplots(2, 2, figsize=(PAGE, 5.0))
+NX = np.array([2, 3, 4, 5, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128])   # N axis, extended past the l3 rows
+TLS = {"full": "-", "near": "--"}
 
-# (a) near-term SUM per step
-ax = axs[0, 0]
-for key, treat, g in SERIES:
-    y, meas = series_nt(key)
-    ax.plot(Ns, y, ":", color=TREAT[treat], lw=1.0)
-    ax.plot(Ns[meas], y[meas], GRID_LS[g], marker=GRID_MK[g], color=TREAT[treat], label=lab(treat, g))
-ax.plot(Ns, [r["qutrit_CX"] for r in tr], "-", color=GRAY, lw=1.0, label="forward (Turro et al.)")
-logN(ax)
+
+def basis(treat, N):
+    """Per-step cost is linear in these: full a N + b C(N,2); near-shell x P(N) + y N, P = 2C(N,2) - floor(N/2)."""
+    N = np.asarray(N, float)
+    c2 = N * (N - 1) / 2
+    return np.stack([N, c2] if treat != "near" else [2 * c2 - np.floor(N / 2), N], axis=1)
+
+
+def extend(treat, y, tag):
+    """Fit the per-step law on the rows at N = 16 and 32, check it at N = 24, evaluate on NX."""
+    i16, i24, i32 = (list(Ns).index(n) for n in (16, 24, 32))
+    A = basis(treat, [16, 32])
+    coef = np.linalg.solve(A, [y[i16], y[i32]])
+    chk = basis(treat, [24]) @ coef
+    print(f"[law] {tag}: N=24 law/row = {chk[0] / y[i24]:.4f}")
+    out = basis(treat, NX) @ coef
+    out[:len(Ns)] = y            # rows as they are up to N = 32
+    return out
+
+
+def crossing(yf, yn):
+    """First N (log-interpolated) where the full curve drops below the near-shell one."""
+    d = np.log(yf) - np.log(yn)
+    for i in range(1, len(NX)):
+        if d[i - 1] > 0 >= d[i]:
+            f = d[i - 1] / (d[i - 1] - d[i])
+            return float(np.exp(np.log(NX[i - 1]) + f * (np.log(NX[i]) - np.log(NX[i - 1]))))
+    return None
+
+
+def per_step(ax, get, baseline, tagq):
+    ys = {}
+    for key, treat, g in SERIES:
+        y, meas = get(key)
+        yy = extend(treat, y, f"{tagq} {key}")
+        ys[key] = yy
+        m = np.zeros(len(NX), bool)
+        m[:len(Ns)] = meas
+        c = TREAT[treat]
+        ax.plot(NX, yy, TLS[treat], color=c, lw=1.1, zorder=2)
+        ax.plot(NX[~m], yy[~m], GRID_MK[g], color=c, mfc="white", mew=0.8, ms=3.2, ls="none", zorder=3)
+        ax.plot(NX[m], yy[m], GRID_MK[g], color=c, ms=3.2, ls="none", zorder=4)
+    ax.plot(NX, extend("full", np.asarray(baseline, float), f"{tagq} forward"), ":", color=GRAY, lw=1.0)
+    pts = []
+    for g, fk, nk in ((11, "A11", "B11"), (20, "A20", "B20")):
+        nx = crossing(ys[fk], ys[nk])
+        print(f"[cross] {tagq} {g} modes: N = {nx}")
+        if nx:
+            yv = float(np.exp(np.interp(np.log(nx), np.log(NX), np.log(ys[fk]))))
+            ax.plot([nx], [yv], "o", ms=5, mfc="none", mec="black", mew=0.8, zorder=5)
+            pts.append((nx, yv))
+    if pts:
+        xl, yl = min(pts, key=lambda p: p[1])
+        vals = list(dict.fromkeys(f"{p[0]:.0f}" for p in pts))
+        lab = r"$N\approx" + r",\,".join(vals) + "$"
+        ax.annotate(lab, (xl, yl), xytext=(2, -16), textcoords="offset points", fontsize=6.5)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xticks([2, 4, 8, 16, 32, 64, 128])
+    ax.set_xticklabels(["2", "4", "8", "16", "32", "64", "128"])
+    ax.minorticks_off()
+    ax.set_xlabel(r"$N$")
+
+
+fig, axs = plt.subplots(1, 3, figsize=(PAGE, 2.6))
+
+ax = axs[0]
+per_step(ax, series_nt, [r["qutrit_CX"] for r in tr], "SUM")
 ax.set_ylabel("SUM gates per step")
 ax.set_ylim(1, 1e9)
-ax.legend(loc="upper left", fontsize=6, ncol=2)
+h = [plt.Line2D([], [], color=TREAT[t], ls=TLS[t], marker=GRID_MK[g], ms=3.2, label=lab(t, g)) for _, t, g in SERIES]
+h += [plt.Line2D([], [], color=GRAY, ls=":", label="forward"),
+      plt.Line2D([], [], color="black", marker="o", ls="none", ms=3.2, label="built"),
+      plt.Line2D([], [], color="black", marker="o", mfc="white", ls="none", ms=3.2, label="law")]
+ax.legend(handles=h, loc="upper left", fontsize=6, ncol=3, columnspacing=0.8, handlelength=1.8)
 panel(ax, "a")
 
-# (b) fault-tolerant T-equivalents per step
-ax = axs[0, 1]
-for key, treat, g in SERIES:
-    y, meas = teq(key)
-    ax.plot(Ns, y, ":", color=TREAT[treat], lw=1.0)
-    ax.plot(Ns[meas], y[meas], GRID_LS[g], marker=GRID_MK[g], color=TREAT[treat], label=lab(treat, g))
-ax.plot(Ns, turro_ft, "-", color=GRAY, lw=1.0, label="forward (Turro et al.)")
-logN(ax)
+ax = axs[1]
+per_step(ax, teq, turro_ft, "Teq")
 ax.set_ylabel(r"$T$-equivalents per step")
-ax.set_ylim(1e2, 3e9)
+ax.set_ylim(1e2, 1e11)
 panel(ax, "b")
 
-# (c) total to t = 6 against the target error
-ax = axs[1, 0]
-cur = T["curve"]
-KMAX = {(r["case"], r["N"]): r["K_max"] for r in LJ["rows"]}
-ext = {r["N"]: r for r in rows}
-for key, treat, g in (("A11", "full", 11), ("B11", "near", 11), ("A20", "full", 20), ("B20", "near", 20)):
-    name = CASE[key]
-    for N, ls in ((4, "-"), (16, "--")):
-        c = [d for d in cur if d["case"] == name and d["N"] == N]
-        if not c:
-            continue
-        e = [d["eps"] for d in c]
-        ft = ft_of(ext[N], key)
-        prep = ext[N]["antisym"]["T"]
-        km = KMAX.get((name, N))
-        ns = [d["n_steps"] if km is None else math.ceil(6 * math.sqrt(km / d["eps"])) for d in c]
-        lo = [CD.price(ft, n, prep, d["eps"], "CD", "meas", CORR.get(name))["total"] for n, d in zip(ns, c)]
-        hi = [CD.price(ft, n, prep, d["eps"], "CD", "unit", CORR.get(name))["total"] for n, d in zip(ns, c)]
-        ax.plot(e, lo, ls, color=TREAT[treat], marker=GRID_MK[g], markevery=4, mfc="white" if g == 20 else None,
-                label=f"{lab(treat, g)}, $N={N}$")
-        if N == 4:
-            ax.fill_between(e, lo, hi, color=TREAT[treat], alpha=0.12, lw=0)
-ax.set_xscale("log")
-ax.set_yscale("log")
-ax.invert_xaxis()
-ax.set_xlabel(r"target error $\varepsilon$")
-ax.set_ylabel(r"$T$-equivalents to $t=6$")
-ax.set_ylim(top=3e13)
-ax.legend(loc="upper left", fontsize=5.8, ncol=2)
-panel(ax, "c")
-
-# (d) our cost per step over the forward baseline
-ax = axs[1, 1]
+ax = axs[2]
 fbr = DV["forward_baseline"]["rows"]
-ax.plot(Ns, [r["ratio_A11_over_qutrit"] for r in tr], "-o", color=TREAT["full"], label="full, 11 modes, SUM")
-ax.plot(Ns, [r["ratio_B11_over_qutrit"] for r in fbr], "-o", color=TREAT["near"], label="near-shell, 11 modes, SUM")
-ax.plot(Ns, [r["ratio_B20_over_qutrit"] for r in fbr], "--s", color=TREAT["near"], label="near-shell, 20 modes, SUM")
+ax.plot(Ns, [r["ratio_A11_over_qutrit"] for r in tr], "-o", color=TREAT["full"], ms=3.2, label=r"$H_{\rm f}^{11}$, SUM")
+ax.plot(Ns, [r["ratio_B11_over_qutrit"] for r in fbr], "--o", color=TREAT["near"], ms=3.2, label=r"$H_{\rm ns}^{11}$, SUM")
+ax.plot(Ns, [r["ratio_B20_over_qutrit"] for r in fbr], "--s", color=TREAT["near"], ms=3.2, label=r"$H_{\rm ns}^{20}$, SUM")
 yB, _ = teq("B11")
-ax.plot(Ns, yB / turro_ft, ":^", color=TREAT["near"], mfc="white", label=r"near-shell, 11 modes, $T$-eq.")
-ax.axvspan(4.5, 33, color="#f2f2f2", zorder=0, lw=0)
-ax.text(5, 0.92, "near-shell extrapolated", transform=ax.get_xaxis_transform(), color=GRAY, fontsize=6.5)
+ax.plot(Ns, yB / turro_ft, ":^", color=TREAT["near"], mfc="white", ms=3.2, label=r"$H_{\rm ns}^{11}$, $T$-eq.")
 logN(ax)
 ax.set_ylabel("ratio to forward, per step")
-ax.legend(loc="upper right", bbox_to_anchor=(1.0, 0.86), fontsize=6)
-panel(ax, "d")
+ax.legend(loc="upper right", fontsize=6)
+panel(ax, "c")
 
-fig.tight_layout(h_pad=0.8, w_pad=1.0)
+fig.tight_layout(w_pad=0.8)
 save(fig, HERE, "resources")
-for key, _, _ in SERIES:
-    print(key, "N=4 SUM %.2e" % series_nt(key)[0][list(Ns).index(4)], "T-eq %.2e" % teq(key)[0][list(Ns).index(4)])

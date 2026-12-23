@@ -1,0 +1,39 @@
+{
+ "3": {
+  "L": 105,
+  "M": 28,
+  "T": 30096,
+  "W_source": "preset",
+  "depth2": 83865,
+  "general": 1332,
+  "matches_c10f": true,
+  "nondiag": 67098,
+  "nrot": 72246,
+  "qutrits": 24,
+  "rot": 4404,
+  "s": 7.1,
+  "single": 3816,
+  "sum": 260337,
+  "t_depth": 8778,
+  "units_ii": 140676,
+  "zeta9": 219450
+ },
+ "4": {
+  "L": 105,
+  "M": 28,
+  "T": 40128,
+  "W_source": "preset",
+  "depth2": 85758,
+  "general": 1776,
+  "nondiag": 89464,
+  "nrot": 98844,
+  "qutrits": 32,
+  "rot": 8388,
+  "s": 9.0,
+  "single": 7604,
+  "sum": 350890,
+  "t_depth": 8778,
+  "units_ii": 190084,
+  "zeta9": 292600
+ }
+}

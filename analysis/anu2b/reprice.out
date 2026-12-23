@@ -1,0 +1,31 @@
+[    0.0s] W built c6c crossed
+[    0.1s] W built c6c nunu
+[    0.1s] nb 1 1 {'sum': 404, 'T': 24, 'rot': 100, 'fix': 302, 'units_ii': 304}
+[    0.2s] nb 2 1 {'sum': 682, 'T': 36, 'rot': 196, 'fix': 453, 'units_ii': 502}
+[    0.2s] nb 1 2 {'sum': 682, 'T': 36, 'rot': 196, 'fix': 453, 'units_ii': 502}
+[    0.3s] nb 2 2 {'sum': 1112, 'T': 48, 'rot': 384, 'fix': 604, 'units_ii': 792}
+[    0.4s] nb 3 1 {'sum': 960, 'T': 48, 'rot': 292, 'fix': 604, 'units_ii': 700}
+[    0.4s] nn 40 2 {'sum': 261, 'T': 24, 'rot': 8, 'fix': 300, 'units_ii': 210}
+[    0.4s] nn 40 3 {'sum': 405, 'T': 36, 'rot': 21, 'fix': 450, 'units_ii': 324}
+[    0.5s] nn 40 4 {'sum': 558, 'T': 48, 'rot': 40, 'fix': 600, 'units_ii': 444}
+[    0.5s] nn 28 2 {'sum': 261, 'T': 24, 'rot': 8, 'fix': 300, 'units_ii': 210}
+[    0.5s] nn 28 3 {'sum': 405, 'T': 36, 'rot': 21, 'fix': 450, 'units_ii': 324}
+[    0.5s] nn 28 4 {'sum': 558, 'T': 48, 'rot': 40, 'fix': 600, 'units_ii': 444}
+[    0.5s] fit c6c {'nb_crossed': {'per_register': 125.99999999999991, 'per_pair': 152.0000000000001, 'resid': 5.684341886080802e-14}, 'nn_crossed': {'per_register': 125.99999999999994, 'per_pair': 9.000000000000043, 'resid': 5.684341886080802e-14}, 'nn_nunu': {'per_register': 125.99999999999994, 'per_pair': 9.000000000000043, 'resid': 5.684341886080802e-14}}
+[    0.9s] W built beam crossed
+[    1.3s] W built beam nunu
+[    1.4s] nb 1 1 {'sum': 388, 'T': 24, 'rot': 100, 'fix': 314, 'units_ii': 320}
+[    1.4s] nb 2 1 {'sum': 658, 'T': 36, 'rot': 196, 'fix': 471, 'units_ii': 526}
+[    1.5s] nb 1 2 {'sum': 658, 'T': 36, 'rot': 196, 'fix': 471, 'units_ii': 526}
+[    1.5s] nb 2 2 {'sum': 1080, 'T': 48, 'rot': 384, 'fix': 628, 'units_ii': 824}
+[    1.6s] nb 3 1 {'sum': 928, 'T': 48, 'rot': 292, 'fix': 628, 'units_ii': 732}
+[    1.6s] nn 40 2 {'sum': 245, 'T': 24, 'rot': 8, 'fix': 312, 'units_ii': 226}
+[    1.6s] nn 40 3 {'sum': 381, 'T': 36, 'rot': 21, 'fix': 468, 'units_ii': 348}
+[    1.7s] nn 40 4 {'sum': 526, 'T': 48, 'rot': 40, 'fix': 624, 'units_ii': 476}
+[    1.7s] nn 28 2 {'sum': 245, 'T': 24, 'rot': 8, 'fix': 312, 'units_ii': 226}
+[    1.7s] nn 28 3 {'sum': 381, 'T': 36, 'rot': 21, 'fix': 468, 'units_ii': 348}
+[    1.7s] nn 28 4 {'sum': 526, 'T': 48, 'rot': 40, 'fix': 624, 'units_ii': 476}
+[    1.7s] fit beam {'nb_crossed': {'per_register': 117.99999999999999, 'per_pair': 152.0, 'resid': 0.0}, 'nn_crossed': {'per_register': 117.99999999999999, 'per_pair': 9.000000000000014, 'resid': 0.0}, 'nn_nunu': {'per_register': 117.99999999999999, 'per_pair': 9.000000000000014, 'resid': 0.0}}
+[    1.7s] steps c6c {'2': {'pure': 14354.999999999996, 'mixed': 31915.999999999996, 'ratio': 2.223336816440265}, '4': {'pure': 30690.0, 'mixed': 89270.0, 'ratio': 2.9087650700553924}, '8': {'pure': 69300.00000000004, 'mixed': 280292.0000000001, 'ratio': 4.044617604617604}, '32': {'pure': 467280.000000001, 'mixed': 3563216.000000003, 'ratio': 7.625440849169652}}
+[    1.7s] steps beam {'2': {'pure': 13475.0, 'mixed': 30652.0, 'ratio': 2.274730983302412}, '4': {'pure': 28930.0, 'mixed': 86742.0, 'ratio': 2.9983408226754236}, '8': {'pure': 65780.00000000001, 'mixed': 275236.0, 'ratio': 4.1841897233201575}, '32': {'pure': 453200.0000000004, 'mixed': 3542992.0, 'ratio': 7.8177228596646}}
+[    1.7s] done

@@ -82,6 +82,13 @@ Qubit step, FT, count pair layers (per step; 20 and 28 modes have no qutrit inve
 
 ## Caveats
 
+- **Width compares unit counts, not encodings at equal footing.** At N = 3 on 11 modes:
+  - Qutrit: 30 = 3 × (1 flavor + 4 momentum + 3 ancillas: 2 flag-tree qutrits and f) + 6 count wires.
+  - Qubit: 29 = 3 × (2 flavor + 4 momentum + 1 flag) + 1 shared scratch + 7 count wires.
+  - The qutrit momentum register stores the coordinates (zx, zy) in balanced ternary, 2 trits each (81 codes for 11 modes). The qubit one stores a dense mode index (16 codes). A dense qutrit index would need 3 qutrits, but the coordinate code is what makes T₁ a product of single-qutrit phases and the flag a zero test of fixed trits.
+  - The qutrit layout keeps a flag pool per register. The qubit flags share one scratch because the temporary ANDs are cleared by measurement at once. The qutrit flag trees are also cleared by measurement, so they could share a pool too.
+  - In Hilbert-space dimension the qutrit machine is far larger (3^30 ≈ 2^47.5 against 2^29).
+
 - **Per-step model:** per point × (2L − 1) + K(dt). This is the same model as part `inventory`, which matched the measured qutrit step to 0.2%. No merges across points on the qubit side.
 - **Uncompute:** temporary ANDs are uncomputed by measurement (0 T), counted with one CNOT. The qutrit side also uses measurement-based uncompute.
 - **Not minimal:** W has 14 rotations for 9 parameters, and the Walsh diagonals do not share CNOT ladders. The 28-mode W is the generic Householder form (93 rotations).

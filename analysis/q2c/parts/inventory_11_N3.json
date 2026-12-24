@@ -1,0 +1,248 @@
+{
+ "grid": "11",
+ "N": 3,
+ "points_per_step": 55,
+ "qutrits": 30,
+ "pieces": {
+  "W^dag": {
+   "per_point": {
+    "sum": 480,
+    "T": 396,
+    "t_depth": 132,
+    "rot": 0,
+    "fix": 99,
+    "zeta9": 33,
+    "nondiag": 66
+   },
+   "per_step": {
+    "sum": 26400,
+    "T": 21780,
+    "t_depth": 7260,
+    "rot": 0,
+    "fix": 5445,
+    "zeta9": 1815,
+    "nondiag": 3630
+   }
+  },
+  "flags": {
+   "per_point": {
+    "sum": 87,
+    "T": 81,
+    "t_depth": 22,
+    "rot": 0,
+    "fix": 0,
+    "zeta9": 0,
+    "nondiag": 0
+   },
+   "per_step": {
+    "sum": 4785,
+    "T": 4455,
+    "t_depth": 1210,
+    "rot": 0,
+    "fix": 0,
+    "zeta9": 0,
+    "nondiag": 0
+   }
+  },
+  "D1": {
+   "per_point": {
+    "sum": 164,
+    "T": 90,
+    "t_depth": 85,
+    "rot": 8,
+    "fix": 0,
+    "zeta9": 0,
+    "nondiag": 0
+   },
+   "per_step": {
+    "sum": 9020,
+    "T": 4950,
+    "t_depth": 4675,
+    "rot": 440,
+    "fix": 0,
+    "zeta9": 0,
+    "nondiag": 0
+   }
+  },
+  "U2^dag": {
+   "per_point": {
+    "sum": 0,
+    "T": 0,
+    "t_depth": 0,
+    "rot": 0,
+    "fix": 3,
+    "zeta9": 0,
+    "nondiag": 3
+   },
+   "per_step": {
+    "sum": 0,
+    "T": 0,
+    "t_depth": 0,
+    "rot": 0,
+    "fix": 165,
+    "zeta9": 0,
+    "nondiag": 165
+   }
+  },
+  "D2": {
+   "per_point": {
+    "sum": 73,
+    "T": 36,
+    "t_depth": 34,
+    "rot": 7,
+    "fix": 0,
+    "zeta9": 0,
+    "nondiag": 0
+   },
+   "per_step": {
+    "sum": 4015,
+    "T": 1980,
+    "t_depth": 1870,
+    "rot": 385,
+    "fix": 0,
+    "zeta9": 0,
+    "nondiag": 0
+   }
+  },
+  "U3^dag U2": {
+   "per_point": {
+    "sum": 0,
+    "T": 0,
+    "t_depth": 0,
+    "rot": 0,
+    "fix": 3,
+    "zeta9": 0,
+    "nondiag": 3
+   },
+   "per_step": {
+    "sum": 0,
+    "T": 0,
+    "t_depth": 0,
+    "rot": 0,
+    "fix": 165,
+    "zeta9": 0,
+    "nondiag": 165
+   }
+  },
+  "D3": {
+   "per_point": {
+    "sum": 73,
+    "T": 36,
+    "t_depth": 34,
+    "rot": 7,
+    "fix": 0,
+    "zeta9": 0,
+    "nondiag": 0
+   },
+   "per_step": {
+    "sum": 4015,
+    "T": 1980,
+    "t_depth": 1870,
+    "rot": 385,
+    "fix": 0,
+    "zeta9": 0,
+    "nondiag": 0
+   }
+  },
+  "U3": {
+   "per_point": {
+    "sum": 0,
+    "T": 0,
+    "t_depth": 0,
+    "rot": 0,
+    "fix": 3,
+    "zeta9": 0,
+    "nondiag": 3
+   },
+   "per_step": {
+    "sum": 0,
+    "T": 0,
+    "t_depth": 0,
+    "rot": 0,
+    "fix": 165,
+    "zeta9": 0,
+    "nondiag": 165
+   }
+  },
+  "flags^dag": {
+   "per_point": {
+    "sum": 87,
+    "T": 81,
+    "t_depth": 22,
+    "rot": 0,
+    "fix": 0,
+    "zeta9": 0,
+    "nondiag": 0
+   },
+   "per_step": {
+    "sum": 4785,
+    "T": 4455,
+    "t_depth": 1210,
+    "rot": 0,
+    "fix": 0,
+    "zeta9": 0,
+    "nondiag": 0
+   }
+  },
+  "W": {
+   "per_point": {
+    "sum": 480,
+    "T": 396,
+    "t_depth": 132,
+    "rot": 0,
+    "fix": 99,
+    "zeta9": 33,
+    "nondiag": 66
+   },
+   "per_step": {
+    "sum": 26400,
+    "T": 21780,
+    "t_depth": 7260,
+    "rot": 0,
+    "fix": 5445,
+    "zeta9": 1815,
+    "nondiag": 3630
+   }
+  },
+  "T^dag": {
+   "per_point": {
+    "sum": 0,
+    "T": 0,
+    "t_depth": 0,
+    "rot": 0,
+    "fix": 12,
+    "zeta9": 0,
+    "nondiag": 0
+   },
+   "per_step": {
+    "sum": 0,
+    "T": 0,
+    "t_depth": 0,
+    "rot": 0,
+    "fix": 660,
+    "zeta9": 0,
+    "nondiag": 0
+   }
+  },
+  "K(dt)": {
+   "per_step": {
+    "sum": 39,
+    "T": 0,
+    "t_depth": 0,
+    "rot": 0,
+    "fix": 51,
+    "zeta9": 0,
+    "nondiag": 0
+   }
+  }
+ },
+ "total_model": {
+  "sum": 79459,
+  "T": 61380,
+  "t_depth": 25355,
+  "rot": 1210,
+  "fix": 12096,
+  "zeta9": 3630,
+  "nondiag": 7755
+ }
+}

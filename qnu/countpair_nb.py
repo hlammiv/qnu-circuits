@@ -30,11 +30,24 @@ counts.  The layer, per flavor x and per term present:
 * the increments in reverse.
 
 The pair phase is then a function of the counts for any rotation angle, as in
-C6h.  NT only for now: the FT version needs an exact Clifford+T form of the
-temporary g(f, x) (two controls), which is not written yet.
+C6h.
+
+FT (``mode='ft'``): every piece is exact Clifford+T with measurement-based
+uncompute (:mod:`qnu.ftmbu`).
+
+* d term: g = [x = x0] f = f - f (x - x0)^2 over F_3 is cubic with one product,
+  so t += g is :func:`qnu.ftmbu.shift2` (ancilla wa).
+* A term: [x = x0] f^2 has an f^2 x^2 term, so first q = f^2 into a clean qutrit
+  (C'(X)), then t += [x = x0] q = q - q (x - x0)^2 by :func:`qnu.ftmbu.shift2`
+  on (q, x).
+* t is cleared by Fourier measurement with the correction w^{-m g}
+  (:func:`qnu.ftmbu.phase2`, unitary inside the correction), q by Fourier
+  measurement with a Clifford correction (as :func:`qnu.countpair._square_clear`).
+* increments: :func:`qnu.countpair._incr` in FT mode (the C6h FT adders).
 
 Wires (appended after the point layout): count v (w_nu trits), count vbar
-(w_nb trits), carries (max(w) - 2), temporary t, adder ancilla wa.
+(w_nb trits), carries (max(w) - 2), temporary t, adder ancilla wa, and in FT
+the square qutrit q.
 """
 from __future__ import annotations
 
@@ -62,23 +75,25 @@ class NbCountWires:
     carry: list
     t: int
     wa: int
+    q: int | None = None
 
     @property
     def all(self) -> list:
-        return list(self.v) + list(self.vb) + list(self.carry) + [self.t, self.wa]
+        return (list(self.v) + list(self.vb) + list(self.carry) + [self.t, self.wa]
+                + ([] if self.q is None else [self.q]))
 
 
-def n_nb_count_wires(n_nu: int, n_nb: int) -> int:
+def n_nb_count_wires(n_nu: int, n_nb: int, mode: str = "nt") -> int:
     w1, w2 = CP.count_width(max(n_nu, 1)), CP.count_width(max(n_nb, 1))
-    return w1 + w2 + max(max(w1, w2) - 2, 0) + 2
+    return w1 + w2 + max(max(w1, w2) - 2, 0) + 2 + (1 if mode == "ft" else 0)
 
 
-def nb_count_wires(n_nu: int, n_nb: int, start: int) -> NbCountWires:
+def nb_count_wires(n_nu: int, n_nb: int, start: int, mode: str = "nt") -> NbCountWires:
     w1, w2 = CP.count_width(max(n_nu, 1)), CP.count_width(max(n_nb, 1))
     nc = max(max(w1, w2) - 2, 0)
-    r = list(range(start, start + n_nb_count_wires(n_nu, n_nb)))
+    r = list(range(start, start + n_nb_count_wires(n_nu, n_nb, mode)))
     return NbCountWires(r[:w1], r[w1:w1 + w2], r[w1 + w2:w1 + w2 + nc], r[w1 + w2 + nc],
-                        r[w1 + w2 + nc + 1])
+                        r[w1 + w2 + nc + 1], (r[w1 + w2 + nc + 2] if mode == "ft" else None))
 
 
 def bilinear_phase(reg1: Sequence[int], reg2: Sequence[int], c: float, k: int,
@@ -108,17 +123,41 @@ def _temp(f: int, x: int, t: int, x0: int, term: str, k: int) -> Circuit:
     return ar.multiplexed_shift(g, [f, x], t, k, native=True, label=f"Tg{term}")
 
 
+def _temp_ft(f: int, x: int, cw: NbCountWires, x0: int, term: str, k: int) -> tuple:
+    """(compute, clear) of t = g(f, x) in exact Clifford+T (module docstring, FT)."""
+    from . import ftmbu as FM
+    g = (lambda a, b: (a - a * (b - x0) ** 2) % 3)          # [b = x0] a over F_3
+    if term == "d":
+        src = f
+        pre, post = Circuit(k), Circuit(k)
+    else:
+        src = cw.q
+        pre = bc.cprime_x_p9(f, cw.q, k)                    # q = f^2
+        post = FM.mbu_clear(cw.q, lambda mm: Circuit(k).gate(
+            FM._wdiag(lambda v: -mm * v * v), [f], label="fix:mbu"), k)
+    comp = Circuit(k)
+    comp.extend(pre)
+    comp.extend(FM.shift2(g, src, x, cw.t, k, w=cw.wa, mbu=True))
+    clr = FM.mbu_clear(cw.t, lambda mm: FM.phase2(g, src, x, -mm, k, w=cw.wa, mbu=False), k)
+    clr.extend(post)
+    return comp, clr
+
+
 def _count_into(C: Circuit, fw, xw, reg, cw: NbCountWires, x0: int, term: str, k: int,
-                inverse: bool = False) -> None:
+                inverse: bool = False, mode: str = "nt") -> None:
     order = list(range(len(fw)))
     if inverse:
         order = order[::-1]
     for j in order:
         n = CP.count_width(j + 1)
-        tg = _temp(fw[j], xw[j], cw.t, x0, term, k)
-        C.extend(tg)
-        C.extend(CP._incr(cw.t, reg, cw, n, "nt", k, inverse=inverse))
-        C.extend(tg.inverse())
+        if mode == "ft":
+            comp, clr = _temp_ft(fw[j], xw[j], cw, x0, term, k)
+        else:
+            comp = _temp(fw[j], xw[j], cw.t, x0, term, k)
+            clr = comp.inverse()
+        C.extend(comp)
+        C.extend(CP._incr(cw.t, reg, cw, n, mode, k, inverse=inverse))
+        C.extend(clr)
 
 
 def nb_count_layer(fw_nu, xw_nu, fw_nb, xw_nb, m: int, angle: float, k: int,
@@ -127,8 +166,10 @@ def nb_count_layer(fw_nu, xw_nu, fw_nb, xw_nb, m: int, angle: float, k: int,
     registers (module docstring); ``angle`` = dt (-4 mu) weight as in
     :func:`qnu.antinu.nb_point_pieces` (hc = -angle h_m)."""
     from . import antinu as AN
-    if mode != "nt":
-        raise NotImplementedError("FT count layer for nu-nubar: not written yet")
+    if mode not in ("nt", "ft"):
+        raise ValueError(mode)
+    if mode == "ft" and cw.q is None:
+        raise ValueError("FT needs nb_count_wires(..., mode='ft') (square qutrit q)")
     gamma = AN.NB_GAMMA if gamma is None else gamma
     C = Circuit(k)
     if not fw_nu or not fw_nb:
@@ -140,11 +181,11 @@ def nb_count_layer(fw_nu, xw_nu, fw_nb, xw_nb, m: int, angle: float, k: int,
         for term, c in (("A", cA), ("d", cd)):
             if abs(c) < 1e-15:
                 continue
-            _count_into(C, fw_nu, xw_nu, cw.v, cw, x0, term, k)
-            _count_into(C, fw_nb, xw_nb, cw.vb, cw, x0, term, k)
+            _count_into(C, fw_nu, xw_nu, cw.v, cw, x0, term, k, mode=mode)
+            _count_into(C, fw_nb, xw_nb, cw.vb, cw, x0, term, k, mode=mode)
             C.extend(bilinear_phase(cw.v[:w1], cw.vb[:w2], c, k))
-            _count_into(C, fw_nb, xw_nb, cw.vb, cw, x0, term, k, inverse=True)
-            _count_into(C, fw_nu, xw_nu, cw.v, cw, x0, term, k, inverse=True)
+            _count_into(C, fw_nb, xw_nb, cw.vb, cw, x0, term, k, inverse=True, mode=mode)
+            _count_into(C, fw_nu, xw_nu, cw.v, cw, x0, term, k, inverse=True, mode=mode)
     return C
 
 
@@ -164,11 +205,11 @@ def nb_layer_target_phase(flags: np.ndarray, flavors: np.ndarray, n_nu: int, m: 
     return out
 
 
-def nb_count_layout(L0, n_nu: int, n_nb: int) -> tuple:
+def nb_count_layout(L0, n_nu: int, n_nb: int, mode: str = "nt") -> tuple:
     """(layout with the count wires appended and registered as clean ancillas, so
     :func:`qnu.twirl.decode_rows` counts them as leak if dirty; NbCountWires)."""
-    cw = nb_count_wires(n_nu, n_nb, L0.k)
-    L = dataclasses.replace(L0, k=L0.k + n_nb_count_wires(n_nu, n_nb),
+    cw = nb_count_wires(n_nu, n_nb, L0.k, mode)
+    L = dataclasses.replace(L0, k=L0.k + n_nb_count_wires(n_nu, n_nb, mode),
                             anc=list(L0.anc) + [cw.all])
     return L, cw
 
@@ -181,7 +222,7 @@ def nb_point_pieces_count(tw, params, dt: float, n_nu: int, n_nb: int, mode: str
     from . import antinu as AN
     gamma = AN.NB_GAMMA if gamma is None else gamma
     pieces, L0, Wd = AN.nb_point_pieces(tw, params, dt, n_nu, n_nb, mode, Wd=Wd, gamma=gamma)
-    L, cw = nb_count_layout(L0, n_nu, n_nb)
+    L, cw = nb_count_layout(L0, n_nu, n_nb, mode)
     N = n_nu + n_nb
     fw = [L0.flag_wires(r)[1] for r in range(N)]
     xw = [L0.regs[r][0] for r in range(N)]

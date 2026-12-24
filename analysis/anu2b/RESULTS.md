@@ -49,3 +49,31 @@
     - (1, 2), kinetic + ν̄ν̄ + νν̄: order 2 slope 2.00, error 3.6×10⁻³ at δt = 0.1.
     - Leak ≤ 7×10⁻¹⁴ everywhere (`anu2b_bb.json`).
 - **Not done:** fewer than 12 groups (bound 7), and the FT count layer.
+
+# ANU2b (part 3): the FT count layer for νν̄ pairs
+
+`qnu/countpair_nb.py` (`mode='ft'`), `tests/test_countpair_nb.py` (FT tests), `anu2b.py` part `costft`.
+
+## What it is
+
+- **d term:** the temporary t = [x = x₀]·f is f − f(x − x₀)² over F₃. That is cubic with one product, so `ftmbu.shift2` writes it exactly.
+- **A term (group m = 0 only):** [x = x₀]·f² has an f²x² term, which `shift2` does not take. So q = f² goes into one extra qutrit first (C′(X), 3 T), then t += [x = x₀]·q by `shift2` on (q, x).
+- **Uncompute:** t by Fourier measurement with the correction ω^{−m g} (`ftmbu.phase2`), q by Fourier measurement with a Clifford correction.
+- **Increments:** the C6h FT adders (`countpair._incr`, FT).
+- **Wires:** one more than NT (the square qutrit q).
+
+## Checks (one core, 11 s for the whole test file)
+
+- Deferred-measurement form against the pairwise phase on every flag/flavor input, (Nν, Nν̄) = (1,1), (2,1), (1,2), groups m = 0 and 1: max difference below 1e-11, all ancillas clean.
+- Executed branch (2+2): the census is the same for outcomes 1 and 2, and it has no fixed non-Clifford+T gate and no non-diagonal rotation. Only the count rotations remain.
+
+## Cost (first point only)
+
+- N = 2 (1+1), 11 modes, default FT W, one point after `merge_1q`: pairwise 636 T, 100 rotations; count 4 428 T, 96 rotations. At this size the count layer only adds T, as expected. The rotations are the point of the count layer at large N.
+- The sweep N = 2…32 is staged, not run (below).
+
+## Staged (not run)
+
+    ANU2B_N=2,4,8,16,32 python3 analysis/anu2b/anu2b.py costft
+
+N = 2 took 1.7 s and 90 MB on one core. The NT `cost` sweep to N = 32 took 14 s, so this should take minutes.

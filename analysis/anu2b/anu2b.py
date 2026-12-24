@@ -8,6 +8,8 @@ Parts (run from the qnu-circuits root, e.g. ``python3 analysis/anu2b/anu2b.py bb
 * ``count`` the count-register nu-nubar layer (:mod:`qnu.countpair_nb`): one gate-level
             point against the exact group factors, every physical input (4 modes) or a
             sample (11 modes); leak includes the count wires.
+* ``costft`` FT census of one point (executed MBU branch), pairwise against the FT count
+            layer, 11 modes, default FT W; N list from ANU2B_N.
 * ``cost``  NT census of one point, pairwise against count layer, N_nu = N_nubar = N/2,
             11 modes, beam W (qnu.ntbeam), and the crossing in N.
 
@@ -266,5 +268,37 @@ if "cost" in parts:
         log("cost", N, r)
     out["rows"] = rows
     dump("cost", out)
+
+# ------------------------------------------------------------------ costft
+if "costft" in parts:
+    # FT census of one point (executed branch of the MBU gadgets, merge_1q), pairwise
+    # against the FT count layer, N_nu = N_nubar = N/2, 11 modes, the default FT W.
+    # N list from ANU2B_N (comma separated), default 2,4,8,16,32.
+    Ns = [int(v) for v in os.environ.get("ANU2B_N", "2,4,8,16,32").split(",")]
+    from qnu import ftmbu as FM
+    modes = M("11")
+    tw = AN.build_twirl_nb(modes, True)
+    keys = ("sum", "T", "t_depth", "rot", "fix", "units_ii")
+    rows = {}
+    for N in Ns:
+        h = N // 2
+        r = {}
+        for how in ("pairwise", "count"):
+            if how == "pairwise":
+                pieces, L, _ = AN.nb_point_pieces(tw, P, 0.1, h, h, "ft")
+            else:
+                pieces, L, _, _ = CN.nb_point_pieces_count(tw, P, 0.1, h, h, "ft")
+            C = TW.Circuit(L.k)
+            for _, Pp in pieces:
+                C.extend(Pp)
+            c = TW.census(TW.merge_1q(FM.realize(C, 1)))
+            r[how] = {x: c[x] for x in keys}
+            r[how]["qutrits"] = L.k
+            del C, pieces
+        r["ratio_T"] = r["count"]["T"] / max(r["pairwise"]["T"], 1)
+        r["ratio_rot"] = r["count"]["rot"] / max(r["pairwise"]["rot"], 1)
+        rows[str(N)] = r
+        log("costft", N, r)
+        dump("costft", {"rows": rows})
 
 log("done")

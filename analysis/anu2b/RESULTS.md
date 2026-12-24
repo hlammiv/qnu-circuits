@@ -48,7 +48,7 @@
     - (0, 2), kinetic + ν̄ν̄: order 1 slope 0.98, order 2 slope 2.00. The error is 1.0×10⁻⁴ at δt = 0.1, order 2.
     - (1, 2), kinetic + ν̄ν̄ + νν̄: order 2 slope 2.00, error 3.6×10⁻³ at δt = 0.1.
     - Leak ≤ 7×10⁻¹⁴ everywhere (`anu2b_bb.json`).
-- **Not done:** fewer than 12 groups (bound 7), and the FT count layer.
+- **Not done:** fewer than 12 groups (bound 7), and the FT count layer (done in part 3 below).
 
 # ANU2b (part 3): the FT count layer for νν̄ pairs
 
@@ -67,13 +67,20 @@
 - Deferred-measurement form against the pairwise phase on every flag/flavor input, (Nν, Nν̄) = (1,1), (2,1), (1,2), groups m = 0 and 1: max difference below 1e-11, all ancillas clean.
 - Executed branch (2+2): the census is the same for outcomes 1 and 2, and it has no fixed non-Clifford+T gate and no non-diagonal rotation. Only the count rotations remain.
 
-## Cost (first point only)
+## Cost (one point, `anu2b_costft.json`, `costft.out`)
 
-- N = 2 (1+1), 11 modes, default FT W, one point after `merge_1q`: pairwise 636 T, 100 rotations; count 4 428 T, 96 rotations. At this size the count layer only adds T, as expected. The rotations are the point of the count layer at large N.
-- The sweep N = 2…32 is staged, not run (below).
+11 modes, default FT W, one point, executed branch, after `merge_1q`, Nν = Nν̄ = N/2. N = 64 was a separate run (ANU2B_N=64), merged into the same file.
 
-## Staged (not run)
+| N | pairwise T | pairwise rotations | count T | count rotations |
+|---|---|---|---|---|
+| 2 | 636 | 100 | 4 428 | 96 |
+| 4 | 1 272 | 384 | 10 584 | 384 |
+| 8 | 2 544 | 1 504 | 22 896 | 384 |
+| 16 | 5 088 | 5 952 | 56 736 | 864 |
+| 32 | 10 176 | 23 680 | 131 328 | 1 536 |
+| 64 | 20 352 | 94 464 | 303 552 | 1 536 |
 
-    ANU2B_N=2,4,8,16,32 python3 analysis/anu2b/anu2b.py costft
-
-N = 2 took 1.7 s and 90 MB on one core. The NT `cost` sweep to N = 32 took 14 s, so this should take minutes.
+- **The count layer pays from N = 8 in rotations.** Pairwise rotations grow as the number of pairs. Count rotations grow with the counter width only: 1 536 at both N = 32 and 64.
+- **Its exact T grows as N log N.** At N = 64 that is 15× the pairwise T.
+- Run time: 25 s for N = 2…32 and 38 s for N = 64, one core.
+- The q2c comparison with a qubit count layer is in `analysis/q2c/RESULTS.md` ("Scaling with N and modes").

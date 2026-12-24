@@ -36,6 +36,11 @@ Parts (run from the qnu-circuits root):
       qubit counts after the exact rotation merge (nu-nu step, nu-nubar point by piece
       class) next to the headline qutrit (A) census of analysis/l3cd.
       Writes parts/fair.json.  Seconds.
+  NBC_N=1,2,4,8,16,32 python3 analysis/q2c/q2c.py nbcount
+      count-register nu-nubar layers on qubits (qubit_nb.count_pair_gates): classical
+      check of every group layer on all basis inputs up to 3 + 2 registers, then counts
+      by piece class against the qutrit count point (NBC_QT: largest qutrit size, 8).
+      Writes parts/nbcount.json.  About 90 s, under 1 GB.
 """
 import collections
 import itertools
@@ -462,3 +467,94 @@ if part == "fair":
     out["points_per_step_nb"] = 2 * twb.L - 1
     with open(os.path.join(HERE, "parts", "fair.json"), "w") as fh:
         json.dump(out, fh, indent=1)
+
+if part == "nbcount":
+    # Count-register nu-nubar pair layers on both sides, 11 modes, FT, per point:
+    #  * qubit (qubit_nb.count_pair_gates, groups 'mub' and 'c2'): classical check of every
+    #    group layer against the pair formula and the pairwise gates on all basis inputs
+    #    (a, s, flavor label) of 1+1 .. 3+2 registers (diagonal, ancillas clean);
+    #  * counts by piece class (W+T, flags, frames, pairs) after merge_rot, against the
+    #    qutrit count point (qnu.countpair_nb.nb_point_pieces_count, executed branch 1).
+    # Writes parts/nbcount.json.  NBC_N: comma list of nu = nubar sizes (default 1,2,4,8,16);
+    # NBC_QT: largest size for the qutrit census (default 8).
+    import numpy as np
+    import qubit_w as QW
+    import qubit_step as QS
+    import qubit_nb as QN
+    from qnu import antinu as AN
+    from qnu import countpair_nb as CN
+    out = {"checks": {}, "costs": {}}
+    dt = DT / 2
+    modes = [tuple(z) for z in grid.modes(*GRIDS["11"])]
+    tw = AN.build_twirl_nb(modes, True)
+    Wq = QW.build_qubit_W(tw)
+    n = Wq["enc"]["n"]
+    ang = dt * (-4.0) * P.mu * tw.weight
+    for nn, nb in ((1, 1), (2, 1), (2, 2), (3, 2)):
+        N = nn + nb
+        Lc = QN.NbCountLayout(n, nn, nb)
+        Lp = QN.NbLayout(n, nn, nb)
+        inp = np.array(list(itertools.product(*([[(a, s, x) for a in (0, 1) for s in (0, 1)
+                                                  for x in range(3)]] * N))))   # (B, N, 3)
+        worst = {"count": 0.0, "pairwise": 0.0, "dirty": 0}
+        for gs in ("mub", "c2"):
+            groups = [(m, f) for m in range(3) for f in range(4 if gs == "mub" else len(QN.C2_GROUPS))]
+            for m, f in groups:
+                grp = None if gs == "mub" else QN.C2_GROUPS[f]
+                tgt = QN.pair_target(Lc, inp, m, grp, gs, ang)
+                for how, L_ in (("count", Lc), ("pairwise", Lp)):
+                    if how == "count":
+                        G = QN.count_pair_gates(L_, m, grp, gs, ang)
+                    else:
+                        G = sum((QN.pair_gates(L_, i, j, m, grp, ang, gs) for i in range(nn)
+                                 for j in range(nn, N)), [])
+                    bits = np.zeros((len(inp), L_.k), dtype=bool)
+                    for r in range(N):
+                        bits[:, L_.flag[r]] = inp[:, r, 0]
+                        bits[:, L_.mom[r][0]] = inp[:, r, 1]
+                        bits[:, L_.fl[r][0]] = inp[:, r, 2] & 1
+                        bits[:, L_.fl[r][1]] = inp[:, r, 2] >> 1
+                    b2, ph = QN.classical_run(G, L_.k, bits)
+                    d = ph - tgt
+                    d = np.angle(np.exp(1j * (d - d[0])))
+                    worst[how] = max(worst[how], float(np.abs(d).max()))
+                    worst["dirty"] += int(np.any(b2 != bits))
+        out["checks"][f"{nn}_{nb}"] = worst
+        log("check", nn, nb, worst)
+
+    def cls(nm):
+        return ("W+T" if nm in ("W^dag", "W", "T^dag") else "flags" if nm.startswith("flags")
+                else "pairs" if nm.startswith("D") else "frames")
+
+    sizes = [int(v) for v in os.environ.get("NBC_N", "1,2,4,8,16").split(",")]
+    qt_max = int(os.environ.get("NBC_QT", "8"))
+    Wd = TW.build_W(tw, "ft")
+    for h in sizes:
+        row = {}
+        for gs in ("mub", "c2"):
+            for how in ("pairwise", "count"):
+                if how == "count":
+                    L = QN.NbCountLayout(n, h, h)
+                    pcs = QN.nb_point_gates_count(tw, Wq, L, ang, gs)
+                else:
+                    L = QN.NbLayout(n, h, h)
+                    pcs = QN.nb_point_gates(tw, Wq, L, ang, gs)
+                byc = collections.defaultdict(list)
+                for nm, g in pcs:
+                    byc[cls(nm)] += g
+                r = {c_: QS.cost(QS.merge_rot(g)) for c_, g in byc.items()}
+                r["qubits"] = L.k
+                row[f"qubit_{gs}_{how}"] = r
+        if h <= qt_max:
+            pcs, Lq, _, _ = CN.nb_point_pieces_count(tw, P, dt, h, h, "ft", Wd=Wd)
+            byc = collections.defaultdict(collections.Counter)
+            for nm, Pc in pcs:
+                c = TW.census(TW.merge_1q(FM.realize(Pc, 1)))
+                byc[cls(nm)].update({x: c[x] for x in ("sum", "T", "zeta9", "single", "general", "nondiag")})
+            r = {c_: dict(v) for c_, v in byc.items()}
+            r["qutrits"] = Lq.k
+            row["qutrit_count"] = r
+        out["costs"][f"{h}_{h}"] = row
+        log("cost", h, {k_: {c_: v[c_] for c_ in ("frames", "pairs")} for k_, v in row.items()})
+        with open(os.path.join(HERE, "parts", "nbcount.json"), "w") as fh:
+            json.dump(out, fh, indent=1)

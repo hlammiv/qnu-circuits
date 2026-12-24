@@ -28,6 +28,7 @@ and one small diagonal on (AND, s_i, s_j [, parity bits]).
 """
 from __future__ import annotations
 
+import collections
 import itertools
 import math
 
@@ -224,7 +225,7 @@ def pair_gates(L, i, j, m, grp, ang, groupset):
     return G
 
 
-def nb_point_gates(tw, Wq, L, ang, groupset="mub"):
+def nb_point_gates(tw, Wq, L, ang, groupset="mub", _pairs=True):
     enc = Wq["enc"]
     n = enc["n"]
     N, nn = L.N, L.n_nu
@@ -258,7 +259,7 @@ def nb_point_gates(tw, Wq, L, ang, groupset="mub"):
                     fr += _cu_expand(c2_frame_gates(C2_GROUPS[f], *L.fl[r], conj=cj))
             pieces.append((f"V{m}{f}^dag", fr))
             D = []
-            for i in range(nn):
+            for i in range(nn if _pairs else 0):
                 for j in range(nn, N):
                     D += pair_gates(L, i, j, m, None if groupset == "mub" else C2_GROUPS[f],
                                     ang, groupset)
@@ -346,3 +347,211 @@ def c2_point_apply(tw, dt, mu, n_nu, n_nb, psi):
     d = np.tile(np.exp(-2j * np.pi * tw.ell / tw.L), 3)
     T = _apply_axes(T, np.diag(d), range(N))
     return T.reshape(psi.shape)
+
+
+# ----------------------------------------------------------------------------
+# count-register pair layers
+# ----------------------------------------------------------------------------
+# For one group the pair coefficient is coef(s = s') E_g(x, x') with
+#   coef(s = s') = A + B shat shat',  A = -ang (gamma - 1/4) / 2,  B = ang / 8,  shat = +-1,
+# and E_g = delta (mub), 1 + delta (c2 group 0) or sigma sigma' / 2 (c2 two-level groups).
+# So the layer phase is sum_c K_c C_c Cb_c over a few counters, each C_c = sum_i a_i w_c(s_i, x_i)
+# with w in {0, +-1}: per flavor class [x = x0] (A part) and shat [x = x0] (B part), and the
+# class "all" for the 1 in 1 + delta, or sigma and shat sigma.  A = 0 for m = 1, 2.
+# Counters with negative weights are two's complement; increments and decrements are
+# controlled by one-hot helper bits (temporary ANDs); the bilinear phase on the binary
+# counters is ZZ and Z rotations.
+class NbCountLayout(NbLayout):
+    NCNT = 8
+    NTMP = 13
+
+    def __init__(self, n, n_nu, n_nb):
+        super().__init__(n, n_nu, n_nb)
+        q = self.k - 3                                # drop the pairwise temporaries
+        self.pa = []
+        self.w = max(1, n_nu.bit_length()) + 1, max(1, n_nb.bit_length()) + 1
+        self.cnt = []
+        for side in range(2):
+            regs = []
+            for _ in range(self.NCNT):
+                regs.append(list(range(q, q + self.w[side])))
+                q += self.w[side]
+            self.cnt.append(regs)
+        self.car = list(range(q, q + max(self.w) - 1))
+        q += len(self.car)
+        self.tmp = list(range(q, q + self.NTMP))
+        q += self.NTMP
+        self.k = q
+
+
+def counter_specs(m, grp, groupset, ang):
+    """[(name, [(helper, sign)], K, signed)] for group (m, flavor group).  Helpers:
+    'e0', 'e1', 'e2' ([x = 0, 1, 2] a), 'a', 'u*' / 't*' (the same with s = 0 / s = 1)."""
+    g = GAMMA[m]
+    A, B = -ang * (g - 0.25) / 2, ang / 8
+    out = []
+    if groupset == "mub" or grp is None:
+        cls = [(f"{x}", f"e{x}") for x in range(3)]
+        if groupset == "c2":                       # E = 1 + delta: add the class 'all'
+            cls.append(("all", "a"))
+        for nm, h in cls:
+            if abs(A) > 1e-15:
+                out.append(("n" + nm, [(h, 1)], A, False))
+            out.append(("S" + nm, [("u" + h, 1), ("t" + h, -1)], B, True))
+        return out
+    if abs(A) > 1e-15:
+        out.append(("sig", [("e0", 1), ("e1", -1)], A / 2, True))
+    out.append(("ssig", [("ue0", 1), ("te0", -1), ("ue1", -1), ("te1", 1)], B / 2, True))
+    return out
+
+
+def _helpers(L, r, need):
+    """(compute gates, name -> qubit) for the helper bits of register r."""
+    a, s = L.flag[r], L.mom[r][0]
+    x0, x1 = L.fl[r]
+    T = list(L.tmp)
+    hq = {"a": a}
+    G = []
+    d0 = T.pop()
+    G += [("and", a, x1, d0, 1, 0)]                       # d0 = a [x1 = 0]
+    hq["e0"] = T.pop()
+    G += [("and", d0, x0, hq["e0"], 1, 0)]
+    hq["e1"] = T.pop()
+    G += [("cx", d0, hq["e1"]), ("cx", hq["e0"], hq["e1"])]
+    if "e2" in need or "ue2" in need or "te2" in need:
+        hq["e2"] = T.pop()
+        G += [("and", a, x1, hq["e2"], 1, 1)]
+    for h in ("e0", "e1", "e2", "a"):
+        if "t" + h in need:
+            t, u = T.pop(), T.pop()
+            G += [("and", hq[h], s, t, 1, 1), ("cx", hq[h], u), ("cx", t, u)]
+            hq["t" + h], hq["u" + h] = t, u
+    return G, hq
+
+
+def _count_side(L, regs, counters, specs):
+    need = {h for _, hs, _, _ in specs for h, _ in hs}
+    G = []
+    for r in regs:
+        pre, hq = _helpers(L, r, need)
+        body = []
+        for (nm, hs, K, sg), reg in zip(specs, counters):
+            for h, sgn in hs:
+                inc = QS._incr(hq[h], reg, L.car)
+                body += inc if sgn > 0 else QS.inverse(inc)
+        G += pre + body + QS.inverse(pre)
+    return G
+
+
+def _bit_weights(reg, signed):
+    w = [2 ** k for k in range(len(reg))]
+    if signed:
+        w[-1] = -w[-1]
+    return w
+
+
+def bilinear_gates(pairs):
+    """exp(i sum K C Cb) for [(regA, regB, K, signed)], up to a global phase
+    (b_u b_v = (1 - Z_u - Z_v + Z_u Z_v) / 4)."""
+    single = collections.defaultdict(float)
+    G = []
+    for ra, rb, K, sg in pairs:
+        wa, wb = _bit_weights(ra, sg), _bit_weights(rb, sg)
+        for u, x in zip(ra, wa):
+            for v, y in zip(rb, wb):
+                c = K * x * y / 4
+                single[u] -= c
+                single[v] -= c
+                G += [("cx", u, v), ("rz", v, -2 * c), ("cx", u, v)]
+    for q, wq in single.items():
+        if abs(math.remainder(wq, 2 * math.pi)) > 1e-15:
+            G.append(("rz", q, -2 * wq))
+    return G
+
+
+def count_pair_gates(L, m, grp, groupset, ang):
+    specs = counter_specs(m, grp, groupset, ang)
+    if len(specs) > L.NCNT:
+        raise ValueError("too many counters")
+    nus, nbs = list(range(L.n_nu)), list(range(L.n_nu, L.N))
+    A = [L.cnt[0][i][:L.w[0] - (0 if sp[3] else 1)] for i, sp in enumerate(specs)]
+    B = [L.cnt[1][i][:L.w[1] - (0 if sp[3] else 1)] for i, sp in enumerate(specs)]
+    C = _count_side(L, nus, A, specs) + _count_side(L, nbs, B, specs)
+    return C + bilinear_gates([(a, b, sp[2], sp[3]) for a, b, sp in zip(A, B, specs)]) + QS.inverse(C)
+
+
+def group_matrix(m, grp, groupset, ang):
+    """(kind, M): the pair coefficient on categories (s, flavor class), for the checks."""
+    g = GAMMA[m]
+
+    def coef(same):
+        return -ang * 0.5 * (g - 0.5 * same)
+
+    if groupset == "mub" or grp is None:
+        E = np.eye(3) if groupset == "mub" else np.ones((3, 3)) + np.eye(3)
+        M = np.zeros((6, 6))
+        for sv in (0, 1):
+            for svp in (0, 1):
+                M[3 * sv:3 * sv + 3, 3 * svp:3 * svp + 3] = coef(sv == svp) * E
+        return "x3", M
+    sg = (1.0, -1.0)
+    M = np.zeros((4, 4))
+    for sv in (0, 1):
+        for svp in (0, 1):
+            for b in (0, 1):
+                for bp in (0, 1):
+                    M[2 * sv + b, 2 * svp + bp] = coef(sv == svp) * 0.5 * sg[b] * sg[bp]
+    return "sig", M
+
+
+def nb_point_gates_count(tw, Wq, L, ang, groupset="mub"):
+    """nb_point_gates with every pair piece D{m}{f} replaced by its count layer."""
+    pieces = nb_point_gates(tw, Wq, L, ang, groupset, _pairs=False)
+    out = []
+    for name, G in pieces:
+        if name.startswith("D") and len(name) == 3:
+            m, f = int(name[1]), int(name[2])
+            grp = None if groupset == "mub" else C2_GROUPS[f]
+            G = count_pair_gates(L, m, grp, groupset, ang)
+        out.append((name, G))
+    return out
+
+
+# ----------------------------------------------------------------------------
+# classical check of diagonal layers on basis inputs
+# ----------------------------------------------------------------------------
+def classical_run(gates, k, bits):
+    """Run a gate list made of x / cx / and / unand / rz on basis rows ``bits`` (B, k)
+    (vectorized); returns (bits, phase).  Raises on non-diagonal-classical gates."""
+    b = np.array(bits, dtype=bool).copy()
+    ph = np.zeros(len(b))
+    for g in gates:
+        kk = g[0]
+        if kk == "x":
+            b[:, g[1]] ^= True
+        elif kk == "cx":
+            b[:, g[2]] ^= b[:, g[1]]
+        elif kk in ("and", "unand"):
+            b[:, g[3]] ^= (b[:, g[1]] == bool(g[4])) & (b[:, g[2]] == bool(g[5]))
+        elif kk == "rz":
+            ph += np.where(b[:, g[1]], g[2] / 2, -g[2] / 2)
+        else:
+            raise ValueError(kk)
+    return b, ph
+
+
+def pair_target(L, inputs, m, grp, groupset, ang):
+    """Reference pair phase on inputs (B, N, 3) = (a, s, x label)."""
+    kind, M = group_matrix(m, grp, groupset, ang)
+    out = np.zeros(len(inputs))
+    for i in range(L.n_nu):
+        for j in range(L.n_nu, L.N):
+            ai, si, xi = inputs[:, i, 0], inputs[:, i, 1], inputs[:, i, 2]
+            aj, sj, xj = inputs[:, j, 0], inputs[:, j, 1], inputs[:, j, 2]
+            if kind == "x3":
+                v = M[3 * si + xi, 3 * sj + xj]
+            else:
+                ok = (xi < 2) & (xj < 2)
+                v = np.where(ok, M[2 * si + np.minimum(xi, 1), 2 * sj + np.minimum(xj, 1)], 0.0)
+            out += ai * aj * v
+    return out

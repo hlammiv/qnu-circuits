@@ -129,7 +129,8 @@ The qutrit 8 + 8 entry uses the exact per-pair and per-register law of the compu
 **What this supports.**
 - **With both sides optimized, qutrits need fewer synthesized rotations for the full three-flavor step on 11 modes.**
   - Where the dynamics ignores flavor (νν) the margin is small, 1.3×, and it comes from the W.
-  - Where the dynamics acts on flavor (νν̄ annihilation) it is 2.1 to 2.7×. The reason is that the qutrit flavor MUBs are Clifford. A qubit pays for the missing bases either in synthesized frames or in 7/4 as many groups.
+  - Where the dynamics acts on flavor (νν̄ annihilation) it is 2.1 to 2.7× up to 4 + 4. The reason is that the qutrit flavor MUBs are Clifford. A qubit pays for the missing bases either in synthesized frames or in 7/4 as many groups.
+  - At larger N this νν̄ lead disappears once both sides use count layers. See [Scaling with N and modes](#scaling-with-n-and-modes).
 - **Other flavor-changing terms should behave the same way.** The same argument applies to any term with this basis structure, such as the matter potential or NSI. Those terms were not built here.
 - **It does not settle the total cost.**
   - The exact-gate counts favor qubits, and the two T gates come from different factories.
@@ -141,6 +142,57 @@ The qutrit 8 + 8 entry uses the exact per-pair and per-register law of the compu
   - A qubit junction W (sharing W between points, as L3i2 does) was not tried.
   - There may be fewer qubit groups than c2's 7, using Clifford+T bases with full support (entries ±1/2, ±1/√2). This is an open search, like `analysis/anu2c` for the qutrit groups.
 - **The l3j compiled-census ratios were measured on the νν circuit.** Here they are applied to the νν̄ gates as well.
+
+## Scaling with N and modes
+
+Part `nbcount` (`parts/nbcount.json`), `analysis/anu2b` part `costft` (`anu2b_costft.json`), `parts/qubitstep.json`, `analysis/l3cd/l3cd.json`.
+
+**Qubit count-register νν̄ layer** (`qubit_nb.count_pair_gates`):
+- The pair coefficient splits as coef(s = s′) = A + B ŝŝ′ with ŝ = ±1. Here A = −ang (γ − ¼)/2, which is 0 for m = 1, 2, and B = ang/8. This is the same split as the qutrit A and d terms.
+- Each layer is therefore a sum of products K · C · C̄ of a few counters per side:
+  - per flavor class, [x = x₀] for the A part and ŝ[x = x₀] for the B part;
+  - for c2 group 0, also the class "all";
+  - for the c2 two-level groups, σ and ŝσ.
+- Signed counters are two's complement. The bilinear phase is ZZ and Z rotations on the counter bits.
+- Checked on every basis input (a, s, flavor label) of 1+1, 2+1, 2+2 and 3+2 registers, for every group of both sets: phase error 8e-17 against the pair formula, ancillas clean. The pairwise gates pass the same check.
+
+**νν̄ flavor part per point against N** (11 modes; frames + pair layers; each side takes its best option at each size):
+- Qubit: mub or c2, pairwise or count.
+- Qutrit: structured pairwise or the ANU2b count layer. Its pair rotations are the `costft` count rotations, and its pair T is the point T minus 318 per register (W, T₁^dag, flags).
+- Qutrit factors are compiled as in the previous section. Raw T uses 83 qubit T per rotation and 119 qutrit T per factor, and assumes equal magic-state cost.
+
+| ν + ν̄ | qubit rotations | qutrit factors | ratio | qubit raw T | qutrit raw T | ratio |
+|---|---|---|---|---|---|---|
+| 1 + 1 | 62 (c2, pairwise) | 29 (structured) | 2.1 | 5.6 k | 3.7 k | 1.5 |
+| 2 + 2 | 248 (c2, pairwise) | 99 (structured) | 2.5 | 22 k | 13 k | 1.7 |
+| 4 + 4 | 924 (c2, count) | 361 (structured) | 2.6 | 87 k | 47 k | 1.9 |
+| 8 + 8 | 1 356 (c2, count) | 1 376 (structured) | 1.0 | 183 k | 180 k | 1.0 |
+| 16 + 16 | 1 868 (c2, count) | 2 753 (count) | 0.68 | 324 k | 449 k | 0.72 |
+| 32 + 32 | 2 460 (c2, count) | 2 890 (count) | 0.85 | 600 k | 627 k | 0.96 |
+
+Ratio = qubit / qutrit, so above 1 favors qutrits. The raw-T columns use the cheaper option on each side, which at 4 + 4 is qubit c2 pairwise (87 k), not the count layer.
+
+- **The νν̄ advantage is a small-N effect.** Qutrits lead by 2 to 2.6× in rotations up to 4 + 4. The two sides are even at 8 + 8, and qubits are slightly ahead beyond.
+- **Why it fades.** With count layers the pair rotations stop growing with N; they depend only on the counter widths. What is left per register:
+  - qutrit: 4 non-diagonal U frames and the counter increments;
+  - qubit c2: no frame rotations at all, and binary counters, whose bilinear phases are cheap.
+  The qubit price of the missing flavor bases (7/4 as many groups) is paid in increments, which are exact T, not rotations.
+- **The qubit mub set never wins at large N.** Its frames cost 83 rotations per register (5 312 at 32 + 32).
+- **Exact T:** at 32 + 32 the qubit c2 count layer has about 395 k qubit T and the qutrit count layer about 283 k qutrit T.
+
+**Against the number of modes** (νν step, count layers, synthesized rotations, qubit / qutrit):
+
+| grid | N = 2 | N = 4 | N = 8 |
+|---|---|---|---|
+| 11 modes | 1.07 | 1.36 | 1.31 |
+| 20 modes | 1.65 | 1.94 | 1.89 |
+| 28 modes | 2.9 | 3.2 | 3.2 |
+
+- **The νν lead grows with the grid.** The qutrit shared W scales better than the qubit W. T₁ and W are applied at 2L − 1 points, and L = 28 / 66 / 105.
+- **The 28-mode qubit W is the generic Householder form**, with no mirror version, so that row is an upper bound.
+- **Exact T on its own platform still favors qubits, but less on larger grids.** Qutrit ÷ qubit is 3.3 to 2.0 on 11 modes and 6.1 to 3.5 on 20 modes for N = 2 to 8.
+- **Raw T with equal magic-state cost:** qubits are about 1.1× ahead on 11 modes. Qutrits are about 1.2× ahead on 20 modes at N = 4, and about 2× on 28 modes.
+- **The νν̄ flavor part does not depend on the grid.** Only its W and T₁^dag pieces do, and they are the same pieces as in νν. On larger grids the step is therefore dominated by the part where qutrits lead.
 
 ## Caveats
 

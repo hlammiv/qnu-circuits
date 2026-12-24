@@ -1,0 +1,730 @@
+{
+ "checks": {
+  "1_1": {
+   "count": 1.3877787807814457e-17,
+   "pairwise": 0.0,
+   "dirty": 0
+  },
+  "2_1": {
+   "count": 2.42861286636753e-17,
+   "pairwise": 1.3877787807814457e-17,
+   "dirty": 0
+  },
+  "2_2": {
+   "count": 8.326672684688674e-17,
+   "pairwise": 5.551115123125783e-17,
+   "dirty": 0
+  },
+  "3_2": {
+   "count": 8.326672684688674e-17,
+   "pairwise": 1.1102230246251565e-16,
+   "dirty": 0
+  }
+ },
+ "costs": {
+  "1_1": {
+   "qubit_mub_pairwise": {
+    "W+T": {
+     "rotations": 58,
+     "T": 8,
+     "cnot": 76
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 24,
+     "cnot": 24
+    },
+    "frames": {
+     "rotations": 166,
+     "T": 96,
+     "cnot": 192
+    },
+    "pairs": {
+     "rotations": 28,
+     "T": 144,
+     "cnot": 264
+    },
+    "qubits": 18
+   },
+   "qubit_mub_count": {
+    "W+T": {
+     "rotations": 58,
+     "T": 8,
+     "cnot": 76
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 24,
+     "cnot": 24
+    },
+    "frames": {
+     "rotations": 166,
+     "T": 96,
+     "cnot": 192
+    },
+    "pairs": {
+     "rotations": 324,
+     "T": 2304,
+     "cnot": 4008
+    },
+    "qubits": 61
+   },
+   "qubit_c2_pairwise": {
+    "W+T": {
+     "rotations": 58,
+     "T": 8,
+     "cnot": 76
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 24,
+     "cnot": 24
+    },
+    "frames": {
+     "rotations": 0,
+     "T": 180,
+     "cnot": 312
+    },
+    "pairs": {
+     "rotations": 62,
+     "T": 252,
+     "cnot": 588
+    },
+    "qubits": 18
+   },
+   "qubit_c2_count": {
+    "W+T": {
+     "rotations": 58,
+     "T": 8,
+     "cnot": 76
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 24,
+     "cnot": 24
+    },
+    "frames": {
+     "rotations": 0,
+     "T": 180,
+     "cnot": 312
+    },
+    "pairs": {
+     "rotations": 300,
+     "T": 3216,
+     "cnot": 5496
+    },
+    "qubits": 61
+   },
+   "qutrit_count": {
+    "W+T": {
+     "sum": 640,
+     "T": 528,
+     "zeta9": 44,
+     "single": 0,
+     "general": 8,
+     "nondiag": 88
+    },
+    "flags": {
+     "sum": 116,
+     "T": 108,
+     "zeta9": 0,
+     "single": 0,
+     "general": 0,
+     "nondiag": 0
+    },
+    "frames": {
+     "sum": 0,
+     "T": 0,
+     "zeta9": 0,
+     "single": 0,
+     "general": 0,
+     "nondiag": 8
+    },
+    "pairs": {
+     "sum": 9056,
+     "T": 3792,
+     "zeta9": 0,
+     "single": 96,
+     "general": 0,
+     "nondiag": 0
+    },
+    "qutrits": 21
+   }
+  },
+  "2_2": {
+   "qubit_mub_pairwise": {
+    "W+T": {
+     "rotations": 116,
+     "T": 16,
+     "cnot": 152
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 48,
+     "cnot": 48
+    },
+    "frames": {
+     "rotations": 332,
+     "T": 192,
+     "cnot": 384
+    },
+    "pairs": {
+     "rotations": 112,
+     "T": 576,
+     "cnot": 1056
+    },
+    "qubits": 32
+   },
+   "qubit_mub_count": {
+    "W+T": {
+     "rotations": 116,
+     "T": 16,
+     "cnot": 152
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 48,
+     "cnot": 48
+    },
+    "frames": {
+     "rotations": 332,
+     "T": 192,
+     "cnot": 384
+    },
+    "pairs": {
+     "rotations": 636,
+     "T": 7296,
+     "cnot": 11496
+    },
+    "qubits": 92
+   },
+   "qubit_c2_pairwise": {
+    "W+T": {
+     "rotations": 116,
+     "T": 16,
+     "cnot": 152
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 48,
+     "cnot": 48
+    },
+    "frames": {
+     "rotations": 0,
+     "T": 360,
+     "cnot": 624
+    },
+    "pairs": {
+     "rotations": 248,
+     "T": 1008,
+     "cnot": 2352
+    },
+    "qubits": 32
+   },
+   "qubit_c2_count": {
+    "W+T": {
+     "rotations": 116,
+     "T": 16,
+     "cnot": 152
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 48,
+     "cnot": 48
+    },
+    "frames": {
+     "rotations": 0,
+     "T": 360,
+     "cnot": 624
+    },
+    "pairs": {
+     "rotations": 572,
+     "T": 10016,
+     "cnot": 15560
+    },
+    "qubits": 92
+   },
+   "qutrit_count": {
+    "W+T": {
+     "sum": 1280,
+     "T": 1056,
+     "zeta9": 88,
+     "single": 0,
+     "general": 16,
+     "nondiag": 176
+    },
+    "flags": {
+     "sum": 232,
+     "T": 216,
+     "zeta9": 0,
+     "single": 0,
+     "general": 0,
+     "nondiag": 0
+    },
+    "frames": {
+     "sum": 0,
+     "T": 0,
+     "zeta9": 0,
+     "single": 0,
+     "general": 0,
+     "nondiag": 16
+    },
+    "pairs": {
+     "sum": 21472,
+     "T": 9312,
+     "zeta9": 0,
+     "single": 384,
+     "general": 0,
+     "nondiag": 0
+    },
+    "qutrits": 39
+   }
+  },
+  "4_4": {
+   "qubit_mub_pairwise": {
+    "W+T": {
+     "rotations": 232,
+     "T": 32,
+     "cnot": 304
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 96,
+     "cnot": 96
+    },
+    "frames": {
+     "rotations": 664,
+     "T": 384,
+     "cnot": 768
+    },
+    "pairs": {
+     "rotations": 448,
+     "T": 2304,
+     "cnot": 4224
+    },
+    "qubits": 60
+   },
+   "qubit_mub_count": {
+    "W+T": {
+     "rotations": 232,
+     "T": 32,
+     "cnot": 304
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 96,
+     "cnot": 96
+    },
+    "frames": {
+     "rotations": 664,
+     "T": 384,
+     "cnot": 768
+    },
+    "pairs": {
+     "rotations": 1044,
+     "T": 19968,
+     "cnot": 29592
+    },
+    "qubits": 137
+   },
+   "qubit_c2_pairwise": {
+    "W+T": {
+     "rotations": 232,
+     "T": 32,
+     "cnot": 304
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 96,
+     "cnot": 96
+    },
+    "frames": {
+     "rotations": 0,
+     "T": 720,
+     "cnot": 1248
+    },
+    "pairs": {
+     "rotations": 992,
+     "T": 4032,
+     "cnot": 9408
+    },
+    "qubits": 60
+   },
+   "qubit_c2_count": {
+    "W+T": {
+     "rotations": 232,
+     "T": 32,
+     "cnot": 304
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 96,
+     "cnot": 96
+    },
+    "frames": {
+     "rotations": 0,
+     "T": 720,
+     "cnot": 1248
+    },
+    "pairs": {
+     "rotations": 924,
+     "T": 27200,
+     "cnot": 39944
+    },
+    "qubits": 137
+   },
+   "qutrit_count": {
+    "W+T": {
+     "sum": 2560,
+     "T": 2112,
+     "zeta9": 176,
+     "single": 0,
+     "general": 32,
+     "nondiag": 352
+    },
+    "flags": {
+     "sum": 464,
+     "T": 432,
+     "zeta9": 0,
+     "single": 0,
+     "general": 0,
+     "nondiag": 0
+    },
+    "frames": {
+     "sum": 0,
+     "T": 0,
+     "zeta9": 0,
+     "single": 0,
+     "general": 0,
+     "nondiag": 32
+    },
+    "pairs": {
+     "sum": 45440,
+     "T": 20352,
+     "zeta9": 0,
+     "single": 384,
+     "general": 0,
+     "nondiag": 0
+    },
+    "qutrits": 71
+   }
+  },
+  "8_8": {
+   "qubit_mub_pairwise": {
+    "W+T": {
+     "rotations": 464,
+     "T": 64,
+     "cnot": 608
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 192,
+     "cnot": 192
+    },
+    "frames": {
+     "rotations": 1328,
+     "T": 768,
+     "cnot": 1536
+    },
+    "pairs": {
+     "rotations": 1792,
+     "T": 9216,
+     "cnot": 16896
+    },
+    "qubits": 116
+   },
+   "qubit_mub_count": {
+    "W+T": {
+     "rotations": 464,
+     "T": 64,
+     "cnot": 608
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 192,
+     "cnot": 192
+    },
+    "frames": {
+     "rotations": 1328,
+     "T": 768,
+     "cnot": 1536
+    },
+    "pairs": {
+     "rotations": 1548,
+     "T": 50688,
+     "cnot": 72072
+    },
+    "qubits": 210
+   },
+   "qubit_c2_pairwise": {
+    "W+T": {
+     "rotations": 464,
+     "T": 64,
+     "cnot": 608
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 192,
+     "cnot": 192
+    },
+    "frames": {
+     "rotations": 0,
+     "T": 1440,
+     "cnot": 2496
+    },
+    "pairs": {
+     "rotations": 3968,
+     "T": 16128,
+     "cnot": 37632
+    },
+    "qubits": 116
+   },
+   "qubit_c2_count": {
+    "W+T": {
+     "rotations": 464,
+     "T": 64,
+     "cnot": 608
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 192,
+     "cnot": 192
+    },
+    "frames": {
+     "rotations": 0,
+     "T": 1440,
+     "cnot": 2496
+    },
+    "pairs": {
+     "rotations": 1356,
+     "T": 68736,
+     "cnot": 97288
+    },
+    "qubits": 210
+   },
+   "qutrit_count": {
+    "W+T": {
+     "sum": 5120,
+     "T": 4224,
+     "zeta9": 352,
+     "single": 0,
+     "general": 64,
+     "nondiag": 704
+    },
+    "flags": {
+     "sum": 928,
+     "T": 864,
+     "zeta9": 0,
+     "single": 0,
+     "general": 0,
+     "nondiag": 0
+    },
+    "frames": {
+     "sum": 0,
+     "T": 0,
+     "zeta9": 0,
+     "single": 0,
+     "general": 0,
+     "nondiag": 64
+    },
+    "pairs": {
+     "sum": 114064,
+     "T": 51648,
+     "zeta9": 0,
+     "single": 864,
+     "general": 0,
+     "nondiag": 0
+    },
+    "qutrits": 138
+   }
+  },
+  "16_16": {
+   "qubit_mub_pairwise": {
+    "W+T": {
+     "rotations": 928,
+     "T": 128,
+     "cnot": 1216
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 384,
+     "cnot": 384
+    },
+    "frames": {
+     "rotations": 2656,
+     "T": 1536,
+     "cnot": 3072
+    },
+    "pairs": {
+     "rotations": 7168,
+     "T": 36864,
+     "cnot": 67584
+    },
+    "qubits": 228
+   },
+   "qubit_mub_count": {
+    "W+T": {
+     "rotations": 928,
+     "T": 128,
+     "cnot": 1216
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 384,
+     "cnot": 384
+    },
+    "frames": {
+     "rotations": 2656,
+     "T": 1536,
+     "cnot": 3072
+    },
+    "pairs": {
+     "rotations": 2148,
+     "T": 122880,
+     "cnot": 169848
+    },
+    "qubits": 339
+   },
+   "qubit_c2_pairwise": {
+    "W+T": {
+     "rotations": 928,
+     "T": 128,
+     "cnot": 1216
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 384,
+     "cnot": 384
+    },
+    "frames": {
+     "rotations": 0,
+     "T": 2880,
+     "cnot": 4992
+    },
+    "pairs": {
+     "rotations": 15872,
+     "T": 64512,
+     "cnot": 150528
+    },
+    "qubits": 228
+   },
+   "qubit_c2_count": {
+    "W+T": {
+     "rotations": 928,
+     "T": 128,
+     "cnot": 1216
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 384,
+     "cnot": 384
+    },
+    "frames": {
+     "rotations": 0,
+     "T": 2880,
+     "cnot": 4992
+    },
+    "pairs": {
+     "rotations": 1868,
+     "T": 166144,
+     "cnot": 229352
+    },
+    "qubits": 339
+   }
+  },
+  "32_32": {
+   "qubit_mub_pairwise": {
+    "W+T": {
+     "rotations": 1856,
+     "T": 256,
+     "cnot": 2432
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 768,
+     "cnot": 768
+    },
+    "frames": {
+     "rotations": 5312,
+     "T": 3072,
+     "cnot": 6144
+    },
+    "pairs": {
+     "rotations": 28672,
+     "T": 147456,
+     "cnot": 270336
+    },
+    "qubits": 452
+   },
+   "qubit_mub_count": {
+    "W+T": {
+     "rotations": 1856,
+     "T": 256,
+     "cnot": 2432
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 768,
+     "cnot": 768
+    },
+    "frames": {
+     "rotations": 5312,
+     "T": 3072,
+     "cnot": 6144
+    },
+    "pairs": {
+     "rotations": 2844,
+     "T": 288768,
+     "cnot": 391464
+    },
+    "qubits": 580
+   },
+   "qubit_c2_pairwise": {
+    "W+T": {
+     "rotations": 1856,
+     "T": 256,
+     "cnot": 2432
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 768,
+     "cnot": 768
+    },
+    "frames": {
+     "rotations": 0,
+     "T": 5760,
+     "cnot": 9984
+    },
+    "pairs": {
+     "rotations": 63488,
+     "T": 258048,
+     "cnot": 602112
+    },
+    "qubits": 452
+   },
+   "qubit_c2_count": {
+    "W+T": {
+     "rotations": 1856,
+     "T": 256,
+     "cnot": 2432
+    },
+    "flags": {
+     "rotations": 0,
+     "T": 768,
+     "cnot": 768
+    },
+    "frames": {
+     "rotations": 0,
+     "T": 5760,
+     "cnot": 9984
+    },
+    "pairs": {
+     "rotations": 2460,
+     "T": 389632,
+     "cnot": 528616
+    },
+    "qubits": 580
+   }
+  }
+ }
+}

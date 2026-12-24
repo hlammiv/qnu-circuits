@@ -23,6 +23,10 @@ Parts (run from the qnu-circuits root):
       N = 2 and 3, pairwise and count pair layers; 20 modes N = 2), then the FT count
       per piece and per step (2L - 1 points + K(dt)) for N = 2..8, next to the qutrit
       FT step model of part inventory.  Writes parts/qubitstep.json.  Under 1 GB.
+  python3 analysis/q2c/q2c.py batch2
+      cheaper ternary compressor cells for the batched qutrit diagonal (tcell.py,
+      counter_search.py): cell and layer checks, layer census against N.
+      Writes parts/batch2.json.  About 2 min.
   python3 analysis/q2c/q2c.py qubitnb
       the qubit-native nu-nubar point (qubit_nb.py, flavor groups 'mub' and 'c2') on 11
       modes: exact checks (QNB_CHECKS="1,1" by default; "1,1;2,1" adds 25 qubits and takes
@@ -395,6 +399,30 @@ if part == "batch":
         log("qutrit layer", N, "general", c1, "special", c2)
         with open(os.path.join(HERE, "parts", "batch.json"), "w") as fh:
             json.dump(out, fh, indent=1, default=float)
+
+if part == "batch2":
+    # Cheaper ternary compressor cells (tcell.py, forms from counter_search.py): each
+    # cell checked on every input with its uncompute, the batched diagonal layer
+    # (batched_diag2, two shifted level sums) against the unbatched product for
+    # N <= 5, then the layer census for N up to 1024 with 3:2 cells only and with
+    # 4:2 cells.  Writes parts/batch2.json.  About 2 min, under 0.5 GB.
+    import batch as BT
+    r = {"cells": BT.check_cells()}
+    log("cells", r["cells"])
+    r["layer2"] = BT.check_qutrit2(5)
+    log("layer2", r["layer2"])
+    r["cost2"] = {}
+    for use42 in (False, True):
+        BT.USE42 = use42
+        key = "cells_432" if use42 else "cells_32"
+        r["cost2"][key] = {}
+        for N in (2, 4, 8, 16, 64, 256, 1024):
+            c1 = BT.qutrit_layer2_cost(N, (0.0, 0.7, 1.9))
+            c2 = BT.qutrit_layer2_cost(N, (0.0, 0.7, -0.7))
+            r["cost2"][key][N] = {"general": c1, "special": c2}
+            log(key, N, c1, c2)
+    with open(os.path.join(HERE, "parts", "batch2.json"), "w") as fh:
+        json.dump(r, fh, indent=1)
 
 if part == "qubitnb":
     # Qubit-native nu-nubar point (qubit_nb.py) on the 11-mode grid (build_twirl_nb):

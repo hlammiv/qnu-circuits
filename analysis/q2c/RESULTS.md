@@ -1,6 +1,6 @@
 # Q2c: qubit-native FT estimate of the full step, and a fair qubit/qutrit comparison
 
-> **Current conclusion (sections from [Parameter-lean qubit W](#parameter-lean-qubit-w-and-linear-phase-t-qubit_w2py-part-qubitw2-partsqubitw2json) on):** with both sides optimized, the νν part needs about the same number of synthesized gates per register on qubits and qutrits, and with rotations batched across registers the qubit encoding needs about 10× fewer T per register at large N. The earlier sections are kept as the record of the intermediate steps.
+> **Current conclusion (sections from [Parameter-lean qubit W](#parameter-lean-qubit-w-and-linear-phase-t-qubit_w2py-part-qubitw2-partsqubitw2json) on):** with both sides optimized, the νν part needs about the same number of synthesized gates per register on qubits and qutrits, and with rotations batched across registers the qubit encoding needs about 10× fewer T per register at large N; with the cheaper ternary counter cells (4:2 cell at 18 T) about 5.5× (r* about 0.18 at N = 1024 on 11 and 20 modes). The earlier sections are kept as the record of the intermediate steps.
 
 `q2c.py`, `qubit_w.py`, `qubit_step.py`, `qubit_nb.py`, `qutrit_nb.py`. Q2b translated the qutrit FT step to qubits gate by gate, which is an upper bound for a qubit design. Q2c replaces the arithmetic with qubit-native constructions. Step 1 is an inventory of the qutrit FT step by component.
 
@@ -295,6 +295,47 @@ At a twirl point every register gets the same W, T† and frame gates. N copies 
 - **What it means:** for many neutrinos, the qutrit encoding needs fewer T only if a qutrit magic state costs less than about 0.1 qubit magic states. That is a question about magic-state preparation that this repository does not settle.
 - **Not included:** flags and pair layers (O(log N) per register on both sides; the count layers could use the same adder trees), and the νν̄ flavor part (Clifford MUBs on qutrits; counted separately above, also with count layers).
 - **Open on the qutrit side:** a cheaper ternary compressor (the 3-input carry as one cubic shift instead of two half carries) and special-form (β = 0) pg words would each roughly halve the batched qutrit layer. Neither brings r* near 1.
+
+## Cheaper ternary counter cells (`tcell.py`, `counter_search.py`, part `batch2`, `parts/batch2.json`)
+
+- **Cost model.** A carry f of k balanced digits is written f = Q(w, x) with w_i = u_i(x)² (u_i linear forms) and Q quadratic over F₃.
+  - Each w_i is one C'(X) (3 T). t += Q costs one C'(X)^{±1} (3 T) per square of the diagonalized quadratic part; linear terms are SUMs.
+  - If the w_i are kept alive until the tree is undone, clearing t by Fourier measurement needs only the Clifford phase w^{−mQ(w,x)}, and each w_i clears at 0 T. One cell costs 3(p + rank) T.
+  - `counter_search.py` tries every choice of the u_i and minimizes the rank over the solution space.
+- **Cells found (exact; each checked on every input, uncompute clean, both measurement branches 0 T):**
+
+  | cell | digits removed | squares p | rank | T | before |
+  |---|---|---|---|---|---|
+  | 2:1 (half) | 0 | 1 | 2 | 9 | 12 |
+  | 3:2 | 1 | 2 | 2 | 12 | 24 |
+  | 4:2 | 2 | 3 | 3 | 18 | (none) |
+
+  No 4-digit carry exists with p ≤ 2. Balanced ternary allows a 4:2 cell because four digits sum to at most ±4, which two balanced digits hold; binary has no analogue.
+- **Layer.** A general diagonal is θ₁ bal(x) + θ₂ bal(x − 1) up to a global phase: two level sums over the trits themselves, no x² register.
+  - Checked against the unbatched product for N ≤ 5: ≤ 2e-15, ancillas clean.
+  - Census per register (exact T only):
+
+  | N | 8 | 64 | 1024 |
+  |---|---|---|---|
+  | general diagonal, old cell | 36 | 48 | 51 |
+  | general diagonal, 4:2 + 3:2 cells | 14 | 17 | 18 |
+  | special diagonal, 4:2 + 3:2 cells | 7 | 8.5 | 9.0 |
+
+  - Ancillas: about 3N qutrits (was about 4N).
+  - Synthesized output phases: 6 / 10 / 14 general diagonals in all at N = 8 / 64 / 1024.
+- **Each output digit phase is a synthesized diagonal** (2 × 0.85 compiled factors, 202 T). Counted per register, a batched general layer costs 166 / 49 / 21 T at N = 8 / 64 / 1024 (old cell: 238 / 92 / 55). The unbatched compiled qutrit gate is 127 T per non-diagonal gate, and in pg form that becomes about 2.5 diagonals. So batching now pays on the qutrit side for N above about 100.
+- **Updated break-even r\*** (same conventions as the table above; qutrit = cheaper of unbatched and batched with the new cells):
+
+  | N | 11 modes | 20 modes | 28 modes |
+  |---|---|---|---|
+  | 2, 8, 64 | unchanged | unchanged | unchanged |
+  | 1024 | 0.17–0.18 (was 0.09) | 0.18–0.19 (was 0.09–0.10) | 0.28–0.29 (was 0.13) |
+
+  At N = 1024 the qutrit side is 1.5 k / 2.6 k / 3.7 k T per register per point: 272 / 584 / 917 exact T from the junction controls, plus 60 / 98 / 136 batched diagonals.
+- **What is left, by counting** (not built):
+  - *Parameter-lean qutrit W* (a ternary state-preparation tree with Fourier-sandwiched multiplexed diagonals, the analogue of `qubit_w2.py`). The 11-mode junction carries about 40 real parameters, and pg uses 45 diagonals (90 phases), because each Householder step uses its column word twice. `phasegrad.df_column` is already minimal per column. A tree W' in block form needs about 2 × 11 + 4 diagonals. At N = 1024 that would take 11 modes to about 1.1 k T (r* about 0.24). It does not help unbatched: there a non-diagonal gate (127 T) carries more parameters than a general diagonal (202 T).
+  - *Frames* (15 diagonals per point). The U_g frames are two-level Hadamards on the flag qutrit. A two-level state has support 2, and qutrit stabilizer states have support 1 or 3, so no qutrit Clifford does this. That is structural for this flag encoding. Removing them entirely would give r* about 0.22 (11 modes, N = 1024).
+  - Both together reach about r* 0.3 at N = 1024 on 11 modes. The remaining gap is about 12 T (3:2) or 9 T (4:2) per removed trit against 4 T per removed bit on qubits, plus the exact controls (272 against the qubit ladders' 150 T on 11 modes).
 
 ## Caveats
 

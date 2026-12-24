@@ -330,3 +330,175 @@ def qutrit_layer_cost(N, phases=(0.0, 0.7, 1.9)):
     C, k = qutrit_layer(N, phases)
     c = TW.census(FM.realize(C, 1))
     return {x: int(c[x]) for x in ("T", "zeta9", "single", "general", "nondiag", "sum")} | {"qutrits": k}
+
+
+# ============================================================================
+# qutrits, cheaper cells (tcell.py): 3:2 carry at 12 T with kept squares
+# ============================================================================
+_FORMS = {}
+
+
+def _form(kd, p):
+    import tcell as TC
+    if (kd, p) not in _FORMS:
+        _FORMS[(kd, p)] = TC.find_form(kd, p)
+    return _FORMS[(kd, p)]
+
+
+USE42 = True
+
+
+def tsum_tree2(digits, anc, k, use42=None):
+    """Compressor tree with tcell cells (4:2 with 3 kept squares, 18 T; 3:2 with 2,
+    12 T; 2:1 with 1, 9 T).  Returns (compute, uncompute, outputs [(wire, j)])."""
+    use42 = USE42 if use42 is None else use42
+    import tcell as TC
+    f4 = _form(4, 3) if use42 else None
+    f3, f2 = _form(3, 2), _form(2, 1)
+    buckets = {0: list(digits)}
+    comp, unc, out = Circuit(k), [], []
+    j = 0
+    while j in buckets:
+        b = buckets[j]
+        while use42 and len(b) >= 4:
+            xs = [b.pop(0) for _ in range(4)]
+            t = anc.take()
+            ws = [anc.take() for _ in range(f4["p"])]
+            TC.cell_compute(comp, f4, xs, t, ws, k)
+            unc.append((f4, xs, t, ws))
+            b.append(xs[-1])
+            buckets.setdefault(j + 1, []).append(t)
+        while len(b) >= 3:
+            xs = [b.pop(0), b.pop(0), b.pop(0)]
+            t = anc.take()
+            ws = [anc.take() for _ in range(f3["p"])]
+            TC.cell_compute(comp, f3, xs, t, ws, k)
+            unc.append((f3, xs, t, ws))
+            b.append(xs[-1])
+            buckets.setdefault(j + 1, []).append(t)
+        if len(b) == 2:
+            xs = [b.pop(0), b.pop(0)]
+            t = anc.take()
+            ws = [anc.take() for _ in range(f2["p"])]
+            TC.cell_compute(comp, f2, xs, t, ws, k)
+            unc.append((f2, xs, t, ws))
+            b.append(xs[-1])
+            buckets.setdefault(j + 1, []).append(t)
+        if b:
+            out.append((b[0], j))
+        j += 1
+    U = Circuit(k)
+    for f, xs, t, ws in reversed(unc):
+        TC.cell_uncompute(U, f, xs, t, ws, k)
+    return comp, U, out
+
+
+def batched_diag2(xs, phases, anc, k):
+    """prod_r diag(e^{i phases}) on ``xs`` via two shifted level sums:
+    phi(x) - phi(0) = th1 bal(x) + th2 bal(x - 1) (+ const), one tcell tree each
+    (one tree if th2 = 0 or th1 = 0)."""
+    p0, p1, p2 = phases
+    th2 = ((p1 - p0) + (p2 - p0)) / 3.0
+    th1 = (p1 - p0) - th2
+    C = Circuit(k)
+    if len(xs) == 1:
+        return C.gate(np.diag(np.exp(1j * np.array(phases))), [xs[0]], label="fix:D")
+    XM = np.linalg.matrix_power(qsim.X_PLUS, 2)
+    for th, shift in ((th1, 0), (th2, 1)):
+        if abs(math.remainder(th, 2 * math.pi)) < TOL:
+            continue
+        if shift:
+            for x in xs:
+                C.gate(XM, [x], label="X^-1")
+        save = anc.next
+        comp, unc, out = tsum_tree2(list(xs), anc, k)
+        C.extend(comp)
+        for q, j in out:
+            C.gate(_digit_phase(th * 3 ** j), [q], label="fix:D")
+        C.extend(unc)
+        anc.next = save                                # clean again: reuse
+        if shift:
+            for x in xs:
+                C.gate(qsim.X_PLUS, [x], label="X")
+    return C
+
+
+def qutrit_layer2(N, phases):
+    anc = Anc(N)
+    C = batched_diag2(list(range(N)), phases, anc, None)
+    k = anc.top
+    C.k = k
+    return C, k
+
+
+def check_qutrit2(Nmax=5, seed=1):
+    rng = np.random.default_rng(seed)
+    errs = []
+    for N in range(1, Nmax + 1):
+        phases = rng.uniform(0.1, 3.0, size=3)
+        C, k = qutrit_layer2(N, phases)
+        if k > 13:
+            break
+        v = rng.normal(size=3 ** N) + 1j * rng.normal(size=3 ** N)
+        v /= np.linalg.norm(v)
+        psi = np.zeros(3 ** k, complex)
+        psi.reshape((3 ** N, 3 ** (k - N)))[:, 0] = v
+        o = C.apply(psi).reshape((3 ** N, 3 ** (k - N)))
+        leak = float(np.linalg.norm(o[:, 1:]))
+        o = o[:, 0]
+        D = np.exp(1j * np.array(phases))
+        ref = v.reshape((3,) * N).copy()
+        for q in range(N):
+            sh = [1] * N
+            sh[q] = 3
+            ref = ref * D.reshape(sh)
+        ref = ref.reshape(-1)
+        ph = np.vdot(ref, o)
+        ph /= abs(ph)
+        errs.append(dict(N=N, k=k, err=float(np.abs(o / ph - ref).max()), leak=leak))
+    return errs
+
+
+def check_cells(seed=2):
+    """Each tcell cell alone: carry and sum digit correct on every input, ancillas
+    clean after uncompute (realized branches m = 1, 2 agree)."""
+    import tcell as TC
+    rng = np.random.default_rng(seed)
+    out = {}
+    for kd, p in ((2, 1), (3, 2), (4, 3)):
+        f = _form(kd, p)
+        xs, t, ws = list(range(kd)), kd, [kd + 1 + i for i in range(p)]
+        k = kd + 1 + p
+        C = Circuit(k)
+        TC.cell_compute(C, f, xs, t, ws, k)
+        bad = 0
+        P, fv = TC.carry_values(kd)
+        for x, c in zip(P, fv):
+            psi = np.zeros(3 ** k, complex)
+            idx = list(x) + [0] * (1 + p)
+            psi[np.ravel_multi_index(idx, (3,) * k)] = 1
+            o = C.apply(psi)
+            j = int(np.argmax(np.abs(o)))
+            y = np.unravel_index(j, (3,) * k)
+            if abs(abs(o[j]) - 1) > 1e-9 or y[t] != c or y[xs[-1]] != sum(x) % 3:
+                bad += 1
+        U = Circuit(k)
+        TC.cell_compute(U, f, xs, t, ws, k)
+        TC.cell_uncompute(U, f, xs, t, ws, k)
+        v = rng.normal(size=3 ** kd) + 1j * rng.normal(size=3 ** kd)
+        v /= np.linalg.norm(v)
+        psi = np.zeros(3 ** k, complex)
+        psi.reshape((3 ** kd, 3 ** (1 + p)))[:, 0] = v
+        o = U.apply(psi).reshape((3 ** kd, 3 ** (1 + p)))
+        from qnu import twirl as TW
+        cen = {m: TW.census(FM.realize(U, m))["T"] for m in (1, 2)}
+        out[f"{kd}:{p}"] = dict(bad=bad, err=float(np.abs(o[:, 0] - v).max()),
+                                leak=float(np.linalg.norm(o[:, 1:])), T=cen, T_model=f["T"])
+    return out
+
+
+def qutrit_layer2_cost(N, phases=(0.0, 0.7, 1.9)):
+    from qnu import twirl as TW
+    C, k = qutrit_layer2(N, phases)
+    c = TW.census(FM.realize(C, 1))
+    return {x: int(c[x]) for x in ("T", "zeta9", "single", "general", "nondiag", "sum")} | {"qutrits": k}

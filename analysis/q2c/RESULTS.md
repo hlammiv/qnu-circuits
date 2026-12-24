@@ -194,6 +194,27 @@ Ratio = qubit / qutrit, so above 1 favors qutrits. The raw-T columns use the che
 - **Raw T with equal magic-state cost:** qubits are about 1.1× ahead on 11 modes. Qutrits are about 1.2× ahead on 20 modes at N = 4, and about 2× on 28 modes.
 - **The νν̄ flavor part does not depend on the grid.** Only its W and T₁^dag pieces do, and they are the same pieces as in νν. On larger grids the step is therefore dominated by the part where qutrits lead.
 
+## Would a shared W help the qubit side? And what is a qutrit T worth?
+
+**Shared W on qubits: a parameter count, not a build.**
+- **Junction cost on qubits.** A shared-W junction must map two frame columns onto the special codes. For generic complex columns on the 11 physical codes this is a two-column isometry: 2·22 − 4 = 40 real parameters, 38 after the two free column phases. On qubits every synthesized rotation carries one parameter, so a junction needs at least about 38 rotations.
+- **Current qubit block.** W, T₁^dag, W^dag together cost 29 rotations per register per point. This is already below that bound because it uses the structure: W is real (9 parameters) and T₁ is a few structured phases.
+- **So sharing gives qubits nothing.** The block has some slack: a parameter-optimal W would bring it to about 9 + 9 + 5 = 23 rotations.
+- **Why sharing helped qutrits.** The default qutrit W was far above its parameter count (about 48 synthesized gates per register per point). The junction brings it to about 21. That is roughly its own bound, because a qutrit non-diagonal gate (a Givens step on 2 or 3 levels) carries about 2 parameters.
+- **What the mode advantage is.** It is parameters per synthesized gate: about 2 for a qutrit factor and 1 for a qubit rotation.
+  - At 11 modes, the gap against a parameter-optimal qubit W shrinks from 29/21 = 1.4 to about 23/21 = 1.1.
+  - At 20 modes the same estimate gives about 1.25 (qutrit junction about 45 per register per point against a qubit floor of about 56). These are estimates, not built circuits.
+- **Converted to T** at 83 qubit T per rotation and 119 qutrit T per factor, the qutrit uses at most about (2/119)/(1/83) ≈ 1.4× fewer T per parameter. That holds only if the two magic states cost the same.
+
+**Exchange rate of a qutrit T (literature, not computed here).**
+- **Code-level yield exponents.** Raw states per output grow as log^γ(1/ε).
+  - Qutrit triorthogonal codes [[9m−k, k, 2]]₃ reach γ ≈ 1.51 already at [[20, 7, 2]]₃, with γ → 1 for large m (Prakash and Saha, Quantum 2025, arXiv:2403.06228).
+  - Qubit references: 15-to-1 has γ ≈ 2.46, Bravyi–Haah γ → 1.585, and large-code qubit families reach γ < 1 or constant overhead (arXiv:2408.07764).
+  - So at the code level a qutrit T is not more expensive. Campbell (PRL 113, 230501, 2014) also finds that distillation improves with qudit dimension.
+- **Factory level: no comparison exists.** I found no qutrit surface-code factory with a spacetime-volume estimate. The qubit side has detailed ones, for example cultivation at about 3×10⁴ qubit-rounds for a 10⁻⁷ T state. Qutrit hardware error rates are also currently higher.
+- **Which state.** Our qutrit T is P9 = diag(ζ⁻¹, 1, ζ), the third-level diagonal gate that triorthogonal qutrit codes target. I have not checked the exact distilled state in the full text.
+- **Break-even.** In the dense limit the qutrit count layers use about 1.4× fewer T. The mode-driven part gives at most about 1.4× per parameter. Qutrits therefore come out ahead only if a qutrit T costs less than about 1.4 qubit T, end to end.
+
 ## Caveats
 
 - **Width compares unit counts, not encodings at equal footing.** At N = 3 on 11 modes:

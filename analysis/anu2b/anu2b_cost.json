@@ -1,0 +1,89 @@
+{
+ "rows": {
+  "2": {
+   "pairwise": {
+    "sum": 388,
+    "rot": 100,
+    "fix": 314,
+    "units_ii": 320,
+    "qutrits": 16
+   },
+   "count": {
+    "sum": 3452,
+    "rot": 96,
+    "fix": 2906,
+    "units_ii": 2044,
+    "qutrits": 20
+   },
+   "ratio_sum": 8.896907216494846
+  },
+  "4": {
+   "pairwise": {
+    "sum": 1080,
+    "rot": 384,
+    "fix": 628,
+    "units_ii": 824,
+    "qutrits": 32
+   },
+   "count": {
+    "sum": 8536,
+    "rot": 384,
+    "fix": 6964,
+    "units_ii": 4280,
+    "qutrits": 38
+   },
+   "ratio_sum": 7.9037037037037035
+  },
+  "8": {
+   "pairwise": {
+    "sum": 3376,
+    "rot": 1504,
+    "fix": 1256,
+    "units_ii": 2384,
+    "qutrits": 64
+   },
+   "count": {
+    "sum": 17840,
+    "rot": 384,
+    "fix": 15080,
+    "units_ii": 8176,
+    "qutrits": 70
+   },
+   "ratio_sum": 5.2843601895734595
+  },
+  "16": {
+   "pairwise": {
+    "sum": 11616,
+    "rot": 5952,
+    "fix": 2512,
+    "units_ii": 7712,
+    "qutrits": 128
+   },
+   "count": {
+    "sum": 48688,
+    "rot": 864,
+    "fix": 40528,
+    "units_ii": 16448,
+    "qutrits": 137
+   },
+   "ratio_sum": 4.191460055096419
+  },
+  "32": {
+   "pairwise": {
+    "sum": 42688,
+    "rot": 23680,
+    "fix": 5024,
+    "units_ii": 27200,
+    "qutrits": 256
+   },
+   "count": {
+    "sum": 118592,
+    "rot": 1536,
+    "fix": 98336,
+    "units_ii": 32704,
+    "qutrits": 268
+   },
+   "ratio_sum": 2.7781109445277363
+  }
+ }
+}

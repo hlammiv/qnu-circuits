@@ -19,3 +19,33 @@
   - Paper sentence: 2.2 to 2.9 and 7.6 become 2.3 to 3.0 and 7.8.
 - **Not repriced: FT.** The FT headline of the νν step uses the shared W and count registers (l3cd), which are built for the νν pair structure. The νν̄ pair layer has no count-register form yet (ANU2b part 2, C6h layer for νν̄ pairs).
 - The per-register drop here (−8) is smaller than the −10 per point in NTA (2 W + 2 flags only). The two censuses count different pieces, and I have not traced the gap.
+
+# ANU2b (part 2): count-register νν̄ layer and the ν̄ν̄ groups
+
+`qnu/countpair_nb.py`, `anu2b.py` (parts `count`, `bb`, `cost`), `tests/test_countpair_nb.py`. All runs on one core.
+
+## Answer
+
+- **Count layer (NT): exact, but it does not pay in SUM.**
+  - For each flavor, the pair phase of group m is c_A·A_x·Ā_x + c_d·d_x·d̄_x. Here A counts the in-V registers, d sums bal(flag), c_A = −ang(γ_m − ¼)/2 and c_d = ang/8. With γ = (½, ¼, ¼), only group m = 0 needs the A counts.
+  - The layer alone matches the pairwise phase to ≤ 3×10⁻¹⁴ for every input class up to 4+4 (`count.out`, 12 unit tests).
+  - One whole point with the layer matches the exact group factors on 4 modes, 1+1 (all 144 inputs) and 2+1 (all 1728), to 9×10⁻¹⁴ with zero leak (count wires included).
+  - The 11-mode point checks were stopped. The 2+1 check on 4 modes alone took 2 h on one core.
+  - Cost per point on 11 modes, beam W, Nν = Nν̄ = N/2 (`anu2b_cost.json`):
+
+    | N | SUM pairwise → count | rotations pairwise → count |
+    |---|---|---|
+    | 2 | 388 → 3 452 | 100 → 96 |
+    | 8 | 3 376 → 17 840 | 1 504 → 384 |
+    | 32 | 42 688 → 118 592 | 23 680 → 1 536 |
+
+  - NT SUM: the count layer is 8.9× more at N = 2 and still 2.8× more at N = 32 (the trend crosses near N ≈ 100), as for C6h. Keep the pairwise layer for NT.
+  - Rotations: 15× fewer at N = 32. Rotations set the FT cost, so the **FT version** is the piece worth building. It needs an exact Clifford+T form of the temporary [x = x₀]·f (two controls). Not written yet.
+- **ν̄ν̄ groups (never tested in ANU2): verified.**
+  - Like-species groups on ν̄ registers use the conjugate columns at −k, the ν̄ frame of the shared point.
+  - Their sum over points reproduces H_ν̄ν̄ = conj(H_νν) on antisymmetric states to 9×10⁻⁸. That is the finite-difference precision of the check.
+  - Trotter steps on 4 modes against exact evolution to t = 6:
+    - (0, 2), kinetic + ν̄ν̄: order 1 slope 0.98, order 2 slope 2.00. The error is 1.0×10⁻⁴ at δt = 0.1, order 2.
+    - (1, 2), kinetic + ν̄ν̄ + νν̄: order 2 slope 2.00, error 3.6×10⁻³ at δt = 0.1.
+    - Leak ≤ 7×10⁻¹⁴ everywhere (`anu2b_bb.json`).
+- **Not done:** fewer than 12 groups (bound 7), and the FT count layer.

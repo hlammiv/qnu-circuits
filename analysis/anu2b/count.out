@@ -1,0 +1,21 @@
+[    0.1s] layer 1 1 0 {'max_err': 4.8857593332844074e-15, 'n_inputs': 81, 'ops': 906}
+[    0.1s] layer 1 1 1 {'max_err': 4.0216108611744886e-15, 'n_inputs': 81, 'ops': 393}
+[    0.1s] layer 1 1 2 {'max_err': 4.0216108611744886e-15, 'n_inputs': 81, 'ops': 393}
+[    0.3s] layer 2 1 0 {'max_err': 1.0437588816654349e-14, 'n_inputs': 400, 'ops': 1560}
+[    0.3s] layer 2 1 1 {'max_err': 8.555754666846432e-15, 'n_inputs': 400, 'ops': 690}
+[    0.4s] layer 2 1 2 {'max_err': 8.89361424873652e-15, 'n_inputs': 400, 'ops': 690}
+[    0.6s] layer 1 2 0 {'max_err': 1.0661140921633401e-14, 'n_inputs': 400, 'ops': 1560}
+[    0.6s] layer 1 2 1 {'max_err': 8.672087433612223e-15, 'n_inputs': 400, 'ops': 690}
+[    0.7s] layer 1 2 2 {'max_err': 7.798039472444202e-15, 'n_inputs': 400, 'ops': 690}
+[    1.0s] layer 2 2 0 {'max_err': 1.718106001736177e-14, 'n_inputs': 400, 'ops': 2256}
+[    1.1s] layer 2 2 1 {'max_err': 1.1546926736702388e-14, 'n_inputs': 400, 'ops': 1008}
+[    1.2s] layer 2 2 2 {'max_err': 1.358101792231646e-14, 'n_inputs': 400, 'ops': 1008}
+[    1.5s] layer 3 2 0 {'max_err': 2.0054440588052177e-14, 'n_inputs': 400, 'ops': 2868}
+[    1.7s] layer 3 2 1 {'max_err': 1.4766554782678636e-14, 'n_inputs': 400, 'ops': 1284}
+[    1.8s] layer 3 2 2 {'max_err': 1.4913839744935558e-14, 'n_inputs': 400, 'ops': 1284}
+[    2.3s] layer 4 4 0 {'max_err': 3.260335127261685e-14, 'n_inputs': 400, 'ops': 4704}
+[    2.6s] layer 4 4 1 {'max_err': 2.5810062585842715e-14, 'n_inputs': 400, 'ops': 2112}
+[    2.8s] layer 4 4 2 {'max_err': 2.390579466020961e-14, 'n_inputs': 400, 'ops': 2112}
+[   21.3s] point 4 1 1 {'max_err': 4.6291915270432013e-14, 'max_leak': 0.0, 'n_inputs': 144, 'qutrits': 20, 'L': 9}
+[ 7155.0s] point 4 2 1 {'max_err': 8.765173865652768e-14, 'max_leak': 0.0, 'n_inputs': 1728, 'qutrits': 29, 'L': 9}
+Terminated

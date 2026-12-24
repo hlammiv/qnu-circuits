@@ -204,7 +204,7 @@ Ratio = qubit / qutrit, so above 1 favors qutrits. The raw-T columns use the che
 - **What the mode advantage is.** It is parameters per synthesized gate: about 2 for a qutrit factor and 1 for a qubit rotation.
   - At 11 modes, the gap against a parameter-optimal qubit W shrinks from 29/21 = 1.4 to about 23/21 = 1.1.
   - At 20 modes the same estimate gives about 1.25 (qutrit junction about 45 per register per point against a qubit floor of about 56). These are estimates, not built circuits.
-- **Converted to T** at 83 qubit T per rotation and 119 qutrit T per factor, the qutrit uses at most about (2/119)/(1/83) ≈ 1.4× fewer T per parameter. That holds only if the two magic states cost the same.
+- **Per T, the advantage is smaller.** Qubit synthesis costs fewer T per rotation than qutrit synthesis per factor (83 with Ross–Selinger or 41 with RUS, against 114 to 124; Q1). This offsets the 2× in parameters per gate.
 
 **Exchange rate of a qutrit T (literature, not computed here).**
 - **Code-level yield exponents.** Raw states per output grow as log^γ(1/ε).
@@ -213,7 +213,25 @@ Ratio = qubit / qutrit, so above 1 favors qutrits. The raw-T columns use the che
   - So at the code level a qutrit T is not more expensive. Campbell (PRL 113, 230501, 2014) also finds that distillation improves with qudit dimension.
 - **Factory level: no comparison exists.** I found no qutrit surface-code factory with a spacetime-volume estimate. The qubit side has detailed ones, for example cultivation at about 3×10⁴ qubit-rounds for a 10⁻⁷ T state. Qutrit hardware error rates are also currently higher.
 - **Which state.** Our qutrit T is P9 = diag(ζ⁻¹, 1, ζ), the third-level diagonal gate that triorthogonal qutrit codes target. I have not checked the exact distilled state in the full text.
-- **Break-even.** In the dense limit the qutrit count layers use about 1.4× fewer T. The mode-driven part gives at most about 1.4× per parameter. Qutrits therefore come out ahead only if a qutrit T costs less than about 1.4 qubit T, end to end.
+- **Correction to an earlier statement in this file.** The earlier note said qutrits use "about 1.4× fewer T in the dense limit". That held only for the νν̄ count layers (about 4.9 k qutrit T per register per point, U frames included, against 6.2 k qubit T at 32 + 32, so about 1.3×). In the νν part the qutrit W carries many exact T and the qubit W none. Exact T per step therefore favors qubits by 2.0 to 5.5× (table below).
+
+**Break-even exchange rate, whole νν step** (count layers, per step).
+- Qutrit cost: 119 T per compiled factor, 4 T per ζ₉, plus the exact T.
+- Qubit cost: 83 T (Ross–Selinger) or 41 T (RUS) per rotation, plus the exact T.
+- r* is the qutrit-T price, in qubit T, below which the qutrit step needs fewer T in total.
+
+| grid | N | rotations, qubit / qutrit | exact T, qutrit / qubit | r* (Ross–Selinger) | r* (RUS) |
+|---|---|---|---|---|---|
+| 11 | 4 | 1.36 | 2.3 | 0.90 | 0.46 |
+| 11 | 8 | 1.31 | 2.0 | 0.87 | 0.45 |
+| 20 | 4 | 1.94 | 4.2 | 1.22 | 0.61 |
+| 20 | 8 | 1.89 | 3.4 | 1.19 | 0.60 |
+| 28 | 4 | 3.19 | 5.5 | 1.99 | 0.99 |
+| 28 | 8 | 3.15 | 4.5 | 1.96 | 0.98 |
+
+- **Against the best qubit synthesis (RUS), qutrits need fewer T in total only if a qutrit T costs about half a qubit T on 11 modes, 0.6 on 20 modes, and 1.0 on 28 modes.** The 28-mode qubit W is the unoptimized generic form, so that r* is an upper bound.
+- **The synthesized-rotation count favors qutrits and grows with the grid.** The total T does not favor them unless qutrit magic states turn out cheaper than qubit ones. Code-level yield exponents make that possible, but it is not shown.
+- **The νν̄ flavor part at small N moves r* toward qutrits.** It needs 2 to 2.7× fewer factors up to 4 + 4. It is a small share of the step, though, and at large N it is at parity.
 
 ## Caveats
 

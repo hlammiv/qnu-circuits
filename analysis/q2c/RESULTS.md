@@ -42,10 +42,48 @@ One W, fault tolerant (W^dag is the same):
 - The rotation counts are not minimal. The two columns have 9 free parameters on 11 modes (6 + 3 for the half vectors), 18 on 20 modes (11 + 7) and 53 on 28 modes (27 + 26), against 14, 30 and 93 rotations here. The multiplexed trees keep all 2^k Walsh angles, and the generic Householder route spends three trees.
 - The qubit and qutrit rotations do not cost the same after synthesis (Q1: 83 T per qubit rotation by Ross–Selinger, 114 to 124 T per qutrit Clifford+D factor, both at the Q1 precision). With those rates one W on 11 modes is about 1.2 × 10³ T on qubits against about 4.1 × 10³ on qutrits. This is an estimate, not a compiled count.
 
-## What is still qutrit
+## Qubit-native point and step (`qubit_step.py`, part `qubitstep`, `parts/qubitstep.json`)
 
-- This W is a drop-in only for a binary register. The flags, the T_1 phases, the U frames and the kinetic walk all act on the same register, so a full qubit step needs all of them on the binary encoding. Until then there is no consistent qubit step to count.
-- **Flags on the mirror encoding:** the special states are m = 0, so the flag is an AND of the n_m negated m bits (n_m − 1 temporary ANDs, 8 T on 11 modes against 27 T for one qutrit flag piece per register), and the V qubit is s itself. Not built.
-- **T_1 phases:** a diagonal over the mode codes (label a · p mod L). In binary it is a general diagonal on n qubits (at most 2^n − 1 rotations, fewer with structure). Not built.
-- **Count layers:** binary adders. Not built.
-- The shared W of the headline step (l3i) is still not in a public builder (Q2b caveat).
+Every piece of the point is built on the binary encoding (details in the `qubit_step.py` docstring):
+- **Flags:** a_r = [m_r = 0] by an AND ladder over the m bits. The V qubit is the sign bit s itself, so no "move" is needed.
+- **Group frames:** on qubits these are the 2 × 2 blocks H and S·H, so they are **Clifford** (3 fixed rotations per register on qutrits). They act on every s_r without a control, which is allowed because a register with a_r = 0 sees no pair phase and its frames multiply to 1.
+- **Pair layers:** pairwise (one 4-qubit diagonal per pair) or count (binary counters n₀, n₁ by controlled increments, one diagonal on the counters).
+- **T₁ phases and the kinetic step:** diagonals in Walsh form. The phases on unused codes are free and are set to zero as many Walsh terms as possible.
+
+Checks (exact statevector, one core, 100 s, 460 MB):
+- Point against `point_target_apply` (all three groups and T₁^dag): 11 modes N = 2 and 3, 20 modes N = 2, pairwise and count, max error 1.3e-15, leak ≤ 2e-15 (ancillas included).
+- Kinetic diagonal against `kinetic_phases`, 11 / 20 / 28 modes: phase error ≤ 5e-16.
+
+**The two T counts are different gates.** Qutrit T is the P9 gate diag(ζ⁻¹, 1, ζ), ζ = e^{2πi/9}. Qubit T is diag(1, e^{iπ/4}). They come from different magic-state factories, and the qutrit factory is not costed, so a T column is comparable only within its own platform.
+
+Per step, 11 modes, N = 3, FT, count pair layers (the qutrit numbers are part `inventory`):
+
+| | qubit-native | qutrit (C6c FT W) |
+|---|---|---|
+| width | 29 qubits | 30 qutrits |
+| two-body gates | 29 606 CNOT | 79 459 SUM |
+| T (own platform) | 14 850 qubit T | 61 380 qutrit T |
+| synthesized rotations, dt-dependent | 1 375 | 1 210 |
+| synthesized rotations, fixed | 5 505 | 8 466 (+ 3 630 ζ₉, exact with ancillas) |
+| synthesized total | **6 880** | **9 676** |
+
+- **Fewer synthesized rotations on qubits, by 1.4× here.** The qubit W (14 rotations) replaces the qutrit W, and the qubit frames are Clifford.
+- **Where the qubit rotations are:** W and W^dag 67%, T₁^dag 12% (5 rotations per register per point, against 4 qutrit phases), pair layers 20%, kinetic 1%.
+- **Count layers do not pay on qubits at N = 3.** Pairwise gives 7 980 rotations and 2 970 T per step, count gives 6 880 and 14 850. The count form has fewer rotations at every N computed (4 385 against 4 495 at N = 2, 18 035 against 37 780 at N = 8), but more T up to at least N = 8.
+- **What the totals mean depends on the factory.** With the Q1 synthesis rates (83 qubit T per rotation, 114 to 124 qutrit T per Clifford+D factor), the step is about 0.59 M qubit T against about 1.2 M qutrit T. That comparison holds only if a qubit and a qutrit magic state cost about the same.
+
+Qubit step, FT, count pair layers (per step; 20 and 28 modes have no qutrit inventory yet):
+
+| grid | N | qubits | rotations | qubit T | CNOT |
+|---|---|---|---|---|---|
+| 11 | 2 / 4 / 8 | 22 / 39 / 70 | 4 385 / 9 100 / 18 035 | 9 900 / 30 360 / 81 840 | 19 114 / 52 528 / 132 226 |
+| 20 | 2 / 4 / 8 | 25 / 44 / 79 | 22 471 / 45 728 / 91 063 | 25 152 / 75 456 / 201 216 | 65 434 / 164 928 / 394 570 |
+| 28 | 2 / 4 / 8 | 25 / 44 / 79 | 91 499 / 184 252 / 367 877 | 48 906 / 137 940 / 356 136 | 174 966 / 404 272 / 911 790 |
+
+## Caveats
+
+- **Per-step model:** per point × (2L − 1) + K(dt). This is the same model as part `inventory`, which matched the measured qutrit step to 0.2%. No merges across points on the qubit side.
+- **Uncompute:** temporary ANDs are uncomputed by measurement (0 T), counted with one CNOT. The qutrit side also uses measurement-based uncompute.
+- **Not minimal:** W has 14 rotations for 9 parameters, and the Walsh diagonals do not share CNOT ladders. The 28-mode W is the generic Householder form (93 rotations).
+- **Once per evolution, not in the step:** the D_h and PMNS frames, and the state preparation.
+- **20 modes:** the qubit W is the mirror form. The headline qutrit step on 20 modes uses the shared W of l3i, which has no public builder, so there is no like-for-like qutrit row yet.

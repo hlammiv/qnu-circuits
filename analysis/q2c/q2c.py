@@ -17,8 +17,15 @@ Parts (run from the qnu-circuits root):
       the uniformly controlled Ry against its block form, W|c1> = chat and W|c2> = shat,
       and the FT count of one W against the qutrit FT W of qnu.twirl.build_W.
       Writes parts/qubitw.json.  Seconds.
+  python3 analysis/q2c/q2c.py qubitstep
+      the qubit-native point and kinetic step (qubit_step.py): exact statevector checks
+      against qnu.twirl.point_target_apply and qnu.kinetic.kinetic_phases (11 modes,
+      N = 2 and 3, pairwise and count pair layers; 20 modes N = 2), then the FT count
+      per piece and per step (2L - 1 points + K(dt)) for N = 2..8, next to the qutrit
+      FT step model of part inventory.  Writes parts/qubitstep.json.  Under 1 GB.
 """
 import collections
+import itertools
 import json
 import os
 import sys
@@ -116,4 +123,96 @@ if part == "qubitw":
                   "codes": {str(z): c for z, c in Wq["enc"]["code"].items()}}
         log(g, Wq["enc"]["kind"], ver, "qubit", cq, "qutrit", ct)
     with open(os.path.join(HERE, "parts", "qubitw.json"), "w") as fh:
+        json.dump(out, fh, indent=1)
+
+if part == "qubitstep":
+    import numpy as np
+    import qubit_w as QW
+    import qubit_step as QS
+    from qnu import kinetic as KN
+    out = {"checks": {}, "costs": {}}
+    rng = np.random.default_rng(3)
+
+    def check_point(g, N, pairs, nstates):
+        modes = [tuple(z) for z in grid.modes(*GRIDS[g])]
+        tw = TW.build_twirl(modes)
+        Wq = QW.build_qubit_W(tw)
+        enc, n, M = Wq["enc"], Wq["enc"]["n"], tw.M
+        w = max(1, (N).bit_length())
+        L = QS.Layout(n, N, w, count=(pairs == "count"))
+        ang = (DT / 2) * 2.0 * P.mu * tw.weight
+        gates = sum((G for _, G in QS.point_gates(tw, Wq, L, ang, pairs)), [])
+        codes = [enc["code"][tuple(int(v) for v in z)] for z in tw.modes]
+        idx = np.zeros([M] * N, dtype=np.int64)
+        for tup in itertools.product(range(M), repeat=N):
+            idx[tup] = sum(codes[tup[r]] << (r * n) for r in range(N))
+        errs, leaks = [], []
+        for _ in range(nstates):
+            v = rng.normal(size=[M] * N) + 1j * rng.normal(size=[M] * N)
+            v /= np.linalg.norm(v)
+            big = np.zeros([3 * M] * N, complex)
+            big[tuple([slice(0, M)] * N)] = v
+            tgt = TW.point_target_apply(tw, P, DT / 2, N, big.reshape(-1))
+            tgt = tgt.reshape([3 * M] * N)[tuple([slice(0, M)] * N)]
+            psi = np.zeros(2 ** L.k, complex)
+            psi[idx.reshape(-1)] = v.reshape(-1)
+            S = QS.Sim(L.k, psi).run(gates)
+            o = S.psi.reshape(-1)[idx.reshape(-1)].reshape([M] * N)
+            leaks.append(float(1 - np.linalg.norm(o) ** 2))
+            ph = np.vdot(tgt, o)
+            ph /= abs(ph)
+            errs.append(float(np.abs(o / ph - tgt).max()))
+        return {"qubits": L.k, "gates": len(gates), "max_err": max(errs), "max_leak": max(leaks)}
+
+    for g, N, pairs, ns in (("11", 2, "pairwise", 3), ("11", 2, "count", 3), ("11", 3, "pairwise", 2),
+                            ("11", 3, "count", 1), ("20", 2, "pairwise", 2), ("20", 2, "count", 1)):
+        r = check_point(g, N, pairs, ns)
+        out["checks"][f"point_{g}_N{N}_{pairs}"] = r
+        log("check point", g, N, pairs, r)
+    # kinetic diagonal on one register
+    for g in ("11", "20", "28"):
+        modes = [tuple(z) for z in grid.modes(*GRIDS[g])]
+        tw = TW.build_twirl(modes)
+        enc = QW.encoding(tw)
+        n = enc["n"]
+        G = QS.kinetic_gates(tw, P, DT, enc, list(range(n)), [n, n + 1])
+        phi = KN.kinetic_phases(tw.modes, P, DT)
+        psi = np.zeros(2 ** (n + 2), complex)
+        xs = []
+        for i in range(3):
+            for mi, z in enumerate(tw.modes):
+                xs.append((enc["code"][tuple(int(v) for v in z)] + (i << n), phi[i, mi]))
+        for x, _ in xs:
+            psi[x] = 1.0
+        o = QS.Sim(n + 2, psi).run(G).psi.reshape(-1)
+        got = np.array([np.angle(o[x]) for x, _ in xs])
+        ref = np.array([p_ for _, p_ in xs])
+        d = np.angle(np.exp(1j * (got - ref - (got[0] - ref[0]))))
+        out["checks"][f"kinetic_{g}"] = {"max_phase_err": float(np.abs(d).max()), **QS.cost(G)}
+        log("check kinetic", g, out["checks"][f"kinetic_{g}"])
+    # costs
+    for g in ("11", "20", "28"):
+        modes = [tuple(z) for z in grid.modes(*GRIDS[g])]
+        tw = TW.build_twirl(modes)
+        Wq = QW.build_qubit_W(tw)
+        enc, n = Wq["enc"], Wq["enc"]["n"]
+        npts = 2 * tw.L - 1
+        kin = QS.cost(QS.kinetic_gates(tw, P, DT, enc, list(range(n)), [n, n + 1]))
+        rows = {}
+        for N in (2, 3, 4, 6, 8):
+            w = max(1, (N).bit_length())
+            r = {}
+            for pairs in ("pairwise", "count"):
+                L = QS.Layout(n, N, w, count=(pairs == "count"))
+                ang = (DT / 2) * 2.0 * P.mu * tw.weight
+                per = {name: QS.cost(G) for name, G in QS.point_gates(tw, Wq, L, ang, pairs)}
+                step = {key: sum(v[key] for v in per.values()) * npts + N * kin[key]
+                        for key in ("rotations", "T", "cnot")}
+                step["qubits"] = L.k + 2 * N            # + 2 flavor qubits per register
+                r[pairs] = {"per_point": per, "per_step": step}
+            rows[str(N)] = r
+            log("cost", g, N, {p_: r[p_]["per_step"] for p_ in r})
+        out["costs"][g] = {"encoding": enc["kind"], "points_per_step": npts, "kinetic_per_register": kin,
+                           "rows": rows}
+    with open(os.path.join(HERE, "parts", "qubitstep.json"), "w") as fh:
         json.dump(out, fh, indent=1)

@@ -1,0 +1,116 @@
+{
+ "grid": "11",
+ "M": 11,
+ "L": 28,
+ "n": 2,
+ "pair": 10,
+ "nj": 4,
+ "rows": [
+  {
+   "k": 0,
+   "steps": 11,
+   "nondiag_form": {
+    "T": 228,
+    "zeta9": 11,
+    "single": 0,
+    "general": 0,
+    "nondiag": 18
+   },
+   "pg_form": {
+    "T": 228,
+    "zeta9": 11,
+    "single": 0,
+    "general": 45,
+    "nondiag": 0
+   }
+  },
+  {
+   "k": 1,
+   "steps": 11,
+   "nondiag_form": {
+    "T": 228,
+    "zeta9": 11,
+    "single": 0,
+    "general": 0,
+    "nondiag": 18
+   },
+   "pg_form": {
+    "T": 228,
+    "zeta9": 11,
+    "single": 0,
+    "general": 42,
+    "nondiag": 0
+   }
+  },
+  {
+   "k": 2,
+   "steps": 11,
+   "nondiag_form": {
+    "T": 228,
+    "zeta9": 11,
+    "single": 0,
+    "general": 0,
+    "nondiag": 18
+   },
+   "pg_form": {
+    "T": 228,
+    "zeta9": 11,
+    "single": 0,
+    "general": 47,
+    "nondiag": 0
+   }
+  },
+  {
+   "k": 3,
+   "steps": 11,
+   "nondiag_form": {
+    "T": 228,
+    "zeta9": 11,
+    "single": 0,
+    "general": 0,
+    "nondiag": 18
+   },
+   "pg_form": {
+    "T": 228,
+    "zeta9": 11,
+    "single": 0,
+    "general": 45,
+    "nondiag": 0
+   }
+  }
+ ],
+ "mean": {
+  "nondiag_form": {
+   "T": 228.0,
+   "zeta9": 11.0,
+   "single": 0.0,
+   "general": 0.0,
+   "nondiag": 18.0
+  },
+  "pg_form": {
+   "T": 228.0,
+   "zeta9": 11.0,
+   "single": 0.0,
+   "general": 44.75,
+   "nondiag": 0.0
+  }
+ },
+ "U_frames_pg": {
+  "U2^dag": {
+   "diag": 5,
+   "boundary": 2,
+   "interior": 3
+  },
+  "U3^dag U2": {
+   "diag": 5,
+   "boundary": 2,
+   "interior": 3
+  },
+  "U3": {
+   "diag": 5,
+   "boundary": 2,
+   "interior": 3
+  }
+ },
+ "s": 132.4
+}

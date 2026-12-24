@@ -1,5 +1,7 @@
 # Q2c: qubit-native FT estimate of the full step, and a fair qubit/qutrit comparison
 
+> **Current conclusion (sections from [Parameter-lean qubit W](#parameter-lean-qubit-w-and-linear-phase-t-qubit_w2py-part-qubitw2-partsqubitw2json) on):** with both sides optimized, the νν part needs about the same number of synthesized gates per register on qubits and qutrits, and with rotations batched across registers the qubit encoding needs about 10× fewer T per register at large N. The earlier sections are kept as the record of the intermediate steps.
+
 `q2c.py`, `qubit_w.py`, `qubit_step.py`, `qubit_nb.py`, `qutrit_nb.py`. Q2b translated the qutrit FT step to qubits gate by gate, which is an upper bound for a qubit design. Q2c replaces the arithmetic with qubit-native constructions. Step 1 is an inventory of the qutrit FT step by component.
 
 ## Inventory (`parts/inventory_11_N*.json`, 11 modes, FT order-2 step, count-register pairs)
@@ -233,6 +235,67 @@ Ratio = qubit / qutrit, so above 1 favors qutrits. The raw-T columns use the che
 - **The synthesized-rotation count favors qutrits and grows with the grid.** The total T does not favor them unless qutrit magic states turn out cheaper than qubit ones. Code-level yield exponents make that possible, but it is not shown.
 - **The νν̄ flavor part at small N moves r* toward qutrits.** It needs 2 to 2.7× fewer factors up to 4 + 4. It is a small share of the step, though, and at large N it is at parity.
 
+## Parameter-lean qubit W and linear-phase T† (`qubit_w2.py`, part `qubitw2`, `parts/qubitw2.json`)
+
+> **Supersedes** the qubit rows of [Fair comparison](#fair-comparison-both-sides-optimized), [Scaling with N and modes](#scaling-with-n-and-modes) and the break-even table above for the νν part.
+
+- **Field encoding:** qubit 0 = sign of z_y, then X = z_x − z_x,min and Y = |z_y| in binary.
+  - The twirl label is linear, ℓ = a·z, so T† is Z terms on the X bits, ZZ terms on (s, Y bit) and one Z on s: 3 to 8 rotations on every grid.
+- **W = F Y P:**
+  - P is a real state-preparation tree on the m bits multiplexed on s. A node needs an angle only if both subtrees carry weight; empty subtrees are don't-cares.
+  - Each level takes the cheaper of the Möttönen multiplexor (don't-cares chosen to zero Walsh angles) and an indicator form (one ZZ rotation per node, its pattern by an AND ladder, plus one Rz per level).
+  - Y is H on s for the mirror pairs. F moves the negative-z_x-axis modes (full grids only, where ĉ = 0 and ŝ has an even part) from s = 1 to s = 0. So the mirror construction works on full grids too.
+- **Checks (exact):** W columns ≤ 8e-16 on all six grids, T phases ≤ 2e-15, full point against `point_target_apply` 4e-16 (11 modes, N = 2, pairwise and count; 20 and 28 modes, N = 2, pairwise).
+
+| grid | qubits | W rotations (old) | free angles | T† rotations (old) | W exact T | per register per point (W, W†, T†) |
+|---|---|---|---|---|---|---|
+| 11 | 5 | 11 (14) | 9 | 3 (5) | 75 | 25 (33) |
+| 20 | 6 | 18 (30) | 18 | 5 (19) | 145 | 41 (79) |
+| 28 | 6 | 24 (93) | 26 | 6 (26) | 408 | 54 (212) |
+| 35 | 7 | 36 | 33 | 7 | 384 | 79 |
+| 48 | 8 | 44 | 46 | 8 | 1042 | 96 |
+| 50 | 7 | 49 | 48 | 7 | 702 | 105 |
+
+- **Large N (no batching), per register per point, νν part:** qubit rotations / qutrit compiled factors = 1.06 (11), 1.07 (20), 0.87 (28).
+  - Break-even qutrit-T price r* (RUS 41 – Ross–Selinger 83 T per qubit rotation, 119 T per qutrit factor): 0.43–0.75, 0.43–0.76, 0.38–0.65.
+  - The qubit W now needs about one rotation per free angle, about 2M per register per point with W†. The qutrit junction needs about 1.6M (mirror grids) to 1.95M (full grids) non-diagonal gates: its rows are complex (T is folded in), which doubles the parameters it must carry.
+
+## The qutrit side: block form and larger grids
+
+- **Block form W' T† W'† on qutrits** (`analysis/l3i/block_w.py`, `analysis/l3i/parts/block_W.json`): the linear T† is 4 diagonals, but the confined real W' needs as many Householder steps as the complex junction (each step zeroes 2 amplitudes either way), and the block needs two of them.
+
+  | grid | W' steps (non-diag) | block, compiled factors / register / point | shared-W junction path |
+  |---|---|---|---|
+  | 11 | 13 (21) | 51.7 | 23.5 |
+  | 20 | 21 (39) | 90.3 | 38.2 |
+  | 28 | 34 (62) | 139.5 | 62.1 |
+
+- **Not built, by counting:** general-U(3) junction steps remove more amplitudes per step but cost more compiled factors per amplitude removed. The qubit mirror trick (one Clifford H per pair) has no Clifford qutrit analogue.
+- **Larger grids** (`analysis/l3i/l3i2_big.py`, sampled: 6 junctions after a 12-pair screen, light search settings): 35 modes, 52 non-diagonal gates per junction (36 steps).
+
+## Batched rotations across registers (`batch.py`, part `batch`, `parts/batch.json`)
+
+At a twirl point every register gets the same W, T† and frame gates. N copies of one rotation are applied together by counting (module docstring of `batch.py`):
+- **Qubits:** Hamming-weight phasing. A full/half-adder tree (one temporary AND, 4 T, per adder; undone by measurement), then Rz(2^j φ) on each output bit. Ry is Clifford-conjugated; a pattern-controlled Rz is an Rz on (target ⊕ indicator).
+- **Qutrits:** diag(φ₀, φ₁, φ₂) = φ₀ + α t + β t² in the balanced value t, so the product over registers needs Σt and Σt². Each sum is a tree of balanced-ternary compressors (two `ftmbu.shift2` half carries, 9 T each with MBU; carries cleared by Fourier measurement with cubic-phase corrections, 3 T each). The non-diagonal gates are first written as Clifford + diagonal words (L3h pg frames, `analysis/l3i/l3i2_pg.py`): 18 / 32 / 54 non-diagonal gates per junction become 45 / 83 / 121 diagonals, plus about 15 for the U_g frames.
+- **Checks (exact):** qubit Hamming-weight phasing against N separate rotations, N ≤ 7, ≤ 2e-16, ancillas clean. Qutrit batched diagonal, N ≤ 3, ≤ 4e-15. Batched qubit point against `point_target_apply` (11 modes, N = 2): 1.1e-15.
+- **One batched layer, per register:** qubit about 4 T and log₂N + 1 rotations in all. Qutrit general diagonal 36 T (N = 8) to 51 T (N = 1024) and 4 (N = 2) to 22 (N = 1024) synthesized diagonals in all, about 2 log₂N + 2 with this compressor (special form diag(1, e^{iθ}, e^{−iθ}): 24 T per register and 11 diagonals at N = 1024).
+
+**Exact T per register per point, νν single-register part (W, W†, T†, U_g frames), each side at its best** (qubit: batched; qutrit: the cheaper of unbatched compiled and batched pg; synthesized gates converted at 41–83 T per qubit rotation and 119 T per qutrit factor):
+
+| N | 11 modes: qubit / qutrit / r* | 20 modes | 28 modes |
+|---|---|---|---|
+| 2 | 1.2–2.3 k / 3.0 k / 0.41–0.76 | 2.1–3.8 k / 5.1 k / 0.40–0.74 | 3.1–5.4 k / 8.3 k / 0.38–0.65 |
+| 8 | 0.75–1.3 k / 3.0 k / 0.25–0.42 | 1.3–2.1 k / 5.1 k / 0.25–0.42 | 2.1–3.2 k / 8.3 k / 0.26–0.39 |
+| 64 | 361–475 / 3.0 k / 0.12–0.16 | 635–824 / 5.1 k / 0.12–0.16 | 1.3–1.5 k / 8.3 k / 0.15–0.18 |
+| 1024 | 261–272 / 3.0 k / 0.09 | 472–490 / 5.1 k / 0.09–0.10 | 1.1 k / 8.3 k / 0.13 |
+
+- **Batching removes the qubit rotations at large N** (0.27 rotations per register per point at N = 1024 on 11 modes) and adds about 4 T per register per rotation layer on top of the unbatched W ladders.
+- **It does not help the qutrit side.** The pg form has about 2.5 diagonals per non-diagonal gate, and a batched general diagonal costs about 50 T per register for the two compressor trees. That is about what the unbatched compiled gate costs, so the qutrit optimum stays near 3.0 k / 5.1 k / 8.3 k qutrit T per register per point.
+- **What it means:** for many neutrinos, the qutrit encoding needs fewer T only if a qutrit magic state costs less than about 0.1 qubit magic states. That is a question about magic-state preparation that this repository does not settle.
+- **Not included:** flags and pair layers (O(log N) per register on both sides; the count layers could use the same adder trees), and the νν̄ flavor part (Clifford MUBs on qutrits; counted separately above, also with count layers).
+- **Open on the qutrit side:** a cheaper ternary compressor (the 3-input carry as one cubic shift instead of two half carries) and special-form (β = 0) pg words would each roughly halve the batched qutrit layer. Neither brings r* near 1.
+
 ## Caveats
 
 - **Width compares unit counts, not encodings at equal footing.** At N = 3 on 11 modes:
@@ -244,6 +307,6 @@ Ratio = qubit / qutrit, so above 1 favors qutrits. The raw-T columns use the che
 
 - **Per-step model:** per point × (2L − 1) + K(dt). This is the same model as part `inventory`, which matched the measured qutrit step to 0.2%. No merges across points on the qubit side.
 - **Uncompute:** temporary ANDs are uncomputed by measurement (0 T), counted with one CNOT. The qutrit side also uses measurement-based uncompute.
-- **Not minimal:** W has 14 rotations for 9 parameters, and the Walsh diagonals do not share CNOT ladders. The 28-mode W is the generic Householder form (93 rotations).
+- **Not minimal (qubit_w.py):** W has 14 rotations for 9 parameters, and the Walsh diagonals do not share CNOT ladders. The 28-mode W is the generic Householder form (93 rotations). Superseded by `qubit_w2.py` (W at the parameter count). Its indicator ladders do not yet share prefixes.
 - **Once per evolution, not in the step:** the D_h and PMNS frames, and the state preparation.
 - **20 modes:** the qubit W is the mirror form. The headline qutrit step on 20 modes uses the shared W of l3i, which has no public builder, so there is no like-for-like qutrit row yet.

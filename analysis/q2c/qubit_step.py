@@ -97,6 +97,11 @@ class Sim:
                 self.one(XM, g[3], [(g[1], g[4]), (g[2], g[5])])
             elif k == "mcz0":
                 self.mcz0(g[1])
+            elif k == "mcx":
+                self.one(XM, g[2], g[1])
+            elif k == "pzz":                     # Rz(phi) if the pattern matches, else Rz(-phi)
+                self.diag1(g[2], np.exp(0.5j * g[3]), np.exp(-0.5j * g[3]))
+                self.one(np.diag([np.exp(-1j * g[3]), np.exp(1j * g[3])]), g[2], g[1])
             else:
                 raise ValueError(k)
         return self
@@ -121,6 +126,8 @@ def remap(gates, wm):
             out.append((k, wm[g[1]], wm[g[2]], wm[g[3]], g[4], g[5]))
         elif k == "mcz0":
             out.append((k, [wm[q] for q in g[1]]))
+        elif k in ("mcx", "pzz"):
+            out.append((k, [(wm[c], v) for c, v in g[1]], wm[g[2]]) + tuple(g[3:]))
         else:
             raise ValueError(k)
     return out
@@ -138,6 +145,8 @@ def inverse(gates):
             out.append(("unand",) + tuple(g[1:]))
         elif k == "unand":
             out.append(("and",) + tuple(g[1:]))
+        elif k == "pzz":
+            out.append((k, g[1], g[2], -g[3]))
         else:
             out.append(g)
     return out
@@ -378,6 +387,19 @@ def cost(gates) -> dict:
             kk = len(g[1]) - 1
             c["T"] += 4 * max(kk - 1, 0)
             c["cnot"] += 3 * max(kk - 1, 0) + 1
+        elif k == "mcx":                         # AND ladder (k - 1 temporary ANDs) + CNOT
+            kk = len(g[1])
+            c["T"] += 4 * max(kk - 1, 0)
+            c["cnot"] += 4 * max(kk - 1, 0) + 1
+        elif k == "pzz":                         # indicator by an AND ladder, ZZ rotation
+            kk = len(g[1])
+            kind = _angle_kind(g[3])
+            if kind == "rot":
+                c["rotations"] += 1
+            elif kind == "T":
+                c["T"] += 1
+            c["T"] += 4 * max(kk - 1, 0)
+            c["cnot"] += 4 * max(kk - 1, 0) + 2
     return c
 
 
@@ -421,6 +443,10 @@ def merge_rot(gates):
             touch(g[2], False)
         elif k in ("x", "u"):
             touch(g[1], False)
+        elif k in ("mcx", "pzz"):
+            for c, _ in g[1]:
+                touch(c, True)
+            touch(g[2], k == "pzz")
         else:
             raise ValueError(k)
         out.append(g)

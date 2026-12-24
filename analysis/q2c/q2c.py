@@ -235,6 +235,167 @@ if part == "qubitstep":
     with open(os.path.join(HERE, "parts", "qubitstep.json"), "w") as fh:
         json.dump(out, fh, indent=1)
 
+if part == "qubitw2":
+    # Parameter-lean qubit W and linear-phase T^dag on the field encoding (qubit_w2.py):
+    # exact W columns and T phases on every grid, point checks against
+    # point_target_apply, then per-step FT counts (count pair layers) next to the
+    # qubit_w step.  Grids by env QW2_GRIDS (default 11,20,28,35,48,50).
+    import numpy as np
+    import qubit_w as QW
+    import qubit_w2 as QW2
+    import qubit_step as QS
+    G2 = dict(GRIDS, **{"35": (5, True), "48": (4, False), "50": (6, True)})
+    use = os.environ.get("QW2_GRIDS", "11,20,28,35,48,50").split(",")
+    out = {"checks": {}, "W": {}, "costs": {}}
+    rng = np.random.default_rng(11)
+
+    def check_point(tw, Wq, N, pairs, nstates):
+        enc, n, M = Wq["enc"], Wq["enc"]["n"], tw.M
+        w = max(1, (N).bit_length())
+        L = QS.Layout(n, N, w, count=(pairs == "count"))
+        ang = (DT / 2) * 2.0 * P.mu * tw.weight
+        gates = sum((G for _, G in QW2.point_gates(tw, Wq, L, ang, pairs)), [])
+        codes = [enc["code"][tuple(int(v) for v in z)] for z in tw.modes]
+        idx = np.zeros([M] * N, dtype=np.int64)
+        for tup in itertools.product(range(M), repeat=N):
+            idx[tup] = sum(codes[tup[r]] << (r * n) for r in range(N))
+        errs, leaks = [], []
+        for _ in range(nstates):
+            v = rng.normal(size=[M] * N) + 1j * rng.normal(size=[M] * N)
+            v /= np.linalg.norm(v)
+            big = np.zeros([3 * M] * N, complex)
+            big[tuple([slice(0, M)] * N)] = v
+            tgt = TW.point_target_apply(tw, P, DT / 2, N, big.reshape(-1))
+            tgt = tgt.reshape([3 * M] * N)[tuple([slice(0, M)] * N)]
+            psi = np.zeros(2 ** L.k, complex)
+            psi[idx.reshape(-1)] = v.reshape(-1)
+            S = QS.Sim(L.k, psi).run(gates)
+            o = S.psi.reshape(-1)[idx.reshape(-1)].reshape([M] * N)
+            leaks.append(float(1 - np.linalg.norm(o) ** 2))
+            ph = np.vdot(tgt, o)
+            ph /= abs(ph)
+            errs.append(float(np.abs(o / ph - tgt).max()))
+        return {"qubits": L.k, "gates": len(gates), "max_err": max(errs), "max_leak": max(leaks)}
+
+    for g in use:
+        modes = [tuple(z) for z in grid.modes(*G2[g])]
+        tw = TW.build_twirl(modes)
+        Wq = QW2.build_W(tw)
+        enc, n = Wq["enc"], Wq["enc"]["n"]
+        vw = QW2.verify_W(tw, Wq)
+        vt = QW2.verify_T(tw, enc)
+        Tg = QW2.T_gates(tw, enc, list(range(n)))
+        free_par = int((np.abs(Wq["a"]) > 1e-12).sum() + (np.abs(Wq["b"]) > 1e-12).sum() - 2)
+        out["W"][g] = {"M": tw.M, "L": tw.L, "zmax_flux": G2[g], "qubits": n,
+                       "W": QW2.W_cost(Wq), "W_free_angles": free_par, "T^dag": QS.cost(Tg),
+                       "levels": Wq["levels"], "err": vw, "T_phase_err": vt,
+                       "old_W": QW.cost(QW.build_qubit_W(tw)) if g in GRIDS else None}
+        log("W", g, out["W"][g]["W"], "free", free_par, "T", out["W"][g]["T^dag"], vw, vt)
+        if g in ("11", "20", "28"):
+            for N, pairs, ns in ((2, "pairwise", 2), (2, "count", 1)) if g == "11" else ((2, "pairwise", 1),):
+                r = check_point(tw, Wq, N, pairs, ns)
+                out["checks"][f"point_{g}_N{N}_{pairs}"] = r
+                log("check point", g, N, pairs, r)
+        npts = 2 * tw.L - 1
+        kin = QS.cost(QS.kinetic_gates(tw, P, DT, enc, list(range(n)), [n, n + 1]))
+        rows = {}
+        for N in (2, 4, 8):
+            w = max(1, (N).bit_length())
+            L = QS.Layout(n, N, w, count=True)
+            ang = (DT / 2) * 2.0 * P.mu * tw.weight
+            per = {name: QS.cost(G) for name, G in QW2.point_gates(tw, Wq, L, ang, "count")}
+            step = {key: sum(v[key] for v in per.values()) * npts + N * kin[key]
+                    for key in ("rotations", "T", "cnot")}
+            step["qubits"] = L.k + 1 + 2 * N        # + 1 scratch for the W ladders, + flavor
+            rows[str(N)] = {"per_point": per, "per_step": step}
+            log("cost", g, N, step)
+        out["costs"][g] = {"points_per_step": npts, "kinetic_per_register": kin, "rows": rows}
+        with open(os.path.join(HERE, "parts", "qubitw2.json"), "w") as fh:
+            json.dump(out, fh, indent=1, default=float)
+
+if part == "batch":
+    # Batched rotations across registers (batch.py): exact checks of the qubit
+    # Hamming-weight phasing (N <= 7), the qutrit level-count diagonal (N <= 3) and the
+    # batched qubit point against point_target_apply (11 modes, N = 2); then the cost
+    # per register per point of the single-register pieces (W^dag, W, T^dag) batched, for
+    # N up to 1024 on every grid, and one batched qutrit diagonal layer against N.
+    import numpy as np
+    import qubit_w2 as QW2
+    import qubit_step as QS
+    import batch as BT
+    G2 = dict(GRIDS, **{"35": (5, True), "48": (4, False), "50": (6, True)})
+    out = {"checks": {}, "qubit": {}, "qutrit_layer": {}}
+    out["checks"]["qubit_hw"] = BT.check_qubit(7)
+    log("qubit hw", [(r["N"], r["err"], r["leak"]) for r in out["checks"]["qubit_hw"]])
+    out["checks"]["qutrit_layer"] = BT.check_qutrit(3)
+    log("qutrit layer", out["checks"]["qutrit_layer"])
+    rng = np.random.default_rng(13)
+    modes = [tuple(z) for z in grid.modes(*G2["11"])]
+    tw = TW.build_twirl(modes)
+    Wq = QW2.build_W(tw)
+    enc, n, M = Wq["enc"], Wq["enc"]["n"], tw.M
+    for N in (2,):                               # N = 3 needs 30 qubits
+        L = QS.Layout(n, N, 1, count=False)
+        ang = (DT / 2) * 2.0 * P.mu * tw.weight
+        anc = BT.Anc(L.k)
+        gates = []
+        for name, G in QW2.point_gates(tw, Wq, L, ang, "pairwise"):
+            if name in ("W^dag", "W", "T^dag"):
+                per = len(G) // N
+                gates += BT.batch_piece([G[r * per:(r + 1) * per] for r in range(N)], anc=anc)
+            else:
+                gates += G
+        kk = anc.top
+        codes = [enc["code"][tuple(int(v) for v in z)] for z in tw.modes]
+        idx = np.zeros([M] * N, dtype=np.int64)
+        for tup in itertools.product(range(M), repeat=N):
+            idx[tup] = sum(codes[tup[r]] << (r * n) for r in range(N))
+        v = rng.normal(size=[M] * N) + 1j * rng.normal(size=[M] * N)
+        v /= np.linalg.norm(v)
+        big = np.zeros([3 * M] * N, complex)
+        big[tuple([slice(0, M)] * N)] = v
+        tgt = TW.point_target_apply(tw, P, DT / 2, N, big.reshape(-1))
+        tgt = tgt.reshape([3 * M] * N)[tuple([slice(0, M)] * N)]
+        psi = np.zeros(2 ** kk, complex)
+        psi[idx.reshape(-1)] = v.reshape(-1)
+        o = QS.Sim(kk, psi).run(gates).psi.reshape(-1)
+        oo = o[idx.reshape(-1)].reshape([M] * N)
+        ph = np.vdot(tgt, oo)
+        ph /= abs(ph)
+        r = {"qubits": kk, "max_err": float(np.abs(oo / ph - tgt).max()),
+             "leak": float(1 - np.linalg.norm(oo) ** 2)}
+        out["checks"][f"point_11_N{N}_batched"] = r
+        log("batched point", N, r)
+    NS = (2, 4, 8, 16, 32, 64, 128, 256, 512, 1024)
+    for g in os.environ.get("BATCH_GRIDS", "11,20,28,35,48,50").split(","):
+        modes = [tuple(z) for z in grid.modes(*G2[g])]
+        tw = TW.build_twirl(modes)
+        Wq = QW2.build_W(tw)
+        enc, n = Wq["enc"], Wq["enc"]["n"]
+        G0 = {"W^dag": QS.inverse(Wq["gates"]), "W": Wq["gates"],
+              "T^dag": QW2.T_gates(tw, enc, list(range(n)))}
+        unb = {name: QS.cost(G) for name, G in G0.items()}
+        rows = {}
+        for N in NS:
+            anc = BT.Anc(N * n)
+            tot = dict(rotations=0, T=0, cnot=0)
+            for name, G in G0.items():
+                per = [QS.remap(G, {q: r * n + q for q in range(n)}) for r in range(N)]
+                c = QS.cost(BT.batch_piece(per, anc=anc))
+                for key in tot:
+                    tot[key] += c[key]
+            rows[str(N)] = {key: v / N for key, v in tot.items()} | {"extra_qubits": anc.top - N * n}
+        out["qubit"][g] = {"M": tw.M, "unbatched_per_register": unb, "batched_per_register": rows}
+        log("qubit batched", g, {N: (round(rows[str(N)]["rotations"], 2), round(rows[str(N)]["T"], 1))
+                                 for N in (2, 8, 64, 1024)})
+    for N in NS:
+        c1 = BT.qutrit_layer_cost(N, (0.0, 0.7, 1.9))
+        c2 = BT.qutrit_layer_cost(N, (0.0, 0.7, -0.7))
+        out["qutrit_layer"][str(N)] = {"general": c1, "special": c2}
+        log("qutrit layer", N, "general", c1, "special", c2)
+        with open(os.path.join(HERE, "parts", "batch.json"), "w") as fh:
+            json.dump(out, fh, indent=1, default=float)
+
 if part == "qubitnb":
     # Qubit-native nu-nubar point (qubit_nb.py) on the 11-mode grid (build_twirl_nb):
     # exact checks ('mub' groups against qnu.antinu.nb_point_apply, 'c2' groups against

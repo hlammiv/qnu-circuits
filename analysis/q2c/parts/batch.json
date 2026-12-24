@@ -1,0 +1,783 @@
+{
+ "checks": {
+  "qubit_hw": [
+   {
+    "N": 1,
+    "err": 0.0,
+    "leak": 0.0,
+    "rotations": 1,
+    "T": 0,
+    "cnot": 0
+   },
+   {
+    "N": 2,
+    "err": 1.6711069443220836e-16,
+    "leak": 0.0,
+    "rotations": 2,
+    "T": 4,
+    "cnot": 6
+   },
+   {
+    "N": 3,
+    "err": 6.206335383118183e-17,
+    "leak": 0.0,
+    "rotations": 2,
+    "T": 4,
+    "cnot": 14
+   },
+   {
+    "N": 4,
+    "err": 1.1443916996305594e-16,
+    "leak": 0.0,
+    "rotations": 3,
+    "T": 12,
+    "cnot": 26
+   },
+   {
+    "N": 5,
+    "err": 1.1102230246251565e-16,
+    "leak": 0.0,
+    "rotations": 3,
+    "T": 12,
+    "cnot": 34
+   },
+   {
+    "N": 6,
+    "err": 1.1857187100668868e-16,
+    "leak": 0.0,
+    "rotations": 3,
+    "T": 16,
+    "cnot": 48
+   },
+   {
+    "N": 7,
+    "err": 4.654751537338637e-17,
+    "leak": 0.0,
+    "rotations": 3,
+    "T": 16,
+    "cnot": 56
+   }
+  ],
+  "qutrit_layer": [
+   {
+    "N": 1,
+    "k": 2,
+    "err": 1.2412670766236366e-16,
+    "leak": 0.0
+   },
+   {
+    "N": 2,
+    "k": 7,
+    "err": 2.925284931233429e-15,
+    "leak": 1.553258825187178e-15
+   },
+   {
+    "N": 3,
+    "k": 9,
+    "err": 3.615290246658486e-15,
+    "leak": 3.124773586150675e-15
+   }
+  ],
+  "point_11_N2_batched": {
+   "qubits": 21,
+   "max_err": 1.1050065994108396e-15,
+   "leak": 9.547918011776346e-15
+  }
+ },
+ "qubit": {
+  "11": {
+   "M": 11,
+   "unbatched_per_register": {
+    "W^dag": {
+     "rotations": 11,
+     "T": 75,
+     "cnot": 97
+    },
+    "W": {
+     "rotations": 11,
+     "T": 75,
+     "cnot": 97
+    },
+    "T^dag": {
+     "rotations": 3,
+     "T": 0,
+     "cnot": 4
+    }
+   },
+   "batched_per_register": {
+    "2": {
+     "rotations": 25.0,
+     "T": 200.0,
+     "cnot": 273.0,
+     "extra_qubits": 7
+    },
+    "4": {
+     "rotations": 18.75,
+     "T": 225.0,
+     "cnot": 360.5,
+     "extra_qubits": 15
+    },
+    "8": {
+     "rotations": 12.5,
+     "T": 237.5,
+     "cnot": 429.25,
+     "extra_qubits": 31
+    },
+    "16": {
+     "rotations": 7.8125,
+     "T": 243.75,
+     "cnot": 476.125,
+     "extra_qubits": 63
+    },
+    "32": {
+     "rotations": 4.6875,
+     "T": 246.875,
+     "cnot": 505.8125,
+     "extra_qubits": 127
+    },
+    "64": {
+     "rotations": 2.734375,
+     "T": 248.4375,
+     "cnot": 523.78125,
+     "extra_qubits": 255
+    },
+    "128": {
+     "rotations": 1.5625,
+     "T": 249.21875,
+     "cnot": 534.328125,
+     "extra_qubits": 511
+    },
+    "256": {
+     "rotations": 0.87890625,
+     "T": 249.609375,
+     "cnot": 540.3828125,
+     "extra_qubits": 1023
+    },
+    "512": {
+     "rotations": 0.48828125,
+     "T": 249.8046875,
+     "cnot": 543.80078125,
+     "extra_qubits": 2047
+    },
+    "1024": {
+     "rotations": 0.2685546875,
+     "T": 249.90234375,
+     "cnot": 545.705078125,
+     "extra_qubits": 4095
+    }
+   }
+  },
+  "20": {
+   "M": 20,
+   "unbatched_per_register": {
+    "W^dag": {
+     "rotations": 18,
+     "T": 145,
+     "cnot": 173
+    },
+    "W": {
+     "rotations": 18,
+     "T": 145,
+     "cnot": 173
+    },
+    "T^dag": {
+     "rotations": 5,
+     "T": 0,
+     "cnot": 4
+    }
+   },
+   "batched_per_register": {
+    "2": {
+     "rotations": 41.0,
+     "T": 372.0,
+     "cnot": 473.0,
+     "extra_qubits": 7
+    },
+    "4": {
+     "rotations": 30.75,
+     "T": 413.0,
+     "cnot": 616.5,
+     "extra_qubits": 15
+    },
+    "8": {
+     "rotations": 20.5,
+     "T": 433.5,
+     "cnot": 729.25,
+     "extra_qubits": 31
+    },
+    "16": {
+     "rotations": 12.8125,
+     "T": 443.75,
+     "cnot": 806.125,
+     "extra_qubits": 63
+    },
+    "32": {
+     "rotations": 7.6875,
+     "T": 448.875,
+     "cnot": 854.8125,
+     "extra_qubits": 127
+    },
+    "64": {
+     "rotations": 4.484375,
+     "T": 451.4375,
+     "cnot": 884.28125,
+     "extra_qubits": 255
+    },
+    "128": {
+     "rotations": 2.5625,
+     "T": 452.71875,
+     "cnot": 901.578125,
+     "extra_qubits": 511
+    },
+    "256": {
+     "rotations": 1.44140625,
+     "T": 453.359375,
+     "cnot": 911.5078125,
+     "extra_qubits": 1023
+    },
+    "512": {
+     "rotations": 0.80078125,
+     "T": 453.6796875,
+     "cnot": 917.11328125,
+     "extra_qubits": 2047
+    },
+    "1024": {
+     "rotations": 0.4404296875,
+     "T": 453.83984375,
+     "cnot": 920.236328125,
+     "extra_qubits": 4095
+    }
+   }
+  },
+  "28": {
+   "M": 28,
+   "unbatched_per_register": {
+    "W^dag": {
+     "rotations": 24,
+     "T": 408,
+     "cnot": 470
+    },
+    "W": {
+     "rotations": 24,
+     "T": 408,
+     "cnot": 470
+    },
+    "T^dag": {
+     "rotations": 6,
+     "T": 0,
+     "cnot": 4
+    }
+   },
+   "batched_per_register": {
+    "2": {
+     "rotations": 54.0,
+     "T": 924.0,
+     "cnot": 1106.0,
+     "extra_qubits": 9
+    },
+    "4": {
+     "rotations": 40.5,
+     "T": 978.0,
+     "cnot": 1295.0,
+     "extra_qubits": 19
+    },
+    "8": {
+     "rotations": 27.0,
+     "T": 1005.0,
+     "cnot": 1443.5,
+     "extra_qubits": 39
+    },
+    "16": {
+     "rotations": 16.875,
+     "T": 1018.5,
+     "cnot": 1544.75,
+     "extra_qubits": 79
+    },
+    "32": {
+     "rotations": 10.125,
+     "T": 1025.25,
+     "cnot": 1608.875,
+     "extra_qubits": 159
+    },
+    "64": {
+     "rotations": 5.90625,
+     "T": 1028.625,
+     "cnot": 1647.6875,
+     "extra_qubits": 319
+    },
+    "128": {
+     "rotations": 3.375,
+     "T": 1030.3125,
+     "cnot": 1670.46875,
+     "extra_qubits": 639
+    },
+    "256": {
+     "rotations": 1.8984375,
+     "T": 1031.15625,
+     "cnot": 1683.546875,
+     "extra_qubits": 1279
+    },
+    "512": {
+     "rotations": 1.0546875,
+     "T": 1031.578125,
+     "cnot": 1690.9296875,
+     "extra_qubits": 2559
+    },
+    "1024": {
+     "rotations": 0.580078125,
+     "T": 1031.7890625,
+     "cnot": 1695.04296875,
+     "extra_qubits": 5119
+    }
+   }
+  },
+  "35": {
+   "M": 35,
+   "unbatched_per_register": {
+    "W^dag": {
+     "rotations": 36,
+     "T": 384,
+     "cnot": 460
+    },
+    "W": {
+     "rotations": 36,
+     "T": 384,
+     "cnot": 460
+    },
+    "T^dag": {
+     "rotations": 7,
+     "T": 0,
+     "cnot": 6
+    }
+   },
+   "batched_per_register": {
+    "2": {
+     "rotations": 79.0,
+     "T": 926.0,
+     "cnot": 1163.0,
+     "extra_qubits": 11
+    },
+    "4": {
+     "rotations": 59.25,
+     "T": 1005.0,
+     "cnot": 1439.5,
+     "extra_qubits": 23
+    },
+    "8": {
+     "rotations": 39.5,
+     "T": 1044.5,
+     "cnot": 1656.75,
+     "extra_qubits": 47
+    },
+    "16": {
+     "rotations": 24.6875,
+     "T": 1064.25,
+     "cnot": 1804.875,
+     "extra_qubits": 95
+    },
+    "32": {
+     "rotations": 14.8125,
+     "T": 1074.125,
+     "cnot": 1898.6875,
+     "extra_qubits": 191
+    },
+    "64": {
+     "rotations": 8.640625,
+     "T": 1079.0625,
+     "cnot": 1955.46875,
+     "extra_qubits": 383
+    },
+    "128": {
+     "rotations": 4.9375,
+     "T": 1081.53125,
+     "cnot": 1988.796875,
+     "extra_qubits": 767
+    },
+    "256": {
+     "rotations": 2.77734375,
+     "T": 1082.765625,
+     "cnot": 2007.9296875,
+     "extra_qubits": 1535
+    },
+    "512": {
+     "rotations": 1.54296875,
+     "T": 1083.3828125,
+     "cnot": 2018.73046875,
+     "extra_qubits": 3071
+    },
+    "1024": {
+     "rotations": 0.8486328125,
+     "T": 1083.69140625,
+     "cnot": 2024.748046875,
+     "extra_qubits": 6143
+    }
+   }
+  },
+  "48": {
+   "M": 48,
+   "unbatched_per_register": {
+    "W^dag": {
+     "rotations": 44,
+     "T": 1042,
+     "cnot": 1147
+    },
+    "W": {
+     "rotations": 44,
+     "T": 1042,
+     "cnot": 1147
+    },
+    "T^dag": {
+     "rotations": 8,
+     "T": 0,
+     "cnot": 6
+    }
+   },
+   "batched_per_register": {
+    "2": {
+     "rotations": 96.0,
+     "T": 2276.0,
+     "cnot": 2588.0,
+     "extra_qubits": 13
+    },
+    "4": {
+     "rotations": 72.0,
+     "T": 2372.0,
+     "cnot": 2924.0,
+     "extra_qubits": 27
+    },
+    "8": {
+     "rotations": 48.0,
+     "T": 2420.0,
+     "cnot": 3188.0,
+     "extra_qubits": 55
+    },
+    "16": {
+     "rotations": 30.0,
+     "T": 2444.0,
+     "cnot": 3368.0,
+     "extra_qubits": 111
+    },
+    "32": {
+     "rotations": 18.0,
+     "T": 2456.0,
+     "cnot": 3482.0,
+     "extra_qubits": 223
+    },
+    "64": {
+     "rotations": 10.5,
+     "T": 2462.0,
+     "cnot": 3551.0,
+     "extra_qubits": 447
+    },
+    "128": {
+     "rotations": 6.0,
+     "T": 2465.0,
+     "cnot": 3591.5,
+     "extra_qubits": 895
+    },
+    "256": {
+     "rotations": 3.375,
+     "T": 2466.5,
+     "cnot": 3614.75,
+     "extra_qubits": 1791
+    },
+    "512": {
+     "rotations": 1.875,
+     "T": 2467.25,
+     "cnot": 3627.875,
+     "extra_qubits": 3583
+    },
+    "1024": {
+     "rotations": 1.03125,
+     "T": 2467.625,
+     "cnot": 3635.1875,
+     "extra_qubits": 7167
+    }
+   }
+  },
+  "50": {
+   "M": 50,
+   "unbatched_per_register": {
+    "W^dag": {
+     "rotations": 49,
+     "T": 702,
+     "cnot": 788
+    },
+    "W": {
+     "rotations": 49,
+     "T": 702,
+     "cnot": 788
+    },
+    "T^dag": {
+     "rotations": 7,
+     "T": 0,
+     "cnot": 6
+    }
+   },
+   "batched_per_register": {
+    "2": {
+     "rotations": 105.0,
+     "T": 1614.0,
+     "cnot": 1897.0,
+     "extra_qubits": 11
+    },
+    "4": {
+     "rotations": 78.75,
+     "T": 1719.0,
+     "cnot": 2264.5,
+     "extra_qubits": 23
+    },
+    "8": {
+     "rotations": 52.5,
+     "T": 1771.5,
+     "cnot": 2553.25,
+     "extra_qubits": 47
+    },
+    "16": {
+     "rotations": 32.8125,
+     "T": 1797.75,
+     "cnot": 2750.125,
+     "extra_qubits": 95
+    },
+    "32": {
+     "rotations": 19.6875,
+     "T": 1810.875,
+     "cnot": 2874.8125,
+     "extra_qubits": 191
+    },
+    "64": {
+     "rotations": 11.484375,
+     "T": 1817.4375,
+     "cnot": 2950.28125,
+     "extra_qubits": 383
+    },
+    "128": {
+     "rotations": 6.5625,
+     "T": 1820.71875,
+     "cnot": 2994.578125,
+     "extra_qubits": 767
+    },
+    "256": {
+     "rotations": 3.69140625,
+     "T": 1822.359375,
+     "cnot": 3020.0078125,
+     "extra_qubits": 1535
+    },
+    "512": {
+     "rotations": 2.05078125,
+     "T": 1823.1796875,
+     "cnot": 3034.36328125,
+     "extra_qubits": 3071
+    },
+    "1024": {
+     "rotations": 1.1279296875,
+     "T": 1823.58984375,
+     "cnot": 3042.361328125,
+     "extra_qubits": 6143
+    }
+   }
+  }
+ },
+ "qutrit_layer": {
+  "2": {
+   "general": {
+    "T": 30,
+    "zeta9": 0,
+    "single": 0,
+    "general": 4,
+    "nondiag": 0,
+    "sum": 60,
+    "qutrits": 7
+   },
+   "special": {
+    "T": 12,
+    "zeta9": 0,
+    "single": 0,
+    "general": 2,
+    "nondiag": 0,
+    "sum": 27,
+    "qutrits": 4
+   }
+  },
+  "4": {
+   "general": {
+    "T": 108,
+    "zeta9": 0,
+    "single": 0,
+    "general": 6,
+    "nondiag": 0,
+    "sum": 228,
+    "qutrits": 15
+   },
+   "special": {
+    "T": 48,
+    "zeta9": 0,
+    "single": 0,
+    "general": 3,
+    "nondiag": 0,
+    "sum": 108,
+    "qutrits": 8
+   }
+  },
+  "8": {
+   "general": {
+    "T": 288,
+    "zeta9": 0,
+    "single": 0,
+    "general": 8,
+    "nondiag": 0,
+    "sum": 618,
+    "qutrits": 31
+   },
+   "special": {
+    "T": 132,
+    "zeta9": 0,
+    "single": 0,
+    "general": 4,
+    "nondiag": 0,
+    "sum": 297,
+    "qutrits": 16
+   }
+  },
+  "16": {
+   "general": {
+    "T": 672,
+    "zeta9": 0,
+    "single": 0,
+    "general": 10,
+    "nondiag": 0,
+    "sum": 1452,
+    "qutrits": 63
+   },
+   "special": {
+    "T": 312,
+    "zeta9": 0,
+    "single": 0,
+    "general": 5,
+    "nondiag": 0,
+    "sum": 702,
+    "qutrits": 32
+   }
+  },
+  "32": {
+   "general": {
+    "T": 1464,
+    "zeta9": 0,
+    "single": 0,
+    "general": 12,
+    "nondiag": 0,
+    "sum": 3174,
+    "qutrits": 127
+   },
+   "special": {
+    "T": 684,
+    "zeta9": 0,
+    "single": 0,
+    "general": 6,
+    "nondiag": 0,
+    "sum": 1539,
+    "qutrits": 64
+   }
+  },
+  "64": {
+   "general": {
+    "T": 3072,
+    "zeta9": 0,
+    "single": 0,
+    "general": 14,
+    "nondiag": 0,
+    "sum": 6672,
+    "qutrits": 255
+   },
+   "special": {
+    "T": 1440,
+    "zeta9": 0,
+    "single": 0,
+    "general": 7,
+    "nondiag": 0,
+    "sum": 3240,
+    "qutrits": 128
+   }
+  },
+  "128": {
+   "general": {
+    "T": 6312,
+    "zeta9": 0,
+    "single": 0,
+    "general": 16,
+    "nondiag": 0,
+    "sum": 13722,
+    "qutrits": 511
+   },
+   "special": {
+    "T": 2964,
+    "zeta9": 0,
+    "single": 0,
+    "general": 8,
+    "nondiag": 0,
+    "sum": 6669,
+    "qutrits": 256
+   }
+  },
+  "256": {
+   "general": {
+    "T": 12816,
+    "zeta9": 0,
+    "single": 0,
+    "general": 18,
+    "nondiag": 0,
+    "sum": 27876,
+    "qutrits": 1023
+   },
+   "special": {
+    "T": 6024,
+    "zeta9": 0,
+    "single": 0,
+    "general": 9,
+    "nondiag": 0,
+    "sum": 13554,
+    "qutrits": 512
+   }
+  },
+  "512": {
+   "general": {
+    "T": 25848,
+    "zeta9": 0,
+    "single": 0,
+    "general": 20,
+    "nondiag": 0,
+    "sum": 56238,
+    "qutrits": 2047
+   },
+   "special": {
+    "T": 12156,
+    "zeta9": 0,
+    "single": 0,
+    "general": 10,
+    "nondiag": 0,
+    "sum": 27351,
+    "qutrits": 1024
+   }
+  },
+  "1024": {
+   "general": {
+    "T": 51936,
+    "zeta9": 0,
+    "single": 0,
+    "general": 22,
+    "nondiag": 0,
+    "sum": 113016,
+    "qutrits": 4095
+   },
+   "special": {
+    "T": 24432,
+    "zeta9": 0,
+    "single": 0,
+    "general": 11,
+    "nondiag": 0,
+    "sum": 54972,
+    "qutrits": 2048
+   }
+  }
+ }
+}

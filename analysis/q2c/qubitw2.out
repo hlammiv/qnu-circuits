@@ -1,0 +1,28 @@
+[    0.0s] W 11 {'rotations': 11, 'T': 75, 'cnot': 97, 'data_qubits': 5, 'ancillas': 3} free 9 T {'rotations': 3, 'T': 0, 'cnot': 4} {'err_c1': 2.7889621298163873e-16, 'err_c2': 2.2204550985832024e-16} 1.6634831361019521e-15
+[    0.1s] check point 11 2 pairwise {'qubits': 14, 'gates': 225, 'max_err': 3.9118687496351195e-16, 'max_leak': 3.774758283725532e-15}
+[    9.3s] check point 11 2 count {'qubits': 21, 'gates': 347, 'max_err': 3.2398021848425308e-16, 'max_leak': 2.220446049250313e-15}
+[    9.4s] cost 11 2 {'rotations': 3505, 'T': 26620, 'cnot': 37582, 'qubits': 26}
+[    9.4s] cost 11 4 {'rotations': 7340, 'T': 63800, 'cnot': 89464, 'qubits': 45}
+[   11.0s] cost 11 8 {'rotations': 14515, 'T': 148720, 'cnot': 206098, 'qubits': 80}
+[   11.0s] W 20 {'rotations': 18, 'T': 145, 'cnot': 173, 'data_qubits': 5, 'ancillas': 3} free 18 T {'rotations': 5, 'T': 0, 'cnot': 4} {'err_c1': 2.2345022895572745e-16, 'err_c2': 1.6669332553877424e-16} 9.229556361286354e-16
+[   11.0s] check point 20 2 pairwise {'qubits': 14, 'gates': 241, 'max_err': 4.0318795166576487e-16, 'max_leak': 4.218847493575595e-15}
+[   11.1s] cost 20 2 {'rotations': 12515, 'T': 100084, 'cnot': 129350, 'qubits': 26}
+[   11.1s] cost 20 4 {'rotations': 25816, 'T': 225320, 'cnot': 292760, 'qubits': 45}
+[   12.4s] cost 20 8 {'rotations': 51239, 'T': 500944, 'cnot': 650234, 'qubits': 80}
+[   12.7s] W 28 {'rotations': 24, 'T': 408, 'cnot': 470, 'data_qubits': 6, 'ancillas': 4} free 26 T {'rotations': 6, 'T': 0, 'cnot': 4} {'err_c1': 5.604298922870025e-16, 'err_c2': 4.452453707823766e-16} 7.079914249471707e-16
+[   12.9s] check point 28 2 pairwise {'qubits': 17, 'gates': 319, 'max_err': 2.7520391542096206e-16, 'max_leak': 2.886579864025407e-15}
+[   13.2s] cost 28 2 {'rotations': 25377, 'T': 382888, 'cnot': 457942, 'qubits': 29}
+[   13.3s] cost 28 4 {'rotations': 52008, 'T': 805904, 'cnot': 970224, 'qubits': 50}
+[   14.4s] cost 28 8 {'rotations': 103389, 'T': 1692064, 'cnot': 2043694, 'qubits': 89}
+[   14.8s] W 35 {'rotations': 36, 'T': 384, 'cnot': 460, 'data_qubits': 7, 'ancillas': 5} free 33 T {'rotations': 7, 'T': 0, 'cnot': 6} {'err_c1': 7.773595281248706e-16, 'err_c2': 7.216546151307655e-16} 3.594776377597013e-16
+[   20.1s] cost 35 2 {'rotations': 42697, 'T': 436248, 'cnot': 540710, 'qubits': 32}
+[   20.4s] cost 35 4 {'rotations': 86888, 'T': 920304, 'cnot': 1146160, 'qubits': 55}
+[   23.0s] cost 35 8 {'rotations': 173029, 'T': 1936224, 'cnot': 2415326, 'qubits': 98}
+[   25.6s] W 48 {'rotations': 44, 'T': 1042, 'cnot': 1147, 'data_qubits': 8, 'ancillas': 6} free 46 T {'rotations': 8, 'T': 0, 'cnot': 6} {'err_c1': 4.2119690107340164e-16, 'err_c2': 3.205500612285041e-16} 2.080433395273189e-15
+[  134.0s] cost 48 2 {'rotations': 74961, 'T': 1606000, 'cnot': 1801362, 'qubits': 35}
+[  137.4s] cost 48 4 {'rotations': 152112, 'T': 3282080, 'cnot': 3697624, 'qubits': 60}
+[  145.8s] cost 48 8 {'rotations': 303129, 'T': 6704320, 'cnot': 7575558, 'qubits': 107}
+[  149.9s] W 50 {'rotations': 49, 'T': 702, 'cnot': 788, 'data_qubits': 7, 'ancillas': 5} free 48 T {'rotations': 7, 'T': 0, 'cnot': 6} {'err_c1': 3.6100204087200164e-16, 'err_c2': 5.273678119355589e-16} 1.478238778954938e-15
+[  155.0s] cost 50 2 {'rotations': 84683, 'T': 1146096, 'cnot': 1320266, 'qubits': 32}
+[  155.3s] cost 50 4 {'rotations': 171640, 'T': 2364960, 'cnot': 2739072, 'qubits': 55}
+[  157.5s] cost 50 8 {'rotations': 342143, 'T': 4875456, 'cnot': 5665370, 'qubits': 98}

@@ -1,0 +1,19 @@
+[    0.0s] qubit hw [(1, 0.0, 0.0), (2, 1.6711069443220836e-16, 0.0), (3, 6.206335383118183e-17, 0.0), (4, 1.1443916996305594e-16, 0.0), (5, 1.1102230246251565e-16, 0.0), (6, 1.1857187100668868e-16, 0.0), (7, 4.654751537338637e-17, 0.0)]
+[    0.2s] qutrit layer [{'N': 1, 'k': 2, 'err': 1.2412670766236366e-16, 'leak': 0.0}, {'N': 2, 'k': 7, 'err': 2.925284931233429e-15, 'leak': 1.553258825187178e-15}, {'N': 3, 'k': 9, 'err': 3.615290246658486e-15, 'leak': 3.124773586150675e-15}]
+[   30.5s] batched point 2 {'qubits': 21, 'max_err': 1.1050065994108396e-15, 'leak': 9.547918011776346e-15}
+[   32.7s] qubit batched 11 {2: (25.0, 200.0), 8: (12.5, 237.5), 64: (2.73, 248.4), 1024: (0.27, 249.9)}
+[   36.2s] qubit batched 20 {2: (41.0, 372.0), 8: (20.5, 433.5), 64: (4.48, 451.4), 1024: (0.44, 453.8)}
+[   40.0s] qubit batched 28 {2: (54.0, 924.0), 8: (27.0, 1005.0), 64: (5.91, 1028.6), 1024: (0.58, 1031.8)}
+[   45.0s] qubit batched 35 {2: (79.0, 926.0), 8: (39.5, 1044.5), 64: (8.64, 1079.1), 1024: (0.85, 1083.7)}
+[   57.1s] qubit batched 48 {2: (96.0, 2276.0), 8: (48.0, 2420.0), 64: (10.5, 2462.0), 1024: (1.03, 2467.6)}
+[   68.4s] qubit batched 50 {2: (105.0, 1614.0), 8: (52.5, 1771.5), 64: (11.48, 1817.4), 1024: (1.13, 1823.6)}
+[   68.4s] qutrit layer 2 general {'T': 30, 'zeta9': 0, 'single': 0, 'general': 4, 'nondiag': 0, 'sum': 60, 'qutrits': 7} special {'T': 12, 'zeta9': 0, 'single': 0, 'general': 2, 'nondiag': 0, 'sum': 27, 'qutrits': 4}
+[   68.4s] qutrit layer 4 general {'T': 108, 'zeta9': 0, 'single': 0, 'general': 6, 'nondiag': 0, 'sum': 228, 'qutrits': 15} special {'T': 48, 'zeta9': 0, 'single': 0, 'general': 3, 'nondiag': 0, 'sum': 108, 'qutrits': 8}
+[   68.5s] qutrit layer 8 general {'T': 288, 'zeta9': 0, 'single': 0, 'general': 8, 'nondiag': 0, 'sum': 618, 'qutrits': 31} special {'T': 132, 'zeta9': 0, 'single': 0, 'general': 4, 'nondiag': 0, 'sum': 297, 'qutrits': 16}
+[   68.8s] qutrit layer 16 general {'T': 672, 'zeta9': 0, 'single': 0, 'general': 10, 'nondiag': 0, 'sum': 1452, 'qutrits': 63} special {'T': 312, 'zeta9': 0, 'single': 0, 'general': 5, 'nondiag': 0, 'sum': 702, 'qutrits': 32}
+[   69.1s] qutrit layer 32 general {'T': 1464, 'zeta9': 0, 'single': 0, 'general': 12, 'nondiag': 0, 'sum': 3174, 'qutrits': 127} special {'T': 684, 'zeta9': 0, 'single': 0, 'general': 6, 'nondiag': 0, 'sum': 1539, 'qutrits': 64}
+[   70.3s] qutrit layer 64 general {'T': 3072, 'zeta9': 0, 'single': 0, 'general': 14, 'nondiag': 0, 'sum': 6672, 'qutrits': 255} special {'T': 1440, 'zeta9': 0, 'single': 0, 'general': 7, 'nondiag': 0, 'sum': 3240, 'qutrits': 128}
+[   73.1s] qutrit layer 128 general {'T': 6312, 'zeta9': 0, 'single': 0, 'general': 16, 'nondiag': 0, 'sum': 13722, 'qutrits': 511} special {'T': 2964, 'zeta9': 0, 'single': 0, 'general': 8, 'nondiag': 0, 'sum': 6669, 'qutrits': 256}
+[   77.9s] qutrit layer 256 general {'T': 12816, 'zeta9': 0, 'single': 0, 'general': 18, 'nondiag': 0, 'sum': 27876, 'qutrits': 1023} special {'T': 6024, 'zeta9': 0, 'single': 0, 'general': 9, 'nondiag': 0, 'sum': 13554, 'qutrits': 512}
+[   88.3s] qutrit layer 512 general {'T': 25848, 'zeta9': 0, 'single': 0, 'general': 20, 'nondiag': 0, 'sum': 56238, 'qutrits': 2047} special {'T': 12156, 'zeta9': 0, 'single': 0, 'general': 10, 'nondiag': 0, 'sum': 27351, 'qutrits': 1024}
+[  107.6s] qutrit layer 1024 general {'T': 51936, 'zeta9': 0, 'single': 0, 'general': 22, 'nondiag': 0, 'sum': 113016, 'qutrits': 4095} special {'T': 24432, 'zeta9': 0, 'single': 0, 'general': 11, 'nondiag': 0, 'sum': 54972, 'qutrits': 2048}

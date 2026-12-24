@@ -1,0 +1,1684 @@
+{
+ "checks": {
+  "point_11_N2_pairwise": {
+   "qubits": 14,
+   "gates": 225,
+   "max_err": 3.9118687496351195e-16,
+   "max_leak": 3.774758283725532e-15
+  },
+  "point_11_N2_count": {
+   "qubits": 21,
+   "gates": 347,
+   "max_err": 3.2398021848425308e-16,
+   "max_leak": 2.220446049250313e-15
+  },
+  "point_20_N2_pairwise": {
+   "qubits": 14,
+   "gates": 241,
+   "max_err": 4.0318795166576487e-16,
+   "max_leak": 4.218847493575595e-15
+  },
+  "point_28_N2_pairwise": {
+   "qubits": 17,
+   "gates": 319,
+   "max_err": 2.7520391542096206e-16,
+   "max_leak": 2.886579864025407e-15
+  }
+ },
+ "W": {
+  "11": {
+   "M": 11,
+   "L": 28,
+   "zmax_flux": [
+    3,
+    true
+   ],
+   "qubits": 5,
+   "W": {
+    "rotations": 11,
+    "T": 75,
+    "cnot": 97,
+    "data_qubits": 5,
+    "ancillas": 3
+   },
+   "W_free_angles": 9,
+   "T^dag": {
+    "rotations": 3,
+    "T": 0,
+    "cnot": 4
+   },
+   "levels": [
+    {
+     "level": 0,
+     "use": "mux",
+     "nodes": 2,
+     "score_mux": 166,
+     "score_ind": 249
+    },
+    {
+     "level": 1,
+     "use": "ind",
+     "nodes": 2,
+     "score_mux": 332,
+     "score_ind": 174
+    },
+    {
+     "level": 2,
+     "use": "mux",
+     "nodes": 1,
+     "score_mux": 166,
+     "score_ind": 174
+    },
+    {
+     "level": 3,
+     "use": "ind",
+     "nodes": 5,
+     "score_mux": 498,
+     "score_ind": 476
+    }
+   ],
+   "err": {
+    "err_c1": 2.7889621298163873e-16,
+    "err_c2": 2.2204550985832024e-16
+   },
+   "T_phase_err": 1.6634831361019521e-15,
+   "old_W": {
+    "rotations": 14,
+    "cnot": 16,
+    "T": 2,
+    "data_qubits": 4,
+    "ancillas": 0
+   }
+  },
+  "20": {
+   "M": 20,
+   "L": 66,
+   "zmax_flux": [
+    4,
+    true
+   ],
+   "qubits": 5,
+   "W": {
+    "rotations": 18,
+    "T": 145,
+    "cnot": 173,
+    "data_qubits": 5,
+    "ancillas": 3
+   },
+   "W_free_angles": 18,
+   "T^dag": {
+    "rotations": 5,
+    "T": 0,
+    "cnot": 4
+   },
+   "levels": [
+    {
+     "level": 0,
+     "use": "mux",
+     "nodes": 2,
+     "score_mux": 166,
+     "score_ind": 249
+    },
+    {
+     "level": 1,
+     "use": "mux",
+     "nodes": 4,
+     "score_mux": 332,
+     "score_ind": 348
+    },
+    {
+     "level": 2,
+     "use": "ind",
+     "nodes": 5,
+     "score_mux": 581,
+     "score_ind": 456
+    },
+    {
+     "level": 3,
+     "use": "ind",
+     "nodes": 8,
+     "score_mux": 996,
+     "score_ind": 679
+    }
+   ],
+   "err": {
+    "err_c1": 2.2345022895572745e-16,
+    "err_c2": 1.6669332553877424e-16
+   },
+   "T_phase_err": 9.229556361286354e-16,
+   "old_W": {
+    "rotations": 30,
+    "cnot": 32,
+    "T": 2,
+    "data_qubits": 5,
+    "ancillas": 0
+   }
+  },
+  "28": {
+   "M": 28,
+   "L": 105,
+   "zmax_flux": [
+    3,
+    false
+   ],
+   "qubits": 6,
+   "W": {
+    "rotations": 24,
+    "T": 408,
+    "cnot": 470,
+    "data_qubits": 6,
+    "ancillas": 4
+   },
+   "W_free_angles": 26,
+   "T^dag": {
+    "rotations": 6,
+    "T": 0,
+    "cnot": 4
+   },
+   "levels": [
+    {
+     "level": 0,
+     "use": "mux",
+     "nodes": 2,
+     "score_mux": 83,
+     "score_ind": 249
+    },
+    {
+     "level": 1,
+     "use": "mux",
+     "nodes": 4,
+     "score_mux": 166,
+     "score_ind": 431
+    },
+    {
+     "level": 2,
+     "use": "ind",
+     "nodes": 5,
+     "score_mux": 664,
+     "score_ind": 455
+    },
+    {
+     "level": 3,
+     "use": "ind",
+     "nodes": 8,
+     "score_mux": 996,
+     "score_ind": 677
+    },
+    {
+     "level": 4,
+     "use": "ind",
+     "nodes": 16,
+     "score_mux": 1411,
+     "score_ind": 1005
+    }
+   ],
+   "err": {
+    "err_c1": 5.604298922870025e-16,
+    "err_c2": 4.452453707823766e-16
+   },
+   "T_phase_err": 7.079914249471707e-16,
+   "old_W": {
+    "rotations": 93,
+    "cnot": 97,
+    "T": 12,
+    "data_qubits": 5,
+    "ancillas": 3
+   }
+  },
+  "35": {
+   "M": 35,
+   "L": 125,
+   "zmax_flux": [
+    5,
+    true
+   ],
+   "qubits": 7,
+   "W": {
+    "rotations": 36,
+    "T": 384,
+    "cnot": 460,
+    "data_qubits": 7,
+    "ancillas": 5
+   },
+   "W_free_angles": 33,
+   "T^dag": {
+    "rotations": 7,
+    "T": 0,
+    "cnot": 6
+   },
+   "levels": [
+    {
+     "level": 0,
+     "use": "mux",
+     "nodes": 2,
+     "score_mux": 166,
+     "score_ind": 249
+    },
+    {
+     "level": 1,
+     "use": "ind",
+     "nodes": 2,
+     "score_mux": 332,
+     "score_ind": 257
+    },
+    {
+     "level": 2,
+     "use": "ind",
+     "nodes": 4,
+     "score_mux": 498,
+     "score_ind": 364
+    },
+    {
+     "level": 3,
+     "use": "ind",
+     "nodes": 1,
+     "score_mux": 415,
+     "score_ind": 178
+    },
+    {
+     "level": 4,
+     "use": "mux",
+     "nodes": 9,
+     "score_mux": 830,
+     "score_ind": 892
+    },
+    {
+     "level": 5,
+     "use": "ind",
+     "nodes": 16,
+     "score_mux": 1577,
+     "score_ind": 1567
+    }
+   ],
+   "err": {
+    "err_c1": 7.773595281248706e-16,
+    "err_c2": 7.216546151307655e-16
+   },
+   "T_phase_err": 3.594776377597013e-16,
+   "old_W": null
+  },
+  "48": {
+   "M": 48,
+   "L": 183,
+   "zmax_flux": [
+    4,
+    false
+   ],
+   "qubits": 8,
+   "W": {
+    "rotations": 44,
+    "T": 1042,
+    "cnot": 1147,
+    "data_qubits": 8,
+    "ancillas": 6
+   },
+   "W_free_angles": 46,
+   "T^dag": {
+    "rotations": 8,
+    "T": 0,
+    "cnot": 6
+   },
+   "levels": [
+    {
+     "level": 0,
+     "use": "mux",
+     "nodes": 2,
+     "score_mux": 83,
+     "score_ind": 249
+    },
+    {
+     "level": 1,
+     "use": "mux",
+     "nodes": 2,
+     "score_mux": 166,
+     "score_ind": 257
+    },
+    {
+     "level": 2,
+     "use": "mux",
+     "nodes": 4,
+     "score_mux": 249,
+     "score_ind": 447
+    },
+    {
+     "level": 3,
+     "use": "ind",
+     "nodes": 1,
+     "score_mux": 830,
+     "score_ind": 178
+    },
+    {
+     "level": 4,
+     "use": "ind",
+     "nodes": 9,
+     "score_mux": 831,
+     "score_ind": 725
+    },
+    {
+     "level": 5,
+     "use": "ind",
+     "nodes": 14,
+     "score_mux": 1411,
+     "score_ind": 1277
+    },
+    {
+     "level": 6,
+     "use": "ind",
+     "nodes": 24,
+     "score_mux": 2407,
+     "score_ind": 1990
+    }
+   ],
+   "err": {
+    "err_c1": 4.2119690107340164e-16,
+    "err_c2": 3.205500612285041e-16
+   },
+   "T_phase_err": 2.080433395273189e-15,
+   "old_W": null
+  },
+  "50": {
+   "M": 50,
+   "L": 190,
+   "zmax_flux": [
+    6,
+    true
+   ],
+   "qubits": 7,
+   "W": {
+    "rotations": 49,
+    "T": 702,
+    "cnot": 788,
+    "data_qubits": 7,
+    "ancillas": 5
+   },
+   "W_free_angles": 48,
+   "T^dag": {
+    "rotations": 7,
+    "T": 0,
+    "cnot": 6
+   },
+   "levels": [
+    {
+     "level": 0,
+     "use": "mux",
+     "nodes": 2,
+     "score_mux": 166,
+     "score_ind": 249
+    },
+    {
+     "level": 1,
+     "use": "ind",
+     "nodes": 2,
+     "score_mux": 332,
+     "score_ind": 257
+    },
+    {
+     "level": 2,
+     "use": "mux",
+     "nodes": 6,
+     "score_mux": 498,
+     "score_ind": 546
+    },
+    {
+     "level": 3,
+     "use": "ind",
+     "nodes": 7,
+     "score_mux": 913,
+     "score_ind": 748
+    },
+    {
+     "level": 4,
+     "use": "ind",
+     "nodes": 11,
+     "score_mux": 1494,
+     "score_ind": 1090
+    },
+    {
+     "level": 5,
+     "use": "ind",
+     "nodes": 21,
+     "score_mux": 2407,
+     "score_ind": 2000
+    }
+   ],
+   "err": {
+    "err_c1": 3.6100204087200164e-16,
+    "err_c2": 5.273678119355589e-16
+   },
+   "T_phase_err": 1.478238778954938e-15,
+   "old_W": null
+  }
+ },
+ "costs": {
+  "11": {
+   "points_per_step": 55,
+   "kinetic_per_register": {
+    "rotations": 20,
+    "T": 0,
+    "cnot": 36
+   },
+   "rows": {
+    "2": {
+     "per_point": {
+      "W^dag": {
+       "rotations": 22,
+       "T": 150,
+       "cnot": 194
+      },
+      "flags": {
+       "rotations": 0,
+       "T": 24,
+       "cnot": 22
+      },
+      "D1": {
+       "rotations": 3,
+       "T": 48,
+       "cnot": 82
+      },
+      "U2^dag": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D2": {
+       "rotations": 5,
+       "T": 48,
+       "cnot": 82
+      },
+      "U3^dag U2": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D3": {
+       "rotations": 5,
+       "T": 48,
+       "cnot": 82
+      },
+      "U3": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "flags^dag": {
+       "rotations": 0,
+       "T": 16,
+       "cnot": 18
+      },
+      "W": {
+       "rotations": 22,
+       "T": 150,
+       "cnot": 194
+      },
+      "T^dag": {
+       "rotations": 6,
+       "T": 0,
+       "cnot": 8
+      }
+     },
+     "per_step": {
+      "rotations": 3505,
+      "T": 26620,
+      "cnot": 37582,
+      "qubits": 26
+     }
+    },
+    "4": {
+     "per_point": {
+      "W^dag": {
+       "rotations": 44,
+       "T": 300,
+       "cnot": 388
+      },
+      "flags": {
+       "rotations": 0,
+       "T": 48,
+       "cnot": 44
+      },
+      "D1": {
+       "rotations": 8,
+       "T": 160,
+       "cnot": 248
+      },
+      "U2^dag": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D2": {
+       "rotations": 12,
+       "T": 160,
+       "cnot": 252
+      },
+      "U3^dag U2": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D3": {
+       "rotations": 12,
+       "T": 160,
+       "cnot": 252
+      },
+      "U3": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "flags^dag": {
+       "rotations": 0,
+       "T": 32,
+       "cnot": 36
+      },
+      "W": {
+       "rotations": 44,
+       "T": 300,
+       "cnot": 388
+      },
+      "T^dag": {
+       "rotations": 12,
+       "T": 0,
+       "cnot": 16
+      }
+     },
+     "per_step": {
+      "rotations": 7340,
+      "T": 63800,
+      "cnot": 89464,
+      "qubits": 45
+     }
+    },
+    "8": {
+     "per_point": {
+      "W^dag": {
+       "rotations": 88,
+       "T": 600,
+       "cnot": 776
+      },
+      "flags": {
+       "rotations": 0,
+       "T": 96,
+       "cnot": 88
+      },
+      "D1": {
+       "rotations": 15,
+       "T": 448,
+       "cnot": 658
+      },
+      "U2^dag": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D2": {
+       "rotations": 23,
+       "T": 448,
+       "cnot": 670
+      },
+      "U3^dag U2": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D3": {
+       "rotations": 23,
+       "T": 448,
+       "cnot": 670
+      },
+      "U3": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "flags^dag": {
+       "rotations": 0,
+       "T": 64,
+       "cnot": 72
+      },
+      "W": {
+       "rotations": 88,
+       "T": 600,
+       "cnot": 776
+      },
+      "T^dag": {
+       "rotations": 24,
+       "T": 0,
+       "cnot": 32
+      }
+     },
+     "per_step": {
+      "rotations": 14515,
+      "T": 148720,
+      "cnot": 206098,
+      "qubits": 80
+     }
+    }
+   }
+  },
+  "20": {
+   "points_per_step": 131,
+   "kinetic_per_register": {
+    "rotations": 35,
+    "T": 0,
+    "cnot": 92
+   },
+   "rows": {
+    "2": {
+     "per_point": {
+      "W^dag": {
+       "rotations": 36,
+       "T": 290,
+       "cnot": 346
+      },
+      "flags": {
+       "rotations": 0,
+       "T": 24,
+       "cnot": 22
+      },
+      "D1": {
+       "rotations": 3,
+       "T": 48,
+       "cnot": 82
+      },
+      "U2^dag": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D2": {
+       "rotations": 5,
+       "T": 48,
+       "cnot": 82
+      },
+      "U3^dag U2": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D3": {
+       "rotations": 5,
+       "T": 48,
+       "cnot": 82
+      },
+      "U3": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "flags^dag": {
+       "rotations": 0,
+       "T": 16,
+       "cnot": 18
+      },
+      "W": {
+       "rotations": 36,
+       "T": 290,
+       "cnot": 346
+      },
+      "T^dag": {
+       "rotations": 10,
+       "T": 0,
+       "cnot": 8
+      }
+     },
+     "per_step": {
+      "rotations": 12515,
+      "T": 100084,
+      "cnot": 129350,
+      "qubits": 26
+     }
+    },
+    "4": {
+     "per_point": {
+      "W^dag": {
+       "rotations": 72,
+       "T": 580,
+       "cnot": 692
+      },
+      "flags": {
+       "rotations": 0,
+       "T": 48,
+       "cnot": 44
+      },
+      "D1": {
+       "rotations": 8,
+       "T": 160,
+       "cnot": 248
+      },
+      "U2^dag": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D2": {
+       "rotations": 12,
+       "T": 160,
+       "cnot": 252
+      },
+      "U3^dag U2": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D3": {
+       "rotations": 12,
+       "T": 160,
+       "cnot": 252
+      },
+      "U3": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "flags^dag": {
+       "rotations": 0,
+       "T": 32,
+       "cnot": 36
+      },
+      "W": {
+       "rotations": 72,
+       "T": 580,
+       "cnot": 692
+      },
+      "T^dag": {
+       "rotations": 20,
+       "T": 0,
+       "cnot": 16
+      }
+     },
+     "per_step": {
+      "rotations": 25816,
+      "T": 225320,
+      "cnot": 292760,
+      "qubits": 45
+     }
+    },
+    "8": {
+     "per_point": {
+      "W^dag": {
+       "rotations": 144,
+       "T": 1160,
+       "cnot": 1384
+      },
+      "flags": {
+       "rotations": 0,
+       "T": 96,
+       "cnot": 88
+      },
+      "D1": {
+       "rotations": 15,
+       "T": 448,
+       "cnot": 658
+      },
+      "U2^dag": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D2": {
+       "rotations": 23,
+       "T": 448,
+       "cnot": 670
+      },
+      "U3^dag U2": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D3": {
+       "rotations": 23,
+       "T": 448,
+       "cnot": 670
+      },
+      "U3": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "flags^dag": {
+       "rotations": 0,
+       "T": 64,
+       "cnot": 72
+      },
+      "W": {
+       "rotations": 144,
+       "T": 1160,
+       "cnot": 1384
+      },
+      "T^dag": {
+       "rotations": 40,
+       "T": 0,
+       "cnot": 32
+      }
+     },
+     "per_step": {
+      "rotations": 51239,
+      "T": 500944,
+      "cnot": 650234,
+      "qubits": 80
+     }
+    }
+   }
+  },
+  "28": {
+   "points_per_step": 209,
+   "kinetic_per_register": {
+    "rotations": 44,
+    "T": 0,
+    "cnot": 116
+   },
+   "rows": {
+    "2": {
+     "per_point": {
+      "W^dag": {
+       "rotations": 48,
+       "T": 816,
+       "cnot": 940
+      },
+      "flags": {
+       "rotations": 0,
+       "T": 32,
+       "cnot": 30
+      },
+      "D1": {
+       "rotations": 3,
+       "T": 48,
+       "cnot": 82
+      },
+      "U2^dag": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D2": {
+       "rotations": 5,
+       "T": 48,
+       "cnot": 82
+      },
+      "U3^dag U2": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D3": {
+       "rotations": 5,
+       "T": 48,
+       "cnot": 82
+      },
+      "U3": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "flags^dag": {
+       "rotations": 0,
+       "T": 24,
+       "cnot": 26
+      },
+      "W": {
+       "rotations": 48,
+       "T": 816,
+       "cnot": 940
+      },
+      "T^dag": {
+       "rotations": 12,
+       "T": 0,
+       "cnot": 8
+      }
+     },
+     "per_step": {
+      "rotations": 25377,
+      "T": 382888,
+      "cnot": 457942,
+      "qubits": 29
+     }
+    },
+    "4": {
+     "per_point": {
+      "W^dag": {
+       "rotations": 96,
+       "T": 1632,
+       "cnot": 1880
+      },
+      "flags": {
+       "rotations": 0,
+       "T": 64,
+       "cnot": 60
+      },
+      "D1": {
+       "rotations": 8,
+       "T": 160,
+       "cnot": 248
+      },
+      "U2^dag": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D2": {
+       "rotations": 12,
+       "T": 160,
+       "cnot": 252
+      },
+      "U3^dag U2": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D3": {
+       "rotations": 12,
+       "T": 160,
+       "cnot": 252
+      },
+      "U3": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "flags^dag": {
+       "rotations": 0,
+       "T": 48,
+       "cnot": 52
+      },
+      "W": {
+       "rotations": 96,
+       "T": 1632,
+       "cnot": 1880
+      },
+      "T^dag": {
+       "rotations": 24,
+       "T": 0,
+       "cnot": 16
+      }
+     },
+     "per_step": {
+      "rotations": 52008,
+      "T": 805904,
+      "cnot": 970224,
+      "qubits": 50
+     }
+    },
+    "8": {
+     "per_point": {
+      "W^dag": {
+       "rotations": 192,
+       "T": 3264,
+       "cnot": 3760
+      },
+      "flags": {
+       "rotations": 0,
+       "T": 128,
+       "cnot": 120
+      },
+      "D1": {
+       "rotations": 15,
+       "T": 448,
+       "cnot": 658
+      },
+      "U2^dag": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D2": {
+       "rotations": 23,
+       "T": 448,
+       "cnot": 670
+      },
+      "U3^dag U2": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D3": {
+       "rotations": 23,
+       "T": 448,
+       "cnot": 670
+      },
+      "U3": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "flags^dag": {
+       "rotations": 0,
+       "T": 96,
+       "cnot": 104
+      },
+      "W": {
+       "rotations": 192,
+       "T": 3264,
+       "cnot": 3760
+      },
+      "T^dag": {
+       "rotations": 48,
+       "T": 0,
+       "cnot": 32
+      }
+     },
+     "per_step": {
+      "rotations": 103389,
+      "T": 1692064,
+      "cnot": 2043694,
+      "qubits": 89
+     }
+    }
+   }
+  },
+  "35": {
+   "points_per_step": 249,
+   "kinetic_per_register": {
+    "rotations": 59,
+    "T": 0,
+    "cnot": 190
+   },
+   "rows": {
+    "2": {
+     "per_point": {
+      "W^dag": {
+       "rotations": 72,
+       "T": 768,
+       "cnot": 920
+      },
+      "flags": {
+       "rotations": 0,
+       "T": 40,
+       "cnot": 38
+      },
+      "D1": {
+       "rotations": 3,
+       "T": 48,
+       "cnot": 82
+      },
+      "U2^dag": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D2": {
+       "rotations": 5,
+       "T": 48,
+       "cnot": 82
+      },
+      "U3^dag U2": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D3": {
+       "rotations": 5,
+       "T": 48,
+       "cnot": 82
+      },
+      "U3": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "flags^dag": {
+       "rotations": 0,
+       "T": 32,
+       "cnot": 34
+      },
+      "W": {
+       "rotations": 72,
+       "T": 768,
+       "cnot": 920
+      },
+      "T^dag": {
+       "rotations": 14,
+       "T": 0,
+       "cnot": 12
+      }
+     },
+     "per_step": {
+      "rotations": 42697,
+      "T": 436248,
+      "cnot": 540710,
+      "qubits": 32
+     }
+    },
+    "4": {
+     "per_point": {
+      "W^dag": {
+       "rotations": 144,
+       "T": 1536,
+       "cnot": 1840
+      },
+      "flags": {
+       "rotations": 0,
+       "T": 80,
+       "cnot": 76
+      },
+      "D1": {
+       "rotations": 8,
+       "T": 160,
+       "cnot": 248
+      },
+      "U2^dag": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D2": {
+       "rotations": 12,
+       "T": 160,
+       "cnot": 252
+      },
+      "U3^dag U2": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D3": {
+       "rotations": 12,
+       "T": 160,
+       "cnot": 252
+      },
+      "U3": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "flags^dag": {
+       "rotations": 0,
+       "T": 64,
+       "cnot": 68
+      },
+      "W": {
+       "rotations": 144,
+       "T": 1536,
+       "cnot": 1840
+      },
+      "T^dag": {
+       "rotations": 28,
+       "T": 0,
+       "cnot": 24
+      }
+     },
+     "per_step": {
+      "rotations": 86888,
+      "T": 920304,
+      "cnot": 1146160,
+      "qubits": 55
+     }
+    },
+    "8": {
+     "per_point": {
+      "W^dag": {
+       "rotations": 288,
+       "T": 3072,
+       "cnot": 3680
+      },
+      "flags": {
+       "rotations": 0,
+       "T": 160,
+       "cnot": 152
+      },
+      "D1": {
+       "rotations": 15,
+       "T": 448,
+       "cnot": 658
+      },
+      "U2^dag": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D2": {
+       "rotations": 23,
+       "T": 448,
+       "cnot": 670
+      },
+      "U3^dag U2": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D3": {
+       "rotations": 23,
+       "T": 448,
+       "cnot": 670
+      },
+      "U3": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "flags^dag": {
+       "rotations": 0,
+       "T": 128,
+       "cnot": 136
+      },
+      "W": {
+       "rotations": 288,
+       "T": 3072,
+       "cnot": 3680
+      },
+      "T^dag": {
+       "rotations": 56,
+       "T": 0,
+       "cnot": 48
+      }
+     },
+     "per_step": {
+      "rotations": 173029,
+      "T": 1936224,
+      "cnot": 2415326,
+      "qubits": 98
+     }
+    }
+   }
+  },
+  "48": {
+   "points_per_step": 365,
+   "kinetic_per_register": {
+    "rotations": 68,
+    "T": 0,
+    "cnot": 226
+   },
+   "rows": {
+    "2": {
+     "per_point": {
+      "W^dag": {
+       "rotations": 88,
+       "T": 2084,
+       "cnot": 2294
+      },
+      "flags": {
+       "rotations": 0,
+       "T": 48,
+       "cnot": 46
+      },
+      "D1": {
+       "rotations": 3,
+       "T": 48,
+       "cnot": 82
+      },
+      "U2^dag": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D2": {
+       "rotations": 5,
+       "T": 48,
+       "cnot": 82
+      },
+      "U3^dag U2": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D3": {
+       "rotations": 5,
+       "T": 48,
+       "cnot": 82
+      },
+      "U3": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "flags^dag": {
+       "rotations": 0,
+       "T": 40,
+       "cnot": 42
+      },
+      "W": {
+       "rotations": 88,
+       "T": 2084,
+       "cnot": 2294
+      },
+      "T^dag": {
+       "rotations": 16,
+       "T": 0,
+       "cnot": 12
+      }
+     },
+     "per_step": {
+      "rotations": 74961,
+      "T": 1606000,
+      "cnot": 1801362,
+      "qubits": 35
+     }
+    },
+    "4": {
+     "per_point": {
+      "W^dag": {
+       "rotations": 176,
+       "T": 4168,
+       "cnot": 4588
+      },
+      "flags": {
+       "rotations": 0,
+       "T": 96,
+       "cnot": 92
+      },
+      "D1": {
+       "rotations": 8,
+       "T": 160,
+       "cnot": 248
+      },
+      "U2^dag": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D2": {
+       "rotations": 12,
+       "T": 160,
+       "cnot": 252
+      },
+      "U3^dag U2": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D3": {
+       "rotations": 12,
+       "T": 160,
+       "cnot": 252
+      },
+      "U3": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "flags^dag": {
+       "rotations": 0,
+       "T": 80,
+       "cnot": 84
+      },
+      "W": {
+       "rotations": 176,
+       "T": 4168,
+       "cnot": 4588
+      },
+      "T^dag": {
+       "rotations": 32,
+       "T": 0,
+       "cnot": 24
+      }
+     },
+     "per_step": {
+      "rotations": 152112,
+      "T": 3282080,
+      "cnot": 3697624,
+      "qubits": 60
+     }
+    },
+    "8": {
+     "per_point": {
+      "W^dag": {
+       "rotations": 352,
+       "T": 8336,
+       "cnot": 9176
+      },
+      "flags": {
+       "rotations": 0,
+       "T": 192,
+       "cnot": 184
+      },
+      "D1": {
+       "rotations": 15,
+       "T": 448,
+       "cnot": 658
+      },
+      "U2^dag": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D2": {
+       "rotations": 23,
+       "T": 448,
+       "cnot": 670
+      },
+      "U3^dag U2": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D3": {
+       "rotations": 23,
+       "T": 448,
+       "cnot": 670
+      },
+      "U3": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "flags^dag": {
+       "rotations": 0,
+       "T": 160,
+       "cnot": 168
+      },
+      "W": {
+       "rotations": 352,
+       "T": 8336,
+       "cnot": 9176
+      },
+      "T^dag": {
+       "rotations": 64,
+       "T": 0,
+       "cnot": 48
+      }
+     },
+     "per_step": {
+      "rotations": 303129,
+      "T": 6704320,
+      "cnot": 7575558,
+      "qubits": 107
+     }
+    }
+   }
+  },
+  "50": {
+   "points_per_step": 379,
+   "kinetic_per_register": {
+    "rotations": 83,
+    "T": 0,
+    "cnot": 294
+   },
+   "rows": {
+    "2": {
+     "per_point": {
+      "W^dag": {
+       "rotations": 98,
+       "T": 1404,
+       "cnot": 1576
+      },
+      "flags": {
+       "rotations": 0,
+       "T": 40,
+       "cnot": 38
+      },
+      "D1": {
+       "rotations": 3,
+       "T": 48,
+       "cnot": 82
+      },
+      "U2^dag": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D2": {
+       "rotations": 5,
+       "T": 48,
+       "cnot": 82
+      },
+      "U3^dag U2": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D3": {
+       "rotations": 5,
+       "T": 48,
+       "cnot": 82
+      },
+      "U3": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "flags^dag": {
+       "rotations": 0,
+       "T": 32,
+       "cnot": 34
+      },
+      "W": {
+       "rotations": 98,
+       "T": 1404,
+       "cnot": 1576
+      },
+      "T^dag": {
+       "rotations": 14,
+       "T": 0,
+       "cnot": 12
+      }
+     },
+     "per_step": {
+      "rotations": 84683,
+      "T": 1146096,
+      "cnot": 1320266,
+      "qubits": 32
+     }
+    },
+    "4": {
+     "per_point": {
+      "W^dag": {
+       "rotations": 196,
+       "T": 2808,
+       "cnot": 3152
+      },
+      "flags": {
+       "rotations": 0,
+       "T": 80,
+       "cnot": 76
+      },
+      "D1": {
+       "rotations": 8,
+       "T": 160,
+       "cnot": 248
+      },
+      "U2^dag": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D2": {
+       "rotations": 12,
+       "T": 160,
+       "cnot": 252
+      },
+      "U3^dag U2": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D3": {
+       "rotations": 12,
+       "T": 160,
+       "cnot": 252
+      },
+      "U3": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "flags^dag": {
+       "rotations": 0,
+       "T": 64,
+       "cnot": 68
+      },
+      "W": {
+       "rotations": 196,
+       "T": 2808,
+       "cnot": 3152
+      },
+      "T^dag": {
+       "rotations": 28,
+       "T": 0,
+       "cnot": 24
+      }
+     },
+     "per_step": {
+      "rotations": 171640,
+      "T": 2364960,
+      "cnot": 2739072,
+      "qubits": 55
+     }
+    },
+    "8": {
+     "per_point": {
+      "W^dag": {
+       "rotations": 392,
+       "T": 5616,
+       "cnot": 6304
+      },
+      "flags": {
+       "rotations": 0,
+       "T": 160,
+       "cnot": 152
+      },
+      "D1": {
+       "rotations": 15,
+       "T": 448,
+       "cnot": 658
+      },
+      "U2^dag": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D2": {
+       "rotations": 23,
+       "T": 448,
+       "cnot": 670
+      },
+      "U3^dag U2": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "D3": {
+       "rotations": 23,
+       "T": 448,
+       "cnot": 670
+      },
+      "U3": {
+       "rotations": 0,
+       "T": 0,
+       "cnot": 0
+      },
+      "flags^dag": {
+       "rotations": 0,
+       "T": 128,
+       "cnot": 136
+      },
+      "W": {
+       "rotations": 392,
+       "T": 5616,
+       "cnot": 6304
+      },
+      "T^dag": {
+       "rotations": 56,
+       "T": 0,
+       "cnot": 48
+      }
+     },
+     "per_step": {
+      "rotations": 342143,
+      "T": 4875456,
+      "cnot": 5665370,
+      "qubits": 98
+     }
+    }
+   }
+  }
+ }
+}

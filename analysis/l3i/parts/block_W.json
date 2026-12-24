@@ -1,0 +1,59 @@
+{
+ "11": {
+  "pair": 10,
+  "W_teq": 9587.869430050727,
+  "W_steps": 13,
+  "W_census": {
+   "T": 264,
+   "zeta9": 14,
+   "single": 0,
+   "general": 0,
+   "nondiag": 21
+  },
+  "Tdag": {
+   "general": 4,
+   "single": 0,
+   "zeta9": 0,
+   "T": 0,
+   "clifford": 0
+  }
+ },
+ "20": {
+  "pair": 12,
+  "W_teq": 17799.75751295135,
+  "W_steps": 21,
+  "W_census": {
+   "T": 504,
+   "zeta9": 21,
+   "single": 0,
+   "general": 0,
+   "nondiag": 39
+  },
+  "Tdag": {
+   "general": 4,
+   "single": 0,
+   "zeta9": 0,
+   "T": 0,
+   "clifford": 0
+  }
+ },
+ "28": {
+  "pair": 1,
+  "W_teq": 28362.28117443548,
+  "W_steps": 34,
+  "W_census": {
+   "T": 864,
+   "zeta9": 34,
+   "single": 0,
+   "general": 0,
+   "nondiag": 62
+  },
+  "Tdag": {
+   "general": 4,
+   "single": 0,
+   "zeta9": 0,
+   "T": 0,
+   "clifford": 0
+  }
+ }
+}

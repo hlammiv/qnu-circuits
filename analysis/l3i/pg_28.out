@@ -1,0 +1,9 @@
+  Q = Q[:, :3] * (np.diag(r)[:3] / np.abs(np.diag(r)[:3]))
+  V = Vq * (np.diag(r2) / np.abs(np.diag(r2)))
+   junction 0: 28 steps, teq 24270 (min any 24270, median 29277), probe None
+   junction 1: 30 steps, teq 25209 (min any 25209, median 30152), probe None
+   junction 2: 30 steps, teq 25209 (min any 25209, median 30677), probe None
+[pg] junction 0: nondiag form {'T': 768, 'zeta9': 28, 'single': 0, 'general': 0, 'nondiag': 53}  pg form {'T': 768, 'zeta9': 28, 'single': 0, 'general': 112, 'nondiag': 0}
+[pg] junction 1: nondiag form {'T': 816, 'zeta9': 30, 'single': 0, 'general': 0, 'nondiag': 55}  pg form {'T': 816, 'zeta9': 30, 'single': 0, 'general': 128, 'nondiag': 0}
+[pg] junction 2: nondiag form {'T': 816, 'zeta9': 30, 'single': 0, 'general': 0, 'nondiag': 55}  pg form {'T': 816, 'zeta9': 30, 'single': 0, 'general': 122, 'nondiag': 0}
+[pg] grid 28: mean {'nondiag_form': {'T': 800.0, 'zeta9': 29.333333333333332, 'single': 0.0, 'general': 0.0, 'nondiag': 54.333333333333336}, 'pg_form': {'T': 800.0, 'zeta9': 29.333333333333332, 'single': 0.0, 'general': 120.66666666666667, 'nondiag': 0.0}}; U frames {'U2^dag': {'diag': 5, 'boundary': 2, 'interior': 3}, 'U3^dag U2': {'diag': 5, 'boundary': 2, 'interior': 3}, 'U3': {'diag': 5, 'boundary': 2, 'interior': 3}}; 600 s

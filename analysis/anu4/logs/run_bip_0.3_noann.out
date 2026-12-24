@@ -1,0 +1,4 @@
+[    1.4s] sector 11 2 2 bip Z (4, 6) dim 153
+[    1.5s] H built nnz 1557 herm err 5.2899300162550956e-17
+[    1.6s] evolved (153, 241) norm drift 1.9984014443252818e-15
+[    1.6s] wrote 11_22_bip_mu0.3_noann pair_x(t_end) 0.27142388542710305

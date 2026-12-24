@@ -1,0 +1,42 @@
+{
+ "grid": "11",
+ "N": 4,
+ "mode": "nt",
+ "qutrits": 32,
+ "qubits": 64,
+ "per_step": {
+  "cnot": 364482,
+  "cnot_depth": 99245,
+  "T": 321816,
+  "rot": 31848,
+  "clifford_1q": 1304,
+  "u1q": 50624,
+  "nonclifford_depth": 69127,
+  "n_gates": 770074
+ },
+ "qutrit_per_step": {
+  "sum": 26818,
+  "depth2": 7521,
+  "native": 0,
+  "T": 2640,
+  "t_depth": 660,
+  "zeta9": 22440,
+  "single": 2228,
+  "general": 932,
+  "nondiag": 11224,
+  "rot": 2228,
+  "fix": 34596,
+  "n1": 52664,
+  "units_i": 36824,
+  "units_ii": 26540
+ },
+ "gate_types_per_step": {
+  "1q identity": 880,
+  "1q non-monomial": 9904,
+  "SUM-type": 26818,
+  "1q diagonal": 20096,
+  "1q monomial": 440
+ },
+ "n_fits": 47,
+ "s": 36.6
+}

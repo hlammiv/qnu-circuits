@@ -40,7 +40,18 @@ from qnu import countpair as CP  # noqa: E402
 from qnu import ftmbu as FM  # noqa: E402
 from qnu import ntbeam as NB  # noqa: E402
 from qnu import twirl as TW  # noqa: E402
-from qnu.qutrit_sim import SUM, SUM_DAG  # noqa: E402
+from qnu.qutrit_sim import SUM, SUM_DAG, Circuit  # noqa: E402
+
+# The prep is excluded from every count here, and antisymmetrizers exist only for N = 2, 3.
+# For N > 3 the builders get an empty prep so the step itself can still be priced.
+_prep_circuit = AY.prep_circuit
+
+
+def _prep_or_empty(spec, L, mode="nt", **kw):
+    return _prep_circuit(spec, L, mode, **kw) if L.N <= 3 else Circuit(L.k)
+
+
+AY.prep_circuit = _prep_or_empty
 
 GRIDS = {"11": (3, True), "20": (4, True), "28": (3, False)}
 P = q1.P                       # same parameters as Q1

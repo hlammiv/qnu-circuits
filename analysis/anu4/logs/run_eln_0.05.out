@@ -1,0 +1,4 @@
+[    1.3s] sector 11 2 2 eln Z (4, 0) dim 1557
+[    1.5s] H built nnz 39693 herm err 1.1108885815044498e-17
+[    1.7s] evolved (1557, 241) norm drift 1.7763568394002505e-15
+[    1.7s] wrote 11_22_eln_mu0.05 pair_x(t_end) 2.1001040654566268

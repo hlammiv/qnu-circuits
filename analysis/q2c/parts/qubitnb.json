@@ -1,0 +1,3839 @@
+{
+ "checks": {
+  "flavor_sum": {
+   "c2": 0.0,
+   "mub": 4.441722337838912e-16
+  },
+  "mub_1_1": {
+   "qubits": 18,
+   "gates": 986,
+   "max_err": 4.637036235508847e-16,
+   "leak": 1.5543122344752192e-15
+  },
+  "c2_1_1": {
+   "qubits": 18,
+   "gates": 1554,
+   "max_err": 8.103442796743743e-16,
+   "leak": 1.2212453270876722e-14
+  }
+ },
+ "costs": {
+  "1_1": {
+   "qubit_mub": {
+    "per_point": {
+     "rotations": 284,
+     "T": 272,
+     "cnot": 556
+    },
+    "per_step": {
+     "rotations": 22436,
+     "T": 21488,
+     "cnot": 43924
+    },
+    "qubits": 18,
+    "pieces": {
+     "W^dag": {
+      "rotations": 28,
+      "T": 4,
+      "cnot": 32
+     },
+     "flags": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 14
+     },
+     "U0^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V00^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "D00": {
+      "rotations": 3,
+      "T": 12,
+      "cnot": 22
+     },
+     "V01^dag": {
+      "rotations": 8,
+      "T": 8,
+      "cnot": 16
+     },
+     "D01": {
+      "rotations": 3,
+      "T": 12,
+      "cnot": 22
+     },
+     "V02^dag": {
+      "rotations": 18,
+      "T": 8,
+      "cnot": 16
+     },
+     "D02": {
+      "rotations": 3,
+      "T": 12,
+      "cnot": 22
+     },
+     "V03^dag": {
+      "rotations": 18,
+      "T": 8,
+      "cnot": 16
+     },
+     "D03": {
+      "rotations": 3,
+      "T": 12,
+      "cnot": 22
+     },
+     "U0": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "U1^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V10^dag": {
+      "rotations": 18,
+      "T": 8,
+      "cnot": 16
+     },
+     "D10": {
+      "rotations": 2,
+      "T": 12,
+      "cnot": 22
+     },
+     "V11^dag": {
+      "rotations": 8,
+      "T": 8,
+      "cnot": 16
+     },
+     "D11": {
+      "rotations": 2,
+      "T": 12,
+      "cnot": 22
+     },
+     "V12^dag": {
+      "rotations": 18,
+      "T": 8,
+      "cnot": 16
+     },
+     "D12": {
+      "rotations": 2,
+      "T": 12,
+      "cnot": 22
+     },
+     "V13^dag": {
+      "rotations": 18,
+      "T": 8,
+      "cnot": 16
+     },
+     "D13": {
+      "rotations": 2,
+      "T": 12,
+      "cnot": 22
+     },
+     "U1": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "U2^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V20^dag": {
+      "rotations": 18,
+      "T": 8,
+      "cnot": 16
+     },
+     "D20": {
+      "rotations": 2,
+      "T": 12,
+      "cnot": 22
+     },
+     "V21^dag": {
+      "rotations": 8,
+      "T": 8,
+      "cnot": 16
+     },
+     "D21": {
+      "rotations": 2,
+      "T": 12,
+      "cnot": 22
+     },
+     "V22^dag": {
+      "rotations": 18,
+      "T": 8,
+      "cnot": 16
+     },
+     "D22": {
+      "rotations": 2,
+      "T": 12,
+      "cnot": 22
+     },
+     "V23^dag": {
+      "rotations": 18,
+      "T": 8,
+      "cnot": 16
+     },
+     "D23": {
+      "rotations": 2,
+      "T": 12,
+      "cnot": 22
+     },
+     "U2": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V_end": {
+      "rotations": 18,
+      "T": 8,
+      "cnot": 16
+     },
+     "flags^dag": {
+      "rotations": 0,
+      "T": 8,
+      "cnot": 10
+     },
+     "W": {
+      "rotations": 28,
+      "T": 4,
+      "cnot": 32
+     },
+     "T^dag": {
+      "rotations": 14,
+      "T": 0,
+      "cnot": 12
+     }
+    }
+   },
+   "qubit_c2": {
+    "per_point": {
+     "rotations": 132,
+     "T": 536,
+     "cnot": 1000
+    },
+    "per_step": {
+     "rotations": 10428,
+     "T": 42344,
+     "cnot": 79000
+    },
+    "qubits": 18,
+    "pieces": {
+     "W^dag": {
+      "rotations": 28,
+      "T": 4,
+      "cnot": 32
+     },
+     "flags": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 14
+     },
+     "U0^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V00^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "D00": {
+      "rotations": 6,
+      "T": 12,
+      "cnot": 28
+     },
+     "V00": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V01^dag": {
+      "rotations": 0,
+      "T": 4,
+      "cnot": 4
+     },
+     "D01": {
+      "rotations": 4,
+      "T": 12,
+      "cnot": 32
+     },
+     "V01": {
+      "rotations": 0,
+      "T": 4,
+      "cnot": 4
+     },
+     "V02^dag": {
+      "rotations": 0,
+      "T": 10,
+      "cnot": 4
+     },
+     "D02": {
+      "rotations": 4,
+      "T": 12,
+      "cnot": 32
+     },
+     "V02": {
+      "rotations": 0,
+      "T": 10,
+      "cnot": 4
+     },
+     "V03^dag": {
+      "rotations": 0,
+      "T": 4,
+      "cnot": 10
+     },
+     "D03": {
+      "rotations": 4,
+      "T": 12,
+      "cnot": 32
+     },
+     "V03": {
+      "rotations": 0,
+      "T": 4,
+      "cnot": 10
+     },
+     "V04^dag": {
+      "rotations": 0,
+      "T": 10,
+      "cnot": 10
+     },
+     "D04": {
+      "rotations": 4,
+      "T": 12,
+      "cnot": 32
+     },
+     "V04": {
+      "rotations": 0,
+      "T": 10,
+      "cnot": 10
+     },
+     "V05^dag": {
+      "rotations": 0,
+      "T": 4,
+      "cnot": 12
+     },
+     "D05": {
+      "rotations": 4,
+      "T": 12,
+      "cnot": 32
+     },
+     "V05": {
+      "rotations": 0,
+      "T": 4,
+      "cnot": 12
+     },
+     "V06^dag": {
+      "rotations": 0,
+      "T": 10,
+      "cnot": 12
+     },
+     "D06": {
+      "rotations": 4,
+      "T": 12,
+      "cnot": 32
+     },
+     "V06": {
+      "rotations": 0,
+      "T": 10,
+      "cnot": 12
+     },
+     "U0": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "U1^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V10^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "D10": {
+      "rotations": 4,
+      "T": 12,
+      "cnot": 28
+     },
+     "V10": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V11^dag": {
+      "rotations": 0,
+      "T": 4,
+      "cnot": 4
+     },
+     "D11": {
+      "rotations": 2,
+      "T": 12,
+      "cnot": 26
+     },
+     "V11": {
+      "rotations": 0,
+      "T": 4,
+      "cnot": 4
+     },
+     "V12^dag": {
+      "rotations": 0,
+      "T": 10,
+      "cnot": 4
+     },
+     "D12": {
+      "rotations": 2,
+      "T": 12,
+      "cnot": 26
+     },
+     "V12": {
+      "rotations": 0,
+      "T": 10,
+      "cnot": 4
+     },
+     "V13^dag": {
+      "rotations": 0,
+      "T": 4,
+      "cnot": 10
+     },
+     "D13": {
+      "rotations": 2,
+      "T": 12,
+      "cnot": 26
+     },
+     "V13": {
+      "rotations": 0,
+      "T": 4,
+      "cnot": 10
+     },
+     "V14^dag": {
+      "rotations": 0,
+      "T": 10,
+      "cnot": 10
+     },
+     "D14": {
+      "rotations": 2,
+      "T": 12,
+      "cnot": 26
+     },
+     "V14": {
+      "rotations": 0,
+      "T": 10,
+      "cnot": 10
+     },
+     "V15^dag": {
+      "rotations": 0,
+      "T": 4,
+      "cnot": 12
+     },
+     "D15": {
+      "rotations": 2,
+      "T": 12,
+      "cnot": 26
+     },
+     "V15": {
+      "rotations": 0,
+      "T": 4,
+      "cnot": 12
+     },
+     "V16^dag": {
+      "rotations": 0,
+      "T": 10,
+      "cnot": 12
+     },
+     "D16": {
+      "rotations": 2,
+      "T": 12,
+      "cnot": 26
+     },
+     "V16": {
+      "rotations": 0,
+      "T": 10,
+      "cnot": 12
+     },
+     "U1": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "U2^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V20^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "D20": {
+      "rotations": 4,
+      "T": 12,
+      "cnot": 28
+     },
+     "V20": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V21^dag": {
+      "rotations": 0,
+      "T": 4,
+      "cnot": 4
+     },
+     "D21": {
+      "rotations": 2,
+      "T": 12,
+      "cnot": 26
+     },
+     "V21": {
+      "rotations": 0,
+      "T": 4,
+      "cnot": 4
+     },
+     "V22^dag": {
+      "rotations": 0,
+      "T": 10,
+      "cnot": 4
+     },
+     "D22": {
+      "rotations": 2,
+      "T": 12,
+      "cnot": 26
+     },
+     "V22": {
+      "rotations": 0,
+      "T": 10,
+      "cnot": 4
+     },
+     "V23^dag": {
+      "rotations": 0,
+      "T": 4,
+      "cnot": 10
+     },
+     "D23": {
+      "rotations": 2,
+      "T": 12,
+      "cnot": 26
+     },
+     "V23": {
+      "rotations": 0,
+      "T": 4,
+      "cnot": 10
+     },
+     "V24^dag": {
+      "rotations": 0,
+      "T": 10,
+      "cnot": 10
+     },
+     "D24": {
+      "rotations": 2,
+      "T": 12,
+      "cnot": 26
+     },
+     "V24": {
+      "rotations": 0,
+      "T": 10,
+      "cnot": 10
+     },
+     "V25^dag": {
+      "rotations": 0,
+      "T": 4,
+      "cnot": 12
+     },
+     "D25": {
+      "rotations": 2,
+      "T": 12,
+      "cnot": 26
+     },
+     "V25": {
+      "rotations": 0,
+      "T": 4,
+      "cnot": 12
+     },
+     "V26^dag": {
+      "rotations": 0,
+      "T": 10,
+      "cnot": 12
+     },
+     "D26": {
+      "rotations": 2,
+      "T": 12,
+      "cnot": 26
+     },
+     "V26": {
+      "rotations": 0,
+      "T": 10,
+      "cnot": 12
+     },
+     "U2": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "flags^dag": {
+      "rotations": 0,
+      "T": 8,
+      "cnot": 10
+     },
+     "W": {
+      "rotations": 28,
+      "T": 4,
+      "cnot": 32
+     },
+     "T^dag": {
+      "rotations": 14,
+      "T": 0,
+      "cnot": 12
+     }
+    }
+   },
+   "qutrit": {
+    "per_point": {
+     "sum": 908,
+     "T": 636,
+     "t_depth": 308,
+     "rot": 100,
+     "fix": 148,
+     "zeta9": 44,
+     "nondiag": 96
+    },
+    "per_step": {
+     "sum": 71732,
+     "T": 50244,
+     "t_depth": 24332,
+     "rot": 7900,
+     "fix": 11692,
+     "zeta9": 3476,
+     "nondiag": 7584
+    },
+    "qutrits": 16,
+    "pieces": {
+     "W^dag": {
+      "sum": 320,
+      "T": 264,
+      "t_depth": 132,
+      "rot": 0,
+      "fix": 66,
+      "zeta9": 22,
+      "nondiag": 44
+     },
+     "flags": {
+      "sum": 58,
+      "T": 54,
+      "t_depth": 22,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "U0^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B0^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D00": {
+      "sum": 14,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 13,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B0": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B1^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D01": {
+      "sum": 14,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 13,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B1": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B2^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D02": {
+      "sum": 14,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 13,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B2": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B3^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D03": {
+      "sum": 14,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 13,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B3": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "U0": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "U1^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 2,
+      "zeta9": 0,
+      "nondiag": 2
+     },
+     "D10": {
+      "sum": 12,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 6,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D11": {
+      "sum": 12,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 6,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D12": {
+      "sum": 12,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 6,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D13": {
+      "sum": 12,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 6,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "U1": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 2,
+      "zeta9": 0,
+      "nondiag": 2
+     },
+     "U2^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 2,
+      "zeta9": 0,
+      "nondiag": 2
+     },
+     "D20": {
+      "sum": 12,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 6,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D21": {
+      "sum": 12,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 6,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D22": {
+      "sum": 12,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 6,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D23": {
+      "sum": 12,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 6,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "U2": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 2,
+      "zeta9": 0,
+      "nondiag": 2
+     },
+     "flags^dag": {
+      "sum": 58,
+      "T": 54,
+      "t_depth": 22,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "W": {
+      "sum": 320,
+      "T": 264,
+      "t_depth": 132,
+      "rot": 0,
+      "fix": 66,
+      "zeta9": 22,
+      "nondiag": 44
+     },
+     "T^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 8,
+      "zeta9": 0,
+      "nondiag": 0
+     }
+    }
+   }
+  },
+  "2_1": {
+   "qubit_mub": {
+    "per_point": {
+     "rotations": 440,
+     "T": 480,
+     "cnot": 966
+    },
+    "per_step": {
+     "rotations": 34760,
+     "T": 37920,
+     "cnot": 76314
+    },
+    "qubits": 25,
+    "pieces": {
+     "W^dag": {
+      "rotations": 42,
+      "T": 6,
+      "cnot": 48
+     },
+     "flags": {
+      "rotations": 0,
+      "T": 24,
+      "cnot": 21
+     },
+     "U0^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V00^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "D00": {
+      "rotations": 6,
+      "T": 24,
+      "cnot": 44
+     },
+     "V01^dag": {
+      "rotations": 12,
+      "T": 12,
+      "cnot": 24
+     },
+     "D01": {
+      "rotations": 6,
+      "T": 24,
+      "cnot": 44
+     },
+     "V02^dag": {
+      "rotations": 27,
+      "T": 12,
+      "cnot": 24
+     },
+     "D02": {
+      "rotations": 6,
+      "T": 24,
+      "cnot": 44
+     },
+     "V03^dag": {
+      "rotations": 27,
+      "T": 12,
+      "cnot": 24
+     },
+     "D03": {
+      "rotations": 6,
+      "T": 24,
+      "cnot": 44
+     },
+     "U0": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "U1^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V10^dag": {
+      "rotations": 27,
+      "T": 12,
+      "cnot": 24
+     },
+     "D10": {
+      "rotations": 4,
+      "T": 24,
+      "cnot": 44
+     },
+     "V11^dag": {
+      "rotations": 12,
+      "T": 12,
+      "cnot": 24
+     },
+     "D11": {
+      "rotations": 4,
+      "T": 24,
+      "cnot": 44
+     },
+     "V12^dag": {
+      "rotations": 27,
+      "T": 12,
+      "cnot": 24
+     },
+     "D12": {
+      "rotations": 4,
+      "T": 24,
+      "cnot": 44
+     },
+     "V13^dag": {
+      "rotations": 27,
+      "T": 12,
+      "cnot": 24
+     },
+     "D13": {
+      "rotations": 4,
+      "T": 24,
+      "cnot": 44
+     },
+     "U1": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "U2^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V20^dag": {
+      "rotations": 27,
+      "T": 12,
+      "cnot": 24
+     },
+     "D20": {
+      "rotations": 4,
+      "T": 24,
+      "cnot": 44
+     },
+     "V21^dag": {
+      "rotations": 12,
+      "T": 12,
+      "cnot": 24
+     },
+     "D21": {
+      "rotations": 4,
+      "T": 24,
+      "cnot": 44
+     },
+     "V22^dag": {
+      "rotations": 27,
+      "T": 12,
+      "cnot": 24
+     },
+     "D22": {
+      "rotations": 4,
+      "T": 24,
+      "cnot": 44
+     },
+     "V23^dag": {
+      "rotations": 27,
+      "T": 12,
+      "cnot": 24
+     },
+     "D23": {
+      "rotations": 4,
+      "T": 24,
+      "cnot": 44
+     },
+     "U2": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V_end": {
+      "rotations": 27,
+      "T": 12,
+      "cnot": 24
+     },
+     "flags^dag": {
+      "rotations": 0,
+      "T": 12,
+      "cnot": 15
+     },
+     "W": {
+      "rotations": 42,
+      "T": 6,
+      "cnot": 48
+     },
+     "T^dag": {
+      "rotations": 21,
+      "T": 0,
+      "cnot": 18
+     }
+    }
+   },
+   "qubit_c2": {
+    "per_point": {
+     "rotations": 229,
+     "T": 930,
+     "cnot": 1794
+    },
+    "per_step": {
+     "rotations": 18091,
+     "T": 73470,
+     "cnot": 141726
+    },
+    "qubits": 25,
+    "pieces": {
+     "W^dag": {
+      "rotations": 42,
+      "T": 6,
+      "cnot": 48
+     },
+     "flags": {
+      "rotations": 0,
+      "T": 24,
+      "cnot": 21
+     },
+     "U0^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V00^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "D00": {
+      "rotations": 12,
+      "T": 24,
+      "cnot": 56
+     },
+     "V00": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V01^dag": {
+      "rotations": 0,
+      "T": 6,
+      "cnot": 6
+     },
+     "D01": {
+      "rotations": 8,
+      "T": 24,
+      "cnot": 64
+     },
+     "V01": {
+      "rotations": 0,
+      "T": 6,
+      "cnot": 6
+     },
+     "V02^dag": {
+      "rotations": 0,
+      "T": 15,
+      "cnot": 6
+     },
+     "D02": {
+      "rotations": 8,
+      "T": 24,
+      "cnot": 64
+     },
+     "V02": {
+      "rotations": 0,
+      "T": 15,
+      "cnot": 6
+     },
+     "V03^dag": {
+      "rotations": 0,
+      "T": 6,
+      "cnot": 15
+     },
+     "D03": {
+      "rotations": 8,
+      "T": 24,
+      "cnot": 64
+     },
+     "V03": {
+      "rotations": 0,
+      "T": 6,
+      "cnot": 15
+     },
+     "V04^dag": {
+      "rotations": 0,
+      "T": 15,
+      "cnot": 15
+     },
+     "D04": {
+      "rotations": 8,
+      "T": 24,
+      "cnot": 64
+     },
+     "V04": {
+      "rotations": 0,
+      "T": 15,
+      "cnot": 15
+     },
+     "V05^dag": {
+      "rotations": 0,
+      "T": 6,
+      "cnot": 18
+     },
+     "D05": {
+      "rotations": 8,
+      "T": 24,
+      "cnot": 64
+     },
+     "V05": {
+      "rotations": 0,
+      "T": 6,
+      "cnot": 18
+     },
+     "V06^dag": {
+      "rotations": 0,
+      "T": 15,
+      "cnot": 18
+     },
+     "D06": {
+      "rotations": 8,
+      "T": 24,
+      "cnot": 64
+     },
+     "V06": {
+      "rotations": 0,
+      "T": 15,
+      "cnot": 18
+     },
+     "U0": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "U1^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V10^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "D10": {
+      "rotations": 8,
+      "T": 24,
+      "cnot": 56
+     },
+     "V10": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V11^dag": {
+      "rotations": 0,
+      "T": 6,
+      "cnot": 6
+     },
+     "D11": {
+      "rotations": 4,
+      "T": 24,
+      "cnot": 52
+     },
+     "V11": {
+      "rotations": 0,
+      "T": 6,
+      "cnot": 6
+     },
+     "V12^dag": {
+      "rotations": 0,
+      "T": 15,
+      "cnot": 6
+     },
+     "D12": {
+      "rotations": 4,
+      "T": 24,
+      "cnot": 52
+     },
+     "V12": {
+      "rotations": 0,
+      "T": 15,
+      "cnot": 6
+     },
+     "V13^dag": {
+      "rotations": 0,
+      "T": 6,
+      "cnot": 15
+     },
+     "D13": {
+      "rotations": 4,
+      "T": 24,
+      "cnot": 52
+     },
+     "V13": {
+      "rotations": 0,
+      "T": 6,
+      "cnot": 15
+     },
+     "V14^dag": {
+      "rotations": 0,
+      "T": 15,
+      "cnot": 15
+     },
+     "D14": {
+      "rotations": 4,
+      "T": 24,
+      "cnot": 52
+     },
+     "V14": {
+      "rotations": 0,
+      "T": 15,
+      "cnot": 15
+     },
+     "V15^dag": {
+      "rotations": 0,
+      "T": 6,
+      "cnot": 18
+     },
+     "D15": {
+      "rotations": 4,
+      "T": 24,
+      "cnot": 52
+     },
+     "V15": {
+      "rotations": 0,
+      "T": 6,
+      "cnot": 18
+     },
+     "V16^dag": {
+      "rotations": 0,
+      "T": 15,
+      "cnot": 18
+     },
+     "D16": {
+      "rotations": 4,
+      "T": 24,
+      "cnot": 52
+     },
+     "V16": {
+      "rotations": 0,
+      "T": 15,
+      "cnot": 18
+     },
+     "U1": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "U2^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V20^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "D20": {
+      "rotations": 8,
+      "T": 24,
+      "cnot": 56
+     },
+     "V20": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V21^dag": {
+      "rotations": 0,
+      "T": 6,
+      "cnot": 6
+     },
+     "D21": {
+      "rotations": 4,
+      "T": 24,
+      "cnot": 52
+     },
+     "V21": {
+      "rotations": 0,
+      "T": 6,
+      "cnot": 6
+     },
+     "V22^dag": {
+      "rotations": 0,
+      "T": 15,
+      "cnot": 6
+     },
+     "D22": {
+      "rotations": 4,
+      "T": 24,
+      "cnot": 52
+     },
+     "V22": {
+      "rotations": 0,
+      "T": 15,
+      "cnot": 6
+     },
+     "V23^dag": {
+      "rotations": 0,
+      "T": 6,
+      "cnot": 15
+     },
+     "D23": {
+      "rotations": 4,
+      "T": 24,
+      "cnot": 52
+     },
+     "V23": {
+      "rotations": 0,
+      "T": 6,
+      "cnot": 15
+     },
+     "V24^dag": {
+      "rotations": 0,
+      "T": 15,
+      "cnot": 15
+     },
+     "D24": {
+      "rotations": 4,
+      "T": 24,
+      "cnot": 52
+     },
+     "V24": {
+      "rotations": 0,
+      "T": 15,
+      "cnot": 15
+     },
+     "V25^dag": {
+      "rotations": 0,
+      "T": 6,
+      "cnot": 18
+     },
+     "D25": {
+      "rotations": 4,
+      "T": 24,
+      "cnot": 52
+     },
+     "V25": {
+      "rotations": 0,
+      "T": 6,
+      "cnot": 18
+     },
+     "V26^dag": {
+      "rotations": 0,
+      "T": 15,
+      "cnot": 18
+     },
+     "D26": {
+      "rotations": 4,
+      "T": 24,
+      "cnot": 52
+     },
+     "V26": {
+      "rotations": 0,
+      "T": 15,
+      "cnot": 18
+     },
+     "U2": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "flags^dag": {
+      "rotations": 0,
+      "T": 12,
+      "cnot": 15
+     },
+     "W": {
+      "rotations": 42,
+      "T": 6,
+      "cnot": 48
+     },
+     "T^dag": {
+      "rotations": 21,
+      "T": 0,
+      "cnot": 18
+     }
+    }
+   },
+   "qutrit": {
+    "per_point": {
+     "sum": 1438,
+     "T": 954,
+     "t_depth": 308,
+     "rot": 196,
+     "fix": 222,
+     "zeta9": 66,
+     "nondiag": 144
+    },
+    "per_step": {
+     "sum": 113602,
+     "T": 75366,
+     "t_depth": 24332,
+     "rot": 15484,
+     "fix": 17538,
+     "zeta9": 5214,
+     "nondiag": 11376
+    },
+    "qutrits": 24,
+    "pieces": {
+     "W^dag": {
+      "sum": 480,
+      "T": 396,
+      "t_depth": 132,
+      "rot": 0,
+      "fix": 99,
+      "zeta9": 33,
+      "nondiag": 66
+     },
+     "flags": {
+      "sum": 87,
+      "T": 81,
+      "t_depth": 22,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "U0^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B0^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D00": {
+      "sum": 28,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 25,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B0": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B1^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D01": {
+      "sum": 28,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 25,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B1": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B2^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D02": {
+      "sum": 28,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 25,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B2": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B3^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D03": {
+      "sum": 28,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 25,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B3": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "U0": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "U1^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 3,
+      "zeta9": 0,
+      "nondiag": 3
+     },
+     "D10": {
+      "sum": 24,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 12,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D11": {
+      "sum": 24,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 12,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D12": {
+      "sum": 24,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 12,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D13": {
+      "sum": 24,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 12,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "U1": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 3,
+      "zeta9": 0,
+      "nondiag": 3
+     },
+     "U2^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 3,
+      "zeta9": 0,
+      "nondiag": 3
+     },
+     "D20": {
+      "sum": 24,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 12,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D21": {
+      "sum": 24,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 12,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D22": {
+      "sum": 24,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 12,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D23": {
+      "sum": 24,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 12,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "U2": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 3,
+      "zeta9": 0,
+      "nondiag": 3
+     },
+     "flags^dag": {
+      "sum": 87,
+      "T": 81,
+      "t_depth": 22,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "W": {
+      "sum": 480,
+      "T": 396,
+      "t_depth": 132,
+      "rot": 0,
+      "fix": 99,
+      "zeta9": 33,
+      "nondiag": 66
+     },
+     "T^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 12,
+      "zeta9": 0,
+      "nondiag": 0
+     }
+    }
+   }
+  },
+  "2_2": {
+   "qubit_mub": {
+    "per_point": {
+     "rotations": 624,
+     "T": 832,
+     "cnot": 1640
+    },
+    "per_step": {
+     "rotations": 49296,
+     "T": 65728,
+     "cnot": 129560
+    },
+    "qubits": 32,
+    "pieces": {
+     "W^dag": {
+      "rotations": 56,
+      "T": 8,
+      "cnot": 64
+     },
+     "flags": {
+      "rotations": 0,
+      "T": 32,
+      "cnot": 28
+     },
+     "U0^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V00^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "D00": {
+      "rotations": 12,
+      "T": 48,
+      "cnot": 88
+     },
+     "V01^dag": {
+      "rotations": 16,
+      "T": 16,
+      "cnot": 32
+     },
+     "D01": {
+      "rotations": 12,
+      "T": 48,
+      "cnot": 88
+     },
+     "V02^dag": {
+      "rotations": 36,
+      "T": 16,
+      "cnot": 32
+     },
+     "D02": {
+      "rotations": 12,
+      "T": 48,
+      "cnot": 88
+     },
+     "V03^dag": {
+      "rotations": 36,
+      "T": 16,
+      "cnot": 32
+     },
+     "D03": {
+      "rotations": 12,
+      "T": 48,
+      "cnot": 88
+     },
+     "U0": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "U1^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V10^dag": {
+      "rotations": 36,
+      "T": 16,
+      "cnot": 32
+     },
+     "D10": {
+      "rotations": 8,
+      "T": 48,
+      "cnot": 88
+     },
+     "V11^dag": {
+      "rotations": 16,
+      "T": 16,
+      "cnot": 32
+     },
+     "D11": {
+      "rotations": 8,
+      "T": 48,
+      "cnot": 88
+     },
+     "V12^dag": {
+      "rotations": 36,
+      "T": 16,
+      "cnot": 32
+     },
+     "D12": {
+      "rotations": 8,
+      "T": 48,
+      "cnot": 88
+     },
+     "V13^dag": {
+      "rotations": 36,
+      "T": 16,
+      "cnot": 32
+     },
+     "D13": {
+      "rotations": 8,
+      "T": 48,
+      "cnot": 88
+     },
+     "U1": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "U2^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V20^dag": {
+      "rotations": 36,
+      "T": 16,
+      "cnot": 32
+     },
+     "D20": {
+      "rotations": 8,
+      "T": 48,
+      "cnot": 88
+     },
+     "V21^dag": {
+      "rotations": 16,
+      "T": 16,
+      "cnot": 32
+     },
+     "D21": {
+      "rotations": 8,
+      "T": 48,
+      "cnot": 88
+     },
+     "V22^dag": {
+      "rotations": 36,
+      "T": 16,
+      "cnot": 32
+     },
+     "D22": {
+      "rotations": 8,
+      "T": 48,
+      "cnot": 88
+     },
+     "V23^dag": {
+      "rotations": 36,
+      "T": 16,
+      "cnot": 32
+     },
+     "D23": {
+      "rotations": 8,
+      "T": 48,
+      "cnot": 88
+     },
+     "U2": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V_end": {
+      "rotations": 36,
+      "T": 16,
+      "cnot": 32
+     },
+     "flags^dag": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 20
+     },
+     "W": {
+      "rotations": 56,
+      "T": 8,
+      "cnot": 64
+     },
+     "T^dag": {
+      "rotations": 28,
+      "T": 0,
+      "cnot": 24
+     }
+    }
+   },
+   "qubit_c2": {
+    "per_point": {
+     "rotations": 388,
+     "T": 1576,
+     "cnot": 3176
+    },
+    "per_step": {
+     "rotations": 30652,
+     "T": 124504,
+     "cnot": 250904
+    },
+    "qubits": 32,
+    "pieces": {
+     "W^dag": {
+      "rotations": 56,
+      "T": 8,
+      "cnot": 64
+     },
+     "flags": {
+      "rotations": 0,
+      "T": 32,
+      "cnot": 28
+     },
+     "U0^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V00^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "D00": {
+      "rotations": 24,
+      "T": 48,
+      "cnot": 112
+     },
+     "V00": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V01^dag": {
+      "rotations": 0,
+      "T": 8,
+      "cnot": 8
+     },
+     "D01": {
+      "rotations": 16,
+      "T": 48,
+      "cnot": 128
+     },
+     "V01": {
+      "rotations": 0,
+      "T": 8,
+      "cnot": 8
+     },
+     "V02^dag": {
+      "rotations": 0,
+      "T": 20,
+      "cnot": 8
+     },
+     "D02": {
+      "rotations": 16,
+      "T": 48,
+      "cnot": 128
+     },
+     "V02": {
+      "rotations": 0,
+      "T": 20,
+      "cnot": 8
+     },
+     "V03^dag": {
+      "rotations": 0,
+      "T": 8,
+      "cnot": 20
+     },
+     "D03": {
+      "rotations": 16,
+      "T": 48,
+      "cnot": 128
+     },
+     "V03": {
+      "rotations": 0,
+      "T": 8,
+      "cnot": 20
+     },
+     "V04^dag": {
+      "rotations": 0,
+      "T": 20,
+      "cnot": 20
+     },
+     "D04": {
+      "rotations": 16,
+      "T": 48,
+      "cnot": 128
+     },
+     "V04": {
+      "rotations": 0,
+      "T": 20,
+      "cnot": 20
+     },
+     "V05^dag": {
+      "rotations": 0,
+      "T": 8,
+      "cnot": 24
+     },
+     "D05": {
+      "rotations": 16,
+      "T": 48,
+      "cnot": 128
+     },
+     "V05": {
+      "rotations": 0,
+      "T": 8,
+      "cnot": 24
+     },
+     "V06^dag": {
+      "rotations": 0,
+      "T": 20,
+      "cnot": 24
+     },
+     "D06": {
+      "rotations": 16,
+      "T": 48,
+      "cnot": 128
+     },
+     "V06": {
+      "rotations": 0,
+      "T": 20,
+      "cnot": 24
+     },
+     "U0": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "U1^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V10^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "D10": {
+      "rotations": 16,
+      "T": 48,
+      "cnot": 112
+     },
+     "V10": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V11^dag": {
+      "rotations": 0,
+      "T": 8,
+      "cnot": 8
+     },
+     "D11": {
+      "rotations": 8,
+      "T": 48,
+      "cnot": 104
+     },
+     "V11": {
+      "rotations": 0,
+      "T": 8,
+      "cnot": 8
+     },
+     "V12^dag": {
+      "rotations": 0,
+      "T": 20,
+      "cnot": 8
+     },
+     "D12": {
+      "rotations": 8,
+      "T": 48,
+      "cnot": 104
+     },
+     "V12": {
+      "rotations": 0,
+      "T": 20,
+      "cnot": 8
+     },
+     "V13^dag": {
+      "rotations": 0,
+      "T": 8,
+      "cnot": 20
+     },
+     "D13": {
+      "rotations": 8,
+      "T": 48,
+      "cnot": 104
+     },
+     "V13": {
+      "rotations": 0,
+      "T": 8,
+      "cnot": 20
+     },
+     "V14^dag": {
+      "rotations": 0,
+      "T": 20,
+      "cnot": 20
+     },
+     "D14": {
+      "rotations": 8,
+      "T": 48,
+      "cnot": 104
+     },
+     "V14": {
+      "rotations": 0,
+      "T": 20,
+      "cnot": 20
+     },
+     "V15^dag": {
+      "rotations": 0,
+      "T": 8,
+      "cnot": 24
+     },
+     "D15": {
+      "rotations": 8,
+      "T": 48,
+      "cnot": 104
+     },
+     "V15": {
+      "rotations": 0,
+      "T": 8,
+      "cnot": 24
+     },
+     "V16^dag": {
+      "rotations": 0,
+      "T": 20,
+      "cnot": 24
+     },
+     "D16": {
+      "rotations": 8,
+      "T": 48,
+      "cnot": 104
+     },
+     "V16": {
+      "rotations": 0,
+      "T": 20,
+      "cnot": 24
+     },
+     "U1": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "U2^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V20^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "D20": {
+      "rotations": 16,
+      "T": 48,
+      "cnot": 112
+     },
+     "V20": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V21^dag": {
+      "rotations": 0,
+      "T": 8,
+      "cnot": 8
+     },
+     "D21": {
+      "rotations": 8,
+      "T": 48,
+      "cnot": 104
+     },
+     "V21": {
+      "rotations": 0,
+      "T": 8,
+      "cnot": 8
+     },
+     "V22^dag": {
+      "rotations": 0,
+      "T": 20,
+      "cnot": 8
+     },
+     "D22": {
+      "rotations": 8,
+      "T": 48,
+      "cnot": 104
+     },
+     "V22": {
+      "rotations": 0,
+      "T": 20,
+      "cnot": 8
+     },
+     "V23^dag": {
+      "rotations": 0,
+      "T": 8,
+      "cnot": 20
+     },
+     "D23": {
+      "rotations": 8,
+      "T": 48,
+      "cnot": 104
+     },
+     "V23": {
+      "rotations": 0,
+      "T": 8,
+      "cnot": 20
+     },
+     "V24^dag": {
+      "rotations": 0,
+      "T": 20,
+      "cnot": 20
+     },
+     "D24": {
+      "rotations": 8,
+      "T": 48,
+      "cnot": 104
+     },
+     "V24": {
+      "rotations": 0,
+      "T": 20,
+      "cnot": 20
+     },
+     "V25^dag": {
+      "rotations": 0,
+      "T": 8,
+      "cnot": 24
+     },
+     "D25": {
+      "rotations": 8,
+      "T": 48,
+      "cnot": 104
+     },
+     "V25": {
+      "rotations": 0,
+      "T": 8,
+      "cnot": 24
+     },
+     "V26^dag": {
+      "rotations": 0,
+      "T": 20,
+      "cnot": 24
+     },
+     "D26": {
+      "rotations": 8,
+      "T": 48,
+      "cnot": 104
+     },
+     "V26": {
+      "rotations": 0,
+      "T": 20,
+      "cnot": 24
+     },
+     "U2": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "flags^dag": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 20
+     },
+     "W": {
+      "rotations": 56,
+      "T": 8,
+      "cnot": 64
+     },
+     "T^dag": {
+      "rotations": 28,
+      "T": 0,
+      "cnot": 24
+     }
+    }
+   },
+   "qutrit": {
+    "per_point": {
+     "sum": 2120,
+     "T": 1272,
+     "t_depth": 308,
+     "rot": 384,
+     "fix": 296,
+     "zeta9": 88,
+     "nondiag": 192
+    },
+    "per_step": {
+     "sum": 167480,
+     "T": 100488,
+     "t_depth": 24332,
+     "rot": 30336,
+     "fix": 23384,
+     "zeta9": 6952,
+     "nondiag": 15168
+    },
+    "qutrits": 32,
+    "pieces": {
+     "W^dag": {
+      "sum": 640,
+      "T": 528,
+      "t_depth": 132,
+      "rot": 0,
+      "fix": 132,
+      "zeta9": 44,
+      "nondiag": 88
+     },
+     "flags": {
+      "sum": 116,
+      "T": 108,
+      "t_depth": 22,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "U0^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B0^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D00": {
+      "sum": 56,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 48,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B0": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B1^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D01": {
+      "sum": 56,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 48,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B1": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B2^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D02": {
+      "sum": 56,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 48,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B2": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B3^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D03": {
+      "sum": 56,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 48,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "B3": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "U0": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "U1^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 4,
+      "zeta9": 0,
+      "nondiag": 4
+     },
+     "D10": {
+      "sum": 48,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 24,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D11": {
+      "sum": 48,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 24,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D12": {
+      "sum": 48,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 24,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D13": {
+      "sum": 48,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 24,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "U1": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 4,
+      "zeta9": 0,
+      "nondiag": 4
+     },
+     "U2^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 4,
+      "zeta9": 0,
+      "nondiag": 4
+     },
+     "D20": {
+      "sum": 48,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 24,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D21": {
+      "sum": 48,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 24,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D22": {
+      "sum": 48,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 24,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "D23": {
+      "sum": 48,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 24,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "U2": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 4,
+      "zeta9": 0,
+      "nondiag": 4
+     },
+     "flags^dag": {
+      "sum": 116,
+      "T": 108,
+      "t_depth": 22,
+      "rot": 0,
+      "fix": 0,
+      "zeta9": 0,
+      "nondiag": 0
+     },
+     "W": {
+      "sum": 640,
+      "T": 528,
+      "t_depth": 132,
+      "rot": 0,
+      "fix": 132,
+      "zeta9": 44,
+      "nondiag": 88
+     },
+     "T^dag": {
+      "sum": 0,
+      "T": 0,
+      "t_depth": 0,
+      "rot": 0,
+      "fix": 16,
+      "zeta9": 0,
+      "nondiag": 0
+     }
+    }
+   }
+  },
+  "3_3": {
+   "qubit_mub": {
+    "per_point": {
+     "rotations": 1020,
+     "T": 1680,
+     "cnot": 3252
+    },
+    "per_step": {
+     "rotations": 80580,
+     "T": 132720,
+     "cnot": 256908
+    },
+    "qubits": 46,
+    "pieces": {
+     "W^dag": {
+      "rotations": 84,
+      "T": 12,
+      "cnot": 96
+     },
+     "flags": {
+      "rotations": 0,
+      "T": 48,
+      "cnot": 42
+     },
+     "U0^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V00^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "D00": {
+      "rotations": 27,
+      "T": 108,
+      "cnot": 198
+     },
+     "V01^dag": {
+      "rotations": 24,
+      "T": 24,
+      "cnot": 48
+     },
+     "D01": {
+      "rotations": 27,
+      "T": 108,
+      "cnot": 198
+     },
+     "V02^dag": {
+      "rotations": 54,
+      "T": 24,
+      "cnot": 48
+     },
+     "D02": {
+      "rotations": 27,
+      "T": 108,
+      "cnot": 198
+     },
+     "V03^dag": {
+      "rotations": 54,
+      "T": 24,
+      "cnot": 48
+     },
+     "D03": {
+      "rotations": 27,
+      "T": 108,
+      "cnot": 198
+     },
+     "U0": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "U1^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V10^dag": {
+      "rotations": 54,
+      "T": 24,
+      "cnot": 48
+     },
+     "D10": {
+      "rotations": 18,
+      "T": 108,
+      "cnot": 198
+     },
+     "V11^dag": {
+      "rotations": 24,
+      "T": 24,
+      "cnot": 48
+     },
+     "D11": {
+      "rotations": 18,
+      "T": 108,
+      "cnot": 198
+     },
+     "V12^dag": {
+      "rotations": 54,
+      "T": 24,
+      "cnot": 48
+     },
+     "D12": {
+      "rotations": 18,
+      "T": 108,
+      "cnot": 198
+     },
+     "V13^dag": {
+      "rotations": 54,
+      "T": 24,
+      "cnot": 48
+     },
+     "D13": {
+      "rotations": 18,
+      "T": 108,
+      "cnot": 198
+     },
+     "U1": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "U2^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V20^dag": {
+      "rotations": 54,
+      "T": 24,
+      "cnot": 48
+     },
+     "D20": {
+      "rotations": 18,
+      "T": 108,
+      "cnot": 198
+     },
+     "V21^dag": {
+      "rotations": 24,
+      "T": 24,
+      "cnot": 48
+     },
+     "D21": {
+      "rotations": 18,
+      "T": 108,
+      "cnot": 198
+     },
+     "V22^dag": {
+      "rotations": 54,
+      "T": 24,
+      "cnot": 48
+     },
+     "D22": {
+      "rotations": 18,
+      "T": 108,
+      "cnot": 198
+     },
+     "V23^dag": {
+      "rotations": 54,
+      "T": 24,
+      "cnot": 48
+     },
+     "D23": {
+      "rotations": 18,
+      "T": 108,
+      "cnot": 198
+     },
+     "U2": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V_end": {
+      "rotations": 54,
+      "T": 24,
+      "cnot": 48
+     },
+     "flags^dag": {
+      "rotations": 0,
+      "T": 24,
+      "cnot": 30
+     },
+     "W": {
+      "rotations": 84,
+      "T": 12,
+      "cnot": 96
+     },
+     "T^dag": {
+      "rotations": 42,
+      "T": 0,
+      "cnot": 36
+     }
+    }
+   },
+   "qubit_c2": {
+    "per_point": {
+     "rotations": 768,
+     "T": 3120,
+     "cnot": 6528
+    },
+    "per_step": {
+     "rotations": 60672,
+     "T": 246480,
+     "cnot": 515712
+    },
+    "qubits": 46,
+    "pieces": {
+     "W^dag": {
+      "rotations": 84,
+      "T": 12,
+      "cnot": 96
+     },
+     "flags": {
+      "rotations": 0,
+      "T": 48,
+      "cnot": 42
+     },
+     "U0^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V00^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "D00": {
+      "rotations": 54,
+      "T": 108,
+      "cnot": 252
+     },
+     "V00": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V01^dag": {
+      "rotations": 0,
+      "T": 12,
+      "cnot": 12
+     },
+     "D01": {
+      "rotations": 36,
+      "T": 108,
+      "cnot": 288
+     },
+     "V01": {
+      "rotations": 0,
+      "T": 12,
+      "cnot": 12
+     },
+     "V02^dag": {
+      "rotations": 0,
+      "T": 30,
+      "cnot": 12
+     },
+     "D02": {
+      "rotations": 36,
+      "T": 108,
+      "cnot": 288
+     },
+     "V02": {
+      "rotations": 0,
+      "T": 30,
+      "cnot": 12
+     },
+     "V03^dag": {
+      "rotations": 0,
+      "T": 12,
+      "cnot": 30
+     },
+     "D03": {
+      "rotations": 36,
+      "T": 108,
+      "cnot": 288
+     },
+     "V03": {
+      "rotations": 0,
+      "T": 12,
+      "cnot": 30
+     },
+     "V04^dag": {
+      "rotations": 0,
+      "T": 30,
+      "cnot": 30
+     },
+     "D04": {
+      "rotations": 36,
+      "T": 108,
+      "cnot": 288
+     },
+     "V04": {
+      "rotations": 0,
+      "T": 30,
+      "cnot": 30
+     },
+     "V05^dag": {
+      "rotations": 0,
+      "T": 12,
+      "cnot": 36
+     },
+     "D05": {
+      "rotations": 36,
+      "T": 108,
+      "cnot": 288
+     },
+     "V05": {
+      "rotations": 0,
+      "T": 12,
+      "cnot": 36
+     },
+     "V06^dag": {
+      "rotations": 0,
+      "T": 30,
+      "cnot": 36
+     },
+     "D06": {
+      "rotations": 36,
+      "T": 108,
+      "cnot": 288
+     },
+     "V06": {
+      "rotations": 0,
+      "T": 30,
+      "cnot": 36
+     },
+     "U0": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "U1^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V10^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "D10": {
+      "rotations": 36,
+      "T": 108,
+      "cnot": 252
+     },
+     "V10": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V11^dag": {
+      "rotations": 0,
+      "T": 12,
+      "cnot": 12
+     },
+     "D11": {
+      "rotations": 18,
+      "T": 108,
+      "cnot": 234
+     },
+     "V11": {
+      "rotations": 0,
+      "T": 12,
+      "cnot": 12
+     },
+     "V12^dag": {
+      "rotations": 0,
+      "T": 30,
+      "cnot": 12
+     },
+     "D12": {
+      "rotations": 18,
+      "T": 108,
+      "cnot": 234
+     },
+     "V12": {
+      "rotations": 0,
+      "T": 30,
+      "cnot": 12
+     },
+     "V13^dag": {
+      "rotations": 0,
+      "T": 12,
+      "cnot": 30
+     },
+     "D13": {
+      "rotations": 18,
+      "T": 108,
+      "cnot": 234
+     },
+     "V13": {
+      "rotations": 0,
+      "T": 12,
+      "cnot": 30
+     },
+     "V14^dag": {
+      "rotations": 0,
+      "T": 30,
+      "cnot": 30
+     },
+     "D14": {
+      "rotations": 18,
+      "T": 108,
+      "cnot": 234
+     },
+     "V14": {
+      "rotations": 0,
+      "T": 30,
+      "cnot": 30
+     },
+     "V15^dag": {
+      "rotations": 0,
+      "T": 12,
+      "cnot": 36
+     },
+     "D15": {
+      "rotations": 18,
+      "T": 108,
+      "cnot": 234
+     },
+     "V15": {
+      "rotations": 0,
+      "T": 12,
+      "cnot": 36
+     },
+     "V16^dag": {
+      "rotations": 0,
+      "T": 30,
+      "cnot": 36
+     },
+     "D16": {
+      "rotations": 18,
+      "T": 108,
+      "cnot": 234
+     },
+     "V16": {
+      "rotations": 0,
+      "T": 30,
+      "cnot": 36
+     },
+     "U1": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "U2^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V20^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "D20": {
+      "rotations": 36,
+      "T": 108,
+      "cnot": 252
+     },
+     "V20": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V21^dag": {
+      "rotations": 0,
+      "T": 12,
+      "cnot": 12
+     },
+     "D21": {
+      "rotations": 18,
+      "T": 108,
+      "cnot": 234
+     },
+     "V21": {
+      "rotations": 0,
+      "T": 12,
+      "cnot": 12
+     },
+     "V22^dag": {
+      "rotations": 0,
+      "T": 30,
+      "cnot": 12
+     },
+     "D22": {
+      "rotations": 18,
+      "T": 108,
+      "cnot": 234
+     },
+     "V22": {
+      "rotations": 0,
+      "T": 30,
+      "cnot": 12
+     },
+     "V23^dag": {
+      "rotations": 0,
+      "T": 12,
+      "cnot": 30
+     },
+     "D23": {
+      "rotations": 18,
+      "T": 108,
+      "cnot": 234
+     },
+     "V23": {
+      "rotations": 0,
+      "T": 12,
+      "cnot": 30
+     },
+     "V24^dag": {
+      "rotations": 0,
+      "T": 30,
+      "cnot": 30
+     },
+     "D24": {
+      "rotations": 18,
+      "T": 108,
+      "cnot": 234
+     },
+     "V24": {
+      "rotations": 0,
+      "T": 30,
+      "cnot": 30
+     },
+     "V25^dag": {
+      "rotations": 0,
+      "T": 12,
+      "cnot": 36
+     },
+     "D25": {
+      "rotations": 18,
+      "T": 108,
+      "cnot": 234
+     },
+     "V25": {
+      "rotations": 0,
+      "T": 12,
+      "cnot": 36
+     },
+     "V26^dag": {
+      "rotations": 0,
+      "T": 30,
+      "cnot": 36
+     },
+     "D26": {
+      "rotations": 18,
+      "T": 108,
+      "cnot": 234
+     },
+     "V26": {
+      "rotations": 0,
+      "T": 30,
+      "cnot": 36
+     },
+     "U2": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "flags^dag": {
+      "rotations": 0,
+      "T": 24,
+      "cnot": 30
+     },
+     "W": {
+      "rotations": 84,
+      "T": 12,
+      "cnot": 96
+     },
+     "T^dag": {
+      "rotations": 42,
+      "T": 0,
+      "cnot": 36
+     }
+    }
+   }
+  },
+  "4_4": {
+   "qubit_mub": {
+    "per_point": {
+     "rotations": 1472,
+     "T": 2816,
+     "cnot": 5392
+    },
+    "per_step": {
+     "rotations": 116288,
+     "T": 222464,
+     "cnot": 425968
+    },
+    "qubits": 60,
+    "pieces": {
+     "W^dag": {
+      "rotations": 112,
+      "T": 16,
+      "cnot": 128
+     },
+     "flags": {
+      "rotations": 0,
+      "T": 64,
+      "cnot": 56
+     },
+     "U0^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V00^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "D00": {
+      "rotations": 48,
+      "T": 192,
+      "cnot": 352
+     },
+     "V01^dag": {
+      "rotations": 32,
+      "T": 32,
+      "cnot": 64
+     },
+     "D01": {
+      "rotations": 48,
+      "T": 192,
+      "cnot": 352
+     },
+     "V02^dag": {
+      "rotations": 72,
+      "T": 32,
+      "cnot": 64
+     },
+     "D02": {
+      "rotations": 48,
+      "T": 192,
+      "cnot": 352
+     },
+     "V03^dag": {
+      "rotations": 72,
+      "T": 32,
+      "cnot": 64
+     },
+     "D03": {
+      "rotations": 48,
+      "T": 192,
+      "cnot": 352
+     },
+     "U0": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "U1^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V10^dag": {
+      "rotations": 72,
+      "T": 32,
+      "cnot": 64
+     },
+     "D10": {
+      "rotations": 32,
+      "T": 192,
+      "cnot": 352
+     },
+     "V11^dag": {
+      "rotations": 32,
+      "T": 32,
+      "cnot": 64
+     },
+     "D11": {
+      "rotations": 32,
+      "T": 192,
+      "cnot": 352
+     },
+     "V12^dag": {
+      "rotations": 72,
+      "T": 32,
+      "cnot": 64
+     },
+     "D12": {
+      "rotations": 32,
+      "T": 192,
+      "cnot": 352
+     },
+     "V13^dag": {
+      "rotations": 72,
+      "T": 32,
+      "cnot": 64
+     },
+     "D13": {
+      "rotations": 32,
+      "T": 192,
+      "cnot": 352
+     },
+     "U1": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "U2^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V20^dag": {
+      "rotations": 72,
+      "T": 32,
+      "cnot": 64
+     },
+     "D20": {
+      "rotations": 32,
+      "T": 192,
+      "cnot": 352
+     },
+     "V21^dag": {
+      "rotations": 32,
+      "T": 32,
+      "cnot": 64
+     },
+     "D21": {
+      "rotations": 32,
+      "T": 192,
+      "cnot": 352
+     },
+     "V22^dag": {
+      "rotations": 72,
+      "T": 32,
+      "cnot": 64
+     },
+     "D22": {
+      "rotations": 32,
+      "T": 192,
+      "cnot": 352
+     },
+     "V23^dag": {
+      "rotations": 72,
+      "T": 32,
+      "cnot": 64
+     },
+     "D23": {
+      "rotations": 32,
+      "T": 192,
+      "cnot": 352
+     },
+     "U2": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V_end": {
+      "rotations": 72,
+      "T": 32,
+      "cnot": 64
+     },
+     "flags^dag": {
+      "rotations": 0,
+      "T": 32,
+      "cnot": 40
+     },
+     "W": {
+      "rotations": 112,
+      "T": 16,
+      "cnot": 128
+     },
+     "T^dag": {
+      "rotations": 56,
+      "T": 0,
+      "cnot": 48
+     }
+    }
+   },
+   "qubit_c2": {
+    "per_point": {
+     "rotations": 1272,
+     "T": 5168,
+     "cnot": 11056
+    },
+    "per_step": {
+     "rotations": 100488,
+     "T": 408272,
+     "cnot": 873424
+    },
+    "qubits": 60,
+    "pieces": {
+     "W^dag": {
+      "rotations": 112,
+      "T": 16,
+      "cnot": 128
+     },
+     "flags": {
+      "rotations": 0,
+      "T": 64,
+      "cnot": 56
+     },
+     "U0^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V00^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "D00": {
+      "rotations": 96,
+      "T": 192,
+      "cnot": 448
+     },
+     "V00": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V01^dag": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 16
+     },
+     "D01": {
+      "rotations": 64,
+      "T": 192,
+      "cnot": 512
+     },
+     "V01": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 16
+     },
+     "V02^dag": {
+      "rotations": 0,
+      "T": 40,
+      "cnot": 16
+     },
+     "D02": {
+      "rotations": 64,
+      "T": 192,
+      "cnot": 512
+     },
+     "V02": {
+      "rotations": 0,
+      "T": 40,
+      "cnot": 16
+     },
+     "V03^dag": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 40
+     },
+     "D03": {
+      "rotations": 64,
+      "T": 192,
+      "cnot": 512
+     },
+     "V03": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 40
+     },
+     "V04^dag": {
+      "rotations": 0,
+      "T": 40,
+      "cnot": 40
+     },
+     "D04": {
+      "rotations": 64,
+      "T": 192,
+      "cnot": 512
+     },
+     "V04": {
+      "rotations": 0,
+      "T": 40,
+      "cnot": 40
+     },
+     "V05^dag": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 48
+     },
+     "D05": {
+      "rotations": 64,
+      "T": 192,
+      "cnot": 512
+     },
+     "V05": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 48
+     },
+     "V06^dag": {
+      "rotations": 0,
+      "T": 40,
+      "cnot": 48
+     },
+     "D06": {
+      "rotations": 64,
+      "T": 192,
+      "cnot": 512
+     },
+     "V06": {
+      "rotations": 0,
+      "T": 40,
+      "cnot": 48
+     },
+     "U0": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "U1^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V10^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "D10": {
+      "rotations": 64,
+      "T": 192,
+      "cnot": 448
+     },
+     "V10": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V11^dag": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 16
+     },
+     "D11": {
+      "rotations": 32,
+      "T": 192,
+      "cnot": 416
+     },
+     "V11": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 16
+     },
+     "V12^dag": {
+      "rotations": 0,
+      "T": 40,
+      "cnot": 16
+     },
+     "D12": {
+      "rotations": 32,
+      "T": 192,
+      "cnot": 416
+     },
+     "V12": {
+      "rotations": 0,
+      "T": 40,
+      "cnot": 16
+     },
+     "V13^dag": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 40
+     },
+     "D13": {
+      "rotations": 32,
+      "T": 192,
+      "cnot": 416
+     },
+     "V13": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 40
+     },
+     "V14^dag": {
+      "rotations": 0,
+      "T": 40,
+      "cnot": 40
+     },
+     "D14": {
+      "rotations": 32,
+      "T": 192,
+      "cnot": 416
+     },
+     "V14": {
+      "rotations": 0,
+      "T": 40,
+      "cnot": 40
+     },
+     "V15^dag": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 48
+     },
+     "D15": {
+      "rotations": 32,
+      "T": 192,
+      "cnot": 416
+     },
+     "V15": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 48
+     },
+     "V16^dag": {
+      "rotations": 0,
+      "T": 40,
+      "cnot": 48
+     },
+     "D16": {
+      "rotations": 32,
+      "T": 192,
+      "cnot": 416
+     },
+     "V16": {
+      "rotations": 0,
+      "T": 40,
+      "cnot": 48
+     },
+     "U1": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "U2^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V20^dag": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "D20": {
+      "rotations": 64,
+      "T": 192,
+      "cnot": 448
+     },
+     "V20": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "V21^dag": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 16
+     },
+     "D21": {
+      "rotations": 32,
+      "T": 192,
+      "cnot": 416
+     },
+     "V21": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 16
+     },
+     "V22^dag": {
+      "rotations": 0,
+      "T": 40,
+      "cnot": 16
+     },
+     "D22": {
+      "rotations": 32,
+      "T": 192,
+      "cnot": 416
+     },
+     "V22": {
+      "rotations": 0,
+      "T": 40,
+      "cnot": 16
+     },
+     "V23^dag": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 40
+     },
+     "D23": {
+      "rotations": 32,
+      "T": 192,
+      "cnot": 416
+     },
+     "V23": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 40
+     },
+     "V24^dag": {
+      "rotations": 0,
+      "T": 40,
+      "cnot": 40
+     },
+     "D24": {
+      "rotations": 32,
+      "T": 192,
+      "cnot": 416
+     },
+     "V24": {
+      "rotations": 0,
+      "T": 40,
+      "cnot": 40
+     },
+     "V25^dag": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 48
+     },
+     "D25": {
+      "rotations": 32,
+      "T": 192,
+      "cnot": 416
+     },
+     "V25": {
+      "rotations": 0,
+      "T": 16,
+      "cnot": 48
+     },
+     "V26^dag": {
+      "rotations": 0,
+      "T": 40,
+      "cnot": 48
+     },
+     "D26": {
+      "rotations": 32,
+      "T": 192,
+      "cnot": 416
+     },
+     "V26": {
+      "rotations": 0,
+      "T": 40,
+      "cnot": 48
+     },
+     "U2": {
+      "rotations": 0,
+      "T": 0,
+      "cnot": 0
+     },
+     "flags^dag": {
+      "rotations": 0,
+      "T": 32,
+      "cnot": 40
+     },
+     "W": {
+      "rotations": 112,
+      "T": 16,
+      "cnot": 128
+     },
+     "T^dag": {
+      "rotations": 56,
+      "T": 0,
+      "cnot": 48
+     }
+    }
+   }
+  }
+ },
+ "points_per_step": 79
+}

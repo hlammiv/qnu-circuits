@@ -23,6 +23,19 @@ Parts (run from the qnu-circuits root):
       N = 2 and 3, pairwise and count pair layers; 20 modes N = 2), then the FT count
       per piece and per step (2L - 1 points + K(dt)) for N = 2..8, next to the qutrit
       FT step model of part inventory.  Writes parts/qubitstep.json.  Under 1 GB.
+  python3 analysis/q2c/q2c.py qubitnb
+      the qubit-native nu-nubar point (qubit_nb.py, flavor groups 'mub' and 'c2') on 11
+      modes: exact checks (QNB_CHECKS="1,1" by default; "1,1;2,1" adds 25 qubits and takes
+      far longer), then counts per piece next to the qutrit FT nu-nubar point.
+      Writes parts/qubitnb.json.  About 1 GB.
+  python3 analysis/q2c/q2c.py qutritnb
+      the qutrit nu-nubar point with structured pair diagonals (qutrit_nb.py): gadget
+      check on all 81 inputs, gate-level point checks at 1 + 1, FT census against the
+      default point.  Writes parts/qutritnb.json.  A few minutes, under 1.5 GB.
+  python3 analysis/q2c/q2c.py fair
+      qubit counts after the exact rotation merge (nu-nu step, nu-nubar point by piece
+      class) next to the headline qutrit (A) census of analysis/l3cd.
+      Writes parts/fair.json.  Seconds.
 """
 import collections
 import itertools
@@ -215,4 +228,237 @@ if part == "qubitstep":
         out["costs"][g] = {"encoding": enc["kind"], "points_per_step": npts, "kinetic_per_register": kin,
                            "rows": rows}
     with open(os.path.join(HERE, "parts", "qubitstep.json"), "w") as fh:
+        json.dump(out, fh, indent=1)
+
+if part == "qubitnb":
+    # Qubit-native nu-nubar point (qubit_nb.py) on the 11-mode grid (build_twirl_nb):
+    # exact checks ('mub' groups against qnu.antinu.nb_point_apply, 'c2' groups against
+    # their own exact product and the flavor identity), then the FT count per piece next
+    # to the qutrit FT nu-nubar point (qnu.antinu.nb_point_pieces).
+    import numpy as np
+    import qubit_w as QW
+    import qubit_step as QS
+    import qubit_nb as QN
+    from qnu import antinu as AN
+    out = {"checks": {}, "costs": {}}
+    rng = np.random.default_rng(5)
+    dt = DT / 2
+    modes = [tuple(z) for z in grid.modes(*GRIDS["11"])]
+    tw = AN.build_twirl_nb(modes, True)
+    Wq = QW.build_qubit_W(tw)
+    enc, n, M = Wq["enc"], Wq["enc"]["n"], tw.M
+    ang = dt * (-4.0) * P.mu * tw.weight
+    codes = [enc["code"][tuple(int(v) for v in z)] for z in tw.modes]
+    # flavor identity of the 'c2' groups
+    Phi = np.eye(3).reshape(-1) / np.sqrt(3)
+    F = np.eye(9) + 3 * np.outer(Phi, Phi)
+    Fm = sum(np.kron(np.outer(B[:, x], B[:, x].conj()), np.outer(B[:, x], B[:, x].conj()).conj())
+             for B in AN.flavor_mubs() for x in range(3))
+    out["checks"]["flavor_sum"] = {"c2": float(np.abs(QN.c2_flavor_sum() - F).max()),
+                                   "mub": float(np.abs(Fm - F).max())}
+    log("flavor sums", out["checks"]["flavor_sum"], "L", tw.L, "weight", tw.weight)
+
+    def check(n_nu, n_nb, gs):
+        N = n_nu + n_nb
+        L = QN.NbLayout(n, n_nu, n_nb)
+        gates = sum((G for _, G in QN.nb_point_gates(tw, Wq, L, ang, gs)), [])
+        dims = [3 * M] * N
+        idx = np.zeros(dims, dtype=np.int64)
+        for tup in itertools.product(range(3 * M), repeat=N):
+            idx[tup] = sum((codes[tup[r] % M] << (r * n)) + ((tup[r] // M) << L.fl[r][0])
+                           for r in range(N))
+        v = rng.normal(size=dims) + 1j * rng.normal(size=dims)
+        v /= np.linalg.norm(v)
+        if gs == "mub":
+            tgt = AN.nb_point_apply(tw, P, dt, n_nu, n_nb, v.reshape(-1), frame="real", with_T=True)
+        else:
+            tgt = QN.c2_point_apply(tw, dt, P.mu, n_nu, n_nb, v.reshape(-1))
+        tgt = tgt.reshape(dims)
+        psi = np.zeros(2 ** L.k, complex)
+        psi[idx.reshape(-1)] = v.reshape(-1)
+        S = QS.Sim(L.k, psi).run(gates)
+        o = S.psi.reshape(-1)[idx.reshape(-1)].reshape(dims)
+        ph = np.vdot(tgt, o)
+        ph /= abs(ph)
+        return {"qubits": L.k, "gates": len(gates), "max_err": float(np.abs(o / ph - tgt).max()),
+                "leak": float(1 - np.linalg.norm(o) ** 2)}
+
+    sizes = [tuple(int(x) for x in t.split(",")) for t in os.environ.get("QNB_CHECKS", "1,1").split(";")]
+    for n_nu, n_nb in sizes:
+        for gs in ("mub", "c2"):
+            r = check(n_nu, n_nb, gs)
+            out["checks"][f"{gs}_{n_nu}_{n_nb}"] = r
+            log("check", gs, n_nu, n_nb, r)
+    npts = 2 * tw.L - 1
+    for n_nu, n_nb in ((1, 1), (2, 1), (2, 2), (3, 3), (4, 4)):
+        row = {}
+        L = QN.NbLayout(n, n_nu, n_nb)
+        for gs in ("mub", "c2"):
+            per = {name: QS.cost(G) for name, G in QN.nb_point_gates(tw, Wq, L, ang, gs)}
+            tot = {key: sum(v[key] for v in per.values()) for key in ("rotations", "T", "cnot")}
+            row["qubit_" + gs] = {"per_point": tot, "per_step": {k_: v * npts for k_, v in tot.items()},
+                                  "qubits": L.k, "pieces": per}
+        if n_nu + n_nb <= 4:
+            pcs, Lt, _ = AN.nb_point_pieces(tw, P, dt, n_nu, n_nb, "ft")
+            per = {name: census_ft(Pc) for name, Pc in pcs}
+            tot = collections.Counter()
+            for v in per.values():
+                tot.update(v)
+            row["qutrit"] = {"per_point": dict(tot), "per_step": {k_: v * npts for k_, v in tot.items()},
+                             "qutrits": Lt.k, "pieces": per}
+        out["costs"][f"{n_nu}_{n_nb}"] = row
+        log("cost", n_nu, n_nb, {k_: (v["per_point"], v.get("qubits", v.get("qutrits")))
+                                 for k_, v in row.items()})
+    out["points_per_step"] = npts
+    with open(os.path.join(HERE, "parts", "qubitnb.json"), "w") as fh:
+        json.dump(out, fh, indent=1)
+
+if part == "qutritnb":
+    # Qutrit nu-nubar point with the SUM-sandwich pair diagonal (qutrit_nb.py): gate-level
+    # check against qnu.antinu.nb_point_apply on 11 modes, then the FT census next to the
+    # default qnu.antinu.nb_point_pieces.  Writes parts/qutritnb.json.
+    import numpy as np
+    import qutrit_nb as TN
+    from qnu import antinu as AN
+    out = {"checks": {}, "costs": {}}
+    rng = np.random.default_rng(7)
+    dt = DT / 2
+    modes = [tuple(z) for z in grid.modes(*GRIDS["11"])]
+    tw = AN.build_twirl_nb(modes, True)
+    Wd = TW.build_W(tw, "ft")
+    n_sp = 3 * tw.M
+    def census_all(C):
+        c = TW.census(FM.realize(C, 1))
+        return {x: c[x] for x in ("sum", "T", "t_depth", "rot", "fix", "zeta9", "single", "general",
+                                  "nondiag")}
+
+    from qnu import stateprep as SPr
+    from qnu.qutrit_sim import Circuit
+    # the indicator pair diagonal alone, deferred-measurement form, all 81 levels
+    lv = np.array(list(itertools.product(range(3), repeat=4)))
+    for cv in ((0.0, 0.3, -0.7), (0.0, -0.11, 0.0)):
+        Cg = TN.pair_diag_ind(cv, 0, 1, 2, 3, 4, 5, 6, 7)
+        rows0 = np.zeros((81, 7), dtype=np.int8)
+        rows0[:, :4] = lv
+        rows, amps, tags = SPr.sim_sparse(Cg, rows0, np.ones(81), np.arange(81))
+        keep = np.abs(amps) > 1e-12
+        rows, amps, tags = rows[keep], amps[keep], tags[keep]
+        u = lv[:, 0] * lv[:, 2] % 3
+        ref = np.exp(1j * np.array(cv)[u] * (lv[:, 1] == lv[:, 3]))
+        got = np.zeros(81, complex)
+        np.add.at(got, tags, amps)
+        ok_rows = (not np.any(rows[:, 4:])) and np.array_equal(rows[:, :4], rows0[tags, :4])
+        out["checks"][f"ind_gadget_{cv}"] = {"max_err": float(np.abs(got - ref).max()),
+                                             "clean": bool(ok_rows), "n_rows": int(len(rows))}
+        log("gadget", cv, out["checks"][f"ind_gadget_{cv}"])
+    for vname, n_nu, n_nb, nin in (("sum", 1, 1, None), ("ind_d", 1, 1, 30)):
+        N = n_nu + n_nb
+        fn = TN.nb_point_pieces_sum if vname == "sum" else TN.nb_point_pieces_ind
+        pcs, L, _ = fn(tw, P, dt, n_nu, n_nb, "ft", Wd=Wd)
+        C = Circuit(L.k)
+        for _, Pc in pcs:
+            C.extend(Pc)
+        # 'ind_d': deferred-measurement form (every branch), a random subset of inputs
+        allin = np.array(list(itertools.product(range(n_sp), repeat=N)))
+        inp = allin if nin is None else allin[rng.choice(len(allin), nin, replace=False)]
+        r = TW.verify_circuit(C, tw, L, inp, lambda e: AN.nb_point_apply(
+            tw, P, dt, n_nu, n_nb, e, frame="real", with_T=True), chunk=1 if vname == "ind_d" else 64 if N == 2 else 2)
+        out["checks"][f"{vname}_{n_nu}_{n_nb}"] = {k_: float(v) for k_, v in r.items() if np.isscalar(v)}
+        log("check", vname, n_nu, n_nb, out["checks"][f"{vname}_{n_nu}_{n_nb}"])
+    npts = 2 * tw.L - 1
+    for n_nu, n_nb in ((1, 1), (2, 1), (2, 2), (3, 3), (4, 4)):
+        row = {}
+        for name, fn in (("default", AN.nb_point_pieces), ("sum", TN.nb_point_pieces_sum),
+                         ("ind", TN.nb_point_pieces_ind)):
+            pcs, L, _ = fn(tw, P, dt, n_nu, n_nb, "ft", Wd=Wd)
+            per = {nm: census_all(Pc) for nm, Pc in pcs}
+            tot = collections.Counter()
+            for v in per.values():
+                tot.update(v)
+            dsum = collections.Counter()
+            for nm, v in per.items():
+                if nm.startswith("D"):
+                    dsum.update(v)
+            row[name] = {"per_point": dict(tot), "pair_pieces": dict(dsum), "qutrits": L.k}
+        out["costs"][f"{n_nu}_{n_nb}"] = row
+        log("cost", n_nu, n_nb, {k_: (v["per_point"], v["pair_pieces"]) for k_, v in row.items()})
+    out["points_per_step"] = npts
+    with open(os.path.join(HERE, "parts", "qutritnb.json"), "w") as fh:
+        json.dump(out, fh, indent=1)
+
+if part == "fair":
+    # Qubit counts after the exact Rz/Ry merge (qubit_step.merge_rot, checked here on the
+    # 11-mode point at N = 2), next to the headline qutrit (A) census of analysis/l3cd
+    # (shared W of l3i2, count-register pair layers, merged and compiled census).
+    # Writes parts/fair.json.  Seconds.
+    import numpy as np
+    import qubit_w as QW
+    import qubit_step as QS
+    import qubit_nb as QN
+    from qnu import antinu as AN
+    out = {"checks": {}, "nunu": {}, "nunubar": {}}
+    rng = np.random.default_rng(11)
+    modes = [tuple(z) for z in grid.modes(*GRIDS["11"])]
+    tw = TW.build_twirl(modes)
+    Wq = QW.build_qubit_W(tw)
+    enc, n = Wq["enc"], Wq["enc"]["n"]
+    # merge check: merged and unmerged point agree on a random state (N = 2, count layers)
+    L = QS.Layout(n, 2, 2, count=True)
+    ang = (DT / 2) * 2.0 * P.mu * tw.weight
+    G = sum((g for _, g in QS.point_gates(tw, Wq, L, ang, "count")), [])
+    Gm = QS.merge_rot(G)
+    v = rng.normal(size=2 ** L.k) + 1j * rng.normal(size=2 ** L.k)
+    v /= np.linalg.norm(v)
+    a = QS.Sim(L.k, v).run(G).psi.reshape(-1)
+    b = QS.Sim(L.k, v).run(Gm).psi.reshape(-1)
+    out["checks"]["merge_point_N2"] = {"max_err": float(np.abs(a - b).max()),
+                                       "rot_before": QS.cost(G)["rotations"], "rot_after": QS.cost(Gm)["rotations"]}
+    log("merge check", out["checks"]["merge_point_N2"])
+    npts = 2 * tw.L - 1
+    kin = QS.cost(QS.merge_rot(QS.kinetic_gates(tw, P, DT, enc, list(range(n)), [n, n + 1])))
+    l3 = json.load(open(os.path.join(HERE, "..", "l3cd", "l3cd.json")))
+    corr = l3["census_corr"]["(A) 11"]
+    for N in (2, 3, 4, 8):
+        w = max(1, N.bit_length())
+        r = {}
+        for pairs in ("pairwise", "count"):
+            L = QS.Layout(n, N, w, count=(pairs == "count"))
+            G = QS.merge_rot(sum((g for _, g in QS.point_gates(tw, Wq, L, ang, pairs)), []))
+            c = QS.cost(G)
+            r["qubit_" + pairs] = {key: c[key] * npts + N * kin[key] for key in ("rotations", "T", "cnot")}
+            r["qubit_" + pairs]["qubits"] = L.k + 2 * N
+        rows = [x for x in l3["rows"] if x["case"] == "(A) 11" and x["N"] == N]
+        if rows:
+            x = rows[0]
+            n_rz = corr["rz"] * 2 * (x["single"] + x["general"])
+            n_ref = corr["ref"] * 3 * x["nondiag"]
+            r["qutrit_headline"] = {"single": x["single"], "general": x["general"], "nondiag": x["nondiag"],
+                                    "zeta9": x["zeta9"], "T_exact": x["T_exact"],
+                                    "gates_to_synthesize": x["single"] + x["general"] + x["nondiag"],
+                                    "compiled_factors": n_rz + n_ref, "ft_W": x["ft_W"],
+                                    "pairs": x["ft_pair_layers"]}
+        out["nunu"][str(N)] = r
+        log("nunu", N, r)
+    # nu-nubar point, 11 modes (build_twirl_nb), merged qubit counts
+    twb = AN.build_twirl_nb(modes, True)
+    Wb = QW.build_qubit_W(twb)
+    angb = (DT / 2) * (-4.0) * P.mu * twb.weight
+    for nn in (1, 2, 3, 4, 8):
+        L = QN.NbLayout(n, nn, nn)
+        r = {}
+        for gs in ("mub", "c2"):
+            pcs = QN.nb_point_gates(twb, Wb, L, angb, gs)
+            byc = collections.defaultdict(list)
+            for nm, g in pcs:
+                c_ = ("W+T" if nm in ("W^dag", "W", "T^dag") else "flags" if nm.startswith("flags")
+                      else "pairs" if nm.startswith("D") else "frames")
+                byc[c_] += g
+            r[gs] = {c_: QS.cost(QS.merge_rot(g)) for c_, g in byc.items()}
+            r[gs]["total"] = QS.cost(QS.merge_rot(sum((g for _, g in pcs), [])))
+            r[gs]["qubits"] = L.k
+        out["nunubar"][f"{nn}_{nn}"] = r
+        log("nunubar", nn, {gs: r[gs]["total"] for gs in ("mub", "c2")})
+    out["points_per_step"] = npts
+    out["points_per_step_nb"] = 2 * twb.L - 1
+    with open(os.path.join(HERE, "parts", "fair.json"), "w") as fh:
         json.dump(out, fh, indent=1)

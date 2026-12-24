@@ -1,0 +1,8 @@
+[    0.0s] flavor sums {'c2': 0.0, 'mub': 4.441722337838912e-16} L 40 weight 1.2137703761179037
+[    6.7s] check mub 1 1 {'qubits': 18, 'gates': 986, 'max_err': 4.637036235508847e-16, 'leak': 1.5543122344752192e-15}
+[   16.6s] check c2 1 1 {'qubits': 18, 'gates': 1554, 'max_err': 8.103442796743743e-16, 'leak': 1.2212453270876722e-14}
+[   16.7s] cost 1 1 {'qubit_mub': ({'rotations': 284, 'T': 272, 'cnot': 556}, 18), 'qubit_c2': ({'rotations': 132, 'T': 536, 'cnot': 1000}, 18), 'qutrit': ({'sum': 908, 'T': 636, 't_depth': 308, 'rot': 100, 'fix': 148, 'zeta9': 44, 'nondiag': 96}, 16)}
+[   16.8s] cost 2 1 {'qubit_mub': ({'rotations': 440, 'T': 480, 'cnot': 966}, 25), 'qubit_c2': ({'rotations': 229, 'T': 930, 'cnot': 1794}, 25), 'qutrit': ({'sum': 1438, 'T': 954, 't_depth': 308, 'rot': 196, 'fix': 222, 'zeta9': 66, 'nondiag': 144}, 24)}
+[   17.0s] cost 2 2 {'qubit_mub': ({'rotations': 624, 'T': 832, 'cnot': 1640}, 32), 'qubit_c2': ({'rotations': 388, 'T': 1576, 'cnot': 3176}, 32), 'qutrit': ({'sum': 2120, 'T': 1272, 't_depth': 308, 'rot': 384, 'fix': 296, 'zeta9': 88, 'nondiag': 192}, 32)}
+[   17.1s] cost 3 3 {'qubit_mub': ({'rotations': 1020, 'T': 1680, 'cnot': 3252}, 46), 'qubit_c2': ({'rotations': 768, 'T': 3120, 'cnot': 6528}, 46)}
+[   17.3s] cost 4 4 {'qubit_mub': ({'rotations': 1472, 'T': 2816, 'cnot': 5392}, 60), 'qubit_c2': ({'rotations': 1272, 'T': 5168, 'cnot': 11056}, 60)}

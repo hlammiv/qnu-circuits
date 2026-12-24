@@ -1,6 +1,6 @@
-# Q2c: qubit-native FT estimate of the full step (started)
+# Q2c: qubit-native FT estimate of the full step, and a fair qubit/qutrit comparison
 
-`q2c.py`, `qubit_w.py`. Q2b translated the qutrit FT step to qubits gate by gate, which is an upper bound for a qubit design. Q2c replaces the arithmetic with qubit-native constructions. Step 1 is an inventory of the qutrit FT step by component.
+`q2c.py`, `qubit_w.py`, `qubit_step.py`, `qubit_nb.py`, `qutrit_nb.py`. Q2b translated the qutrit FT step to qubits gate by gate, which is an upper bound for a qubit design. Q2c replaces the arithmetic with qubit-native constructions. Step 1 is an inventory of the qutrit FT step by component.
 
 ## Inventory (`parts/inventory_11_N*.json`, 11 modes, FT order-2 step, count-register pairs)
 
@@ -67,7 +67,7 @@ Per step, 11 modes, N = 3, FT, count pair layers (the qutrit numbers are part `i
 | synthesized rotations, fixed | 5 505 | 8 466 (+ 3 630 ζ₉, exact with ancillas) |
 | synthesized total | **6 880** | **9 676** |
 
-- **Fewer synthesized rotations on qubits, by 1.4× here.** The qubit W (14 rotations) replaces the qutrit W, and the qubit frames are Clifford.
+- **Fewer synthesized rotations on qubits, by 1.4× here, against the C6c W.** The qubit W (14 rotations) replaces the qutrit W, and the qubit frames are Clifford. Against the headline qutrit W (shared W of L3i2) the order reverses; see [Fair comparison](#fair-comparison-both-sides-optimized).
 - **Where the qubit rotations are:** W and W^dag 67%, T₁^dag 12% (5 rotations per register per point, against 4 qutrit phases), pair layers 20%, kinetic 1%.
 - **Count layers do not pay on qubits at N = 3.** Pairwise gives 7 980 rotations and 2 970 T per step, count gives 6 880 and 14 850. The count form has fewer rotations at every N computed (4 385 against 4 495 at N = 2, 18 035 against 37 780 at N = 8), but more T up to at least N = 8.
 - **What the totals mean depends on the factory.** With the Q1 synthesis rates (83 qubit T per rotation, 114 to 124 qutrit T per Clifford+D factor), the step is about 0.59 M qubit T against about 1.2 M qutrit T. That comparison holds only if a qubit and a qutrit magic state cost about the same.
@@ -79,6 +79,68 @@ Qubit step, FT, count pair layers (per step; 20 and 28 modes have no qutrit inve
 | 11 | 2 / 4 / 8 | 22 / 39 / 70 | 4 385 / 9 100 / 18 035 | 9 900 / 30 360 / 81 840 | 19 114 / 52 528 / 132 226 |
 | 20 | 2 / 4 / 8 | 25 / 44 / 79 | 22 471 / 45 728 / 91 063 | 25 152 / 75 456 / 201 216 | 65 434 / 164 928 / 394 570 |
 | 28 | 2 / 4 / 8 | 25 / 44 / 79 | 91 499 / 184 252 / 367 877 | 48 906 / 137 940 / 356 136 | 174 966 / 404 272 / 911 790 |
+
+## Fair comparison (both sides optimized)
+
+Parts `fair`, `qubitnb`, `qutritnb` (`parts/fair.json`, `parts/qubitnb.json`, `parts/qutritnb.json`), 11 modes, FT. Each side gets its best construction:
+- **Qutrit νν:** the headline (A) census of `analysis/l3cd`: shared W (L3i2 junctions), count-register pair layers, merged and compiled (l3j) census. "Compiled factors" are l3cd's R_Z plus reflections after the l3j census ratios.
+- **Qubit νν:** the qubit-native step above, after an exact Rz/Ry merge (`qubit_step.merge_rot`; checked on the N = 2 point, error 0). The merge removes nothing: the qubit circuits have no adjacent rotations left.
+- **Qubit νν̄ (`qubit_nb.py`):** two flavor-group sets, both checked exactly at 1 ν + 1 ν̄ (error 5e-16 and 8e-16):
+  - *mub*: the 4 qutrit MUBs, as in the qutrit circuit (12 groups per point). On 2 flavor qubits each frame is a generic unitary on 3 codes, so it needs synthesized rotations (the MUB entries 1/√3 and e^{2πi/3} are not in Z[1/√2, i]).
+  - *c2*: 7 flavor groups (the computational basis and the X / Y two-level bases of each flavor pair), exact in Clifford+T. They give the same flavor factor, 1 + 3|Φ⟩⟨Φ| (checked to 0), with 21 groups per point.
+- **Qutrit νν̄ (`qutrit_nb.py`, `pair_diag_ind`):** the pair table depends only on u = f_i f_j mod 3 (1 = same column, 2 = different, 0 = outside V) and on [x_i = x_j]. One SUM^dag, two exact `shift2` products (q = f_i f_j, t = q(1 − d²)) and one diagonal on t replace the generic line walk of `pair_diag_4q`. It is checked exactly on all 81 inputs of the gadget (3e-15, ancillas clean) and on the full point at 1 + 1 (1.2e-13, 30 inputs, every measurement branch). The default point is unchanged.
+
+**νν per order-2 step** (no flavor dependence):
+
+| N | qubit rotations | qutrit gates to synthesize | qutrit compiled factors |
+|---|---|---|---|
+| 2 | 4 385 | 3 286 | 4 103 |
+| 3 | 6 880 | 4 483 | 5 394 |
+| 4 | 9 100 | 5 680 | 6 686 |
+| 8 | 18 035 | 11 583 | 13 752 |
+
+- **The qutrit step needs about 1.3× fewer synthesized factors from N = 3.** The shared W carries most of this.
+  - Qutrit, per register per point: about 21 non-diagonal gates (junction and U frames).
+  - Qubit, per register per point: 29 rotations (W, W^dag and T₁^dag).
+- **Exact gates go the other way.** At N = 3: 51 516 qutrit T against 14 850 qubit T.
+
+**νν̄ per point, flavor part only** (frames + pair diagonals). W, W^dag, T₁^dag and the flags are the same pieces as in the νν point. Qubit entries are Rz/Ry rotations. Qutrit entries are compiled factors with l3cd's (A) 11 rules: 0.85 × 2 R_Z per diagonal, 0.36 × 3 reflections per non-diagonal gate. Raw gate counts are in brackets: diagonals + non-diagonal.
+
+| ν + ν̄ | qubit mub | qubit c2 | qutrit, structured pairs | qutrit, default pairs |
+|---|---|---|---|---|
+| 1 + 1 | 194 | 62 | 29 (12 + 8) | 179 (100 + 8) |
+| 2 + 2 | 444 | 248 | 99 (48 + 16) | 670 (384 + 16) |
+| 4 + 4 | 1 112 | 992 | 361 (192 + 32) | 2 591 (1 504 + 32) |
+| 8 + 8 | 3 120 | 3 968 | 1 376 (768 + 64) | – |
+
+The qutrit 8 + 8 entry uses the exact per-pair and per-register law of the computed rows: 12 diagonals per pair, 4 non-diagonal gates per register.
+
+- **The qutrit flavor part needs 2.1 to 2.7× fewer synthesized factors than the better qubit set.** That is 2.1 at 1 + 1, 2.5 at 2 + 2, 2.7 at 4 + 4 and 2.3 at 8 + 8. In raw gate counts the ratio is 3.1 to 4.4.
+- **Where the qubit gates are:**
+  - *mub*: 83 rotations per register per point in the flavor frames, plus 28 per pair.
+  - *c2*: no frame rotations, but 21 groups instead of 12, so 62 per pair.
+- **Where the qutrit gates are:** one diagonal per pair and group, 12 per pair (4 of them have a single free phase), and 4 non-diagonal gates per register (the U_m frames). The MUB frames are Clifford.
+- **Exact gates per pair per point:**
+  - qutrit: 252 qutrit T and 624 SUM;
+  - qubit mub: 144 qubit T and 264 CNOT;
+  - qubit c2: 252 qubit T and 588 CNOT.
+- **The structured qutrit pair diagonal is needed for this.** With the default line walk (100 diagonals per pair) the qutrit flavor part is 2.6 to 2.9× larger than qubit c2.
+
+**What this supports.**
+- **With both sides optimized, qutrits need fewer synthesized rotations for the full three-flavor step on 11 modes.**
+  - Where the dynamics ignores flavor (νν) the margin is small, 1.3×, and it comes from the W.
+  - Where the dynamics acts on flavor (νν̄ annihilation) it is 2.1 to 2.7×. The reason is that the qutrit flavor MUBs are Clifford. A qubit pays for the missing bases either in synthesized frames or in 7/4 as many groups.
+- **Other flavor-changing terms should behave the same way.** The same argument applies to any term with this basis structure, such as the matter potential or NSI. Those terms were not built here.
+- **It does not settle the total cost.**
+  - The exact-gate counts favor qubits, and the two T gates come from different factories.
+  - Q1 synthesis rates: 83 qubit T per rotation and 114 to 124 qutrit T per factor (119 used below). ζ₉ is counted as 4 T.
+  - νν step at N = 3: about 0.59 M qubit T against about 0.70 M qutrit T, so qubits are about 1.2× ahead.
+  - νν̄ flavor part per point at 4 + 4: about 87 k qubit T (c2) against about 47 k qutrit T, so qutrits are about 1.9× ahead.
+  - Both comparisons hold only if a qubit and a qutrit magic state cost about the same.
+- **The qubit side had one optimization round, and the qutrit W had many** (L3h, L3i, L3i2).
+  - A qubit junction W (sharing W between points, as L3i2 does) was not tried.
+  - There may be fewer qubit groups than c2's 7, using Clifford+T bases with full support (entries ±1/2, ±1/√2). This is an open search, like `analysis/anu2c` for the qutrit groups.
+- **The l3j compiled-census ratios were measured on the νν circuit.** Here they are applied to the νν̄ gates as well.
 
 ## Caveats
 

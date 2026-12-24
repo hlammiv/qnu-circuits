@@ -379,3 +379,49 @@ def cost(gates) -> dict:
             c["T"] += 4 * max(kk - 1, 0)
             c["cnot"] += 3 * max(kk - 1, 0) + 1
     return c
+
+
+def merge_rot(gates):
+    """Peephole: fuse Rz on the same qubit when only gates diagonal on that qubit lie
+    between (other-qubit gates, CNOT / AND controls, mcz0, Rz); likewise Ry when only
+    other-qubit gates lie between.  Drops fused angles that vanish mod 4 pi.  Exact."""
+    out = []
+    pend = {}                                   # q -> (kind, index in out)
+
+    def touch(q, diag_ok):
+        p = pend.get(q)
+        if p is not None and not (diag_ok and p[0] == "rz"):
+            pend.pop(q)
+
+    for g in gates:
+        k = g[0]
+        if k in ("rz", "ry"):
+            q = g[1]
+            p = pend.get(q)
+            if p is not None and p[0] == k:
+                i = p[1]
+                out[i] = (k, q, out[i][2] + g[2])
+                continue
+            out.append(g)
+            pend[q] = (k, len(out) - 1)
+            continue
+        if k == "cx":
+            touch(g[1], True)
+            touch(g[2], False)
+        elif k in ("and", "unand"):
+            touch(g[1], True)
+            touch(g[2], True)
+            touch(g[3], False)
+        elif k == "mcz0":
+            for q in g[1]:
+                touch(q, True)
+        elif k == "mch":
+            for c, _ in g[1]:
+                touch(c, True)
+            touch(g[2], False)
+        elif k in ("x", "u"):
+            touch(g[1], False)
+        else:
+            raise ValueError(k)
+        out.append(g)
+    return [g for g in out if not (g[0] in ("rz", "ry") and abs(math.remainder(g[2], 4 * math.pi)) < 1e-13)]

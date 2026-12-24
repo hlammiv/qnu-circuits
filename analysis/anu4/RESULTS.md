@@ -1,4 +1,4 @@
-# ANU4: the nu-nubar flavor channel in a mixed gas (exact evolution)
+# ANU4: annihilation in a mixed gas (exact evolution)
 
 Driver `anu4.py`, figure `plot_anu4.py` -> `anu4_survival.pdf/png`.  Parts in `parts/`.
 
@@ -10,8 +10,8 @@ Driver `anu4.py`, figure `plot_anu4.py` -> `anu4_survival.pdf/png`.  Parts in `p
   (`qnu.antinu`), three flavors.
 - The particle numbers are fixed, so "annihilation" here means the flavor channel
   nu_a nubar_a -> nu_b nubar_b of the nu-nubar term.
-- Control `--noann`: F_nunubar -> 1/2.  This makes the whole nu-nubar term flavor blind, so the
-  control removes that channel and any other flavor structure of the nu-nubar term together.
+- Control `--noann`: F_nunubar = (1 + 3|Phi><Phi|)/2 -> 1/2, which drops exactly the annihilation
+  projector.  The remaining nu-nubar term is flavor blind.
 - Initial states (both all electron flavor):
   - `eln`: nu_e in the modes with p_y > 0, nubar_e in their mirror modes (ELN crossing);
   - `bip`: nu_e and nubar_e in the same modes (bipolar control).
@@ -25,7 +25,7 @@ Fock-space H against first quantization on 4 modes: max eigenvalue difference 5.
 
 ## Results (second-half means; flavor numbers out of 2, full mixing = 0.67 each)
 
-| start | mu  | nu-nubar channel | nu (e, mu, tau)  | n(nu_x)+n(nubar_x), x = mu, tau |
+| start | mu  | annihilation     | nu (e, mu, tau)  | n(nu_x)+n(nubar_x), x = mu, tau |
 |-------|-----|------------------|------------------|---------------------------------|
 | eln   | 0.3 | on               | 0.76 0.61 0.63   | 2.49 |
 | eln   | 0.3 | off              | 1.87 0.05 0.07   | 0.25 |
@@ -36,11 +36,11 @@ Fock-space H against first quantization on 4 modes: max eigenvalue difference 5.
 | bip   | 0.05| on               | 1.80 0.08 0.12   | 0.40 |
 | bip   | 0.05| off              | 1.90 0.05 0.05   | 0.20 |
 
-- With the channel on, the ELN-crossing start reaches near full mixing at both couplings.
+- With annihilation, the ELN-crossing start reaches near full mixing at both couplings.
   At mu = 0.05 n(nu_e)/N first drops below 0.45 at t = 3.75, while the bipolar start at mu = 0.05 barely moves.  The
   fast conversion thus needs the ELN crossing at weak coupling, as in the fast flavor
   instability.
-- With the channel off, all four runs keep n(nu_e)/N >= 0.89 in the second half.
+- Without annihilation, all four runs keep n(nu_e)/N >= 0.89 in the second half.
 - In every "on" run the nu and nubar flavor numbers agree to 0.01 at all times while about
   half of each species converts, so the conversion goes through pairs
   nu_e nubar_e -> nu_x nubar_x.

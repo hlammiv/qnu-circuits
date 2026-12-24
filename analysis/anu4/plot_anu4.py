@@ -1,7 +1,7 @@
 """ANU4 figure: electron-flavor survival of the neutrinos against time, 11 modes, 2 nu + 2 nubar.
 
-(a) ELN-crossing start, (b) bipolar start.  Colour: nu-nubar flavor channel on (full CSY
-nu-nubar term) or off (--noann, F_nunubar -> 1/2).  Line style: mu = 0.3 (solid), 0.05 (dashed).
+(a) ELN-crossing start, (b) bipolar start.  Colour: with or without the annihilation projector
+(--noann, F_nunubar -> 1/2).  Line style: mu = 0.3 (solid), 0.05 (dashed).
 The dotted line is full mixing, n(nu_e)/N_nu = 1/3.
 
 Run from the qnu-circuits root:  python3 analysis/anu4/plot_anu4.py
@@ -19,7 +19,7 @@ import paper_style as PS  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
 COLOR = {False: PS.OI[0], True: PS.OI[1]}
-LAB = {False: r"$\nu\bar\nu$ flavor channel on", True: r"$\nu\bar\nu$ flavor channel off"}
+LAB = {False: "with annihilation", True: "without annihilation"}
 LS = {0.3: "-", 0.05: "--"}
 
 

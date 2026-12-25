@@ -1,0 +1,40 @@
+[    0.0s] qutrit count layers 2 108
+[    0.0s] qutrit count layers 4 260
+[    0.0s] qutrit count layers 8 1068
+[    0.1s] qutrit count layers 16 3032
+[    0.2s] qutrit count layers 32 8088
+[    0.4s] qutrit count layers 64 21128
+[    1.0s] qutrit count layers 128 49932
+[    2.3s] qutrit count layers 256 121100
+[    5.4s] qutrit count layers 512 281268
+[   12.4s] qutrit count layers 1024 627380
+[   12.4s] 11 2 {'qubit_pairwise': 11512.0, 'qubit_count': 29332.0, 'qutrit_pairwise': 12407.0, 'qutrit_count': 17846, 'ratio_pairwise': 0.928, 'ratio_best': 0.928, 'qubit_uses': 'pairwise', 'qutrit_uses': 'pairwise'}
+[   12.4s] 11 4 {'qubit_pairwise': 27424.0, 'qubit_count': 77914.0, 'qutrit_pairwise': 26818.0, 'qutrit_count': 38112, 'ratio_pairwise': 1.023, 'ratio_best': 1.023, 'qubit_uses': 'pairwise', 'qutrit_uses': 'pairwise'}
+[   12.4s] 11 8 {'qubit_pairwise': 72448.0, 'qubit_count': 192128.0, 'qutrit_pairwise': 61652.0, 'qutrit_count': 106364, 'ratio_pairwise': 1.175, 'ratio_best': 1.175, 'qubit_uses': 'pairwise', 'qutrit_uses': 'pairwise'}
+[   12.4s] 11 16 {'qubit_pairwise': 215296.0, 'qubit_count': 454986.0, 'qutrit_pairwise': 155368.0, 'qutrit_count': 262008, 'ratio_pairwise': 1.386, 'ratio_best': 1.386, 'qubit_uses': 'pairwise', 'qutrit_uses': 'pairwise'}
+[   12.4s] 11 32 {'qubit_pairwise': 712192.0, 'qubit_count': 1050992.0, 'qutrit_pairwise': 438992.0, 'qutrit_count': 635336, 'ratio_pairwise': 1.622, 'ratio_best': 1.622, 'qubit_uses': 'pairwise', 'qutrit_uses': 'pairwise'}
+[   12.4s] 11 64 {'qubit_pairwise': 2550784.0, 'qubit_count': 2386114.0, 'qutrit_pairwise': 1391008.0, 'qutrit_count': 1543032, 'ratio_pairwise': 1.834, 'ratio_best': 1.715, 'qubit_uses': 'count', 'qutrit_uses': 'pairwise'}
+[   12.4s] 11 128 {'qubit_pairwise': 9607168.0, 'qubit_count': 5346208.0, 'qutrit_pairwise': 4834112.0, 'qutrit_count': 3508244, 'ratio_pairwise': 1.987, 'ratio_best': 1.524, 'qubit_uses': 'count', 'qutrit_uses': 'count'}
+[   12.4s] 11 256 {'qubit_pairwise': 37236736.0, 'qubit_count': 11850826.0, 'qutrit_pairwise': 17876608.0, 'qutrit_count': 8184468, 'ratio_pairwise': 2.083, 'ratio_best': 1.448, 'qubit_uses': 'count', 'qutrit_uses': 'count'}
+[   12.7s] 11 512 {'qubit_pairwise': 146563072.0, 'qubit_count': 26034752.0, 'qutrit_pairwise': 68586752.0, 'qutrit_count': 18517676, 'ratio_pairwise': 2.137, 'ratio_best': 1.406, 'qubit_uses': 'count', 'qutrit_uses': 'count'}
+[   14.5s] 11 1024 {'qubit_pairwise': 581484544.0, 'qubit_count': 56758914.0, 'qutrit_pairwise': 268507648.0, 'qutrit_count': 40601772, 'ratio_pairwise': 2.166, 'ratio_best': 1.398, 'qubit_uses': 'count', 'qutrit_uses': 'count'}
+[   14.5s] 20 2 {'qubit_pairwise': 27432.0, 'qubit_count': 69876.0, 'qutrit_pairwise': 59403.0, 'qutrit_count': 72366, 'ratio_pairwise': 0.462, 'ratio_best': 0.462, 'qubit_uses': 'pairwise', 'qutrit_uses': 'pairwise'}
+[   14.5s] 20 4 {'qubit_pairwise': 65344.0, 'qubit_count': 185602.0, 'qutrit_pairwise': 123546.0, 'qutrit_count': 150496, 'ratio_pairwise': 0.529, 'ratio_best': 0.529, 'qubit_uses': 'pairwise', 'qutrit_uses': 'pairwise'}
+[   14.5s] 20 8 {'qubit_pairwise': 172608.0, 'qubit_count': 457664.0, 'qutrit_pairwise': 266052.0, 'qutrit_count': 372780, 'ratio_pairwise': 0.649, 'ratio_best': 0.649, 'qubit_uses': 'pairwise', 'qutrit_uses': 'pairwise'}
+[   14.5s] 20 16 {'qubit_pairwise': 512896.0, 'qubit_count': 1083794.0, 'qutrit_pairwise': 607944.0, 'qutrit_count': 862936, 'ratio_pairwise': 0.844, 'ratio_best': 0.844, 'qubit_uses': 'pairwise', 'qutrit_uses': 'pairwise'}
+[   14.5s] 20 32 {'qubit_pairwise': 1696512.0, 'qubit_count': 2503472.0, 'qutrit_pairwise': 1519248.0, 'qutrit_count': 1991016, 'ratio_pairwise': 1.117, 'ratio_best': 1.117, 'qubit_uses': 'pairwise', 'qutrit_uses': 'pairwise'}
+[   14.5s] 20 64 {'qubit_pairwise': 6075904.0, 'qubit_count': 5683690.0, 'qutrit_pairwise': 4251936.0, 'qutrit_count': 4630744, 'ratio_pairwise': 1.429, 'ratio_best': 1.337, 'qubit_uses': 'count', 'qutrit_uses': 'pairwise'}
+[   14.5s] 20 128 {'qubit_pairwise': 22883328.0, 'qubit_count': 12734496.0, 'qutrit_pairwise': 13357632.0, 'qutrit_count': 10267044, 'ratio_pairwise': 1.713, 'ratio_best': 1.24, 'qubit_uses': 'count', 'qutrit_uses': 'count'}
+[   14.6s] 20 256 {'qubit_pairwise': 88692736.0, 'qubit_count': 28228114.0, 'qutrit_pairwise': 46130304.0, 'qutrit_count': 23316004, 'ratio_pairwise': 1.923, 'ratio_best': 1.211, 'qubit_uses': 'count', 'qutrit_uses': 'count'}
+[   14.9s] 20 512 {'qubit_pairwise': 349089792.0, 'qubit_count': 62013248.0, 'qutrit_pairwise': 169920768.0, 'qutrit_count': 51749916, 'ratio_pairwise': 2.054, 'ratio_best': 1.198, 'qubit_uses': 'count', 'qutrit_uses': 'count'}
+[   16.6s] 20 1024 {'qubit_pairwise': 1384996864.0, 'qubit_count': 135195818.0, 'qutrit_pairwise': 650482176.0, 'qutrit_count': 111994396, 'ratio_pairwise': 2.129, 'ratio_best': 1.207, 'qubit_uses': 'count', 'qutrit_uses': 'count'}
+[   16.7s] 28 2 {'qubit_pairwise': 82996.0, 'qubit_count': 150712.0, 'qutrit_pairwise': 143247.0, 'qutrit_count': 163932, 'ratio_pairwise': 0.579, 'ratio_best': 0.579, 'qubit_uses': 'pairwise', 'qutrit_uses': 'pairwise'}
+[   16.7s] 28 4 {'qubit_pairwise': 182712.0, 'qubit_count': 374574.0, 'qutrit_pairwise': 294042.0, 'qutrit_count': 337060, 'ratio_pairwise': 0.621, 'ratio_best': 0.621, 'qubit_uses': 'pairwise', 'qutrit_uses': 'pairwise'}
+[   16.7s] 28 8 {'qubit_pairwise': 432304.0, 'qubit_count': 887088.0, 'qutrit_pairwise': 618276.0, 'qutrit_count': 788652, 'ratio_pairwise': 0.699, 'ratio_best': 0.699, 'qubit_uses': 'pairwise', 'qutrit_uses': 'pairwise'}
+[   16.7s] 28 16 {'qubit_pairwise': 1132128.0, 'qubit_count': 2042950.0, 'qutrit_pairwise': 1357320.0, 'qutrit_count': 1764568, 'ratio_pairwise': 0.834, 'ratio_best': 0.834, 'qubit_uses': 'pairwise', 'qutrit_uses': 'pairwise'}
+[   16.7s] 28 32 {'qubit_pairwise': 3334336.0, 'qubit_count': 4621776.0, 'qutrit_pairwise': 3197712.0, 'qutrit_count': 3952152, 'ratio_pairwise': 1.043, 'ratio_best': 1.043, 'qubit_uses': 'pairwise', 'qutrit_uses': 'pairwise'}
+[   16.7s] 28 64 {'qubit_pairwise': 10948992.0, 'qubit_count': 10323246.0, 'qutrit_pairwise': 8327712.0, 'qutrit_count': 8939272, 'ratio_pairwise': 1.315, 'ratio_best': 1.24, 'qubit_uses': 'count', 'qutrit_uses': 'pairwise'}
+[   16.8s] 28 128 {'qubit_pairwise': 39019264.0, 'qubit_count': 22827616.0, 'qutrit_pairwise': 24384576.0, 'qutrit_count': 19482828, 'ratio_pairwise': 1.6, 'ratio_best': 1.172, 'qubit_uses': 'count', 'qutrit_uses': 'count'}
+[   16.8s] 28 256 {'qubit_pairwise': 146523648.0, 'qubit_count': 50057190.0, 'qutrit_pairwise': 79685760.0, 'qutrit_count': 43403980, 'ratio_pairwise': 1.839, 'ratio_best': 1.153, 'qubit_uses': 'count', 'qutrit_uses': 'count'}
+[   17.1s] 28 512 {'qubit_pairwise': 566987776.0, 'qubit_count': 108980160.0, 'qutrit_pairwise': 283037952.0, 'qutrit_count': 94973172, 'ratio_pairwise': 2.003, 'ratio_best': 1.147, 'qubit_uses': 'count', 'qutrit_uses': 'count'}
+[   18.8s] 28 1024 {'qubit_pairwise': 2229737472.0, 'qubit_count': 235780078.0, 'qutrit_pairwise': 1060741632.0, 'qutrit_count': 203498740, 'ratio_pairwise': 2.102, 'ratio_best': 1.159, 'qubit_uses': 'count', 'qutrit_uses': 'count'}

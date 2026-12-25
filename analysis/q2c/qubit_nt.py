@@ -103,8 +103,10 @@ def diag_ladder(qubits, ph):
     n = len(qubits)
     w = fwht(ph) / len(ph)
     gates = []
-    for S in range(1, len(ph)):
-        if abs(math.remainder(w[S], 2 * math.pi)) < TOL:
+    wr = np.remainder(w + np.pi, 2 * np.pi) - np.pi
+    for S in np.nonzero(np.abs(wr) >= TOL)[0]:
+        S = int(S)
+        if S == 0:
             continue
         bits = [qubits[i] for i in range(n) if (S >> i) & 1]
         lad = [("cx", bits[i], bits[i + 1]) for i in range(len(bits) - 1)]
@@ -182,13 +184,19 @@ def pair_pairwise(L, g, ang):
 
 def pair_count(L, g, ang):
     w = L.w
-    ph = np.zeros(2 ** (2 * w))
-    for x in range(2 ** (2 * w)):
-        n0, n1 = x % (2 ** w), x >> w
-        ph[x] = -ang * (QS.PHI[g][0, 0] * n0 * (n0 - 1) / 2 + QS.PHI[g][1, 1] * n1 * (n1 - 1) / 2
-                        + QS.PHI[g][0, 1] * n0 * n1)
+    x = np.arange(2 ** (2 * w))
+    n0, n1 = (x % (2 ** w)).astype(float), (x >> w).astype(float)
+    ph = -ang * (QS.PHI[g][0, 0] * n0 * (n0 - 1) / 2 + QS.PHI[g][1, 1] * n1 * (n1 - 1) / 2
+                 + QS.PHI[g][0, 1] * n0 * n1)
     C = QS._counts(L)
     return C + diag_ladder(L.n0 + L.n1, ph) + QS.inverse(C)
+
+
+def count_layers_cost(n, N, ang) -> int:
+    """CNOT of the three count pair layers of one point (D1, D2, D3) for N registers."""
+    w = max(1, N.bit_length())
+    L = QS.Layout(n, N, w, count=True)
+    return sum(cost(pair_count(L, g, ang)) for g in range(3))
 
 
 def point_gates(tw, Wq, L, ang, pairs="pairwise"):

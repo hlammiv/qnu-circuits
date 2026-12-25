@@ -45,6 +45,10 @@ Parts (run from the qnu-circuits root):
       pair gadget and the point (11 modes N = 2, 3 pairwise, N = 2 count; 20 and 28
       modes N = 2), then CNOT per order-2 step against the near-term qutrit SUM law of
       analysis/nta.  Writes parts/qubitnt.json.  A few minutes, under 1 GB.
+  python3 analysis/q2c/q2c.py ntcount
+      near-term large N: count pair layers on both sides (qubit_nt.pair_count and the
+      C6h qutrit NT count layer) against pairwise, N = 2..1024, each side at its best.
+      Needs parts/qubitnt.json.  Writes parts/ntcount.json.  About 20 s.
   NBC_N=1,2,4,8,16,32 python3 analysis/q2c/q2c.py nbcount
       count-register nu-nubar layers on qubits (qubit_nb.count_pair_gates): classical
       check of every group layer on all basis inputs up to 3 + 2 registers, then counts
@@ -899,3 +903,49 @@ if part == "qubitnt":
             log("  N", N, {k_: (round(v, 3) if isinstance(v, float) else v) for k_, v in cmp_[N].items()})
         with open(os.path.join(HERE, "parts", "qubitnt.json"), "w") as fh:
             json.dump(out, fh, indent=1, default=float)
+
+if part == "ntcount":
+    # Near-term large N with count layers on both sides (each side at its best per N):
+    # qubit count layers (qubit_nt.pair_count) and qutrit NT count layers
+    # (qnu.countpair.count_layer, mode 'nt', the C6h layer), added to each side's
+    # per-register law term a N from parts/qubitnt.json.  Checks the qubit count step
+    # against the stored count_per_step rows (N <= 64).  Writes parts/ntcount.json.
+    import numpy as np
+    import qubit_nt as NT
+    from qnu import countpair as CPQ
+    QN = json.load(open(os.path.join(HERE, "parts", "qubitnt.json")))["grids"]
+    NS = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]
+    out = {"grids": {}}
+    qt_cl = {}
+    for N in NS:                               # qutrit NT count layers per point (angle-free count)
+        k = N + CPQ.n_count_wires(N)
+        cw = CPQ.count_wires(N, N)
+        qt_cl[N] = sum(TW.census(CPQ.count_layer(list(range(N)), g, 0.37, k, cw, "nt"))["sum"] for g in range(3))
+        log("qutrit count layers", N, qt_cl[N])
+    for g in os.environ.get("QNT_GRIDS", "11,20,28").split(","):
+        r = QN[g]
+        modes = [tuple(z) for z in grid.modes(*GRIDS[g])]
+        tw = TW.build_twirl(modes)
+        n = r["qubits_per_register"]
+        npts = 2 * tw.L - 1
+        ang = (DT / 2) * 2.0 * P.mu * tw.weight
+        a, b = r["law_pairwise"]["a"], r["law_pairwise"]["b"]
+        aq, bq = r["qutrit_law"]["a"], r["qutrit_law"]["b"]
+        rows = {}
+        for N in NS:
+            c2 = N * (N - 1) / 2
+            qb_pw, qt_pw = a * N + b * c2, aq * N + bq * c2
+            qb_ct = a * N + npts * NT.count_layers_cost(n, N, ang)
+            qt_ct = aq * N + npts * qt_cl[N]
+            if str(N) in r["count_per_step"]:
+                assert abs(qb_ct - r["count_per_step"][str(N)]) < 1e-6, (g, N, qb_ct, r["count_per_step"][str(N)])
+            qb, qt = min(qb_pw, qb_ct), min(qt_pw, qt_ct)
+            rows[str(N)] = {"qubit_pairwise": qb_pw, "qubit_count": qb_ct, "qutrit_pairwise": qt_pw,
+                            "qutrit_count": qt_ct, "ratio_pairwise": qb_pw / qt_pw, "ratio_best": qb / qt,
+                            "qubit_uses": "count" if qb_ct < qb_pw else "pairwise",
+                            "qutrit_uses": "count" if qt_ct < qt_pw else "pairwise"}
+            log(g, N, {k_: (round(v, 3) if isinstance(v, float) else v) for k_, v in rows[str(N)].items()})
+        out["grids"][g] = {"points_per_step": npts, "rows": rows}
+    out["qutrit_count_layers_per_point"] = qt_cl
+    with open(os.path.join(HERE, "parts", "ntcount.json"), "w") as fh:
+        json.dump(out, fh, indent=1, default=float)

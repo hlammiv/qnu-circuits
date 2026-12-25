@@ -1,0 +1,331 @@
+{
+ "grids": {
+  "11": {
+   "points_per_step": 55,
+   "rows": {
+    "2": {
+     "qubit_pairwise": 11512.0,
+     "qubit_count": 29332.0,
+     "qutrit_pairwise": 12407.0,
+     "qutrit_count": 17846,
+     "ratio_pairwise": 0.9278633029741276,
+     "ratio_best": 0.9278633029741276,
+     "qubit_uses": "pairwise",
+     "qutrit_uses": "pairwise"
+    },
+    "4": {
+     "qubit_pairwise": 27424.0,
+     "qubit_count": 77914.0,
+     "qutrit_pairwise": 26818.0,
+     "qutrit_count": 38112,
+     "ratio_pairwise": 1.0225967633678872,
+     "ratio_best": 1.0225967633678872,
+     "qubit_uses": "pairwise",
+     "qutrit_uses": "pairwise"
+    },
+    "8": {
+     "qubit_pairwise": 72448.0,
+     "qubit_count": 192128.0,
+     "qutrit_pairwise": 61652.0,
+     "qutrit_count": 106364,
+     "ratio_pairwise": 1.1751119185103485,
+     "ratio_best": 1.1751119185103485,
+     "qubit_uses": "pairwise",
+     "qutrit_uses": "pairwise"
+    },
+    "16": {
+     "qubit_pairwise": 215296.0,
+     "qubit_count": 454986.0,
+     "qutrit_pairwise": 155368.0,
+     "qutrit_count": 262008,
+     "ratio_pairwise": 1.3857164924566192,
+     "ratio_best": 1.3857164924566192,
+     "qubit_uses": "pairwise",
+     "qutrit_uses": "pairwise"
+    },
+    "32": {
+     "qubit_pairwise": 712192.0,
+     "qubit_count": 1050992.0,
+     "qutrit_pairwise": 438992.0,
+     "qutrit_count": 635336,
+     "ratio_pairwise": 1.6223348033677152,
+     "ratio_best": 1.6223348033677152,
+     "qubit_uses": "pairwise",
+     "qutrit_uses": "pairwise"
+    },
+    "64": {
+     "qubit_pairwise": 2550784.0,
+     "qubit_count": 2386114.0,
+     "qutrit_pairwise": 1391008.0,
+     "qutrit_count": 1543032,
+     "ratio_pairwise": 1.8337665922841566,
+     "ratio_best": 1.715384814465481,
+     "qubit_uses": "count",
+     "qutrit_uses": "pairwise"
+    },
+    "128": {
+     "qubit_pairwise": 9607168.0,
+     "qubit_count": 5346208.0,
+     "qutrit_pairwise": 4834112.0,
+     "qutrit_count": 3508244,
+     "ratio_pairwise": 1.9873697589133226,
+     "ratio_best": 1.523898565778207,
+     "qubit_uses": "count",
+     "qutrit_uses": "count"
+    },
+    "256": {
+     "qubit_pairwise": 37236736.0,
+     "qubit_count": 11850826.0,
+     "qutrit_pairwise": 17876608.0,
+     "qutrit_count": 8184468,
+     "ratio_pairwise": 2.0829866605566334,
+     "ratio_best": 1.4479653411803919,
+     "qubit_uses": "count",
+     "qutrit_uses": "count"
+    },
+    "512": {
+     "qubit_pairwise": 146563072.0,
+     "qubit_count": 26034752.0,
+     "qutrit_pairwise": 68586752.0,
+     "qutrit_count": 18517676,
+     "ratio_pairwise": 2.136900607277627,
+     "ratio_best": 1.4059405726722942,
+     "qubit_uses": "count",
+     "qutrit_uses": "count"
+    },
+    "1024": {
+     "qubit_pairwise": 581484544.0,
+     "qubit_count": 56758914.0,
+     "qutrit_pairwise": 268507648.0,
+     "qutrit_count": 40601772,
+     "ratio_pairwise": 2.1656163179381767,
+     "ratio_best": 1.3979417942645458,
+     "qubit_uses": "count",
+     "qutrit_uses": "count"
+    }
+   }
+  },
+  "20": {
+   "points_per_step": 131,
+   "rows": {
+    "2": {
+     "qubit_pairwise": 27432.0,
+     "qubit_count": 69876.0,
+     "qutrit_pairwise": 59403.0,
+     "qutrit_count": 72366,
+     "ratio_pairwise": 0.46179485884551286,
+     "ratio_best": 0.46179485884551286,
+     "qubit_uses": "pairwise",
+     "qutrit_uses": "pairwise"
+    },
+    "4": {
+     "qubit_pairwise": 65344.0,
+     "qubit_count": 185602.0,
+     "qutrit_pairwise": 123546.0,
+     "qutrit_count": 150496,
+     "ratio_pairwise": 0.5289042138150972,
+     "ratio_best": 0.5289042138150972,
+     "qubit_uses": "pairwise",
+     "qutrit_uses": "pairwise"
+    },
+    "8": {
+     "qubit_pairwise": 172608.0,
+     "qubit_count": 457664.0,
+     "qutrit_pairwise": 266052.0,
+     "qutrit_count": 372780,
+     "ratio_pairwise": 0.648775427360065,
+     "ratio_best": 0.648775427360065,
+     "qubit_uses": "pairwise",
+     "qutrit_uses": "pairwise"
+    },
+    "16": {
+     "qubit_pairwise": 512896.0,
+     "qubit_count": 1083794.0,
+     "qutrit_pairwise": 607944.0,
+     "qutrit_count": 862936,
+     "ratio_pairwise": 0.8436566525864224,
+     "ratio_best": 0.8436566525864224,
+     "qubit_uses": "pairwise",
+     "qutrit_uses": "pairwise"
+    },
+    "32": {
+     "qubit_pairwise": 1696512.0,
+     "qubit_count": 2503472.0,
+     "qutrit_pairwise": 1519248.0,
+     "qutrit_count": 1991016,
+     "ratio_pairwise": 1.1166787779217087,
+     "ratio_best": 1.1166787779217087,
+     "qubit_uses": "pairwise",
+     "qutrit_uses": "pairwise"
+    },
+    "64": {
+     "qubit_pairwise": 6075904.0,
+     "qubit_count": 5683690.0,
+     "qutrit_pairwise": 4251936.0,
+     "qutrit_count": 4630744,
+     "ratio_pairwise": 1.4289735311161786,
+     "ratio_best": 1.3367299037426716,
+     "qubit_uses": "count",
+     "qutrit_uses": "pairwise"
+    },
+    "128": {
+     "qubit_pairwise": 22883328.0,
+     "qubit_count": 12734496.0,
+     "qutrit_pairwise": 13357632.0,
+     "qutrit_count": 10267044,
+     "ratio_pairwise": 1.7131275962685601,
+     "ratio_best": 1.2403274009539649,
+     "qubit_uses": "count",
+     "qutrit_uses": "count"
+    },
+    "256": {
+     "qubit_pairwise": 88692736.0,
+     "qubit_count": 28228114.0,
+     "qutrit_pairwise": 46130304.0,
+     "qutrit_count": 23316004,
+     "ratio_pairwise": 1.9226566553734397,
+     "ratio_best": 1.210675465658695,
+     "qubit_uses": "count",
+     "qutrit_uses": "count"
+    },
+    "512": {
+     "qubit_pairwise": 349089792.0,
+     "qubit_count": 62013248.0,
+     "qutrit_pairwise": 169920768.0,
+     "qutrit_count": 51749916,
+     "ratio_pairwise": 2.0544268726469035,
+     "ratio_best": 1.198325577958426,
+     "qubit_uses": "count",
+     "qutrit_uses": "count"
+    },
+    "1024": {
+     "qubit_pairwise": 1384996864.0,
+     "qubit_count": 135195818.0,
+     "qutrit_pairwise": 650482176.0,
+     "qutrit_count": 111994396,
+     "ratio_pairwise": 2.1291849570986554,
+     "ratio_best": 1.2071659192661748,
+     "qubit_uses": "count",
+     "qutrit_uses": "count"
+    }
+   }
+  },
+  "28": {
+   "points_per_step": 209,
+   "rows": {
+    "2": {
+     "qubit_pairwise": 82996.0,
+     "qubit_count": 150712.0,
+     "qutrit_pairwise": 143247.0,
+     "qutrit_count": 163932,
+     "ratio_pairwise": 0.5793908423911146,
+     "ratio_best": 0.5793908423911146,
+     "qubit_uses": "pairwise",
+     "qutrit_uses": "pairwise"
+    },
+    "4": {
+     "qubit_pairwise": 182712.0,
+     "qubit_count": 374574.0,
+     "qutrit_pairwise": 294042.0,
+     "qutrit_count": 337060,
+     "ratio_pairwise": 0.6213806190952313,
+     "ratio_best": 0.6213806190952313,
+     "qubit_uses": "pairwise",
+     "qutrit_uses": "pairwise"
+    },
+    "8": {
+     "qubit_pairwise": 432304.0,
+     "qubit_count": 887088.0,
+     "qutrit_pairwise": 618276.0,
+     "qutrit_count": 788652,
+     "ratio_pairwise": 0.699208767605406,
+     "ratio_best": 0.699208767605406,
+     "qubit_uses": "pairwise",
+     "qutrit_uses": "pairwise"
+    },
+    "16": {
+     "qubit_pairwise": 1132128.0,
+     "qubit_count": 2042950.0,
+     "qutrit_pairwise": 1357320.0,
+     "qutrit_count": 1764568,
+     "ratio_pairwise": 0.834090708160198,
+     "ratio_best": 0.834090708160198,
+     "qubit_uses": "pairwise",
+     "qutrit_uses": "pairwise"
+    },
+    "32": {
+     "qubit_pairwise": 3334336.0,
+     "qubit_count": 4621776.0,
+     "qutrit_pairwise": 3197712.0,
+     "qutrit_count": 3952152,
+     "ratio_pairwise": 1.0427255487673686,
+     "ratio_best": 1.0427255487673686,
+     "qubit_uses": "pairwise",
+     "qutrit_uses": "pairwise"
+    },
+    "64": {
+     "qubit_pairwise": 10948992.0,
+     "qubit_count": 10323246.0,
+     "qutrit_pairwise": 8327712.0,
+     "qutrit_count": 8939272,
+     "ratio_pairwise": 1.3147659285047322,
+     "ratio_best": 1.239625721926983,
+     "qubit_uses": "count",
+     "qutrit_uses": "pairwise"
+    },
+    "128": {
+     "qubit_pairwise": 39019264.0,
+     "qubit_count": 22827616.0,
+     "qutrit_pairwise": 24384576.0,
+     "qutrit_count": 19482828,
+     "ratio_pairwise": 1.6001616759709087,
+     "ratio_best": 1.171678772712052,
+     "qubit_uses": "count",
+     "qutrit_uses": "count"
+    },
+    "256": {
+     "qubit_pairwise": 146523648.0,
+     "qubit_count": 50057190.0,
+     "qutrit_pairwise": 79685760.0,
+     "qutrit_count": 43403980,
+     "ratio_pairwise": 1.8387682818109534,
+     "ratio_best": 1.1532857125083922,
+     "qubit_uses": "count",
+     "qutrit_uses": "count"
+    },
+    "512": {
+     "qubit_pairwise": 566987776.0,
+     "qubit_count": 108980160.0,
+     "qutrit_pairwise": 283037952.0,
+     "qutrit_count": 94973172,
+     "ratio_pairwise": 2.0032217304907576,
+     "ratio_best": 1.147483628324007,
+     "qubit_uses": "count",
+     "qutrit_uses": "count"
+    },
+    "1024": {
+     "qubit_pairwise": 2229737472.0,
+     "qubit_count": 235780078.0,
+     "qutrit_pairwise": 1060741632.0,
+     "qutrit_count": 203498740,
+     "ratio_pairwise": 2.1020552081055683,
+     "ratio_best": 1.158631635753617,
+     "qubit_uses": "count",
+     "qutrit_uses": "count"
+    }
+   }
+  }
+ },
+ "qutrit_count_layers_per_point": {
+  "2": 108,
+  "4": 260,
+  "8": 1068,
+  "16": 3032,
+  "32": 8088,
+  "64": 21128,
+  "128": 49932,
+  "256": 121100,
+  "512": 281268,
+  "1024": 627380
+ }
+}

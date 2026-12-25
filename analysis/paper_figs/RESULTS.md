@@ -13,5 +13,6 @@ of the analysis directories named below, nothing is recomputed.
 | validation.pdf | fig_validation.py | m1/ | as m1/plot.py without the superseded equal-cost curve |
 | resources.pdf | fig_resources.py | l3/l3.json, l3cd/ | headline designs only (near-shell 11 = walk kinetic step); N = 4 per-step values equal the resource table |
 | entanglement.pdf | fig_entanglement.py | l4/ | as l4/plot.py |
+| qubits.pdf | fig_qubits.py | q2c/parts/batch.json, batch2.json, ntcount.json; l3i/parts/pg_*.json | break-even qutrit gate cost against N: (a) FT r* (band 41 to 83 T per qubit rotation), (b) NT CNOT per SUM, each side at its best; values printed to fig_qubits.out |
 
     python3 analysis/paper_figs/fig_<name>.py

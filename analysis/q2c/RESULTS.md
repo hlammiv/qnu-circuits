@@ -271,7 +271,16 @@ Ratio = qubit / qutrit, so above 1 favors qutrits. The raw-T columns use the che
   | 28 | 34 (62) | 139.5 | 62.1 |
 
 - **Not built, by counting:** general-U(3) junction steps remove more amplitudes per step but cost more compiled factors per amplitude removed. The qubit mirror trick (one Clifford H per pair) has no Clifford qutrit analogue.
-- **Larger grids** (`analysis/l3i/l3i2_big.py`, sampled: 6 junctions after a 12-pair screen, light search settings): 35 modes, 52 non-diagonal gates per junction (36 steps).
+- **Larger grids** (`analysis/l3i/l3i2_big.py`, sampled: 6 junctions after a 12-pair screen, light search settings; `analysis/l3i/parts/big_<grid>.json`). Per register per point, νν single-register part, same conventions as the batching sections below (qutrit unbatched = 119 · 1.07 · (non-diagonal + 3.45) + exact T + 4 · zeta9; qutrit batched with the 4:2 cells and pg diagonals estimated at 2.2–2.6 per non-diagonal gate, the 11 / 20 / 28-mode range, plus 15 for the frames):
+
+  | grid | junction non-diag (steps) | qutrit unbatched T | qubit unbatched rotations / T | qubit rot / qutrit factors | r* unbatched | N = 1024: qubit / qutrit batched | r* N = 1024 |
+  |---|---|---|---|---|---|---|---|
+  | 35 | 52.0 (36) | 8.2 k | 79 / 768 | 1.33 | 0.49–0.89 | 1.12–1.15 k / 3.8–4.2 k | 0.26–0.30 |
+  | 50 | 102.8 (59.2) | 15.6 k | 105 / 1404 | 0.92 | 0.37–0.65 | 1.87–1.92 k / 7.1–7.9 k | 0.24–0.27 |
+  | 48 | (search running) | | 96 / 2084 | | | 2.51–2.55 k / | |
+
+  - The picture of 11 / 20 / 28 modes holds on the larger grids: about parity in synthesized gates without batching (r* 0.4–0.9), and r* about 0.25–0.3 at N = 1024 with batching on both sides.
+  - On 35 modes the qutrit junction is relatively short (52 non-diagonal gates for 35 modes, mirror grid); on 50 modes it needs about 2.1 per mode.
 
 ## Batched rotations across registers (`batch.py`, part `batch`, `parts/batch.json`)
 

@@ -333,9 +333,14 @@ At a twirl point every register gets the same W, T† and frame gates. N copies 
 
   At N = 1024 the qutrit side is 1.5 k / 2.6 k / 3.7 k T per register per point: 272 / 584 / 917 exact T from the junction controls, plus 60 / 98 / 136 batched diagonals.
 - **What is left, by counting** (not built):
-  - *Parameter-lean qutrit W* (a ternary state-preparation tree with Fourier-sandwiched multiplexed diagonals, the analogue of `qubit_w2.py`). The 11-mode junction carries about 40 real parameters, and pg uses 45 diagonals (90 phases), because each Householder step uses its column word twice. `phasegrad.df_column` is already minimal per column. A tree W' in block form needs about 2 × 11 + 4 diagonals. At N = 1024 that would take 11 modes to about 1.1 k T (r* about 0.24). It does not help unbatched: there a non-diagonal gate (127 T) carries more parameters than a general diagonal (202 T).
+  - *Parameter-lean qutrit W* (the analogue of `qubit_w2.py`): designed, not built, because by counting it does not beat the junction.
+    - The 11-mode junction carries about 40 real parameters, and pg uses 45 diagonals (90 phases), because each Householder step uses its column word twice. `phasegrad.df_column` is already minimal per column.
+    - A ternary tree with Fourier-sandwiched multiplexed diagonals gets 2 magnitudes per general diagonal only at nodes with 3 non-empty children. A node with exactly one zero child cannot be reached with one interior diagonal (a zero of F D F|0⟩ forces a basis state), so it needs 2 general diagonals for 1 parameter.
+    - Two columns on overlapping supports need a column carrier (the zy sign qutrit, as in the qubit W). Then the even/odd mixer is a two-level Hadamard on that qutrit, which is non-Clifford (a fixed word of about 5 diagonals).
+    - On 11 modes the second column has 4 support codes, so every node on that side has two children. Counting tree layers as multi-qutrit diagonals, plus the final phase diagonal and the mixer, gives about 23 diagonals per W. The block W, T†, W† then needs about 50 diagonals, against 45 for the junction, which also absorbs T† and needs no mixer.
+    - Unbatched it is worse still: a non-diagonal gate (127 T) carries more parameters than a general diagonal (202 T).
   - *Frames* (15 diagonals per point). The U_g frames are two-level Hadamards on the flag qutrit. A two-level state has support 2, and qutrit stabilizer states have support 1 or 3, so no qutrit Clifford does this. That is structural for this flag encoding. Removing them entirely would give r* about 0.22 (11 modes, N = 1024).
-  - Both together reach about r* 0.3 at N = 1024 on 11 modes. The remaining gap is about 12 T (3:2) or 9 T (4:2) per removed trit against 4 T per removed bit on qubits, plus the exact controls (272 against the qubit ladders' 150 T on 11 modes).
+  - So the qutrit side is within about 2x of its parameter floor (about 20 diagonals per junction), and the realistic native forms do not reach it. The remaining gap is about 12 T (3:2) or 9 T (4:2) per removed trit against 4 T per removed bit on qubits, plus the exact controls (272 against the qubit ladders' 150 T on 11 modes).
 
 ## Caveats
 

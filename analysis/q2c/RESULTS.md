@@ -1,6 +1,6 @@
 # Q2c: qubit-native FT estimate of the full step, and a fair qubit/qutrit comparison
 
-> **Current conclusion (sections from [Parameter-lean qubit W](#parameter-lean-qubit-w-and-linear-phase-t-qubit_w2py-part-qubitw2-partsqubitw2json) on):** with both sides optimized, the νν part needs about the same number of synthesized gates per register on qubits and qutrits, and with rotations batched across registers the qubit encoding needs about 10× fewer T per register at large N; with the cheaper ternary counter cells (4:2 cell at 18 T) about 5.5× (r* about 0.18 at N = 1024 on 11 and 20 modes). **Near term** ([Near-term native qubit step](#near-term-native-qubit-step-qubit_ntpy-part-qubitnt-partsqubitntjson)): the native qubit step needs 0.5 to 1 CNOT per qutrit SUM for a few neutrinos, and the qutrit step needs fewer two-body gates from N ≈ 4 (11 modes), 24 (20) and 28 (28), because the qubit pair layers need 20 CNOT per pair and point against 9 SUM. With count layers on both sides at large N ([Near-term large N](#near-term-large-n-count-layers-on-both-sides-part-ntcount-partsntcountjson)) the qutrit lead is 1.2 to 1.7× (1.40 / 1.21 / 1.16 at N = 1024), not the 2.2× of pairwise layers. The earlier sections are kept as the record of the intermediate steps.
+> **Current conclusion (sections from [Parameter-lean qubit W](#parameter-lean-qubit-w-and-linear-phase-t-qubit_w2py-part-qubitw2-partsqubitw2json) on):** with both sides optimized, the νν part needs about the same number of synthesized gates per register on qubits and qutrits, and with rotations batched across registers the qubit encoding needs about 10× fewer T per register at large N; with the cheaper ternary counter cells (4:2 cell at 18 T) about 5.5× (r* about 0.18 at N = 1024 on 11 and 20 modes). **Near term** ([Near-term native qubit step](#near-term-native-qubit-step-qubit_ntpy-part-qubitnt-partsqubitntjson)): the native qubit step needs 0.5 to 1 CNOT per qutrit SUM for a few neutrinos, and the qutrit step needs fewer two-body gates from N ≈ 4 (11 modes), 24 (20) and 28 (28), because the qubit pair layers need 20 CNOT per pair and point against 9 SUM. With count layers on both sides at large N ([Near-term large N](#near-term-large-n-count-layers-on-both-sides-part-ntcount-partsntcountjson)) the qutrit lead is 1.2 to 1.7× (1.40 / 1.21 / 1.16 at N = 1024), not the 2.2× of pairwise layers. **Near-shell pair term** ([Near-shell pair term on qubits](#near-shell-pair-term-on-qubits-qubit_nspy-part-qubitns-partsqubitnsjson)): natively on qubits it uses 722 / 2204 / 3908 CNOT against 406 / 1416 / 2128 SUM (1.6–1.8×), 7–9× fewer than the embedding. The earlier sections are kept as the record of the intermediate steps.
 
 `q2c.py`, `qubit_w.py`, `qubit_step.py`, `qubit_nb.py`, `qutrit_nb.py`. Q2b translated the qutrit FT step to qubits gate by gate, which is an upper bound for a qubit design. Q2c replaces the arithmetic with qubit-native constructions. Step 1 is an inventory of the qutrit FT step by component.
 
@@ -402,6 +402,49 @@ CNOT per SUM, whole order-2 step, each side at its best (pairwise or count) at e
 - **Switch points.** The qubit count layers win from N = 64, the qutrit ones from N = 128 (C6h: from N ≈ 80). Below N = 64 both sides use pairwise layers and the previous table holds.
 - **The qutrit lead at large N is 1.2 to 1.4×**, not 2.2×. Both counters grow like N log N per layer. A qubit increment is a few relative-phase ANDs per bit, and a ternary increment is a few two-qutrit gates per trit, with log₂ N bits against log₃ N trits. The constant per register (W, flags) still favors qubits.
 - The ratio peaks near N = 64, where the qubit side has switched to counters and the qutrit side has not.
+
+## Near-shell pair term on qubits (`qubit_ns.py`, part `qubitns`, `parts/qubitns.json`)
+
+The near-shell (treatment B) pair term e^{−iH^{(ij)}t} = A† W U_F W† A built natively on qubits at ΔE_tol = 0.3, counted in CNOT (single-qubit gates free), next to the qutrit pair term in SUM (C10h on 11 and 20 modes, C10g on 28). Construction in the `qubit_ns.py` docstring. In short:
+- **Encoding:** flavor on 2 qubits, x − x_min and y − y_min in binary. P is stored mod 2^{n_P}, with the final carry dropped where that stays injective.
+- **A:** ripple adders with relative-phase ANDs.
+- **Flavor gate:** a Bell frame on the flavor pairs, so Π_sym = [a0 b0 ⊕ a1 b1 = 0] (computed once per pair term).
+- **W:** layered by class. Per layer:
+  - a P-multiplexed binary tree, fitted only on the nodes that carry weight;
+  - the cheapest bit order (DP over subsets);
+  - **value-aware fits** (orthogonal matching pursuit over Walsh terms, kept when it beats the rank-greedy fit and the full Möttönen multiplexor).
+- **Φ:** one shared phase diagonal on (P, z1) with a free phase per block.
+- **D_c:** an AND-ladder flag on [z1 = 0, Π_sym], a P-multiplexed Rz on it, and the P-only leftover phases in one diagonal Ψ(P).
+- **Optional y reflection S, as the qutrit `sym="y"`:** f = [P_y < 0], then P_y and z1_y are negated under control of f. Each negation is a controlled constant adder.
+
+Every variant was checked against `qnu.evolution.U_pair_rank1` on all physical columns, with max error ≤ 5e-12 and leak 0:
+- 11 modes: 1089 columns, both variants, t = 0.37 and 2.1.
+- 20 modes: 3600 columns.
+- 28 modes: 7056 columns.
+
+CNOT per pair term (qubits) against SUM per pair term (qutrits), ΔE_tol = 0.3:
+
+| grid | qubits, no S | qubits, with S | qutrit SUM | CNOT / SUM (best) |
+|---|---|---|---|---|
+| 11 | **722** | 734 | 406 | 1.78 |
+| 20 | 2778 | **2204** | 1416 | 1.56 |
+| 28 | 5164 | **3908** | 2128 | 1.84 |
+
+By piece, best variant (CNOT): trees / Φ / flavor stage (flags + Rz + q + Ψ) / adder / S:
+- 11 modes: 280 / 156 / 190 / 96 / 0.
+- 20 modes: 936 / 596 / 394 / 96 / 182.
+- 28 modes: 1640 / 1280 / 686 / 120 / 182.
+
+For comparison, C5w's qutrit pieces on 11 modes are: adder 120, Φ 94, S 34, trees 164, flavor 136 SUM.
+
+- **The near-shell term favors qutrits more than the full-treatment pair layers do.** The pairwise full-treatment comparison was 20 CNOT against 9 SUM per pair and point (2.2×). Here it is 1.6–1.8× per pair term on equal footing, and the native qubit term needs 7–9× fewer CNOT than the embedding (13.3–13.6 CNOT per SUM).
+- **Where the qutrit side gains:**
+  - Φ: a qutrit Fourier line carries two constraints and a Walsh term one, so 60 phases cost 156 CNOT against 94 SUM.
+  - S: balanced-ternary negation is a single-qutrit gate, while binary negation is a controlled constant adder (75–91 CNOT per side). S therefore only pays from 20 modes on.
+  - Trees: a trit tree has fewer levels per code than a bit tree.
+- **Where the qubit side gains:** the adder (96–120 CNOT against 120 SUM).
+- **Effort level.** The qubit build has the C5w-level ideas: value-aware fits, order search, shared Φ, shared flavor frame, reflection. OMP alone took the 11-mode trees from 704 to 280 CNOT, and the whole term from 1146 to 722. The qubit build lacks the later qutrit searches (flag-aware tree search, junction merges, refine), which took the qutrit term from 548 (C5w) to 406 on 11 modes. A greedy CNOT frame on z1 (sources z1 and P bits, up to 2-CNOT lookahead) found nothing on 11 modes. The ratio could therefore move by about 10–25% toward qubits with the same further effort.
+- **Gauge note (not used on either side).** With φ_z the azimuth, f(p, q) = −i√2 sin((φ_p − φ_q)/2) e^{−iφ_p/2} e^{−iφ_q/2}. The phases of f̂ are thus a single-register gauge e^{i(φ_1 + φ_2)/2}, times signs the tree can carry. The gauge diagonal commutes with the kinetic step and cancels between consecutive pair terms. Both encodings could therefore drop Φ from the step, which is 22–33% of the qubit term and 17% of the C5w qutrit term on 11 modes. The comparison above keeps Φ on both sides.
 
 ## Caveats
 

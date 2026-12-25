@@ -1,0 +1,1299 @@
+{
+ "dE_tol": 0.3,
+ "qutrit_sum": {
+  "11": 406,
+  "20": 1416,
+  "28": 2128
+ },
+ "grids": {
+  "11": {
+   "modes": 11,
+   "variants": {
+    "none": {
+     "layout": {
+      "nx": 2,
+      "ny": 3,
+      "npx": 3,
+      "npy": 4,
+      "qubits": 23,
+      "register_qubits": 14
+     },
+     "layers": 2,
+     "terms": 40,
+     "amps": 100,
+     "occupied_P": 33,
+     "trees": [
+      {
+       "cnot": 94,
+       "order": [
+        0,
+        2,
+        3,
+        4,
+        1
+       ],
+       "levels": [
+        {
+         "bit": 0,
+         "cnot": 16,
+         "nodes": 27
+        },
+        {
+         "bit": 2,
+         "cnot": 30,
+         "nodes": 42
+        },
+        {
+         "bit": 3,
+         "cnot": 28,
+         "nodes": 60
+        },
+        {
+         "bit": 4,
+         "cnot": 10,
+         "nodes": 68
+        },
+        {
+         "bit": 1,
+         "cnot": 10,
+         "nodes": 68
+        }
+       ]
+      },
+      {
+       "cnot": 46,
+       "order": [
+        4,
+        3,
+        0,
+        2,
+        1
+       ],
+       "levels": [
+        {
+         "bit": 4,
+         "cnot": 2,
+         "nodes": 13
+        },
+        {
+         "bit": 3,
+         "cnot": 6,
+         "nodes": 21
+        },
+        {
+         "bit": 0,
+         "cnot": 18,
+         "nodes": 26
+        },
+        {
+         "bit": 2,
+         "cnot": 12,
+         "nodes": 32
+        },
+        {
+         "bit": 1,
+         "cnot": 8,
+         "nodes": 32
+        }
+       ]
+      }
+     ],
+     "parts": {
+      "trees": 280,
+      "flags": 60,
+      "rz_g": 80,
+      "adder": 96,
+      "frame": 0,
+      "flavor_q": 18,
+      "sym": 0,
+      "phase_W": 156,
+      "psi": 32,
+      "phase_terms": 60,
+      "total": 722
+     },
+     "frame": [],
+     "global_phase": 0.1613427559425861,
+     "rotations": 390
+    },
+    "y": {
+     "layout": {
+      "nx": 2,
+      "ny": 3,
+      "npx": 3,
+      "npy": 4,
+      "qubits": 31,
+      "register_qubits": 14
+     },
+     "layers": 2,
+     "terms": 23,
+     "amps": 58,
+     "occupied_P": 19,
+     "trees": [
+      {
+       "cnot": 70,
+       "order": [
+        2,
+        3,
+        4,
+        0,
+        1
+       ],
+       "levels": [
+        {
+         "bit": 2,
+         "cnot": 12,
+         "nodes": 15
+        },
+        {
+         "bit": 3,
+         "cnot": 8,
+         "nodes": 23
+        },
+        {
+         "bit": 4,
+         "cnot": 4,
+         "nodes": 30
+        },
+        {
+         "bit": 0,
+         "cnot": 36,
+         "nodes": 30
+        },
+        {
+         "bit": 1,
+         "cnot": 10,
+         "nodes": 38
+        }
+       ]
+      },
+      {
+       "cnot": 24,
+       "order": [
+        4,
+        3,
+        2,
+        1,
+        0
+       ],
+       "levels": [
+        {
+         "bit": 4,
+         "cnot": 0,
+         "nodes": 8
+        },
+        {
+         "bit": 3,
+         "cnot": 4,
+         "nodes": 16
+        },
+        {
+         "bit": 2,
+         "cnot": 6,
+         "nodes": 16
+        },
+        {
+         "bit": 1,
+         "cnot": 4,
+         "nodes": 16
+        },
+        {
+         "bit": 0,
+         "cnot": 10,
+         "nodes": 16
+        }
+       ]
+      }
+     ],
+     "parts": {
+      "trees": 188,
+      "flags": 60,
+      "rz_g": 48,
+      "adder": 96,
+      "frame": 0,
+      "flavor_q": 18,
+      "sym": 150,
+      "phase_W": 156,
+      "psi": 18,
+      "phase_terms": 60,
+      "total": 734
+     },
+     "frame": [],
+     "global_phase": 0.35757752223696243,
+     "rotations": 320
+    }
+   },
+   "best": "none",
+   "cnot": 722,
+   "qutrit_sum": 406,
+   "ratio": 1.7783251231527093,
+   "checks": {
+    "none_t0.37": {
+     "max_err": 3.913929838111061e-15,
+     "max_leak": 0.0,
+     "columns": 1089
+    },
+    "none_t2.1": {
+     "max_err": 2.0141608883011026e-14,
+     "max_leak": 0.0,
+     "columns": 1089
+    },
+    "y_t0.37": {
+     "max_err": 1.2473310306248523e-14,
+     "max_leak": 0.0,
+     "columns": 1089
+    },
+    "y_t2.1": {
+     "max_err": 1.6830501365689455e-14,
+     "max_leak": 0.0,
+     "columns": 1089
+    }
+   }
+  },
+  "20": {
+   "modes": 20,
+   "variants": {
+    "none": {
+     "layout": {
+      "nx": 2,
+      "ny": 3,
+      "npx": 3,
+      "npy": 4,
+      "qubits": 23,
+      "register_qubits": 14
+     },
+     "layers": 5,
+     "terms": 127,
+     "amps": 364,
+     "occupied_P": 65,
+     "trees": [
+      {
+       "cnot": 418,
+       "order": [
+        2,
+        0,
+        1,
+        3,
+        4
+       ],
+       "levels": [
+        {
+         "bit": 2,
+         "cnot": 52,
+         "nodes": 57
+        },
+        {
+         "bit": 0,
+         "cnot": 92,
+         "nodes": 97
+        },
+        {
+         "bit": 1,
+         "cnot": 56,
+         "nodes": 150
+        },
+        {
+         "bit": 3,
+         "cnot": 200,
+         "nodes": 167
+        },
+        {
+         "bit": 4,
+         "cnot": 18,
+         "nodes": 194
+        }
+       ]
+      },
+      {
+       "cnot": 236,
+       "order": [
+        2,
+        0,
+        1,
+        3,
+        4
+       ],
+       "levels": [
+        {
+         "bit": 2,
+         "cnot": 34,
+         "nodes": 41
+        },
+        {
+         "bit": 0,
+         "cnot": 54,
+         "nodes": 63
+        },
+        {
+         "bit": 1,
+         "cnot": 48,
+         "nodes": 90
+        },
+        {
+         "bit": 3,
+         "cnot": 74,
+         "nodes": 95
+        },
+        {
+         "bit": 4,
+         "cnot": 26,
+         "nodes": 95
+        }
+       ]
+      },
+      {
+       "cnot": 94,
+       "order": [
+        2,
+        0,
+        4,
+        3,
+        1
+       ],
+       "levels": [
+        {
+         "bit": 2,
+         "cnot": 2,
+         "nodes": 21
+        },
+        {
+         "bit": 0,
+         "cnot": 14,
+         "nodes": 33
+        },
+        {
+         "bit": 4,
+         "cnot": 34,
+         "nodes": 42
+        },
+        {
+         "bit": 3,
+         "cnot": 16,
+         "nodes": 48
+        },
+        {
+         "bit": 1,
+         "cnot": 28,
+         "nodes": 48
+        }
+       ]
+      },
+      {
+       "cnot": 28,
+       "order": [
+        2,
+        1,
+        0,
+        4,
+        3
+       ],
+       "levels": [
+        {
+         "bit": 2,
+         "cnot": 2,
+         "nodes": 6
+        },
+        {
+         "bit": 1,
+         "cnot": 4,
+         "nodes": 8
+        },
+        {
+         "bit": 0,
+         "cnot": 4,
+         "nodes": 10
+        },
+        {
+         "bit": 4,
+         "cnot": 12,
+         "nodes": 12
+        },
+        {
+         "bit": 3,
+         "cnot": 6,
+         "nodes": 12
+        }
+       ]
+      },
+      {
+       "cnot": 10,
+       "order": [
+        4,
+        3,
+        2,
+        1,
+        0
+       ],
+       "levels": [
+        {
+         "bit": 4,
+         "cnot": 0,
+         "nodes": 2
+        },
+        {
+         "bit": 3,
+         "cnot": 4,
+         "nodes": 4
+        },
+        {
+         "bit": 2,
+         "cnot": 4,
+         "nodes": 4
+        },
+        {
+         "bit": 1,
+         "cnot": 2,
+         "nodes": 4
+        },
+        {
+         "bit": 0,
+         "cnot": 0,
+         "nodes": 4
+        }
+       ]
+      }
+     ],
+     "parts": {
+      "trees": 1572,
+      "flags": 150,
+      "rz_g": 270,
+      "adder": 96,
+      "frame": 0,
+      "flavor_q": 18,
+      "sym": 0,
+      "phase_W": 596,
+      "psi": 76,
+      "phase_terms": 237,
+      "total": 2778
+     },
+     "frame": [],
+     "global_phase": 0.2061364346251441,
+     "rotations": 1869
+    },
+    "y": {
+     "layout": {
+      "nx": 2,
+      "ny": 3,
+      "npx": 3,
+      "npy": 4,
+      "qubits": 31,
+      "register_qubits": 14
+     },
+     "layers": 5,
+     "terms": 70,
+     "amps": 204,
+     "occupied_P": 36,
+     "trees": [
+      {
+       "cnot": 244,
+       "order": [
+        2,
+        3,
+        0,
+        1,
+        4
+       ],
+       "levels": [
+        {
+         "bit": 2,
+         "cnot": 36,
+         "nodes": 31
+        },
+        {
+         "bit": 3,
+         "cnot": 40,
+         "nodes": 51
+        },
+        {
+         "bit": 0,
+         "cnot": 82,
+         "nodes": 67
+        },
+        {
+         "bit": 1,
+         "cnot": 72,
+         "nodes": 98
+        },
+        {
+         "bit": 4,
+         "cnot": 14,
+         "nodes": 106
+        }
+       ]
+      },
+      {
+       "cnot": 142,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ],
+       "levels": [
+        {
+         "bit": 0,
+         "cnot": 26,
+         "nodes": 23
+        },
+        {
+         "bit": 1,
+         "cnot": 26,
+         "nodes": 36
+        },
+        {
+         "bit": 2,
+         "cnot": 40,
+         "nodes": 43
+        },
+        {
+         "bit": 3,
+         "cnot": 36,
+         "nodes": 52
+        },
+        {
+         "bit": 4,
+         "cnot": 14,
+         "nodes": 52
+        }
+       ]
+      },
+      {
+       "cnot": 56,
+       "order": [
+        4,
+        0,
+        2,
+        1,
+        3
+       ],
+       "levels": [
+        {
+         "bit": 4,
+         "cnot": 0,
+         "nodes": 12
+        },
+        {
+         "bit": 0,
+         "cnot": 20,
+         "nodes": 24
+        },
+        {
+         "bit": 2,
+         "cnot": 12,
+         "nodes": 28
+        },
+        {
+         "bit": 1,
+         "cnot": 14,
+         "nodes": 28
+        },
+        {
+         "bit": 3,
+         "cnot": 10,
+         "nodes": 28
+        }
+       ]
+      },
+      {
+       "cnot": 20,
+       "order": [
+        3,
+        1,
+        0,
+        4,
+        2
+       ],
+       "levels": [
+        {
+         "bit": 3,
+         "cnot": 2,
+         "nodes": 3
+        },
+        {
+         "bit": 1,
+         "cnot": 4,
+         "nodes": 4
+        },
+        {
+         "bit": 0,
+         "cnot": 4,
+         "nodes": 5
+        },
+        {
+         "bit": 4,
+         "cnot": 8,
+         "nodes": 6
+        },
+        {
+         "bit": 2,
+         "cnot": 2,
+         "nodes": 6
+        }
+       ]
+      },
+      {
+       "cnot": 6,
+       "order": [
+        4,
+        3,
+        2,
+        1,
+        0
+       ],
+       "levels": [
+        {
+         "bit": 4,
+         "cnot": 0,
+         "nodes": 1
+        },
+        {
+         "bit": 3,
+         "cnot": 2,
+         "nodes": 2
+        },
+        {
+         "bit": 2,
+         "cnot": 2,
+         "nodes": 2
+        },
+        {
+         "bit": 1,
+         "cnot": 2,
+         "nodes": 2
+        },
+        {
+         "bit": 0,
+         "cnot": 0,
+         "nodes": 2
+        }
+       ]
+      }
+     ],
+     "parts": {
+      "trees": 936,
+      "flags": 150,
+      "rz_g": 186,
+      "adder": 96,
+      "frame": 0,
+      "flavor_q": 18,
+      "sym": 182,
+      "phase_W": 596,
+      "psi": 40,
+      "phase_terms": 237,
+      "total": 2204
+     },
+     "frame": [],
+     "global_phase": -0.2297954708932015,
+     "rotations": 1295
+    }
+   },
+   "best": "y",
+   "cnot": 2204,
+   "qutrit_sum": 1416,
+   "ratio": 1.5564971751412429,
+   "checks": {
+    "y_t0.37": {
+     "max_err": 2.228612214268291e-13,
+     "max_leak": 0.0,
+     "columns": 3600
+    }
+   }
+  },
+  "28": {
+   "modes": 28,
+   "variants": {
+    "none": {
+     "layout": {
+      "nx": 3,
+      "ny": 3,
+      "npx": 4,
+      "npy": 4,
+      "qubits": 26,
+      "register_qubits": 16
+     },
+     "layers": 6,
+     "terms": 234,
+     "amps": 724,
+     "occupied_P": 105,
+     "trees": [
+      {
+       "cnot": 340,
+       "order": [
+        0,
+        3,
+        1,
+        4,
+        5,
+        2
+       ],
+       "levels": [
+        {
+         "bit": 0,
+         "cnot": 76,
+         "nodes": 93
+        },
+        {
+         "bit": 3,
+         "cnot": 174,
+         "nodes": 154
+        },
+        {
+         "bit": 1,
+         "cnot": 36,
+         "nodes": 218
+        },
+        {
+         "bit": 4,
+         "cnot": 34,
+         "nodes": 239
+        },
+        {
+         "bit": 5,
+         "cnot": 10,
+         "nodes": 260
+        },
+        {
+         "bit": 2,
+         "cnot": 10,
+         "nodes": 260
+        }
+       ]
+      },
+      {
+       "cnot": 474,
+       "order": [
+        4,
+        3,
+        0,
+        1,
+        5,
+        2
+       ],
+       "levels": [
+        {
+         "bit": 4,
+         "cnot": 68,
+         "nodes": 69
+        },
+        {
+         "bit": 3,
+         "cnot": 78,
+         "nodes": 116
+        },
+        {
+         "bit": 0,
+         "cnot": 88,
+         "nodes": 150
+        },
+        {
+         "bit": 1,
+         "cnot": 194,
+         "nodes": 190
+        },
+        {
+         "bit": 5,
+         "cnot": 24,
+         "nodes": 200
+        },
+        {
+         "bit": 2,
+         "cnot": 22,
+         "nodes": 206
+        }
+       ]
+      },
+      {
+       "cnot": 284,
+       "order": [
+        3,
+        0,
+        5,
+        1,
+        2,
+        4
+       ],
+       "levels": [
+        {
+         "bit": 3,
+         "cnot": 36,
+         "nodes": 33
+        },
+        {
+         "bit": 0,
+         "cnot": 32,
+         "nodes": 55
+        },
+        {
+         "bit": 5,
+         "cnot": 34,
+         "nodes": 85
+        },
+        {
+         "bit": 1,
+         "cnot": 64,
+         "nodes": 98
+        },
+        {
+         "bit": 2,
+         "cnot": 52,
+         "nodes": 103
+        },
+        {
+         "bit": 4,
+         "cnot": 66,
+         "nodes": 108
+        }
+       ]
+      },
+      {
+       "cnot": 182,
+       "order": [
+        0,
+        3,
+        2,
+        4,
+        5,
+        1
+       ],
+       "levels": [
+        {
+         "bit": 0,
+         "cnot": 16,
+         "nodes": 21
+        },
+        {
+         "bit": 3,
+         "cnot": 22,
+         "nodes": 36
+        },
+        {
+         "bit": 2,
+         "cnot": 36,
+         "nodes": 54
+        },
+        {
+         "bit": 4,
+         "cnot": 54,
+         "nodes": 64
+        },
+        {
+         "bit": 5,
+         "cnot": 34,
+         "nodes": 72
+        },
+        {
+         "bit": 1,
+         "cnot": 20,
+         "nodes": 80
+        }
+       ]
+      },
+      {
+       "cnot": 80,
+       "order": [
+        3,
+        0,
+        4,
+        1,
+        5,
+        2
+       ],
+       "levels": [
+        {
+         "bit": 3,
+         "cnot": 2,
+         "nodes": 17
+        },
+        {
+         "bit": 0,
+         "cnot": 2,
+         "nodes": 23
+        },
+        {
+         "bit": 4,
+         "cnot": 16,
+         "nodes": 29
+        },
+        {
+         "bit": 1,
+         "cnot": 16,
+         "nodes": 35
+        },
+        {
+         "bit": 5,
+         "cnot": 24,
+         "nodes": 41
+        },
+        {
+         "bit": 2,
+         "cnot": 20,
+         "nodes": 50
+        }
+       ]
+      },
+      {
+       "cnot": 14,
+       "order": [
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+       ],
+       "levels": [
+        {
+         "bit": 5,
+         "cnot": 0,
+         "nodes": 1
+        },
+        {
+         "bit": 4,
+         "cnot": 2,
+         "nodes": 2
+        },
+        {
+         "bit": 3,
+         "cnot": 4,
+         "nodes": 3
+        },
+        {
+         "bit": 2,
+         "cnot": 2,
+         "nodes": 3
+        },
+        {
+         "bit": 1,
+         "cnot": 4,
+         "nodes": 4
+        },
+        {
+         "bit": 0,
+         "cnot": 2,
+         "nodes": 4
+        }
+       ]
+      }
+     ],
+     "parts": {
+      "trees": 2748,
+      "flags": 216,
+      "rz_g": 658,
+      "adder": 120,
+      "frame": 0,
+      "flavor_q": 18,
+      "sym": 0,
+      "phase_W": 1280,
+      "psi": 124,
+      "phase_terms": 490,
+      "total": 5164
+     },
+     "frame": [],
+     "global_phase": 0.8233068227130504,
+     "rotations": 3335
+    },
+    "y": {
+     "layout": {
+      "nx": 3,
+      "ny": 3,
+      "npx": 4,
+      "npy": 4,
+      "qubits": 34,
+      "register_qubits": 16
+     },
+     "layers": 6,
+     "terms": 134,
+     "amps": 422,
+     "occupied_P": 59,
+     "trees": [
+      {
+       "cnot": 196,
+       "order": [
+        0,
+        3,
+        4,
+        1,
+        5,
+        2
+       ],
+       "levels": [
+        {
+         "bit": 0,
+         "cnot": 50,
+         "nodes": 51
+        },
+        {
+         "bit": 3,
+         "cnot": 72,
+         "nodes": 84
+        },
+        {
+         "bit": 4,
+         "cnot": 20,
+         "nodes": 116
+        },
+        {
+         "bit": 1,
+         "cnot": 38,
+         "nodes": 133
+        },
+        {
+         "bit": 5,
+         "cnot": 6,
+         "nodes": 144
+        },
+        {
+         "bit": 2,
+         "cnot": 10,
+         "nodes": 144
+        }
+       ]
+      },
+      {
+       "cnot": 246,
+       "order": [
+        3,
+        0,
+        4,
+        1,
+        5,
+        2
+       ],
+       "levels": [
+        {
+         "bit": 3,
+         "cnot": 34,
+         "nodes": 39
+        },
+        {
+         "bit": 0,
+         "cnot": 32,
+         "nodes": 55
+        },
+        {
+         "bit": 4,
+         "cnot": 54,
+         "nodes": 77
+        },
+        {
+         "bit": 1,
+         "cnot": 86,
+         "nodes": 103
+        },
+        {
+         "bit": 5,
+         "cnot": 18,
+         "nodes": 111
+        },
+        {
+         "bit": 2,
+         "cnot": 22,
+         "nodes": 117
+        }
+       ]
+      },
+      {
+       "cnot": 172,
+       "order": [
+        0,
+        4,
+        3,
+        5,
+        2,
+        1
+       ],
+       "levels": [
+        {
+         "bit": 0,
+         "cnot": 18,
+         "nodes": 19
+        },
+        {
+         "bit": 4,
+         "cnot": 20,
+         "nodes": 31
+        },
+        {
+         "bit": 3,
+         "cnot": 26,
+         "nodes": 49
+        },
+        {
+         "bit": 5,
+         "cnot": 12,
+         "nodes": 53
+        },
+        {
+         "bit": 2,
+         "cnot": 52,
+         "nodes": 57
+        },
+        {
+         "bit": 1,
+         "cnot": 44,
+         "nodes": 62
+        }
+       ]
+      },
+      {
+       "cnot": 120,
+       "order": [
+        0,
+        3,
+        4,
+        2,
+        5,
+        1
+       ],
+       "levels": [
+        {
+         "bit": 0,
+         "cnot": 10,
+         "nodes": 13
+        },
+        {
+         "bit": 3,
+         "cnot": 10,
+         "nodes": 22
+        },
+        {
+         "bit": 4,
+         "cnot": 20,
+         "nodes": 31
+        },
+        {
+         "bit": 2,
+         "cnot": 32,
+         "nodes": 36
+        },
+        {
+         "bit": 5,
+         "cnot": 22,
+         "nodes": 42
+        },
+        {
+         "bit": 1,
+         "cnot": 26,
+         "nodes": 50
+        }
+       ]
+      },
+      {
+       "cnot": 72,
+       "order": [
+        0,
+        1,
+        4,
+        5,
+        2,
+        3
+       ],
+       "levels": [
+        {
+         "bit": 0,
+         "cnot": 2,
+         "nodes": 11
+        },
+        {
+         "bit": 1,
+         "cnot": 10,
+         "nodes": 15
+        },
+        {
+         "bit": 4,
+         "cnot": 18,
+         "nodes": 20
+        },
+        {
+         "bit": 5,
+         "cnot": 14,
+         "nodes": 27
+        },
+        {
+         "bit": 2,
+         "cnot": 24,
+         "nodes": 36
+        },
+        {
+         "bit": 3,
+         "cnot": 4,
+         "nodes": 42
+        }
+       ]
+      },
+      {
+       "cnot": 14,
+       "order": [
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+       ],
+       "levels": [
+        {
+         "bit": 5,
+         "cnot": 0,
+         "nodes": 1
+        },
+        {
+         "bit": 4,
+         "cnot": 2,
+         "nodes": 2
+        },
+        {
+         "bit": 3,
+         "cnot": 4,
+         "nodes": 3
+        },
+        {
+         "bit": 2,
+         "cnot": 2,
+         "nodes": 3
+        },
+        {
+         "bit": 1,
+         "cnot": 4,
+         "nodes": 4
+        },
+        {
+         "bit": 0,
+         "cnot": 2,
+         "nodes": 4
+        }
+       ]
+      }
+     ],
+     "parts": {
+      "trees": 1640,
+      "flags": 216,
+      "rz_g": 384,
+      "adder": 120,
+      "frame": 0,
+      "flavor_q": 18,
+      "sym": 182,
+      "phase_W": 1280,
+      "psi": 68,
+      "phase_terms": 490,
+      "total": 3908
+     },
+     "frame": [],
+     "global_phase": -0.33350276076241986,
+     "rotations": 2343
+    }
+   },
+   "best": "y",
+   "cnot": 3908,
+   "qutrit_sum": 2128,
+   "ratio": 1.836466165413534,
+   "checks": {
+    "y_t0.37": {
+     "max_err": 4.827837688828424e-12,
+     "max_leak": 0.0,
+     "columns": 7056
+    }
+   }
+  }
+ }
+}

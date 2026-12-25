@@ -1,0 +1,15 @@
+[    1.1s] 11 sym None {'trees': 280, 'flags': 60, 'rz_g': 80, 'adder': 96, 'frame': 0, 'flavor_q': 18, 'sym': 0, 'phase_W': 156, 'psi': 32, 'phase_terms': 60, 'total': 722} rot 390
+[    1.6s] 11 sym y {'trees': 188, 'flags': 60, 'rz_g': 48, 'adder': 96, 'frame': 0, 'flavor_q': 18, 'sym': 150, 'phase_W': 156, 'psi': 18, 'phase_terms': 60, 'total': 734} rot 320
+[    2.9s] 11 verify none 0.37 {'max_err': 3.913929838111061e-15, 'max_leak': 0.0, 'columns': 1089}
+[    4.1s] 11 verify none 2.1 {'max_err': 2.0141608883011026e-14, 'max_leak': 0.0, 'columns': 1089}
+[    4.9s] 11 verify y 0.37 {'max_err': 1.2473310306248523e-14, 'max_leak': 0.0, 'columns': 1089}
+[    5.7s] 11 verify y 2.1 {'max_err': 1.6830501365689455e-14, 'max_leak': 0.0, 'columns': 1089}
+[    5.7s] 11 best none 722 ratio 1.778
+[   13.2s] 20 sym None {'trees': 1572, 'flags': 150, 'rz_g': 270, 'adder': 96, 'frame': 0, 'flavor_q': 18, 'sym': 0, 'phase_W': 596, 'psi': 76, 'phase_terms': 237, 'total': 2778} rot 1869
+[   17.6s] 20 sym y {'trees': 936, 'flags': 150, 'rz_g': 186, 'adder': 96, 'frame': 0, 'flavor_q': 18, 'sym': 182, 'phase_W': 596, 'psi': 40, 'phase_terms': 237, 'total': 2204} rot 1295
+[   26.4s] 20 verify y 0.37 {'max_err': 2.228612214268291e-13, 'max_leak': 0.0, 'columns': 3600}
+[   26.4s] 20 best y 2204 ratio 1.556
+[   99.1s] 28 sym None {'trees': 2748, 'flags': 216, 'rz_g': 658, 'adder': 120, 'frame': 0, 'flavor_q': 18, 'sym': 0, 'phase_W': 1280, 'psi': 124, 'phase_terms': 490, 'total': 5164} rot 3335
+[  137.6s] 28 sym y {'trees': 1640, 'flags': 216, 'rz_g': 384, 'adder': 120, 'frame': 0, 'flavor_q': 18, 'sym': 182, 'phase_W': 1280, 'psi': 68, 'phase_terms': 490, 'total': 3908} rot 2343
+[  192.7s] 28 verify y 0.37 {'max_err': 4.827837688828424e-12, 'max_leak': 0.0, 'columns': 7056}
+[  192.7s] 28 best y 3908 ratio 1.836

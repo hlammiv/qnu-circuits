@@ -54,6 +54,12 @@ Parts (run from the qnu-circuits root):
       check of every group layer on all basis inputs up to 3 + 2 registers, then counts
       by piece class against the qutrit count point (NBC_QT: largest qutrit size, 8).
       Writes parts/nbcount.json.  About 90 s, under 1 GB.
+  python3 analysis/q2c/q2c.py qubitns
+      the near-shell pair term natively on qubits (qubit_ns.py), Delta E_tol = 0.3, with and
+      without the y reflection S: CNOT by piece, the cheaper variant checked against
+      qnu.evolution.U_pair_rank1 on every physical column (11 modes: both variants,
+      t = 0.37 and 2.1), next to the qutrit pair term in SUM (C10h / C10g).
+      Writes parts/qubitns.json.  About 15 min, under 1.5 GB.
 """
 import collections
 import itertools
@@ -948,4 +954,37 @@ if part == "ntcount":
         out["grids"][g] = {"points_per_step": npts, "rows": rows}
     out["qutrit_count_layers_per_point"] = qt_cl
     with open(os.path.join(HERE, "parts", "ntcount.json"), "w") as fh:
+        json.dump(out, fh, indent=1, default=float)
+
+if part == "qubitns":
+    # Near-shell pair term natively on qubits (qubit_ns.py) against the qutrit pair term.
+    # Qutrit SUM per pair term at Delta E_tol = 0.3: analysis/c10h (11, 20 modes, refined)
+    # and analysis/c10g (28 modes, unchanged by C10h).
+    import qubit_ns as QNS
+    QT = {"11": 406, "20": 1416, "28": 2128}
+    DE = 0.3
+    out = {"dE_tol": DE, "qutrit_sum": QT, "grids": {}}
+    for g in os.environ.get("QNS_GRIDS", "11,20,28").split(","):
+        modes = [tuple(z) for z in grid.modes(*GRIDS[g])]
+        rows = {}
+        for sym in (None, "y"):
+            gates, L, info = QNS.pair_term(modes, P, 0.37, DE, sym=sym)
+            rot = sum(1 for x in gates if x[0] in ("ry", "rz"))
+            info["rotations"] = rot
+            rows[sym or "none"] = info
+            log(g, "sym", sym, info["parts"], "rot", rot)
+        best = min(rows, key=lambda k: rows[k]["parts"]["total"])
+        checks = {}
+        for sym in (rows if g == "11" else [best]):
+            for t in ((0.37, 2.1) if g == "11" else (0.37,)):
+                gates, L, info = QNS.pair_term(modes, P, t, DE, sym=None if sym == "none" else sym)
+                v = QNS.verify(gates, L, P, t, DE, info["global_phase"])
+                assert v["max_err"] < 1e-10 and v["max_leak"] < 1e-10, v
+                checks[f"{sym}_t{t}"] = v
+                log(g, "verify", sym, t, v)
+        out["grids"][g] = {"modes": len(modes), "variants": rows, "best": best,
+                           "cnot": rows[best]["parts"]["total"], "qutrit_sum": QT[g],
+                           "ratio": rows[best]["parts"]["total"] / QT[g], "checks": checks}
+        log(g, "best", best, rows[best]["parts"]["total"], "ratio", round(rows[best]["parts"]["total"] / QT[g], 3))
+    with open(os.path.join(HERE, "parts", "qubitns.json"), "w") as fh:
         json.dump(out, fh, indent=1, default=float)

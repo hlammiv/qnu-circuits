@@ -1,0 +1,37 @@
+[big] grid 48: M 48, L 183, trits/component 2, 128 special pairs, screening [0, 12, 23, 35, 46, 58, 69, 81, 92, 104, 115, 127]
+   junction 0: 52 steps, teq 36885 (min any 36885, median 44539), probe None
+[big] screen {'i': 0, 'c1': (2, 2, 0, 0), 'c2': (0, 2, 0, 0), 'teq': 36884.8421416194, 'nondiag': 79}
+   junction 0: 51 steps, teq 38205 (min any 38205, median 42762), probe None
+[big] screen {'i': 12, 'c1': (0, 2, 2, 0), 'c2': (0, 0, 2, 0), 'teq': 38204.82348876951, 'nondiag': 82}
+   junction 0: 52 steps, teq 38233 (min any 38233, median 41442), probe None
+[big] screen {'i': 23, 'c1': (1, 2, 0, 2), 'c2': (1, 2, 1, 2), 'teq': 38232.82348876951, 'nondiag': 82}
+   junction 0: 51 steps, teq 37751 (min any 37751, median 41867), probe None
+[big] screen {'i': 35, 'c1': (1, 2, 0, 0), 'c2': (1, 0, 0, 0), 'teq': 37751.4963730528, 'nondiag': 81}
+   junction 0: 51 steps, teq 37751 (min any 37751, median 44559), probe None
+[big] screen {'i': 46, 'c1': (2, 0, 0, 2), 'c2': (2, 1, 0, 2), 'teq': 37751.4963730528, 'nondiag': 81}
+   junction 0: 52 steps, teq 39127 (min any 39127, median 41442), probe None
+[big] screen {'i': 58, 'c1': (2, 0, 0, 0), 'c2': (2, 0, 0, 1), 'teq': 39127.47772020291, 'nondiag': 84}
+   junction 0: 51 steps, teq 38229 (min any 38229, median 43203), probe None
+[big] screen {'i': 69, 'c1': (2, 0, 0, 1), 'c2': (1, 0, 0, 1), 'teq': 38228.82348876951, 'nondiag': 82}
+   junction 0: 52 steps, teq 39115 (min any 39115, median 42309), probe None
+[big] screen {'i': 81, 'c1': (0, 0, 1, 2), 'c2': (0, 1, 1, 2), 'teq': 39115.47772020291, 'nondiag': 84}
+   junction 0: 52 steps, teq 39557 (min any 39557, median 44118), probe None
+[big] screen {'i': 92, 'c1': (0, 0, 2, 1), 'c2': (0, 1, 2, 1), 'teq': 39556.80483591961, 'nondiag': 85}
+   junction 0: 51 steps, teq 36893 (min any 36893, median 43569), probe None
+[big] screen {'i': 104, 'c1': (1, 0, 0, 0), 'c2': (1, 1, 0, 0), 'teq': 36892.8421416194, 'nondiag': 79}
+   junction 0: 51 steps, teq 37787 (min any 37787, median 44166), probe None
+[big] screen {'i': 115, 'c1': (2, 1, 0, 0), 'c2': (2, 1, 1, 0), 'teq': 37787.4963730528, 'nondiag': 81}
+   junction 0: 51 steps, teq 36428 (min any 36428, median 42674), probe None
+[big] screen {'i': 127, 'c1': (0, 1, 0, 0), 'c2': (1, 1, 0, 0), 'teq': 36427.5150259027, 'nondiag': 78}
+[big] screen done in 2737 s; pair 127
+  Q = Q[:, :3] * (np.diag(r)[:3] / np.abs(np.diag(r)[:3]))
+  V = Vq * (np.diag(r2) / np.abs(np.diag(r2)))
+   junction 0: 49 steps, teq 35489 (min any 35489, median 45719), probe None
+  Q = Q[:, :3] * (np.diag(r)[:3] / np.abs(np.diag(r)[:3]))
+  V = Vq * (np.diag(r2) / np.abs(np.diag(r2)))
+   junction 1: 51 steps, teq 36440 (min any 36440, median 48042), probe None
+   junction 2: 51 steps, teq 36440 (min any 36440, median 45370), probe None
+   junction 3: 51 steps, teq 36440 (min any 36440, median 45783), probe None
+   junction 4: 51 steps, teq 36440 (min any 36440, median 47103), probe None
+   junction 5: 51 steps, teq 36440 (min any 36440, median 48054), probe None
+[big] grid 48: mean nondiag 77.67, steps 50.7, teq 36281 per junction; 6349.6 s

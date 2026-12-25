@@ -277,9 +277,9 @@ Ratio = qubit / qutrit, so above 1 favors qutrits. The raw-T columns use the che
   |---|---|---|---|---|---|---|---|
   | 35 | 52.0 (36) | 8.2 k | 79 / 768 | 1.33 | 0.49–0.89 | 1.12–1.15 k / 3.8–4.2 k | 0.26–0.30 |
   | 50 | 102.8 (59.2) | 15.6 k | 105 / 1404 | 0.92 | 0.37–0.65 | 1.87–1.92 k / 7.1–7.9 k | 0.24–0.27 |
-  | 48 | (search running) | | 96 / 2084 | | | 2.51–2.55 k / | |
+  | 48 | 77.7 (50.7) | 12.3 k | 96 / 2084 | 1.11 | 0.49–0.82 | 2.51–2.55 k / 5.8–6.5 k | 0.39–0.44 |
 
-  - The picture of 11 / 20 / 28 modes holds on the larger grids: about parity in synthesized gates without batching (r* 0.4–0.9), and r* about 0.25–0.3 at N = 1024 with batching on both sides.
+  - The picture of 11 / 20 / 28 modes holds on the larger grids: about parity in synthesized gates without batching (r* 0.4–0.9), and r* about 0.25–0.3 at N = 1024 with batching on both sides on the mirror grids (35, 50). The full 48-mode grid gives 0.39–0.44, like 28 modes (0.28–0.29) higher than the mirror grids: on full grids the qubit W needs more exact T (2084 per register per point on 48 modes), because the negative-z_x-axis modes break the mirror form.
   - On 35 modes the qutrit junction is relatively short (52 non-diagonal gates for 35 modes, mirror grid); on 50 modes it needs about 2.1 per mode.
 
 ## Batched rotations across registers (`batch.py`, part `batch`, `parts/batch.json`)

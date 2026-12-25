@@ -40,6 +40,11 @@ Parts (run from the qnu-circuits root):
       qubit counts after the exact rotation merge (nu-nu step, nu-nubar point by piece
       class) next to the headline qutrit (A) census of analysis/l3cd.
       Writes parts/fair.json.  Seconds.
+  python3 analysis/q2c/q2c.py qubitnt
+      near-term native qubit step (qubit_nt.py): exact checks of the Gray diagonal, the
+      pair gadget and the point (11 modes N = 2, 3 pairwise, N = 2 count; 20 and 28
+      modes N = 2), then CNOT per order-2 step against the near-term qutrit SUM law of
+      analysis/nta.  Writes parts/qubitnt.json.  A few minutes, under 1 GB.
   NBC_N=1,2,4,8,16,32 python3 analysis/q2c/q2c.py nbcount
       count-register nu-nubar layers on qubits (qubit_nb.count_pair_gates): classical
       check of every group layer on all basis inputs up to 3 + 2 registers, then counts
@@ -747,3 +752,150 @@ if part == "nbcount":
         log("cost", h, {k_: {c_: v[c_] for c_ in ("frames", "pairs")} for k_, v in row.items()})
         with open(os.path.join(HERE, "parts", "nbcount.json"), "w") as fh:
             json.dump(out, fh, indent=1)
+
+if part == "qubitnt":
+    # Near-term native qubit step (qubit_nt.py): exact checks of the pieces and of the
+    # point against point_target_apply, then CNOT per order-2 step, a N + b C(N, 2) with
+    # pairwise layers (and the count layers where they need fewer CNOT), next to the
+    # near-term qutrit SUM law of analysis/nta (beam W, pairwise layers).
+    import numpy as np
+    import qubit_step as QS
+    import qubit_w2 as QW2
+    import qubit_nt as NT
+    # qutrit NT SUM per order-2 step = a N + b C(N, 2) (analysis/nta/RESULTS.md, l3cd (A))
+    QT = {"11": (5953, 501), "20": (29109, 1185), "28": (70680, 1887)}
+    EMB = 13.6                    # CNOT per SUM of the gate-by-gate embedding (full step)
+    use = os.environ.get("QNT_GRIDS", "11,20,28").split(",")
+    out = {"checks": {}, "grids": {}}
+    rng = np.random.default_rng(7)
+
+    # piece checks: Gray diagonal and the pair gadget, on every basis state
+    for k in (1, 2, 3, 5):
+        ph = rng.normal(size=2 ** k)
+        G = NT.diag_gray(list(range(k)), ph)
+        err = 0.0
+        ref = None
+        for x in range(2 ** k):
+            psi = np.zeros(2 ** k, complex)
+            psi[x] = 1
+            o = QS.Sim(k, psi).run(G).psi.reshape(-1)[x]
+            r = o / np.exp(1j * ph[x])
+            ref = r if ref is None else ref
+            err = max(err, abs(r - ref))
+        out["checks"][f"diag_gray_k{k}"] = {"err": float(err), "cnot": NT.cost(G), "bound": 2 ** k - 2}
+    for g in range(3):
+        ph = NT._pair_table(g, 0.37)
+        G = NT.pair_gates(0, 1, 2, 3, ph)
+        err, ref = 0.0, None
+        for x in range(16):
+            psi = np.zeros(16, complex)
+            psi[x] = 1
+            o = QS.Sim(4, psi).run(G).psi.reshape(-1)[x]
+            r = o / np.exp(1j * ph[x])
+            ref = r if ref is None else ref
+            err = max(err, abs(r - ref))
+        out["checks"][f"pair_g{g}"] = {"err": float(err), "cnot": NT.cost(G)}
+    log("piece checks", out["checks"])
+
+    def check_point(tw, Wq, N, pairs, nstates):
+        enc, n, M = Wq["enc"], Wq["enc"]["n"], tw.M
+        w = max(1, (N).bit_length())
+        L = QS.Layout(n, N, w, count=(pairs == "count"))
+        ang = (DT / 2) * 2.0 * P.mu * tw.weight
+        gates = sum((G for _, G in NT.point_gates(tw, Wq, L, ang, pairs)), [])
+        codes = [enc["code"][tuple(int(v) for v in z)] for z in tw.modes]
+        idx = np.zeros([M] * N, dtype=np.int64)
+        for tup in itertools.product(range(M), repeat=N):
+            idx[tup] = sum(codes[tup[r]] << (r * n) for r in range(N))
+        errs, leaks = [], []
+        for _ in range(nstates):
+            v = rng.normal(size=[M] * N) + 1j * rng.normal(size=[M] * N)
+            v /= np.linalg.norm(v)
+            big = np.zeros([3 * M] * N, complex)
+            big[tuple([slice(0, M)] * N)] = v
+            tgt = TW.point_target_apply(tw, P, DT / 2, N, big.reshape(-1))
+            tgt = tgt.reshape([3 * M] * N)[tuple([slice(0, M)] * N)]
+            psi = np.zeros(2 ** L.k, complex)
+            psi[idx.reshape(-1)] = v.reshape(-1)
+            S = QS.Sim(L.k, psi).run(gates)
+            o = S.psi.reshape(-1)[idx.reshape(-1)].reshape([M] * N)
+            leaks.append(float(1 - np.linalg.norm(o) ** 2))
+            ph = np.vdot(tgt, o)
+            ph /= abs(ph)
+            errs.append(float(np.abs(o / ph - tgt).max()))
+        return {"qubits": L.k, "gates": len(gates), "max_err": max(errs), "max_leak": max(leaks)}
+
+    for g in use:
+        modes = [tuple(z) for z in grid.modes(*GRIDS[g])]
+        tw = TW.build_twirl(modes)
+        Wq = NT.build_W(tw)
+        enc, n = Wq["enc"], Wq["enc"]["n"]
+        vw = QW2.verify_W(tw, Wq)
+        Wft = QW2.build_W(tw)
+        row = {"M": tw.M, "L": tw.L, "qubits_per_register": n, "W_err": vw,
+               "W_cnot": NT.cost(Wq["gates"]), "W_cnot_FTform": NT.cost(Wft["gates"]),
+               "W_rotations": QS.cost(Wq["gates"])["rotations"],
+               "levels": [{k_: v for k_, v in lv.items()} for lv in Wq["levels"]]}
+        log("W", g, row["W_cnot"], "(FT form", row["W_cnot_FTform"], ")", vw)
+        if g == "11":
+            todo = ((2, "pairwise", 3), (2, "count", 2), (3, "pairwise", 1))
+        else:
+            todo = ((2, "pairwise", 1),)
+        for N, pairs, ns in todo:
+            r = check_point(tw, Wq, N, pairs, ns)
+            out["checks"][f"point_{g}_N{N}_{pairs}"] = r
+            log("check point", g, N, pairs, r)
+        npts = 2 * tw.L - 1
+        ang = (DT / 2) * 2.0 * P.mu * tw.weight
+        # kinetic diagonal on (momentum code, mass index), cheaper of ladder and Gray form
+        from qnu import kinetic as KN
+        phi = KN.kinetic_phases(tw.modes, P, DT)
+        kph = np.zeros(2 ** (n + 2))
+        used = set()
+        for i in range(3):
+            for mi, z in enumerate(tw.modes):
+                x = enc["code"][tuple(int(v) for v in z)] + (i << n)
+                kph[x] = phi[i, mi]
+                used.add(x)
+        kfree = [x for x in range(len(kph)) if x not in used]
+        kin = NT.cost(NT.diag_best(list(range(n + 2)), kph, kfree))
+        per_N = {}
+        for N in (2, 3, 4):
+            L = QS.Layout(n, N, 1, count=False)
+            pc = NT.point_cost(tw, Wq, L, ang, "pairwise")
+            per_N[N] = {"per_point": pc, "per_step": sum(pc.values()) * npts + N * kin}
+        s2, s3, s4 = per_N[2]["per_step"], per_N[3]["per_step"], per_N[4]["per_step"]
+        # s(N) = a N + b C(N, 2): s2 = 2a + b, s3 = 3a + 3b
+        b = (s3 - 1.5 * s2) / 1.5
+        a = (s2 - b) / 2
+        assert abs(a * 4 + b * 6 - s4) < 1e-6, (a, b, s4)
+        row["kinetic_per_register"] = kin
+        row["per_point_N2"] = per_N[2]["per_point"]
+        row["law_pairwise"] = {"a": a, "b": b, "per_register_point": (a - kin) / npts,
+                               "per_pair_point": b / npts}
+        count_rows = {}
+        for N in (4, 8, 16, 32, 64):
+            w = max(1, (N).bit_length())
+            L = QS.Layout(n, N, w, count=True)
+            pc = NT.point_cost(tw, Wq, L, ang, "count")
+            count_rows[str(N)] = sum(pc.values()) * npts + N * kin
+        aq, bq = QT[g]
+        cmp_ = {}
+        for N in (2, 4, 8, 16, 32, 64, 128):
+            pw = a * N + b * N * (N - 1) / 2
+            best = min(pw, count_rows.get(str(N), float("inf")))
+            sq = aq * N + bq * N * (N - 1) / 2
+            cmp_[str(N)] = {"qubit_pairwise": pw, "qubit_count": count_rows.get(str(N)),
+                            "qubit_best": best, "qutrit_SUM": sq, "ratio_CNOT_per_SUM": best / sq,
+                            "embedded_ratio": EMB,
+                            "qubits": NT.width(n, N, max(1, N.bit_length()), best != pw),
+                            "qutrits_NT": 8 * N}
+        row["count_per_step"] = count_rows
+        row["qutrit_law"] = {"a": aq, "b": bq}
+        row["compare"] = cmp_
+        out["grids"][g] = row
+        log("law", g, "a", a, "b", b, "qutrit", aq, bq)
+        for N in ("2", "4", "8", "32"):
+            log("  N", N, {k_: (round(v, 3) if isinstance(v, float) else v) for k_, v in cmp_[N].items()})
+        with open(os.path.join(HERE, "parts", "qubitnt.json"), "w") as fh:
+            json.dump(out, fh, indent=1, default=float)

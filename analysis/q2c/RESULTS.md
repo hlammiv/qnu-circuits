@@ -1,6 +1,6 @@
 # Q2c: qubit-native FT estimate of the full step, and a fair qubit/qutrit comparison
 
-> **Current conclusion (sections from [Parameter-lean qubit W](#parameter-lean-qubit-w-and-linear-phase-t-qubit_w2py-part-qubitw2-partsqubitw2json) on):** with both sides optimized, the νν part needs about the same number of synthesized gates per register on qubits and qutrits, and with rotations batched across registers the qubit encoding needs about 10× fewer T per register at large N; with the cheaper ternary counter cells (4:2 cell at 18 T) about 5.5× (r* about 0.18 at N = 1024 on 11 and 20 modes). The earlier sections are kept as the record of the intermediate steps.
+> **Current conclusion (sections from [Parameter-lean qubit W](#parameter-lean-qubit-w-and-linear-phase-t-qubit_w2py-part-qubitw2-partsqubitw2json) on):** with both sides optimized, the νν part needs about the same number of synthesized gates per register on qubits and qutrits, and with rotations batched across registers the qubit encoding needs about 10× fewer T per register at large N; with the cheaper ternary counter cells (4:2 cell at 18 T) about 5.5× (r* about 0.18 at N = 1024 on 11 and 20 modes). **Near term** ([Near-term native qubit step](#near-term-native-qubit-step-qubit_ntpy-part-qubitnt-partsqubitntjson)): the native qubit step needs 0.5 to 1 CNOT per qutrit SUM for a few neutrinos and about 2.2 at large N, because its pair layers need 20 CNOT per pair and point against 9 SUM; the qutrit step needs fewer two-body gates from N ≈ 4 (11 modes), 24 (20) and 28 (28). The earlier sections are kept as the record of the intermediate steps.
 
 `q2c.py`, `qubit_w.py`, `qubit_step.py`, `qubit_nb.py`, `qutrit_nb.py`. Q2b translated the qutrit FT step to qubits gate by gate, which is an upper bound for a qubit design. Q2c replaces the arithmetic with qubit-native constructions. Step 1 is an inventory of the qutrit FT step by component.
 
@@ -350,6 +350,40 @@ At a twirl point every register gets the same W, T† and frame gates. N copies 
     - Unbatched it is worse still: a non-diagonal gate (127 T) carries more parameters than a general diagonal (202 T).
   - *Frames* (15 diagonals per point). The U_g frames are two-level Hadamards on the flag qutrit. A two-level state has support 2, and qutrit stabilizer states have support 1 or 3, so no qutrit Clifford does this. That is structural for this flag encoding. Removing them entirely would give r* about 0.22 (11 modes, N = 1024).
   - So the qutrit side is within about 2x of its parameter floor (about 20 diagonals per junction), and the realistic native forms do not reach it. The remaining gap is about 12 T (3:2) or 9 T (4:2) per removed trit against 4 T per removed bit on qubits, plus the exact controls (272 against the qubit ladders' 150 T on 11 modes).
+
+## Near-term native qubit step (`qubit_nt.py`, part `qubitnt`, `parts/qubitnt.json`)
+
+The paper's near-term qubit number is the gate-by-gate embedding of the qutrit step (two qubits per qutrit, about 13.6 CNOT per SUM for the full step). Here the full step is built natively on qubits (field encoding of `qubit_w2.py`) and counted in CNOT gates, against the near-term qutrit SUM law of `analysis/nta` (NT beam W, pairwise layers: a N + b C(N, 2) per order-2 step). Single-qubit and single-qutrit gates are free in this metric. Construction (module docstring):
+- **W:** `qubit_w2.build_W` with each tree level chosen on its CNOT count (Möttönen multiplexor or indicator form; Möttönen wins on every level here). Multi-controlled H and X are exact: 6(k − 1) CNOT for k ≥ 2 controls, 1 for one control.
+- **Flags:** an AND ladder of relative-phase Toffolis (3 CNOT), its scratch kept alive until flags†, so the relative phases cancel (between the two, the m bits and scratch are untouched and the flag only controls diagonal gates). 6(k − 1) CNOT per register and point for k = n − 1 m bits, and k − 2 scratch qubits per register.
+- **Pair layers:** the phase of group g has Walsh terms on {a_i, a_j} × {1, Z_si Z_sj}. The four terms with Z_si Z_sj share one parity chain on s_j (6 CNOT). Group 1 also has the a_i a_j term (2 CNOT). So 8 + 6 + 6 = 20 CNOT per pair and point.
+- **Count layers** (counters with relative-phase ANDs undone by their inverse, quadratic phase on the counters) are also counted. They need more CNOT than the pairwise layers at every N up to 64.
+- **Checks (exact):** Gray-code diagonals (k ≤ 5, at the 2^k − 2 bound) and the pair gadget (all 16 inputs, every group) to 1e-15. W columns to 1.2e-15 on 11 / 20 / 28 modes. Full point against `point_target_apply`: 11 modes N = 2 (pairwise and count) and N = 3 (pairwise), 20 and 28 modes N = 2, max error 4.1e-16, leak ≤ 3.3e-15.
+
+Per register and point (W, W†, flags, flags†, T†), per pair and point (three pair layers), and per order-2 step:
+
+| grid | qubits / register | qubit CNOT per register / point | qutrit SUM per register / point | qubit CNOT per pair / point | qutrit SUM per pair / point | qubit step law | qutrit step law |
+|---|---|---|---|---|---|---|---|
+| 11 | 5 | 94 (W 36) | 108 | 20 | 9.1 | 5206 N + 1100 C(N, 2) | 5953 N + 501 C(N, 2) |
+| 20 | 5 | 94 (W 36) | 222 | 20 | 9.0 | 12406 N + 2620 C(N, 2) | 29109 N + 1185 C(N, 2) |
+| 28 | 6 | 188 (W 80) | 338 | 20 | 9.0 | 39408 N + 4180 C(N, 2) | 70680 N + 1887 C(N, 2) |
+
+The qutrit per-register value is a / (2L − 1) and includes its kinetic step; the qubit laws include the kinetic diagonal (36 / 92 / 116 CNOT per register and step).
+
+CNOT per SUM, whole order-2 step (qubit / qutrit; above 1 the qutrit step needs fewer two-body gates):
+
+| grid | N = 2 | 4 | 8 | 16 | 32 | 64 | 128 | crossing | large N |
+|---|---|---|---|---|---|---|---|---|---|
+| 11 | 0.93 | 1.02 | 1.18 | 1.39 | 1.62 | 1.72 | 1.99 | N ≈ 3.5 | 2.20 |
+| 20 | 0.46 | 0.53 | 0.65 | 0.84 | 1.12 | 1.34 | 1.71 | N ≈ 24 | 2.21 |
+| 28 | 0.58 | 0.62 | 0.70 | 0.83 | 1.04 | 1.24 | 1.60 | N ≈ 28 | 2.22 |
+
+- **Native qubits need 6 to 30 times fewer CNOT than the embedding** (13.6 CNOT per SUM; 30× at N = 2 on 20 modes, 6× at large N). The paper's qubit statement for the full step is thus far too pessimistic for qubits.
+- **Per register, qubits need fewer two-body gates**, 1.15× (11), 2.4× (20) and 1.8× (28). A binary register holds 20 modes in 5 qubits, and its state preparation is a Möttönen tree (2^n − 2 CNOT for the two columns), while the qutrit W is a sequence of controlled Givens steps on balanced-ternary codes.
+- **Per pair, qutrits need 2.2× fewer.** A register's pair variable (flag and sign) takes three values. That is one qutrit, but two qubits, and the pair phase becomes a four-qubit diagonal (6 to 8 CNOT per group) instead of a two-qutrit one (about 3 SUM).
+- **So the near-term advantage of qutrits grows with N:** from N ≈ 4 on 11 modes and N ≈ 24 to 28 on the larger grids, up to 2.2× at large N. Like r* in the fault-tolerant comparison, this is a break-even rate: the qutrit step needs fewer errors only if a SUM gate has at most this many times the error of a CNOT gate.
+- **Width:** 10 qubits per register on 11 and 20 modes (5 momentum, flag, 2 scratch, 2 flavor) and 12 on 28 modes, against 8 qutrits.
+- **Not done:** the near-shell pair term natively on qubits, so the full / near-shell comparison on qubits still uses the embedding for both. The Möttönen trees are not CNOT-cancelled across levels (a few CNOT per W). The qutrit NT side uses pairwise layers only.
 
 ## Caveats
 

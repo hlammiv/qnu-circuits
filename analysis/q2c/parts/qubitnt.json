@@ -1,0 +1,510 @@
+{
+ "checks": {
+  "diag_gray_k1": {
+   "err": 2.3714374201337736e-16,
+   "cnot": 0,
+   "bound": 0
+  },
+  "diag_gray_k2": {
+   "err": 3.510833468576701e-16,
+   "cnot": 2,
+   "bound": 2
+  },
+  "diag_gray_k3": {
+   "err": 3.11864493316497e-16,
+   "cnot": 6,
+   "bound": 6
+  },
+  "diag_gray_k5": {
+   "err": 1.0007415106216803e-15,
+   "cnot": 30,
+   "bound": 30
+  },
+  "pair_g0": {
+   "err": 2.2530044628618934e-16,
+   "cnot": 8
+  },
+  "pair_g1": {
+   "err": 3.469446951953614e-18,
+   "cnot": 6
+  },
+  "pair_g2": {
+   "err": 3.469446951953614e-18,
+   "cnot": 6
+  },
+  "point_11_N2_pairwise": {
+   "qubits": 14,
+   "gates": 263,
+   "max_err": 3.1373086749687252e-16,
+   "max_leak": 8.881784197001252e-16
+  },
+  "point_11_N2_count": {
+   "qubits": 21,
+   "gates": 456,
+   "max_err": 4.126162952233366e-16,
+   "max_leak": -1.3322676295501878e-15
+  },
+  "point_11_N3_pairwise": {
+   "qubits": 20,
+   "gates": 447,
+   "max_err": 1.386646683002501e-16,
+   "max_leak": 1.3322676295501878e-15
+  },
+  "point_20_N2_pairwise": {
+   "qubits": 14,
+   "gates": 307,
+   "max_err": 3.7367087251761354e-16,
+   "max_leak": 3.3306690738754696e-15
+  },
+  "point_28_N2_pairwise": {
+   "qubits": 17,
+   "gates": 513,
+   "max_err": 2.0209342365144349e-16,
+   "max_leak": 1.5543122344752192e-15
+  }
+ },
+ "grids": {
+  "11": {
+   "M": 11,
+   "L": 28,
+   "qubits_per_register": 5,
+   "W_err": {
+    "err_c1": 5.551115123125783e-16,
+    "err_c2": 3.3306690738754696e-16
+   },
+   "W_cnot": 36,
+   "W_cnot_FTform": 132,
+   "W_rotations": 14,
+   "levels": [
+    {
+     "level": 0,
+     "use": "mux",
+     "nodes": 2,
+     "score_mux": 2,
+     "score_ind": 4
+    },
+    {
+     "level": 1,
+     "use": "mux",
+     "nodes": 2,
+     "score_mux": 4,
+     "score_ind": 16
+    },
+    {
+     "level": 2,
+     "use": "mux",
+     "nodes": 1,
+     "score_mux": 8,
+     "score_ind": 14
+    },
+    {
+     "level": 3,
+     "use": "mux",
+     "nodes": 5,
+     "score_mux": 16,
+     "score_ind": 100
+    }
+   ],
+   "kinetic_per_register": 36,
+   "per_point_N2": {
+    "W^dag": 72,
+    "flags": 18,
+    "D1": 8,
+    "U2^dag": 0,
+    "D2": 6,
+    "U3^dag U2": 0,
+    "D3": 6,
+    "U3": 0,
+    "flags^dag": 18,
+    "W": 72,
+    "T^dag": 8
+   },
+   "law_pairwise": {
+    "a": 5206.0,
+    "b": 1100.0,
+    "per_register_point": 94.0,
+    "per_pair_point": 20.0
+   },
+   "count_per_step": {
+    "4": 77914,
+    "8": 192128,
+    "16": 454986,
+    "32": 1050992,
+    "64": 2386114
+   },
+   "qutrit_law": {
+    "a": 5953,
+    "b": 501
+   },
+   "compare": {
+    "2": {
+     "qubit_pairwise": 11512.0,
+     "qubit_count": null,
+     "qubit_best": 11512.0,
+     "qutrit_SUM": 12407.0,
+     "ratio_CNOT_per_SUM": 0.9278633029741276,
+     "embedded_ratio": 13.6,
+     "qubits": 23,
+     "qutrits_NT": 16
+    },
+    "4": {
+     "qubit_pairwise": 27424.0,
+     "qubit_count": 77914,
+     "qubit_best": 27424.0,
+     "qutrit_SUM": 26818.0,
+     "ratio_CNOT_per_SUM": 1.0225967633678872,
+     "embedded_ratio": 13.6,
+     "qubits": 43,
+     "qutrits_NT": 32
+    },
+    "8": {
+     "qubit_pairwise": 72448.0,
+     "qubit_count": 192128,
+     "qubit_best": 72448.0,
+     "qutrit_SUM": 61652.0,
+     "ratio_CNOT_per_SUM": 1.1751119185103485,
+     "embedded_ratio": 13.6,
+     "qubits": 83,
+     "qutrits_NT": 64
+    },
+    "16": {
+     "qubit_pairwise": 215296.0,
+     "qubit_count": 454986,
+     "qubit_best": 215296.0,
+     "qutrit_SUM": 155368.0,
+     "ratio_CNOT_per_SUM": 1.3857164924566192,
+     "embedded_ratio": 13.6,
+     "qubits": 163,
+     "qutrits_NT": 128
+    },
+    "32": {
+     "qubit_pairwise": 712192.0,
+     "qubit_count": 1050992,
+     "qubit_best": 712192.0,
+     "qutrit_SUM": 438992.0,
+     "ratio_CNOT_per_SUM": 1.6223348033677152,
+     "embedded_ratio": 13.6,
+     "qubits": 323,
+     "qutrits_NT": 256
+    },
+    "64": {
+     "qubit_pairwise": 2550784.0,
+     "qubit_count": 2386114,
+     "qubit_best": 2386114,
+     "qutrit_SUM": 1391008.0,
+     "ratio_CNOT_per_SUM": 1.715384814465481,
+     "embedded_ratio": 13.6,
+     "qubits": 665,
+     "qutrits_NT": 512
+    },
+    "128": {
+     "qubit_pairwise": 9607168.0,
+     "qubit_count": null,
+     "qubit_best": 9607168.0,
+     "qutrit_SUM": 4834112.0,
+     "ratio_CNOT_per_SUM": 1.9873697589133226,
+     "embedded_ratio": 13.6,
+     "qubits": 1283,
+     "qutrits_NT": 1024
+    }
+   }
+  },
+  "20": {
+   "M": 20,
+   "L": 66,
+   "qubits_per_register": 5,
+   "W_err": {
+    "err_c1": 2.498001805406602e-16,
+    "err_c2": 2.7755575615628914e-16
+   },
+   "W_cnot": 36,
+   "W_cnot_FTform": 242,
+   "W_rotations": 25,
+   "levels": [
+    {
+     "level": 0,
+     "use": "mux",
+     "nodes": 2,
+     "score_mux": 2,
+     "score_ind": 4
+    },
+    {
+     "level": 1,
+     "use": "mux",
+     "nodes": 4,
+     "score_mux": 4,
+     "score_ind": 32
+    },
+    {
+     "level": 2,
+     "use": "mux",
+     "nodes": 5,
+     "score_mux": 8,
+     "score_ind": 70
+    },
+    {
+     "level": 3,
+     "use": "mux",
+     "nodes": 8,
+     "score_mux": 16,
+     "score_ind": 160
+    }
+   ],
+   "kinetic_per_register": 92,
+   "per_point_N2": {
+    "W^dag": 72,
+    "flags": 18,
+    "D1": 8,
+    "U2^dag": 0,
+    "D2": 6,
+    "U3^dag U2": 0,
+    "D3": 6,
+    "U3": 0,
+    "flags^dag": 18,
+    "W": 72,
+    "T^dag": 8
+   },
+   "law_pairwise": {
+    "a": 12406.0,
+    "b": 2620.0,
+    "per_register_point": 94.0,
+    "per_pair_point": 20.0
+   },
+   "count_per_step": {
+    "4": 185602,
+    "8": 457664,
+    "16": 1083794,
+    "32": 2503472,
+    "64": 5683690
+   },
+   "qutrit_law": {
+    "a": 29109,
+    "b": 1185
+   },
+   "compare": {
+    "2": {
+     "qubit_pairwise": 27432.0,
+     "qubit_count": null,
+     "qubit_best": 27432.0,
+     "qutrit_SUM": 59403.0,
+     "ratio_CNOT_per_SUM": 0.46179485884551286,
+     "embedded_ratio": 13.6,
+     "qubits": 23,
+     "qutrits_NT": 16
+    },
+    "4": {
+     "qubit_pairwise": 65344.0,
+     "qubit_count": 185602,
+     "qubit_best": 65344.0,
+     "qutrit_SUM": 123546.0,
+     "ratio_CNOT_per_SUM": 0.5289042138150972,
+     "embedded_ratio": 13.6,
+     "qubits": 43,
+     "qutrits_NT": 32
+    },
+    "8": {
+     "qubit_pairwise": 172608.0,
+     "qubit_count": 457664,
+     "qubit_best": 172608.0,
+     "qutrit_SUM": 266052.0,
+     "ratio_CNOT_per_SUM": 0.648775427360065,
+     "embedded_ratio": 13.6,
+     "qubits": 83,
+     "qutrits_NT": 64
+    },
+    "16": {
+     "qubit_pairwise": 512896.0,
+     "qubit_count": 1083794,
+     "qubit_best": 512896.0,
+     "qutrit_SUM": 607944.0,
+     "ratio_CNOT_per_SUM": 0.8436566525864224,
+     "embedded_ratio": 13.6,
+     "qubits": 163,
+     "qutrits_NT": 128
+    },
+    "32": {
+     "qubit_pairwise": 1696512.0,
+     "qubit_count": 2503472,
+     "qubit_best": 1696512.0,
+     "qutrit_SUM": 1519248.0,
+     "ratio_CNOT_per_SUM": 1.1166787779217087,
+     "embedded_ratio": 13.6,
+     "qubits": 323,
+     "qutrits_NT": 256
+    },
+    "64": {
+     "qubit_pairwise": 6075904.0,
+     "qubit_count": 5683690,
+     "qubit_best": 5683690,
+     "qutrit_SUM": 4251936.0,
+     "ratio_CNOT_per_SUM": 1.3367299037426716,
+     "embedded_ratio": 13.6,
+     "qubits": 665,
+     "qutrits_NT": 512
+    },
+    "128": {
+     "qubit_pairwise": 22883328.0,
+     "qubit_count": null,
+     "qubit_best": 22883328.0,
+     "qutrit_SUM": 13357632.0,
+     "ratio_CNOT_per_SUM": 1.7131275962685601,
+     "embedded_ratio": 13.6,
+     "qubits": 1283,
+     "qutrits_NT": 1024
+    }
+   }
+  },
+  "28": {
+   "M": 28,
+   "L": 105,
+   "qubits_per_register": 6,
+   "W_err": {
+    "err_c1": 1.2193730048559883e-15,
+    "err_c2": 1.1657341758564144e-15
+   },
+   "W_cnot": 80,
+   "W_cnot_FTform": 670,
+   "W_rotations": 40,
+   "levels": [
+    {
+     "level": 0,
+     "use": "mux",
+     "nodes": 2,
+     "score_mux": 2,
+     "score_ind": 4
+    },
+    {
+     "level": 1,
+     "use": "mux",
+     "nodes": 4,
+     "score_mux": 4,
+     "score_ind": 32
+    },
+    {
+     "level": 2,
+     "use": "mux",
+     "nodes": 5,
+     "score_mux": 8,
+     "score_ind": 70
+    },
+    {
+     "level": 3,
+     "use": "mux",
+     "nodes": 8,
+     "score_mux": 16,
+     "score_ind": 160
+    },
+    {
+     "level": 4,
+     "use": "mux",
+     "nodes": 16,
+     "score_mux": 32,
+     "score_ind": 416
+    }
+   ],
+   "kinetic_per_register": 116,
+   "per_point_N2": {
+    "W^dag": 160,
+    "flags": 24,
+    "D1": 8,
+    "U2^dag": 0,
+    "D2": 6,
+    "U3^dag U2": 0,
+    "D3": 6,
+    "U3": 0,
+    "flags^dag": 24,
+    "W": 160,
+    "T^dag": 8
+   },
+   "law_pairwise": {
+    "a": 39408.0,
+    "b": 4180.0,
+    "per_register_point": 188.0,
+    "per_pair_point": 20.0
+   },
+   "count_per_step": {
+    "4": 374574,
+    "8": 887088,
+    "16": 2042950,
+    "32": 4621776,
+    "64": 10323246
+   },
+   "qutrit_law": {
+    "a": 70680,
+    "b": 1887
+   },
+   "compare": {
+    "2": {
+     "qubit_pairwise": 82996.0,
+     "qubit_count": null,
+     "qubit_best": 82996.0,
+     "qutrit_SUM": 143247.0,
+     "ratio_CNOT_per_SUM": 0.5793908423911146,
+     "embedded_ratio": 13.6,
+     "qubits": 28,
+     "qutrits_NT": 16
+    },
+    "4": {
+     "qubit_pairwise": 182712.0,
+     "qubit_count": 374574,
+     "qubit_best": 182712.0,
+     "qutrit_SUM": 294042.0,
+     "ratio_CNOT_per_SUM": 0.6213806190952313,
+     "embedded_ratio": 13.6,
+     "qubits": 52,
+     "qutrits_NT": 32
+    },
+    "8": {
+     "qubit_pairwise": 432304.0,
+     "qubit_count": 887088,
+     "qubit_best": 432304.0,
+     "qutrit_SUM": 618276.0,
+     "ratio_CNOT_per_SUM": 0.699208767605406,
+     "embedded_ratio": 13.6,
+     "qubits": 100,
+     "qutrits_NT": 64
+    },
+    "16": {
+     "qubit_pairwise": 1132128.0,
+     "qubit_count": 2042950,
+     "qubit_best": 1132128.0,
+     "qutrit_SUM": 1357320.0,
+     "ratio_CNOT_per_SUM": 0.834090708160198,
+     "embedded_ratio": 13.6,
+     "qubits": 196,
+     "qutrits_NT": 128
+    },
+    "32": {
+     "qubit_pairwise": 3334336.0,
+     "qubit_count": 4621776,
+     "qubit_best": 3334336.0,
+     "qutrit_SUM": 3197712.0,
+     "ratio_CNOT_per_SUM": 1.0427255487673686,
+     "embedded_ratio": 13.6,
+     "qubits": 388,
+     "qutrits_NT": 256
+    },
+    "64": {
+     "qubit_pairwise": 10948992.0,
+     "qubit_count": 10323246,
+     "qubit_best": 10323246,
+     "qutrit_SUM": 8327712.0,
+     "ratio_CNOT_per_SUM": 1.239625721926983,
+     "embedded_ratio": 13.6,
+     "qubits": 794,
+     "qutrits_NT": 512
+    },
+    "128": {
+     "qubit_pairwise": 39019264.0,
+     "qubit_count": null,
+     "qubit_best": 39019264.0,
+     "qutrit_SUM": 24384576.0,
+     "ratio_CNOT_per_SUM": 1.6001616759709087,
+     "embedded_ratio": 13.6,
+     "qubits": 1540,
+     "qutrits_NT": 1024
+    }
+   }
+  }
+ }
+}

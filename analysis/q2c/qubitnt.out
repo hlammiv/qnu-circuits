@@ -1,0 +1,24 @@
+[    0.0s] piece checks {'diag_gray_k1': {'err': 2.3714374201337736e-16, 'cnot': 0, 'bound': 0}, 'diag_gray_k2': {'err': 3.510833468576701e-16, 'cnot': 2, 'bound': 2}, 'diag_gray_k3': {'err': 3.11864493316497e-16, 'cnot': 6, 'bound': 6}, 'diag_gray_k5': {'err': 1.0007415106216803e-15, 'cnot': 30, 'bound': 30}, 'pair_g0': {'err': 2.2530044628618934e-16, 'cnot': 8}, 'pair_g1': {'err': 3.469446951953614e-18, 'cnot': 6}, 'pair_g2': {'err': 3.469446951953614e-18, 'cnot': 6}}
+[    0.0s] W 11 36 (FT form 132 ) {'err_c1': 5.551115123125783e-16, 'err_c2': 3.3306690738754696e-16}
+[    0.1s] check point 11 2 pairwise {'qubits': 14, 'gates': 263, 'max_err': 3.1373086749687252e-16, 'max_leak': 8.881784197001252e-16}
+[   11.3s] check point 11 2 count {'qubits': 21, 'gates': 456, 'max_err': 4.126162952233366e-16, 'max_leak': -1.3322676295501878e-15}
+[   14.0s] check point 11 3 pairwise {'qubits': 20, 'gates': 447, 'max_err': 1.386646683002501e-16, 'max_leak': 1.3322676295501878e-15}
+[   15.0s] law 11 a 5206.0 b 1100.0 qutrit 5953 501
+[   15.0s]   N 2 {'qubit_pairwise': 11512.0, 'qubit_count': None, 'qubit_best': 11512.0, 'qutrit_SUM': 12407.0, 'ratio_CNOT_per_SUM': 0.928, 'embedded_ratio': 13.6, 'qubits': 23, 'qutrits_NT': 16}
+[   15.0s]   N 4 {'qubit_pairwise': 27424.0, 'qubit_count': 77914, 'qubit_best': 27424.0, 'qutrit_SUM': 26818.0, 'ratio_CNOT_per_SUM': 1.023, 'embedded_ratio': 13.6, 'qubits': 43, 'qutrits_NT': 32}
+[   15.0s]   N 8 {'qubit_pairwise': 72448.0, 'qubit_count': 192128, 'qubit_best': 72448.0, 'qutrit_SUM': 61652.0, 'ratio_CNOT_per_SUM': 1.175, 'embedded_ratio': 13.6, 'qubits': 83, 'qutrits_NT': 64}
+[   15.0s]   N 32 {'qubit_pairwise': 712192.0, 'qubit_count': 1050992, 'qubit_best': 712192.0, 'qutrit_SUM': 438992.0, 'ratio_CNOT_per_SUM': 1.622, 'embedded_ratio': 13.6, 'qubits': 323, 'qutrits_NT': 256}
+[   15.0s] W 20 36 (FT form 242 ) {'err_c1': 2.498001805406602e-16, 'err_c2': 2.7755575615628914e-16}
+[   15.0s] check point 20 2 pairwise {'qubits': 14, 'gates': 307, 'max_err': 3.7367087251761354e-16, 'max_leak': 3.3306690738754696e-15}
+[   15.9s] law 20 a 12406.0 b 2620.0 qutrit 29109 1185
+[   15.9s]   N 2 {'qubit_pairwise': 27432.0, 'qubit_count': None, 'qubit_best': 27432.0, 'qutrit_SUM': 59403.0, 'ratio_CNOT_per_SUM': 0.462, 'embedded_ratio': 13.6, 'qubits': 23, 'qutrits_NT': 16}
+[   15.9s]   N 4 {'qubit_pairwise': 65344.0, 'qubit_count': 185602, 'qubit_best': 65344.0, 'qutrit_SUM': 123546.0, 'ratio_CNOT_per_SUM': 0.529, 'embedded_ratio': 13.6, 'qubits': 43, 'qutrits_NT': 32}
+[   15.9s]   N 8 {'qubit_pairwise': 172608.0, 'qubit_count': 457664, 'qubit_best': 172608.0, 'qutrit_SUM': 266052.0, 'ratio_CNOT_per_SUM': 0.649, 'embedded_ratio': 13.6, 'qubits': 83, 'qutrits_NT': 64}
+[   15.9s]   N 32 {'qubit_pairwise': 1696512.0, 'qubit_count': 2503472, 'qubit_best': 1696512.0, 'qutrit_SUM': 1519248.0, 'ratio_CNOT_per_SUM': 1.117, 'embedded_ratio': 13.6, 'qubits': 323, 'qutrits_NT': 256}
+[   16.1s] W 28 80 (FT form 670 ) {'err_c1': 1.2193730048559883e-15, 'err_c2': 1.1657341758564144e-15}
+[   16.3s] check point 28 2 pairwise {'qubits': 17, 'gates': 513, 'max_err': 2.0209342365144349e-16, 'max_leak': 1.5543122344752192e-15}
+[   18.0s] law 28 a 39408.0 b 4180.0 qutrit 70680 1887
+[   18.0s]   N 2 {'qubit_pairwise': 82996.0, 'qubit_count': None, 'qubit_best': 82996.0, 'qutrit_SUM': 143247.0, 'ratio_CNOT_per_SUM': 0.579, 'embedded_ratio': 13.6, 'qubits': 28, 'qutrits_NT': 16}
+[   18.0s]   N 4 {'qubit_pairwise': 182712.0, 'qubit_count': 374574, 'qubit_best': 182712.0, 'qutrit_SUM': 294042.0, 'ratio_CNOT_per_SUM': 0.621, 'embedded_ratio': 13.6, 'qubits': 52, 'qutrits_NT': 32}
+[   18.0s]   N 8 {'qubit_pairwise': 432304.0, 'qubit_count': 887088, 'qubit_best': 432304.0, 'qutrit_SUM': 618276.0, 'ratio_CNOT_per_SUM': 0.699, 'embedded_ratio': 13.6, 'qubits': 100, 'qutrits_NT': 64}
+[   18.0s]   N 32 {'qubit_pairwise': 3334336.0, 'qubit_count': 4621776, 'qubit_best': 3334336.0, 'qutrit_SUM': 3197712.0, 'ratio_CNOT_per_SUM': 1.043, 'embedded_ratio': 13.6, 'qubits': 388, 'qutrits_NT': 256}

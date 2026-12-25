@@ -157,10 +157,11 @@ def mux_ind(ctrls, t, nodes, R):
     return g, score
 
 
-def tree_sparse(vecs, mq, sq, R=83):
+def tree_sparse(vecs, mq, sq, R=83, score=None):
     """Real state preparation of vecs[s] (length 2^len(mq)) on the m qubits ``mq``
     (LSB first), multiplexed on the single qubit ``sq`` (s = 0, 1); level by level, the
-    cheaper of mux_free / mux_ind (score = R per rotation + T)."""
+    cheaper of mux_free / mux_ind (score = R per rotation + T, or ``score(gates)`` if
+    given, e.g. the near-term CNOT count of qubit_nt)."""
     nd = len(mq)
     gates, report = [], []
     for lev in range(nd):
@@ -191,6 +192,8 @@ def tree_sparse(vecs, mq, sq, R=83):
             nodes[j] = a
         gA, sA = mux_free(ctrls, mq[tb], alphas, free, R)
         gB, sB = mux_ind(ctrls, mq[tb], nodes, R)
+        if score is not None:
+            sA, sB = score(gA), score(gB)
         use = "ind" if sB < sA else "mux"
         gates += gB if use == "ind" else gA
         report.append({"level": lev, "use": use, "nodes": len([a for a in nodes.values() if abs(a) > TOL]),
@@ -201,7 +204,7 @@ def tree_sparse(vecs, mq, sq, R=83):
 # ----------------------------------------------------------------------------
 # W, T^dag
 # ----------------------------------------------------------------------------
-def build_W(tw, R=83) -> dict:
+def build_W(tw, R=83, score=None) -> dict:
     enc = encoding(tw)
     n, nx = enc["n"], enc["nx"]
     nm = n - 1
@@ -228,7 +231,7 @@ def build_W(tw, R=83) -> dict:
             raise ValueError("chat not even / shat not odd on a mirror pair")
     mq = list(range(1, n))
     ybits = [mq[nx + i] for i in range(enc["ny"])]
-    P, rep = tree_sparse([a, b], mq, 0, R)
+    P, rep = tree_sparse([a, b], mq, 0, R, score)
     y0 = [m for m in range(2 ** nm) if (m >> nx) == 0]
     keep = [m >> nx << nx for m in y0 if abs(a[m]) + abs(b[m]) > TOL]   # Y = 0 codes with weight
     Yg = [("u", 0, QW.H1, "clifford")]
